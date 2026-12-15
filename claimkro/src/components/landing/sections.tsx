@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { COPY, DISCLAIMER } from '@/lib/copy';
 import { rupees } from '@/lib/money';
 import { Arrow } from './arrow';
+import { FlowFigure } from './flow-figure';
 import styles from './sections.module.css';
 
 type ClauseRow = { label: string; lossPaise: number; paidPaise: number; carriesPaise: number; total: boolean };
@@ -109,10 +110,11 @@ export function Clause({ rows, sharePct, paidSharePct, coverPaise }: { rows: Cla
     <section className="paper-sec tint sec" id="clause">
       <div className="shell">
         <p className="sec-eyebrow">{COPY.clause.eyebrow}</p>
+        <h2>{COPY.clause.h}</h2>
+        <FlowFigure />
         <div className={styles.clauseGrid}>
           <div>
-            <h2>{COPY.clause.h}</h2>
-            <p style={{ marginTop: 20 }}>{COPY.clause.p1}</p>
+            <p>{COPY.clause.p1}</p>
             <p className={styles.note}>
               {COPY.clause.note.replace('{share}', `${sharePct}%`).replace('{paidShare}', `${paidSharePct}%`)}
             </p>

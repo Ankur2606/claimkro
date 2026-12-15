@@ -1,0 +1,9 @@
+.wrap{margin:32px 0 0;color:var(--ink-0);--deficit:var(--deficit-paper);border:1px solid var(--rule);border-radius:2px;padding:18px 20px 14px;background:var(--paper-0)}
+.wide svg{display:block;width:100%;height:auto}
+.tall{display:none}
+.tall svg{display:block;width:100%;height:auto}
+.cap{font-family:var(--mono);font-size:10px;line-height:16px;letter-spacing:.04em;color:var(--ink-2);margin:12px 0 0;max-width:76ch}
+@media(max-width:720px){
+  .wide{display:none}
+  .tall{display:block}
+}

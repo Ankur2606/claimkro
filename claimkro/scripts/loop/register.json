@@ -1,0 +1,12 @@
+{
+  "as_of": "16 Dec",
+  "weeks": 10,
+  "loss_week": 10,
+  "register": { "value": 1091539, "range_low": 869719, "range_high": 1202448 },
+  "cover": 800000,
+  "carried": 291539,
+  "raised": 1420000,
+  "threshold": 927808,
+  "next_sweep_days": 7,
+  "pack": { "sealed_at": "03:15 IST", "hash": "9f2c…a71e" }
+}

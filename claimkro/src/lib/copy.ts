@@ -51,7 +51,7 @@ export const COPY = {
     h: 'Three shelf photos and ninety days of payments.',
     sweepNote: 'Synthetic shelves, captured in one sweep in the order he walks them. Each capture is hashed, so a claim can prove which photo it priced.',
     paid: { k: 'What he paid · 90 days', p: 'Supplier payments out of the Paytm merchant account he already has.' },
-    banked: { k: 'What he banked · 90 days', p: 'Settlements over the same window, so a gap can be told from a sale.' },
+    banked: { k: 'What Paytm settled · 90 days', p: 'Settlements into the Paytm account over the same window. Cash takings never appear here, so the difference between the two trails is not a loss.' },
     recon: 'Where the two meet. A line that shrank against the ledger is shrinkage, a line with no ledger entry is unrecorded, and a line the detector would not price is held for the owner.',
     reconK: 'The two trails, met',
     cols: { sku: 'SKU', shelf: 'Shelf', ledger: 'Ledger', variance: 'Variance', rupees: 'Rupees', verdict: 'Verdict' },

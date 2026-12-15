@@ -2,8 +2,8 @@
 .inner{display:flex;flex-direction:column}
 .grid{display:grid;grid-template-columns:min-content 1fr;column-gap:48px;margin-top:14px}
 /* the column is sized by the figure's own ink, and the band takes that width */
-.figureCol{grid-column:1;grid-row:1;display:grid;grid-template-columns:min-content;max-width:100%}
-.bandSlot{grid-column:1;grid-row:3;margin-top:30px;width:100%;min-width:0}
+.figureCol{grid-area:1/1;display:grid;grid-template-columns:min-content;max-width:100%}
+.bandSlot{grid-area:2/1;margin-top:26px;width:100%;min-width:0}
 .bandSlot :global(svg){width:100%;min-width:0;display:block}
 /* the figure: the currency is cap aligned to the digits, not sitting on their
    baseline. 0.34em of the digit size, 0.066em of its own to bring the two cap
@@ -22,7 +22,7 @@
   white-space:nowrap;
 }
 .figureLabel{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-label);margin:0}
-.copy{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;gap:13px;padding-top:2px;max-width:430px;justify-self:end}
+.copy{grid-area:2/2;display:flex;flex-direction:column;gap:13px;align-self:start;max-width:340px;min-width:0}
 .h1{font-size:32px;line-height:36px;letter-spacing:-.025em;color:var(--ink-text);max-width:20ch}
 .sub{font-size:16px;line-height:25px;color:var(--ink-text-2);margin:0;max-width:44ch}
 .cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}
@@ -30,8 +30,10 @@
 
 @media(max-width:1024px){
   .hero{padding:30px 0 0}
-  .grid{column-gap:0}
-  .copy{max-width:100%;justify-self:stretch;min-width:0}
+  .grid{grid-template-columns:1fr;column-gap:0}
+  .figureCol{grid-area:1/1}
+  .copy{grid-area:2/1;max-width:100%}
+  .bandSlot{grid-area:3/1}
   .h1{font-size:26px;line-height:31px;max-width:22ch}
   .sub{font-size:15px;line-height:23px}
 }

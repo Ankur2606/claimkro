@@ -15,7 +15,7 @@
 .recon .num{text-align:right}
 
 /* 04 */
-.clauseGrid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start;margin-top:8px}
+.clauseGrid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start;margin-top:40px;border-top:1px solid var(--rule-strong);padding-top:32px}
 .note{font-size:12px;line-height:19px;color:var(--ink-2);margin:20px 0 0;max-width:46ch;border-top:1px solid var(--rule);padding-top:14px}
 .claimTable{width:100%;border-collapse:collapse;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .claimTable th,.claimTable td{text-align:right;padding:14px 0;border-bottom:1px solid var(--rule);font-weight:400;font-size:13px;color:var(--ink-0)}
