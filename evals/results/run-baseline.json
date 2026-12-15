@@ -465,5 +465,5 @@
     ]
   },
   "what_this_measures": "Synthetic shelf photos with known ground truth. The vision step is the offline colour/blob baseline, so these numbers measure that detector plus the matching and pricing around it. They are not a claim about a hosted vision model.",
-  "generated_at": "2026-12-15T22:08:12"
+  "generated_at": "2026-12-15T22:17:48"
 }
