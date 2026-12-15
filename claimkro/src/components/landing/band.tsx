@@ -1,90 +1,99 @@
-'use client';
 /**
- * The register band: one hairline baseline, a whisker with end caps for the
- * range, the register marker, the stated cover marker, and the hatch across the
- * gap between them. The hatch spans the whole gap, so the graphic and the
- * sentence about what he carries on a total loss agree.
+ * The band: the cover he bought against the stock he holds, on a scale that
+ * starts at zero so the hatched gap is a real share of the register.
+ *
+ * Monochrome. The two markers are told apart by weight, 2px against 1px, not by
+ * hue, because this band ends up on paper in greyscale. The hatch is the deficit
+ * and is the only colour in it.
  */
 import { rupees } from '@/lib/money';
+import styles from './band.module.css';
+
+/** The band's own scale, so anything else that marks the gap can use the same
+ *  two percentages instead of approximating them. */
+export function bandScale(valuePaise: number, lowPaise: number, highPaise: number, statedPaise: number) {
+  const max = Math.max(highPaise, valuePaise, statedPaise) * 1.06;
+  return {
+    cover: (statedPaise / max) * 100,
+    stock: (valuePaise / max) * 100,
+    low: (lowPaise / max) * 100,
+    high: (highPaise / max) * 100,
+  };
+}
 
 type Props = {
-  gapLabel?: string;
+  valuePaise: number;
   lowPaise: number;
   highPaise: number;
-  valuePaise: number;
   statedPaise: number;
-  height?: number;
-  labels?: boolean;
-  variant?: 'paper' | 'night';
-  progress?: number;
+  tone?: 'ink' | 'paper';
+  compact?: boolean;
 };
 
-export function Band({ gapLabel, lowPaise, highPaise, valuePaise, statedPaise, height = 160, labels = true, variant = 'paper', progress = 1 }: Props) {
-  const pad = 24;
-  const width = 560;
-  const min = Math.min(lowPaise, statedPaise) * 0.96;
-  const max = Math.max(highPaise, valuePaise, statedPaise) * 1.02;
-  const x = (v: number) => pad + ((v - min) / (max - min)) * (width - pad * 2);
-  const baseY = height * 0.62;
-  const ink = variant === 'paper' ? 'var(--ink-0)' : 'var(--night-ink-0)';
-  const rule = variant === 'paper' ? 'var(--rule-strong)' : 'var(--night-rule-strong)';
-  const cover = variant === 'paper' ? 'var(--cover)' : 'var(--cover-lit)';
-  const gap = variant === 'paper' ? 'var(--gap)' : 'var(--gap-lit)';
-  const labelInk = variant === 'paper' ? 'var(--ink-2)' : 'var(--night-ink-2)';
-
+export function Band({ valuePaise, lowPaise, highPaise, statedPaise, tone = 'ink', compact = false }: Props) {
+  const W = 1000;
+  const axis = 40;
+  const max = Math.max(highPaise, valuePaise, statedPaise) * 1.06;
+  const x = (v: number) => (v / max) * W;
+  const xCover = x(statedPaise);
+  const xStock = x(valuePaise);
   const xLow = x(lowPaise);
   const xHigh = x(highPaise);
-  const xValue = x(valuePaise);
-  const xStated = x(statedPaise);
-  const draw = Math.max(0, Math.min(1, progress));
+
+  const ink = tone === 'ink' ? 'var(--ink-text)' : 'var(--ink-0)';
+  const rule = tone === 'ink' ? 'var(--ink-rule-strong)' : 'var(--rule-strong)';
+  const deficit = tone === 'ink' ? 'var(--deficit)' : 'var(--deficit-paper)';
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} width="100%" height={height} role="img" aria-labelledby="bandTitle bandDesc">
-      <title id="bandTitle">Register band</title>
-      <desc id="bandDesc">
-        {`Register value ${rupees(valuePaise)}, range ${rupees(lowPaise)} to ${rupees(highPaise)}, stated cover ${rupees(statedPaise)}.`}
-      </desc>
-      <defs>
-        <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="0" y2="8" stroke={gap} strokeWidth="1.4" opacity="0.42" />
-        </pattern>
-      </defs>
+    <div className={`${styles.wrap} ${compact ? styles.compact : ''} ${tone === 'paper' ? styles.onPaper : ''}`}>
+      <div className={styles.labels}>
+        <div className={styles.label} style={{ left: `${(xCover / W) * 100}%` }} data-side="left">
+          <span className={styles.k}>Cover you bought</span>
+          <span className={styles.v}>{rupees(statedPaise)}</span>
+        </div>
+        <div className={styles.label} style={{ left: `${(xStock / W) * 100}%` }} data-side="right">
+          <span className={styles.k}>Stock you hold</span>
+          <span className={styles.v}>{rupees(valuePaise)}</span>
+        </div>
+      </div>
 
-      {/* the gap between the cover he bought and what the stock is worth */}
-      <rect x={Math.min(xStated, xValue)} y={baseY - 26} width={Math.abs(xValue - xStated) * draw} height={52} fill="url(#hatch)" />
-      {gapLabel && (
-        <text x={(xStated + xValue) / 2} y={baseY - 34} textAnchor="middle" fontFamily="var(--mono)" fontSize="13" fill={gap}>
-          {gapLabel}
-        </text>
-      )}
+      <svg viewBox={`0 0 ${W} ${compact ? 96 : 112}`} width="100%" height={compact ? 96 : 112} preserveAspectRatio="none" role="img" aria-label={`Cover ${rupees(statedPaise)} against a register value of ${rupees(valuePaise)}, a range of ${rupees(lowPaise)} to ${rupees(highPaise)}`}>
+        <defs>
+          <pattern id={`hatch-${tone}`} width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke={deficit} strokeWidth="1.4" opacity="0.55" />
+          </pattern>
+        </defs>
 
-      {/* baseline */}
-      <line x1={pad} y1={baseY} x2={width - pad} y2={baseY} stroke={rule} strokeWidth="1" />
+        {/* the gap, hatched, hanging under the axis */}
+        <rect x={xCover} y={axis + 2} width={xStock - xCover} height={compact ? 18 : 30} fill={`url(#hatch-${tone})`} />
 
-      {/* whisker with end caps */}
-      <line x1={xLow} y1={baseY} x2={xLow + (xHigh - xLow) * draw} y2={baseY} stroke={ink} strokeWidth="1" />
-      <line x1={xLow} y1={baseY - 7} x2={xLow} y2={baseY + 7} stroke={ink} strokeWidth="1" />
-      <line x1={xLow + (xHigh - xLow) * draw} y1={baseY - 7} x2={xLow + (xHigh - xLow) * draw} y2={baseY + 7} stroke={ink} strokeWidth="1" />
+        {/* the axis, from zero */}
+        <line x1={0} y1={axis} x2={W} y2={axis} stroke={rule} strokeWidth="1" vectorEffect="non-scaling-stroke" />
 
-      {/* register marker */}
-      <g opacity={draw}>
-        <line x1={xValue} y1={baseY - 26} x2={xValue} y2={baseY + 14} stroke={ink} strokeWidth="2" />
-        {labels && (
-          <text x={xValue} y={baseY - 34} textAnchor="middle" fontFamily="var(--mono)" fontSize="13" letterSpacing=".06em" fill={labelInk}>
-            REGISTER
-          </text>
-        )}
-      </g>
+        {/* the range: a whisker with end caps */}
+        <line x1={xLow} y1={axis} x2={xHigh} y2={axis} stroke={ink} strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1={xLow} y1={axis - 6} x2={xLow} y2={axis + 6} stroke={ink} strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1={xHigh} y1={axis - 6} x2={xHigh} y2={axis + 6} stroke={ink} strokeWidth="1" vectorEffect="non-scaling-stroke" />
 
-      {/* cover marker */}
-      <g opacity={draw}>
-        <line x1={xStated} y1={baseY - 18} x2={xStated} y2={baseY + 14} stroke={cover} strokeWidth="2" />
-        {labels && (
-          <text x={xStated} y={baseY + 30} textAnchor="middle" fontFamily="var(--mono)" fontSize="13" letterSpacing=".06em" fill={cover}>
-            STATED COVER
-          </text>
-        )}
-      </g>
-    </svg>
+        {/* the two markers: 1px cover, 2px stock, so weight carries the meaning */}
+        <line x1={xCover} y1={axis - 18} x2={xCover} y2={axis} stroke={ink} strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1={xStock} y1={axis - 22} x2={xStock} y2={axis} stroke={ink} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+
+        {/* the range, drawn as the bracket the app screen uses, so every tick on
+            this axis belongs to something named */}
+        <line x1={xLow} y1={axis + 46} x2={xHigh} y2={axis + 46} stroke={ink} strokeWidth="1" opacity="0.45" vectorEffect="non-scaling-stroke" />
+        <line x1={xLow} y1={axis + 46} x2={xLow} y2={axis + 38} stroke={ink} strokeWidth="1" opacity="0.45" vectorEffect="non-scaling-stroke" />
+        <line x1={xHigh} y1={axis + 46} x2={xHigh} y2={axis + 38} stroke={ink} strokeWidth="1" opacity="0.45" vectorEffect="non-scaling-stroke" />
+      </svg>
+
+      {/* the whisker's own ends, named, so no tick on this axis is unlabelled */}
+      <p className={styles.rangeRow}>
+        <span className={styles.rangeZero}>Rs 0</span>
+        <span className={styles.rangeK}>Register range</span>
+        <span className={styles.rangeV}>{rupees(lowPaise)}</span>
+        <span className={styles.rangeDash} aria-hidden="true" />
+        <span className={styles.rangeV}>{rupees(highPaise)}</span>
+      </p>
+    </div>
   );
 }

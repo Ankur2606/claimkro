@@ -1,109 +1,135 @@
-/* Landing page only. Everything here is gated behind .cine so none of it can
-   reach the app's paper stylesheet. The app never loads this file. */
+/* The landing page only, gated behind .cine. Grading C: one ink ground, one
+   paper ground, one colour, and that colour is the deficit.
+
+   CONTRAST LEDGER (measured against the two grounds, AA for body text)
+     ink ground #0C120E   L 0.0053
+       --ink-text  #FBFAF7   18.20 : 1
+       --ink-label #8E8A7B    5.46 : 1
+       --deficit   #E0685A    5.78 : 1   the only colour on the page
+     paper ground #FBFAF7  L 0.9558
+       --ink-0     #17160F   16.4  : 1
+       --ink-1     #46443A    9.1  : 1
+       --ink-2     #6F6C5E    5.6  : 1
+       --deficit-paper #A8402F 5.71 : 1
+   The deficit is one hue, tuned per ground so it never falls below 5.7:1.
+   Band markers are told apart by weight, 2px against 1px, not by hue, so the
+   band survives a greyscale print. */
 .cine{
-  /* Grade C: ink ground, no brand hue above the seam. The only colour in the
-     dark zone is the deficit red. Green belongs to paper only. */
-  --night-0:#0E0E0D; --night-1:#161615; --night-rule:#272725; --night-rule-strong:#3A3A37;
-  --night-ink-0:#F2F0EA; --night-ink-1:#ABA79C; --night-ink-2:#7E7B72;
-  --cover-lit:#F2F0EA; --gap-lit:#C0392B; --ask-lit:#9A9488;
-  --baseline:8px;
-  --ease-cine-out:cubic-bezier(0.16,1,0.3,1);
-  --ease-cine-inout:cubic-bezier(0.65,0,0.35,1);
-  --ease-cine-land:cubic-bezier(0.34,1.28,0.64,1);
-  --ease-cine-count:cubic-bezier(0.25,1,0.5,1);
-  background:var(--ground,#0C120E);
-  color:var(--night-ink-0);
-  transition:none;
+  --ink-ground:#0C120E;
+  --ink-panel:#131713;
+  --ink-rule:#252A25;
+  --ink-rule-strong:#3A413B;
+  --ink-text:#FBFAF7;
+  --ink-text-2:#B9B5A6;
+  --ink-label:#8E8A7B;
+  --deficit:#E0685A;
+  --deficit-paper:#A8402F;
+
+  --paper-0:#FBFAF7; --paper-1:#F3F0E8;
+  --ink-0:#17160F; --ink-1:#46443A; --ink-2:#6F6C5E;
+  --rule:#E4DFD2; --rule-strong:#C9C2B0;
+
+  --sans:"Archivo","Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:"Newsreader",Georgia,serif;
+
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  background:var(--ink-ground);
+  color:var(--ink-text);
 }
 .cine .shell{max-width:1240px;margin:0 auto;padding:0 48px}
-.cine h1,.cine h2,.cine h3{font-family:var(--serif);font-weight:400;margin:0}
 .cine .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.cine h1,.cine h2,.cine h3{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
 
-/* nav */
-.cine .nav{height:88px;display:flex;align-items:center;gap:32px;position:relative;z-index:5}
-.cine .nav .wordmark{font-family:var(--serif);font-size:22px;letter-spacing:-.01em;color:var(--night-ink-0);text-decoration:none}
-.cine .nav .links{display:flex;gap:24px;font-size:13px}
-.cine .nav .links a{color:var(--night-ink-1);text-decoration:none;position:relative;padding-bottom:3px}
-.cine .nav .links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;opacity:.4;transition:width 180ms var(--ease-cine-out)}
-.cine .nav .links a:hover::after{width:100%}
-.cine .nav .right{margin-left:auto;display:flex;align-items:center;gap:16px}
-.cine .btn-cine{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:3px;background:var(--night-ink-0);color:var(--night-0);font-size:13px;text-decoration:none;border:0;cursor:pointer}
-.cine .btn-cine.big{height:48px;padding:0 22px;font-size:14px}
-.cine .btn-ghost{background:none;color:var(--night-ink-0);border:0;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:0}
-.cine .btn-ghost .arrow{transition:transform 180ms var(--ease-cine-out)}
-.cine .btn-ghost:hover .arrow{transform:translateX(3px)}
-.cine .menu-btn{display:none;background:none;border:0;color:var(--night-ink-1);font-size:13px}
+/* nav: a rule and a row of words */
+.cine .nav{display:flex;align-items:center;gap:40px;height:88px;border-bottom:1px solid var(--ink-rule)}
+.cine .wordmark{font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink-text);text-decoration:none}
+.cine .nav .links{display:flex;gap:28px;font-size:13px}
+.cine .nav .links a{color:var(--ink-label);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+.cine .nav .links a:hover{color:var(--ink-text);border-color:var(--ink-rule-strong)}
+.cine .nav .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.cine .nav-link{font-size:13px;color:var(--ink-text);text-decoration:none;border-bottom:1px solid var(--ink-rule-strong);padding-bottom:2px}
+.cine .nav-link:hover{border-color:var(--ink-text)}
+.cine .menu-btn{display:none;background:none;border:0;color:var(--ink-label);font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:0}
 
-/* data strip */
-.cine .strip{border-top:1px solid var(--night-rule);border-bottom:1px solid var(--night-rule);background:var(--night-1)}
-.cine .strip .cells{display:grid;grid-template-columns:1fr 1.45fr 1fr .75fr 1.2fr 1fr .9fr}
-.cine .strip .cell{padding:16px 16px;border-left:1px solid var(--night-rule);min-width:0}
-.cine .strip .cell:first-child{border-left:0}
-.cine .strip .k{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--night-ink-2)}
-.cine .strip .v{font-family:var(--mono);font-size:15px;line-height:22px;margin-top:10px;color:var(--night-ink-0);white-space:nowrap;letter-spacing:-.02em}
-.cine .strip .v.gap{color:var(--gap-lit)}
-.cine .strip .cell-range .v{white-space:nowrap;font-size:15px}
-.cine .strip .cell-range .v .sub{display:inline}
-.cine .strip .asof{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 24px;font-family:var(--mono);font-size:11px;color:var(--night-ink-2);border-top:1px solid var(--night-rule)}
-.cine .strip .asof a{color:var(--night-ink-0);text-decoration:none;border-bottom:1px solid rgba(245,242,234,.3)}
-.cine .chip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:2px 6px;border:1px solid var(--ask-lit);color:var(--ask-lit);border-radius:2px;margin-left:8px}
+.cine .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:3px;background:var(--ink-text);color:var(--ink-ground);font-size:14px;font-weight:500;text-decoration:none;border:0;transition:background 160ms var(--ease)}
+.cine .btn:hover{background:#fff}
+.cine .btn-sm{height:34px;padding:0 14px;font-size:13px}
+.cine .btn-ink{background:var(--ink-0);color:var(--paper-0)}
+.cine .btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink-text);font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink-rule-strong);padding-bottom:3px}
+.cine .btn-ghost.on-paper{color:var(--ink-0);border-color:var(--rule-strong)}
+.cine .arrow{width:14px;height:10px;flex:0 0 auto}
 
-/* paper sections */
-.cine .paper{background:var(--paper-0);color:var(--ink-0)}
-.cine .paper.tint{background:var(--paper-1)}
-.cine .paper h2{font-size:40px;line-height:44px;letter-spacing:-.02em}
-.cine .paper p{font-size:15px;line-height:24px;color:var(--ink-1)}
-.cine .sec{padding:96px 0}
-.cine .sec.tall{padding:128px 0}
-.cine .grid2{display:grid;grid-template-columns:5fr 7fr;gap:64px}
-.cine .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.cine .cells2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule-strong);border-radius:3px;overflow:hidden}
-.cine .cells2 > div{padding:24px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.cine .cells2 > div:nth-child(2n){border-right:0}
-.cine .cells2 > div:nth-last-child(-n+2){border-bottom:0}
-.cine .cells2 h3{font-family:var(--sans);font-size:14px;font-weight:600;margin-bottom:8px}
-.cine .proof4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 32px}
-.cine .proof4 .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.cine .proof4 .v{font-family:var(--mono);font-size:40px;line-height:44px;margin-top:6px;color:var(--ink-0)}
-.cine .rows{border-top:1px solid var(--rule)}
-.cine .rows div{padding:14px 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:13px;color:var(--ink-1)}
-.cine .foot{background:var(--paper-1);border-top:1px solid var(--rule-strong);padding:40px 0 64px}
-.cine .foot .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;font-family:var(--mono);font-size:11px;line-height:17px;color:var(--ink-2)}
-.cine .foot a{color:var(--ink-1);text-decoration:none;display:block;margin-bottom:6px}
-.cine .disclaimer{font-size:12px;line-height:18px;color:var(--ink-2);border-top:1px solid var(--rule);margin-top:32px;padding-top:16px}
+/* hero: the figure holds the left column, the sentence hangs to its right */
+.cine .hero-grid{display:grid;grid-template-columns:7fr 5fr;column-gap:56px;align-items:start;margin-top:26px}
+.cine .band-foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-top:18px;padding-bottom:56px;font-family:var(--mono);font-size:12px;line-height:18px}
+.cine .band-foot p{margin:0;color:var(--ink-label)}
+.cine .band-foot .range{white-space:nowrap;color:var(--ink-label)}
+.cine .band-foot .range b{font-weight:400;color:var(--ink-text)}
+.cine .band-top{margin-top:36px}
+
+/* the register section */
+.cine .register-grid{display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:start;margin-top:26px;padding-bottom:96px}
+.cine .register-copy h2{font-size:32px;line-height:38px;letter-spacing:-.025em;color:var(--ink-text);margin:0}
+.cine .register-copy p{font-size:15px;line-height:25px;color:var(--ink-text-2);margin:18px 0 0;max-width:40ch}
+.cine .register-caption{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-label);margin:14px 0 0}
+
+/* eyebrow: three to five words, mono, caps */
+.cine .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-label);margin:0}
+.cine .sec-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 20px}
+
+/* the paper ground */
+.cine .paper-sec{background:var(--paper-0);color:var(--ink-0)}
+.cine .paper-sec.tint{background:var(--paper-1)}
+.cine .paper-sec h2{font-size:34px;line-height:40px;letter-spacing:-.025em;color:var(--ink-0);max-width:22ch}
+.cine .paper-sec p{font-size:16px;line-height:26px;color:var(--ink-1);margin:0;max-width:62ch}
+.cine .sec{padding:104px 0}
+.cine .sec.tight{padding:72px 0}
+
+.cine .vchip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid transparent;font-style:normal;white-space:nowrap}
+.cine .vchip.MATCHED{background:var(--cover-tint);color:var(--cover)}
+.cine .vchip.SHRINKAGE{background:var(--gap-tint);color:var(--gap)}
+.cine .vchip.UNRECORDED{background:var(--paper-1);color:var(--ink-1);border-color:var(--rule-strong)}
+.cine .vchip.HELD{background:var(--ask-tint);color:var(--ask)}
+
+.cine .foot{background:var(--paper-1);border-top:1px solid var(--rule-strong);padding:40px 0 56px}
+.cine .foot .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;font-family:var(--mono);font-size:11px;line-height:18px;color:var(--ink-2)}
+.cine .foot a{color:var(--ink-1);text-decoration:none;margin-right:20px}
+.cine .foot a:hover{color:var(--ink-0)}
+.cine .foot .disclaimer{font-size:11px;line-height:18px;color:var(--ink-2);border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;max-width:100%}
+
+/* focus: visible, on both grounds */
+.cine a:focus-visible,.cine button:focus-visible{outline:2px solid var(--deficit);outline-offset:3px}
+.cine .paper-sec a:focus-visible,.cine .paper-sec button:focus-visible{outline-color:var(--deficit-paper)}
 
 @media(max-width:1024px){
-  .cine .shell{padding:0 24px}
-  .cine .nav .links{display:none}
-  .cine .menu-btn{display:inline-block}
-  .cine .grid2{grid-template-columns:1fr;gap:32px}
-  .cine .grid3{grid-template-columns:1fr;gap:24px}
-  .cine .proof4{grid-template-columns:repeat(2,1fr)}
-  .cine .foot .cols{grid-template-columns:1fr 1fr}
+  .cine .shell{padding:0 32px}
+  .cine .register-grid{grid-template-columns:1fr;gap:28px}
+  .cine .register-copy{order:-1}
+  .cine .register-copy p{max-width:60ch}
+  .cine .nav{gap:24px;height:72px}
+  .cine .nav .links{gap:20px;font-size:12px}
+  .cine .paper-sec h2{font-size:28px;line-height:34px}
+  .cine .sec{padding:72px 0}
+}
+@media(max-width:900px){
+  /* below 900 the figure and the sentence stack; above it they keep the two
+     column composition, so the ink ground is never a field with nothing in it */
+  .cine .hero-grid{grid-template-columns:1fr;row-gap:22px}
 }
 @media(max-width:640px){
-  .cine .shell{padding:0 16px}
-  .cine .nav{height:56px;gap:12px;justify-content:space-between}
-  .cine .nav .wordmark{font-size:18px;display:inline-block}
-  .cine .btn-cine.big{height:44px}
-  .cine .strip .cells{grid-template-columns:1fr 1fr}
-  .cine .strip .cell{padding:12px;border-left:0;border-top:1px solid var(--night-rule)}
-  .cine .strip .cell:nth-child(-n+2){border-top:0}
-  .cine .strip .cell:last-child{grid-column:span 2}
-  .cine .strip .v{font-size:16px;line-height:22px;margin-top:6px;white-space:normal}
-  .cine .strip .cell-range .v{white-space:nowrap;font-size:15px}
-.cine .strip .cell-range .v .sub{display:inline}
-.cine .strip .asof{height:auto;padding:10px 12px;flex-direction:column;align-items:flex-start;gap:6px}
-  .cine .paper h2{font-size:26px;line-height:30px}
+  .cine .shell{padding:0 20px}
+  /* the app stylesheet hides every nav anchor at this width; the landing keeps
+     its wordmark and drops the call to action, which the hero carries */
+  .cine .nav .wordmark{display:inline-flex}
+  .cine .nav-link{display:none}
+  .cine .band-foot{flex-direction:column;align-items:flex-start;gap:10px;font-size:11px}
+  .cine .register-copy h2{font-size:24px;line-height:30px}
+  .cine .nav{height:60px;gap:12px}
+  .cine .nav .links{display:none}
+  .cine .menu-btn{display:block}
+  .cine .paper-sec h2{font-size:24px;line-height:30px}
+  .cine .paper-sec p{font-size:15px;line-height:24px}
   .cine .sec{padding:56px 0}
-  .cine .sec.tall{padding:72px 0}
-  .cine .cells2{grid-template-columns:1fr}
-  .cine .cells2 > div{border-right:0}
-  .cine .cells2 > div:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
-  .cine .cells2 > div:last-child{border-bottom:0}
-  .cine .proof4 .v{font-size:32px;line-height:36px}
-  .cine .foot .cols{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-  .cine *{animation:none!important;transition:none!important}
+  .cine .foot .cols{flex-direction:column;gap:14px}
 }

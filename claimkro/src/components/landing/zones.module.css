@@ -1,0 +1,45 @@
+/* The two grounds. Painted by the zone itself, never by a scroll handler. */
+.dark{background:var(--ink-ground);color:var(--ink-text);position:relative;isolation:isolate}
+.paper{background:var(--paper-0);color:var(--ink-0);position:relative;isolation:isolate}
+
+.fold{position:relative;height:236px;overflow:hidden}
+.halfNight{position:absolute;left:0;right:0;top:0;height:50%;background:var(--ink-ground)}
+.halfPaper{position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--paper-0)}
+.rule{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink-rule-strong)}
+
+.inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-right:calc(100% - var(--hatch-left) + 24px)}
+.nightCopy{display:flex;flex-direction:column;justify-content:flex-end;height:50%;padding-bottom:14px;overflow:hidden}
+.paperCopy{display:flex;flex-direction:column;justify-content:flex-start;height:50%;padding-top:14px;overflow:hidden}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--ink-label)}
+.paperCopy .k{color:var(--ink-2)}
+.line{font-family:var(--sans);font-weight:500;font-size:19px;line-height:26px;letter-spacing:-.015em;margin:6px 0 0;color:var(--ink-text);max-width:60ch}
+.note{font-size:14px;line-height:21px;margin:6px 0 0;color:var(--ink-1);max-width:60ch}
+.noteFigure{font-family:var(--mono);font-weight:500;color:var(--deficit-paper);white-space:nowrap}
+
+/* The gap, carried across the edge. Same 45 degree rule and same 8px tile as
+   the band's SVG hatch, so it reads as one hatch passing under the paper. */
+.hatchCol{position:absolute;left:var(--hatch-left);top:0;bottom:0;width:var(--hatch)}
+.hatchNight,.hatchPaper{position:absolute;left:0;right:0;height:50%}
+.hatchNight{
+  top:0;
+  background-image:repeating-linear-gradient(-45deg,var(--deficit) 0 1.4px,transparent 1.4px 5.66px);
+  opacity:.62;
+}
+.hatchPaper{
+  bottom:0;
+  background-image:repeating-linear-gradient(-45deg,var(--deficit-paper) 0 1.4px,transparent 1.4px 5.66px);
+  opacity:.5;
+}
+
+@media(max-width:1024px){
+  .fold{height:196px}
+  .inner{padding-right:12px}
+  .line{font-size:16px;line-height:22px}
+  .note{font-size:12px;line-height:18px}
+  
+}
+@media(max-width:640px){
+  .fold{height:212px}
+  .line{font-size:15px;line-height:21px}
+  .k{font-size:9px;letter-spacing:.08em}
+}

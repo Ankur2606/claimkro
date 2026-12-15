@@ -1,0 +1,11 @@
+/* Values taken from web/styles.css .stamp in the app: 64px box, 1.5px edge,
+   11px mono on a 13px lead, .06em tracking, rotated four degrees. */
+.stamp{
+  width:64px;height:64px;flex:0 0 auto;
+  border:1.5px solid currentColor;
+  font-family:var(--mono);font-size:11px;line-height:13px;letter-spacing:.06em;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  transform:rotate(-4deg);
+}
+.paper{color:var(--deficit-paper)}
+.night{color:var(--deficit)}

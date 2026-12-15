@@ -1,59 +1,195 @@
+/** The paper half of the page: where the number comes from, the clause, the
+ *  measurement, the refusals, the closing line. */
 import Link from 'next/link';
 import { COPY, DISCLAIMER } from '@/lib/copy';
+import { rupees } from '@/lib/money';
+import { Arrow } from './arrow';
+import styles from './sections.module.css';
 
-export function Refusals({ sampled }: { sampled: number }) {
+type ClauseRow = { label: string; lossPaise: number; paidPaise: number; carriesPaise: number; total: boolean };
+
+type ReconRow = { sku: string; shelf: number; expected: number; variance: number; variance_rupees: number; verdict: string };
+
+const VERDICT: Record<string, string> = {
+  match: 'MATCHED',
+  shortfall: 'SHRINKAGE',
+  unrecorded: 'UNRECORDED',
+  timing: 'TIMING',
+  pending: 'HELD',
+};
+
+function VerdictChip({ verdict }: { verdict: string }) {
+  const label = VERDICT[verdict] ?? verdict.toUpperCase();
+  return <em className={`vchip ${label}`}>{label}</em>;
+}
+
+const CAPTURES = [
+  { src: '/sweep-storeroom.png', label: 'Storeroom', time: '22:24 UTC', hash: '2795b6cc', w: 458, h: 414 },
+  { src: '/sweep-counter.png', label: 'Counter', time: '22:24 UTC', hash: '2795b6cc', w: 458, h: 419 },
+  { src: '/sweep-backshelf.png', label: 'Back shelf', time: '22:24 UTC', hash: '2795b6cc', w: 458, h: 288 },
+];
+
+/**
+ * Where the number comes from, shown rather than described: the three captures
+ * the sweep priced, the two money trails that meet them, and the reconciliation
+ * table where they meet.
+ */
+export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPaise: number; bankedPaise: number; rows: ReconRow[]; lines: number; held: number }) {
+  const c = COPY.sources.cols;
   return (
-    <section className="paper tint sec">
+    <section className="paper-sec sec" id="sources">
       <div className="shell">
-        <h2>{COPY.refuses.h}</h2>
-        <div className="cells2" style={{ marginTop: 32 }}>
-          {COPY.refuses.items.map((item, i) => (
-            <div key={item.h}>
-              <h3>{item.h}</h3>
-              <p>{i === 1 ? item.p.replace('Three of the ten', `${sampled === 3 ? 'Three' : String(sampled)} of the ten`) : item.p}</p>
+        <p className="sec-eyebrow">{COPY.sources.eyebrow}</p>
+        <h2>{COPY.sources.h}</h2>
+
+        <div className={styles.sweep}>
+          {CAPTURES.map((cap) => (
+            <figure key={cap.src} className={styles.capture}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={cap.src} alt={`${cap.label} shelf as captured by the sweep: rows of packaged stock on four shelves`} width={cap.w} height={cap.h} className={styles.captureImg} loading="lazy" decoding="async" />
+              <figcaption className={styles.captureCap}>
+                <span>{cap.label}</span>
+                <span>{cap.time}</span>
+                <span>{cap.hash}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className={styles.sweepNote}>{COPY.sources.sweepNote}</p>
+
+        <div className={styles.trails}>
+          <div>
+            <p className={styles.k}>{COPY.sources.paid.k}</p>
+            <p className={styles.figure}>{rupees(paidPaise)}</p>
+            <p className={styles.p}>{COPY.sources.paid.p}</p>
+          </div>
+          <div>
+            <p className={styles.k}>{COPY.sources.banked.k}</p>
+            <p className={styles.figure}>{rupees(bankedPaise)}</p>
+            <p className={styles.p}>{COPY.sources.banked.p}</p>
+          </div>
+          <div>
+            <p className={styles.k}>{COPY.sources.reconK}</p>
+            <p className={styles.figure}>{lines} lines · {held} held</p>
+            <p className={styles.p}>{COPY.sources.recon}</p>
+          </div>
+        </div>
+
+        <table className={styles.recon}>
+          <thead>
+            <tr>
+              <th scope="col">{c.sku}</th>
+              <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.shelf}</th>
+              <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.ledger}</th>
+              <th scope="col" className={styles.num}>{c.variance}</th>
+              <th scope="col" className={styles.num}>{c.rupees}</th>
+              <th scope="col">{c.verdict}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.slice(0, 6).map((r) => (
+              <tr key={`${r.sku}-${r.shelf}`}>
+                <th scope="row">{r.sku}</th>
+                <td className={`${styles.num} ${styles.hideSm}`}>{r.shelf || '—'}</td>
+                <td className={`${styles.num} ${styles.hideSm}`}>{r.expected || '—'}</td>
+                <td className={styles.num}>{r.variance ? r.variance : '—'}</td>
+                <td className={styles.num}>{r.variance_rupees ? rupees(Math.round(r.variance_rupees * 100)) : '—'}</td>
+                <td><VerdictChip verdict={r.verdict} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export function Clause({ rows, sharePct, paidSharePct, coverPaise }: { rows: ClauseRow[]; sharePct: number; paidSharePct: number; coverPaise: number }) {
+  return (
+    <section className="paper-sec tint sec" id="clause">
+      <div className="shell">
+        <p className="sec-eyebrow">{COPY.clause.eyebrow}</p>
+        <div className={styles.clauseGrid}>
+          <div>
+            <h2>{COPY.clause.h}</h2>
+            <p style={{ marginTop: 20 }}>{COPY.clause.p1}</p>
+            <p className={styles.note}>
+              {COPY.clause.note.replace('{share}', `${sharePct}%`).replace('{paidShare}', `${paidSharePct}%`)}
+            </p>
+            <p className={styles.note} style={{ borderTop: 0, paddingTop: 0, marginTop: 10 }}>{COPY.clause.scenarios}</p>
+          </div>
+          <table className={styles.claimTable}>
+            <thead>
+              <tr>
+                <th scope="col">{COPY.clause.colLoss}</th>
+                <th scope="col">{COPY.clause.colPaid.replace('{cover}', rupees(coverPaise))}</th>
+                <th scope="col">{COPY.clause.colCarries}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.label} className={r.total ? styles.totalRow : undefined}>
+                  <th scope="row">
+                    <span className={styles.lossValue}>{rupees(r.lossPaise)}</span>
+                    <span className={styles.lossLabel}>{r.total ? COPY.clause.totalLoss : COPY.clause.partial}</span>
+                  </th>
+                  <td>{rupees(r.paidPaise)}{r.total && <span className={styles.ceiling}>the ceiling</span>}</td>
+                  <td className={r.total ? styles.gapCell : undefined}>{rupees(r.carriesPaise)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Measured({ proof }: { proof: { recall_pct: number; sku_precision_pct: number; variance_median_pct: number; abstain_pct: number; cases: number } }) {
+  const items = [
+    { k: COPY.measured.recall, v: `${proof.recall_pct}%` },
+    { k: COPY.measured.precision, v: `${proof.sku_precision_pct}%` },
+    { k: COPY.measured.variance, v: `${proof.variance_median_pct}%` },
+    { k: COPY.measured.abstain, v: `${proof.abstain_pct}%` },
+  ];
+  return (
+    <section className="paper-sec sec" id="measured">
+      <div className="shell">
+        <p className="sec-eyebrow">{COPY.measured.eyebrow}</p>
+        <h2>{COPY.measured.h}</h2>
+        <div className={styles.proof4}>
+          {items.map((i) => (
+            <div key={i.k}>
+              <p className={styles.figure}>{i.v}</p>
+              <p className={styles.k}>{i.k}</p>
             </div>
           ))}
         </div>
+        <div className={styles.proofFoot}>
+          <p>{COPY.measured.p}</p>
+          <p className={styles.monoSmall}>{COPY.measured.foot}</p>
+        </div>
       </div>
     </section>
   );
 }
 
-export function Proof({ proof, latency, tokens }: { proof: { recall_pct: number; sku_precision_pct: number; variance_median_pct: number; abstain_pct: number }; latency: number; tokens: number }) {
+export function Refusals({ sampled, total, abstained, cases }: { sampled: number; total: number; abstained: number; cases: number }) {
+  // the counts are the run's, so a copy edit cannot drift from the eval
+  const body = (i: number) => {
+    if (i === 0) return `On ${abstained} of ${cases} cases it declined to answer rather than guess.`;
+    if (i === 1) return `${sampled} of ${total} checks have no third party source and pass nothing off as verified.`;
+    return COPY.refuses.items[i].p;
+  };
   return (
-    <section className="paper sec" id="proof">
+    <section className="paper-sec tint sec" id="refuses">
       <div className="shell">
-        <h2>{COPY.proof.h}</h2>
-        <div className="proof4">
-          <div><div className="k">LINE ITEM RECALL</div><div className="v">{proof.recall_pct}%</div></div>
-          <div><div className="k">SKU MATCH PRECISION</div><div className="v">{proof.sku_precision_pct}%</div></div>
-          <div><div className="k">MEDIAN RUPEE VARIANCE</div><div className="v">{proof.variance_median_pct}%</div></div>
-          <div><div className="k">ABSTAIN RATE</div><div className="v">{proof.abstain_pct}%</div></div>
-        </div>
-        <p style={{ maxWidth: '70ch' }}>{COPY.proof.body}</p>
-        <div className="rows" style={{ marginTop: 24 }}>
-          {COPY.proof.rows.map((r) => <div key={r}>{r}</div>)}
-          <div>Last run: {latency} ms, {tokens} tokens, read live from the run itself</div>
-        </div>
-        <p style={{ marginTop: 24 }}>
-          <Link href="/demo/proof">{COPY.proof.link} →</Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-export function Who() {
-  return (
-    <section className="paper tint sec">
-      <div className="shell">
-        <h2>{COPY.who.h}</h2>
-        <p style={{ fontSize: 18, lineHeight: '28px', maxWidth: '60ch' }}>{COPY.who.lead}</p>
-        <div className="grid3" style={{ marginTop: 32 }}>
-          {COPY.who.cols.map((c) => (
-            <div key={c.k} style={{ borderLeft: '1px solid var(--rule-strong)', paddingLeft: 20 }}>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: '.06em', color: 'var(--ink-2)' }}>{c.k}</div>
-              <p style={{ marginTop: 10 }}>{c.v}</p>
+        <p className="sec-eyebrow">{COPY.refuses.eyebrow}</p>
+        <div className={styles.refuseGrid}>
+          {COPY.refuses.items.map((item, i) => (
+            <div key={item.h} className={styles.refuse}>
+              <h3 className={styles.refuseH}>{item.h}</h3>
+              <p className={styles.p}>{body(i)}</p>
             </div>
           ))}
         </div>
@@ -64,18 +200,17 @@ export function Who() {
 
 export function Close() {
   return (
-    <section className="paper sec tall" style={{ textAlign: 'center' }}>
-      <div className="shell" style={{ maxWidth: 720 }}>
-        <h2>{COPY.close.h}</h2>
-        <div style={{ display: 'flex', gap: 16, justifyContent: 'center', marginTop: 28, flexWrap: 'wrap' }}>
-          <Link href="/demo" style={{ background: 'var(--cover)', color: 'var(--paper-0)', padding: '12px 20px', borderRadius: 3, textDecoration: 'none', fontSize: 14 }}>
-            {COPY.close.primary}
-          </Link>
-          <Link href="/one-pager" style={{ border: '1px solid var(--rule-strong)', color: 'var(--ink-0)', padding: '12px 20px', borderRadius: 3, textDecoration: 'none', fontSize: 14 }}>
+    <section className="paper-sec sec" id="close">
+      <div className={`shell ${styles.closeGrid}`}>
+        <h2 className={styles.closeH}>{COPY.close.h}</h2>
+        <div className={styles.closeCta}>
+          <Link className="btn btn-ink" href="/demo">{COPY.close.primary}</Link>
+          <Link className="btn-ghost on-paper" href="/policy">
             {COPY.close.secondary}
+            <Arrow />
           </Link>
         </div>
-        <p style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-2)', marginTop: 24 }}>{COPY.close.note}</p>
+        <p className={styles.closeNote}>{COPY.close.note}</p>
       </div>
     </section>
   );
@@ -86,14 +221,10 @@ export function Footer() {
     <footer className="foot">
       <div className="shell">
         <div className="cols">
-          {COPY.footer.lines.map((l) => <div key={l}>{l}</div>)}
           <div>
             {COPY.footer.links.map((l) => <Link key={l.label} href={l.href}>{l.label}</Link>)}
-            <Link href="/policy">Policy</Link>
-            <Link href="/sources">Sources</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
           </div>
+          <div>{COPY.footer.note}</div>
         </div>
         <p className="disclaimer">{DISCLAIMER}</p>
       </div>
