@@ -251,7 +251,9 @@ def eval_results():
     if not path.exists():
         return JSONResponse(dict(available=False,
                                  message="run python -m evals.run_eval to produce the eval table"))
-    return json.loads(path.read_text())
+    payload = json.loads(path.read_text())
+    payload["available"] = True
+    return payload
 
 
 @router.post("/api/reset")

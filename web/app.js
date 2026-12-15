@@ -166,15 +166,17 @@ document.getElementById('make-claim').onclick = async (e) => {
 };
 
 async function loadEval() {
-  const r = await fetch('/api/eval');
-  const d = await r.json();
+  let d = null;
+  try { const r = await fetch('/api/eval'); if (r.ok) d = await r.json(); } catch (e) { d = null; }
   const cards = document.getElementById('evalCards');
   const table = document.querySelector('#evalTable tbody');
   const inj = document.getElementById('injection');
-  if (!d.available) {
-    cards.innerHTML = `<div class="kpi"><div class="k">Eval</div><div class="v">not run</div>
-      <div class="n">${d.message}</div></div>`;
-    table.innerHTML = ''; inj.innerHTML = ''; return;
+  if (!d || !d.aggregate) {
+    cards.innerHTML = `<div class="kpi"><div class="k">Eval</div><div class="v">not run yet</div>
+      <div class="n">No eval results on this build. Run <span class="mono">python3 -m evals.run_eval</span> and reload: it writes evals/results/latest.json, which this tab reads.</div></div>`;
+    table.innerHTML = '<tr><td colspan="8" class="hint">The 30 case table appears here after the eval has run.</td></tr>';
+    inj.innerHTML = '<p class="hint">The injection test runs as part of the eval and appears here with its result.</p>';
+    return;
   }
   const a = d.aggregate;
   cards.innerHTML = `
