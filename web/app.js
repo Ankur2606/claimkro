@@ -88,8 +88,9 @@ function renderRegister(s) {
     document.getElementById('stamp').style.display = 'none';
   } else {
     drawBand(band, v);
-    document.getElementById('bandSentence').textContent = v.merchant_borne_rupees > 0
-      ? `On a total loss he carries ${fmt(v.merchant_borne_rupees)} himself.`
+    const carried = v.carried_on_total_loss_rupees ?? v.merchant_borne_rupees;
+    document.getElementById('bandSentence').textContent = carried > 0
+      ? `On a total loss he carries ${fmt(carried)} himself. On a claim for the full register value, the average clause deduction is ${fmt(v.average_clause_deduction_rupees ?? v.merchant_borne_rupees)}.`
       : `Inside the ${p.forgiveness_pct}% band, so a total loss is paid in full.`;
     document.getElementById('stamp').style.display = v.value_rupees > v.stated_rupees ? 'flex' : 'none';
 

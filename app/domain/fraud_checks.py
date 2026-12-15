@@ -60,12 +60,19 @@ def run_checks(pack, payments, photos, cover_paise, raise_signed_at=None, raised
     out.append(dict(name="price_sanity", result=SAMPLE,
                     reason="unit costs come from the merchant's own purchase lines, so there is no third party price to compare against yet"))
 
-    cover_ok = register_value <= cover_paise
+    # Corrected 16 Dec 2026: a claim cannot exceed the register value, while the
+    # sum insured may sit above it. The 30 percent buffer in a raised cover
+    # exists for exactly that, so under-insurance still flags: a claim is paid
+    # only up to the cover.
+    claim_value = register_value
+    cover_ok = claim_value <= cover_paise
     wait_ok = True
     if raise_signed_at and raised_paise:
         wait_ok = (loss_at or raise_signed_at) >= raise_signed_at
     out.append(dict(name="cover_cap_and_wait", result=PASS if (cover_ok and wait_ok) else FLAG,
-                    reason=f"register Rs {register_value/100:,.0f} against cover Rs {cover_paise/100:,.0f}"))
+                    reason=(f"claim Rs {claim_value/100:,.0f} sits inside the register and inside the cover"
+                            if cover_ok else
+                            f"claim Rs {claim_value/100:,.0f} against cover Rs {cover_paise/100:,.0f}: paid to the cover only")))
 
     out.append(dict(name="event_proof", result=PASS if len(photos) >= 2 else SAMPLE,
                     reason=f"{len(photos)} loss photos, each hashed into the manifest"))

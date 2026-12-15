@@ -94,9 +94,13 @@ def build(session, claim, merchant, policy, valuation, reconciliation_rows, shel
         evidence=evidence,
         surveyor_handoff=dict(
             what_this_is="The merchant's own stock and purchase record, assembled before the loss and unchanged after it.",
-            clocks=["surveyor appointed within 72 hours of intimation",
-                    "survey report within 30 days of appointment",
-                    "settlement within 30 days of the report"],
+            clocks=["surveyor allocated within 24 hours of reporting (IRDAI Master Circular on Protection of "
+                    "Policyholders' Interests, 2024, IRDAI/PP&GR/CIR/MISC/117/9/2024, dated 5 September 2024)",
+                    "survey report within 15 days of allocation, Rs 500 a day payable to the claimant for lateness",
+                    "insurer decides within 7 days of the report, or on expiry of 15 days from allocation, "
+                    "whichever is earlier",
+                    "interest at the bank rate plus 2 percent if the decision is late",
+                    "surveyor required for non motor claims of Rs 1,00,000 and above"],
             open_questions=["loss cause and date are the surveyor's finding, not this pack's",
                             "salvage value is not netted here",
                             "the pack states stock at cost, not at market value"],

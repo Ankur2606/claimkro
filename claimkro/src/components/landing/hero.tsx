@@ -157,7 +157,7 @@ export function Hero(p: HeroProps) {
             <p className={styles.cardValue}>{rupees(p.valuePaise)}</p>
             <p className={styles.cardRange}>range {rupees(p.lowPaise)} to {rupees(p.highPaise)}</p>
             <div className={styles.band}>
-              <Band lowPaise={p.lowPaise} highPaise={p.highPaise} valuePaise={p.valuePaise} statedPaise={p.statedPaise} height={160} labels={false} progress={mounted ? 1 : 0} />
+              <Band gapLabel={`${((p.valuePaise - p.statedPaise) / p.valuePaise * 100).toFixed(2)}%`} lowPaise={p.lowPaise} highPaise={p.highPaise} valuePaise={p.valuePaise} statedPaise={p.statedPaise} height={170} labels progress={mounted ? 1 : 0} />
             </div>
             <p className={styles.cardLine}>
               On a total loss he carries{' '}

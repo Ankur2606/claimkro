@@ -16,7 +16,8 @@ class Underinsurance:
     forgiveness: float
     ratio: float                 # stated / register
     covered_share: float         # 1.0 when inside the forgiveness band
-    total_loss_borne_paise: int  # merchant's own money on a total loss
+    total_loss_borne_paise: int  # average clause deduction on a claim at full register value
+    total_loss_gap_paise: int    # what he carries on a total loss: the whole gap, the cover is the ceiling
     shortfall_paise: int
     shortfall_pct: float
     verdict: str
@@ -38,6 +39,7 @@ def evaluate(register_value_paise: int, stated_sum_insured_paise: int, forgivene
     else:
         verdict = f"under-insured by {pct * 100:.1f}% of stock value: the merchant carries the excess himself"
     return Underinsurance(
+        total_loss_gap_paise=max(0, register_value_paise - stated_sum_insured_paise),
         register_value_paise=register_value_paise,
         stated_sum_insured_paise=stated_sum_insured_paise,
         forgiveness=forgiveness,

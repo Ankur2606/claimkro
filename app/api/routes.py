@@ -76,6 +76,8 @@ def _state(session, merchant, policy):
                        shortfall_rupees=val.shortfall_paise / 100,
                        shortfall_pct=round(val.shortfall_pct * 100, 2),
                        merchant_borne_rupees=val.total_loss_borne_paise / 100,
+                       carried_on_total_loss_rupees=max(0, val.register_value_paise - val.stated_sum_insured_paise) / 100,
+                       average_clause_deduction_rupees=val.total_loss_borne_paise / 100,
                        proposed_rupees=val.proposed_sum_insured_paise / 100,
                        basis=val.basis, abstained=val.abstained, abstain_reason=val.abstain_reason) if val else None,
         lines=lines,

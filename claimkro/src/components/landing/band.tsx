@@ -8,6 +8,7 @@
 import { rupees } from '@/lib/money';
 
 type Props = {
+  gapLabel?: string;
   lowPaise: number;
   highPaise: number;
   valuePaise: number;
@@ -18,7 +19,7 @@ type Props = {
   progress?: number;
 };
 
-export function Band({ lowPaise, highPaise, valuePaise, statedPaise, height = 160, labels = true, variant = 'paper', progress = 1 }: Props) {
+export function Band({ gapLabel, lowPaise, highPaise, valuePaise, statedPaise, height = 160, labels = true, variant = 'paper', progress = 1 }: Props) {
   const pad = 24;
   const width = 560;
   const min = Math.min(lowPaise, statedPaise) * 0.96;
@@ -45,12 +46,17 @@ export function Band({ lowPaise, highPaise, valuePaise, statedPaise, height = 16
       </desc>
       <defs>
         <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-          <line x1="0" y1="0" x2="0" y2="8" stroke={gap} strokeWidth="1" opacity="0.18" />
+          <line x1="0" y1="0" x2="0" y2="8" stroke={gap} strokeWidth="1.4" opacity="0.42" />
         </pattern>
       </defs>
 
       {/* the gap between the cover he bought and what the stock is worth */}
       <rect x={Math.min(xStated, xValue)} y={baseY - 26} width={Math.abs(xValue - xStated) * draw} height={52} fill="url(#hatch)" />
+      {gapLabel && (
+        <text x={(xStated + xValue) / 2} y={baseY - 34} textAnchor="middle" fontFamily="var(--mono)" fontSize="13" fill={gap}>
+          {gapLabel}
+        </text>
+      )}
 
       {/* baseline */}
       <line x1={pad} y1={baseY} x2={width - pad} y2={baseY} stroke={rule} strokeWidth="1" />
@@ -62,9 +68,9 @@ export function Band({ lowPaise, highPaise, valuePaise, statedPaise, height = 16
 
       {/* register marker */}
       <g opacity={draw}>
-        <line x1={xValue} y1={baseY - 34} x2={xValue} y2={baseY + 12} stroke={ink} strokeWidth="1.5" />
+        <line x1={xValue} y1={baseY - 26} x2={xValue} y2={baseY + 14} stroke={ink} strokeWidth="2" />
         {labels && (
-          <text x={xValue} y={baseY - 42} textAnchor="middle" fontFamily="var(--mono)" fontSize="11" fill={labelInk}>
+          <text x={xValue} y={baseY - 32} textAnchor="middle" fontFamily="var(--mono)" fontSize="12" fill={labelInk}>
             register
           </text>
         )}
@@ -72,9 +78,9 @@ export function Band({ lowPaise, highPaise, valuePaise, statedPaise, height = 16
 
       {/* cover marker */}
       <g opacity={draw}>
-        <line x1={xStated} y1={baseY - 20} x2={xStated} y2={baseY + 12} stroke={cover} strokeWidth="1.5" />
+        <line x1={xStated} y1={baseY - 18} x2={xStated} y2={baseY + 14} stroke={cover} strokeWidth="2" />
         {labels && (
-          <text x={xStated} y={baseY + 28} textAnchor="middle" fontFamily="var(--mono)" fontSize="11" fill={cover}>
+          <text x={xStated} y={baseY + 28} textAnchor="middle" fontFamily="var(--mono)" fontSize="12" fill={cover}>
             stated cover
           </text>
         )}
