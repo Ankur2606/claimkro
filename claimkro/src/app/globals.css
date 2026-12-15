@@ -61,8 +61,10 @@ footer{border-top:1px solid var(--rule);padding:32px 0 64px;font-family:var(--mo
   h1 .second{font-size:26px;line-height:30px;margin-top:10px}
   .lead{font-size:16px;line-height:26px;margin-top:20px}
   .hero{padding:32px 0 40px}
-  .figures-inline{gap:24px;margin-top:24px}
-  .fig-inline .v{font-size:24px;line-height:28px}
+  .figures-inline{grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .fig-inline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .fig-inline .k{text-transform:none;letter-spacing:0;font-size:12px}
+  .fig-inline .v{font-size:22px;line-height:26px}
   .cta{flex-direction:column;align-items:stretch;gap:8px;margin-top:28px}
   .btn{text-align:center;padding:14px 18px}
   section.band{padding:40px 0}
