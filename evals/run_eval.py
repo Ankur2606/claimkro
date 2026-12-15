@@ -55,7 +55,7 @@ def run(provider="baseline", limit=None):
                     provider=provider)
         session.add(scan)
         session.commit()
-        result = agent.run(session, ctx, scan, CASES_DIR / f"{case['case_id']}.png")
+        result = agent.run(session, ctx, scan, [str(CASES_DIR / f"{case['case_id']}.png")])
 
         gt = {item["code"]: item["qty"] for item in truth["items"]}
         accepted = (session.query(StockLine).filter_by(scan_id=scan.id)

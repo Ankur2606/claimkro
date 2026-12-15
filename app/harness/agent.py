@@ -6,6 +6,8 @@ the owner, whether a gap is timing or loss, whether the evidence is good
 enough to value at all, and which number to propose. Every step writes a trace
 row so a judge can replay the reasoning.
 """
+from pathlib import Path
+
 from ..config import LINE_CONFIDENCE_FLOOR, MIN_MATCHED_LINE_SHARE
 from ..models import (ReconciliationItem, SecurityEvent, StockLine, Valuation)
 from ..domain.average_clause import propose_sum_insured
@@ -13,13 +15,20 @@ from . import guardrails, tools
 from .trace import Trace
 
 
-def run(session, ctx, scan, image_path):
+def run(session, ctx, scan, image_paths):
     trace = Trace(session=session)
     ctx.trace = trace
     scan.run_id = trace.run_id
     result = dict(run_id=trace.run_id, questions=ctx.questions, security=[])
 
-    raw_lines = tools.tool_vision_extract(ctx, image_path)
+    if isinstance(image_paths, (str, Path)):
+        image_paths = [image_paths]
+    raw_lines = []
+    for path in image_paths:
+        raw_lines.extend(tools.tool_vision_extract(ctx, path))
+    if len(image_paths) > 1:
+        trace.record("agent", f"read {len(image_paths)} photos as one sweep",
+                     tool=None, output_summary=f"{len(raw_lines)} package groups across the set")
     if not raw_lines:
         trace.record("agent", "nothing recognisable on the shelf: abstain rather than declare zero",
                      tool=None, output_summary="no package groups found")

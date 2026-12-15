@@ -19,7 +19,7 @@ FAST_MOVERS = ["PARLEG-80", "BRIT-GD", "LAYS-52", "MAGGI-70", "KURK-90", "THUMS-
                "AMUL-BTR", "TATA-SLT", "AASH-ATTA", "FORT-OIL", "COLG-200", "SURF-1K"]
 SUPPLIERS = ["Sharma Distributors", "Bhopal FMCG Agency", "Malwa Beverages", "Singh Wholesale"]
 SOLD_FRACTION = 0.80          # share of purchase value that the settlements imply was sold
-CARTONS_PER_DELIVERY = (12, 22)   # one package drawn in the shelf photo is one carton
+CARTONS_PER_DELIVERY = (44, 82)   # one package drawn in the shelf photo is one carton
 DAYS = 90
 
 
@@ -38,7 +38,7 @@ def seed(session, reset=False):
     session.flush()
 
     policy = Policy(merchant_id=merchant.id, insurer="ICICI Lombard", policy_no="IL-SHOP-4417-2026",
-                    sum_insured_paise=260_000_00, basis="sum_insured", underinsurance_forgiveness=0.15,
+                    sum_insured_paise=800_000_00, basis="sum_insured", underinsurance_forgiveness=0.15,
                     starts_on=datetime(2026, 4, 1), ends_on=datetime(2027, 3, 31))
     session.add(policy)
 

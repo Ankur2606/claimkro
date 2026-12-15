@@ -92,6 +92,29 @@ def generate(path: Path, items, seed: int = 0, missing=(), occlude=()):
             "hidden": list(missing), "occluded": list(occlude)}
 
 
+def generate_set(out_dir: Path, items, seed: int = 0, photos: int = 3, missing=()):
+    """Split the shelf across a few photos, the way a real sweep is shot.
+
+    One photo of a ten lakh shop is seven hundred cartons and the detector starts
+    merging neighbours. Three photos of about a third each keeps every carton
+    separable, and the register is the sum.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    buckets = [[] for _ in range(photos)]
+    for i, (code, qty) in enumerate(sorted(items)):
+        per = qty // photos
+        for b in range(photos):
+            take = per + (1 if b < qty % photos else 0)
+            if take:
+                buckets[b].append((code, take))
+    shots = []
+    for i, bucket in enumerate(buckets):
+        path = out_dir / f"shelf-{seed}-{i + 1}.png"
+        truth = generate(path, bucket, seed=seed + i, missing=missing)
+        shots.append(truth)
+    return shots
+
+
 def write_case(out_dir: Path, case_id: str, items, seed: int, missing=(), occlude=()):
     out_dir.mkdir(parents=True, exist_ok=True)
     truth = generate(out_dir / f"{case_id}.png", items, seed=seed, missing=missing, occlude=occlude)

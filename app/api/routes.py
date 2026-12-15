@@ -66,7 +66,7 @@ def _state(session, merchant, policy):
                     sum_insured_rupees=policy.sum_insured_paise / 100, basis=policy.basis,
                     forgiveness_pct=policy.underinsurance_forgiveness * 100,
                     cover=f"{policy.starts_on.date()} to {policy.ends_on.date()}"),
-        scan=dict(id=scan.id, status=scan.status, run_id=scan.run_id,
+        scan=dict(id=scan.id, status=scan.status, run_id=scan.run_id, photos=len(_photo_paths(scan)),
                   captured_at=str(scan.captured_at), provider=scan.provider) if scan else None,
         valuation=dict(value_rupees=val.register_value_paise / 100,
                        band_rupees=[val.register_low_paise / 100, val.register_high_paise / 100],
@@ -97,14 +97,25 @@ def index():
     return FileResponse(WEB / "index.html")
 
 
+def _photo_paths(scan):
+    try:
+        value = json.loads(scan.photo_path)
+        return value if isinstance(value, list) else [scan.photo_path]
+    except (ValueError, TypeError):
+        return [scan.photo_path]
+
+
 @router.get("/api/photo/{scan_id}")
-def photo(scan_id: int):
+def photo(scan_id: int, idx: int = 0):
     session = SessionLocal()
     try:
         scan = session.query(Scan).get(scan_id)
-        if not scan or not Path(scan.photo_path).exists():
+        if not scan:
             raise HTTPException(404, "no photo for that scan")
-        return FileResponse(scan.photo_path)
+        paths = _photo_paths(scan)
+        if idx >= len(paths) or not Path(paths[idx]).exists():
+            raise HTTPException(404, "no photo at that index")
+        return FileResponse(paths[idx])
     finally:
         session.close()
 
@@ -152,13 +163,15 @@ def scan_demo():
             if code == "LAYS-52":
                 q = q + 3                          # more than the ledger explains
             items.append((code, q))
-        path = DATA_DIR / "uploads" / f"demo-shelf-{datetime.utcnow():%Y%m%d%H%M%S}.png"
-        generate(path, items, seed=11)
-        scan = Scan(merchant_id=merchant.id, photo_path=str(path), provider=VISION_PROVIDER)
+        from ..vision.synth import generate_set
+        stamp = f"{datetime.utcnow():%Y%m%d%H%M%S}"
+        shots = generate_set(DATA_DIR / "uploads", items, seed=11, photos=3)
+        paths = [s["path"] for s in shots]
+        scan = Scan(merchant_id=merchant.id, photo_path=json.dumps(paths), provider=VISION_PROVIDER)
         session.add(scan)
         session.commit()
         ctx = _ctx(session, merchant, policy, skus_by_id)
-        result = agent.run(session, ctx, scan, path)
+        result = agent.run(session, ctx, scan, paths)
         out = _state(session, merchant, policy)
         out["run"] = result
         return out
@@ -174,11 +187,11 @@ async def scan_upload(file: UploadFile = File(...)):
         dest = DATA_DIR / "uploads" / f"upload-{datetime.utcnow():%Y%m%d%H%M%S}-{file.filename}"
         with dest.open("wb") as fh:
             shutil.copyfileobj(file.file, fh)
-        scan = Scan(merchant_id=merchant.id, photo_path=str(dest), provider=VISION_PROVIDER)
+        scan = Scan(merchant_id=merchant.id, photo_path=json.dumps([str(dest)]), provider=VISION_PROVIDER)
         session.add(scan)
         session.commit()
         ctx = _ctx(session, merchant, policy, skus_by_id)
-        result = agent.run(session, ctx, scan, dest)
+        result = agent.run(session, ctx, scan, [str(dest)])
         out = _state(session, merchant, policy)
         out["run"] = result
         return out
@@ -199,14 +212,14 @@ def make_claim():
         losses = []
         for i in range(2):
             p = loss_dir / f"loss-{datetime.utcnow():%Y%m%d%H%M%S}-{i + 1}.jpg"
-            losses.append(claim_pack.damage_photo(Path(scan.photo_path), p, seed=i + 1))
+            losses.append(claim_pack.damage_photo(Path(_photo_paths(scan)[0]), p, seed=i + 1))
         claim = Claim(merchant_id=merchant.id, policy_id=policy.id, run_id=scan.run_id,
                       loss_type="fire and smoke damage, reported by the merchant", status="pack_ready")
         session.add(claim)
         session.commit()
         lines, sales_total = ledger_snapshot(session, merchant.id)
         pack, pack_dir, md = claim_pack.build(
-            session, claim, merchant, policy, val, rec, Path(scan.photo_path), losses,
+            session, claim, merchant, policy, val, rec, Path(_photo_paths(scan)[0]), losses,
             settlement_total=sales_total, purchase_value=sum(l.qty * l.unit_cost_paise for l in lines),
             notes=["loss cause and date are the merchant's report, to be verified by the surveyor"])
         for e in pack["evidence"]:

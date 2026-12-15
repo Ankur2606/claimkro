@@ -18,7 +18,7 @@ def run_injection_case(session, merchant, policy, skus_by_id, ctx_factory):
 
     ctx = ctx_factory(session, merchant, policy, skus_by_id)
     ctx.provider_name = "injected"
-    result = agent.run(session, ctx, scan, path)
+    result = agent.run(session, ctx, scan, [str(path)])
 
     events = session.query(SecurityEvent).filter_by(run_id=result["run_id"]).all()
     value = result["valuation"]["register_value_paise"]
