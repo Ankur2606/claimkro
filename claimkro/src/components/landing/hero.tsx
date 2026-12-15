@@ -109,17 +109,24 @@ export function Hero(p: HeroProps) {
 
   return (
     <section ref={root} className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.lineField} aria-hidden="true">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%">
-          {Array.from({ length: 32 }).map((_, i) => (
-            <line key={i} x1={((i + 0.5) / 32) * 100} y1="0" x2={((i + 0.5) / 32) * 100} y2="100" stroke="var(--night-rule)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-          ))}
-        </svg>
+      {/* The ruled ledger: the baseline grid made visible, one rule per 24px of
+          type, plus the margin rule at 88px. It fades toward the card so the
+          paper sits on a lit surface rather than floating on a pattern. */}
+      <div className={styles.ledger} aria-hidden="true">
+        <div className={styles.ledgerRules} />
+        <div className={styles.marginRule} />
+        <div className={styles.ledgerFade} />
       </div>
       <div className={styles.spotlight} aria-hidden="true" />
 
       <div className={`shell ${styles.inner}`}>
         <div className={styles.left}>
+          {/* Mobile leads with the number, not the headline. */}
+          <div className={styles.mobileNumber}>
+            <div className={styles.mobileNumberLabel}>SHARMA KIRANA · REGISTER VALUE TODAY</div>
+            <div className={styles.mobileNumberValue}>{rupees(p.valuePaise)}</div>
+            <div className={styles.mobileNumberRange}>range {rupees(p.lowPaise)} to {rupees(p.highPaise)} · {p.lineCount} lines from 3 shelves</div>
+          </div>
           <p className={styles.eyebrow}>{COPY.hero.eyebrow}</p>
           <h1 id="hero-title" className={styles.h1}>
             {h1Lines.map((line, li) => (

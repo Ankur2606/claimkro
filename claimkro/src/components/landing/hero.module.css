@@ -5,7 +5,11 @@
   background:var(--night-0);
   --px:50%; --py:50%; --lfx:0px; --lfy:0px;
 }
-.lineField{position:absolute;inset:0;transform:translate3d(var(--lfx),var(--lfy),0);opacity:.9}
+.ledger{position:absolute;inset:0;overflow:hidden}
+.ledgerRules{position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,var(--night-rule) 0 1px,transparent 1px 24px);opacity:.55}
+.marginRule{position:absolute;top:0;bottom:0;left:88px;width:1px;background:var(--night-rule)}
+.ledgerFade{position:absolute;inset:0;background:linear-gradient(to right,rgba(14,14,13,.15) 0%,rgba(14,14,13,.55) 55%,rgba(14,14,13,.9) 100%)}
+.mobileNumber{display:none}
 .spotlight{
   position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(720px circle at var(--px) var(--py), rgba(245,242,234,.045), transparent 70%);
@@ -61,6 +65,12 @@
 }
 @media(max-width:640px){
   .h1Line{display:inline}
+  .marginRule{left:16px}
+  .mobileNumber{display:block;margin:0 0 20px}
+  .mobileNumberLabel{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--night-ink-2)}
+  .mobileNumberValue{font-family:var(--mono);font-size:44px;line-height:46px;color:var(--night-ink-0);margin-top:6px;font-variant-numeric:tabular-nums}
+  .mobileNumberRange{font-family:var(--mono);font-size:11px;line-height:17px;color:var(--night-ink-2);margin-top:6px}
+  .eyebrow{margin-top:4px}
   .hero{min-height:92svh;padding-top:8px}
   .h1{font-size:44px;line-height:46px}
   .h2{font-size:32px;line-height:36px}

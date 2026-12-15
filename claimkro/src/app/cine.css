@@ -1,9 +1,12 @@
 /* Landing page only. Everything here is gated behind .cine so none of it can
    reach the app's paper stylesheet. The app never loads this file. */
 .cine{
-  --night-0:#0C120E; --night-1:#131A15; --night-rule:#2A302B; --night-rule-strong:#46504A;
-  --night-ink-0:#F5F2EA; --night-ink-1:#B9B5A6; --night-ink-2:#8C8879;
-  --cover-lit:#3E9E7C; --gap-lit:#D4614F; --ask-lit:#E0A23C;
+  /* Grade C: ink ground, no brand hue above the seam. The only colour in the
+     dark zone is the deficit red. Green belongs to paper only. */
+  --night-0:#0E0E0D; --night-1:#161615; --night-rule:#272725; --night-rule-strong:#3A3A37;
+  --night-ink-0:#F2F0EA; --night-ink-1:#ABA79C; --night-ink-2:#7E7B72;
+  --cover-lit:#F2F0EA; --gap-lit:#C0392B; --ask-lit:#9A9488;
+  --baseline:8px;
   --ease-cine-out:cubic-bezier(0.16,1,0.3,1);
   --ease-cine-inout:cubic-bezier(0.65,0,0.35,1);
   --ease-cine-land:cubic-bezier(0.34,1.28,0.64,1);
@@ -24,7 +27,7 @@
 .cine .nav .links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;opacity:.4;transition:width 180ms var(--ease-cine-out)}
 .cine .nav .links a:hover::after{width:100%}
 .cine .nav .right{margin-left:auto;display:flex;align-items:center;gap:16px}
-.cine .btn-cine{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:3px;background:var(--cover-lit);color:var(--night-0);font-size:13px;text-decoration:none;border:0;cursor:pointer}
+.cine .btn-cine{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 16px;border-radius:3px;background:var(--night-ink-0);color:var(--night-0);font-size:13px;text-decoration:none;border:0;cursor:pointer}
 .cine .btn-cine.big{height:48px;padding:0 22px;font-size:14px}
 .cine .btn-ghost{background:none;color:var(--night-ink-0);border:0;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:0}
 .cine .btn-ghost .arrow{transition:transform 180ms var(--ease-cine-out)}
