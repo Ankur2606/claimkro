@@ -39,6 +39,8 @@
 .cine .strip .k{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--night-ink-2)}
 .cine .strip .v{font-family:var(--mono);font-size:18px;line-height:24px;margin-top:10px;color:var(--night-ink-0);white-space:nowrap;letter-spacing:-.01em}
 .cine .strip .v.gap{color:var(--gap-lit)}
+.cine .strip .cell-range .v{white-space:nowrap;line-height:22px;font-size:16px}
+.cine .strip .cell-range .v .sub{display:block}
 .cine .strip .asof{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 24px;font-family:var(--mono);font-size:11px;color:var(--night-ink-2);border-top:1px solid var(--night-rule)}
 .cine .strip .asof a{color:var(--night-ink-0);text-decoration:none;border-bottom:1px solid rgba(245,242,234,.3)}
 .cine .chip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:2px 6px;border:1px solid var(--ask-lit);color:var(--ask-lit);border-radius:2px;margin-left:8px}
@@ -86,7 +88,9 @@
   .cine .strip .cell:nth-child(-n+2){border-top:0}
   .cine .strip .cell:last-child{grid-column:span 2}
   .cine .strip .v{font-size:16px;line-height:22px;margin-top:6px;white-space:normal}
-  .cine .strip .asof{height:auto;padding:10px 12px;flex-direction:column;align-items:flex-start;gap:6px}
+  .cine .strip .cell-range .v{white-space:nowrap;line-height:22px;font-size:16px}
+.cine .strip .cell-range .v .sub{display:block}
+.cine .strip .asof{height:auto;padding:10px 12px;flex-direction:column;align-items:flex-start;gap:6px}
   .cine .paper h2{font-size:26px;line-height:30px}
   .cine .sec{padding:56px 0}
   .cine .sec.tall{padding:72px 0}

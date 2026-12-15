@@ -11,7 +11,7 @@ import type { DemoRun } from '@/lib/demo/run';
 
 const CACHE_KEY = 'claimkro.demoRun.v1';
 
-type Cell = { key: string; label: string; value: string; gap?: boolean; derivation: string[] };
+type Cell = { key: string; label: string; value: string; sub?: string; gap?: boolean; derivation: string[] };
 
 export function DataStrip({ initial }: { initial: DemoRun }) {
   const [run, setRun] = useState<DemoRun>(initial);
@@ -61,7 +61,8 @@ export function DataStrip({ initial }: { initial: DemoRun }) {
     },
     {
       key: 'range', label: COPY.strip.labels.range,
-      value: `${rupees(run.register.band_low_paise)} to ${rupees(run.register.band_high_paise)}`,
+      value: rupees(run.register.band_low_paise),
+      sub: `to ${rupees(run.register.band_high_paise)}`,
       derivation: ['the low end assumes every unsure line was over-counted', 'the high end allows the same lines to be under-counted', 'built line by line from detection confidence'],
     },
     { key: 'stated', label: COPY.strip.labels.stated, value: rupees(run.cover.stated_paise), derivation: ['read from the policy schedule', 'never prefilled from the register'] },
@@ -82,9 +83,12 @@ export function DataStrip({ initial }: { initial: DemoRun }) {
     <div className="strip" ref={ref}>
       <div className="cells">
         {cells.map((c, i) => (
-          <div key={c.key} className="cell" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} style={{ position: 'relative' }}>
+          <div key={c.key} className={`cell cell-${c.key}`} onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} style={{ position: 'relative' }}>
             <div className="k" style={{ color: hover === i ? 'var(--night-ink-0)' : undefined }}>{c.label}</div>
-            <div className={`v mono${c.gap ? ' gap' : ''}`}>{c.value}</div>
+            <div className={`v mono${c.gap ? ' gap' : ''}`}>
+              {c.value}
+              {c.sub && <span className="sub">{c.sub}</span>}
+            </div>
             {hover === i && (
               <div
                 role="tooltip"

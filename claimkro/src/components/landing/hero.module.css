@@ -14,6 +14,7 @@
 .inner{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;width:100%;position:relative;padding-top:24px;padding-bottom:64px}
 .left{max-width:660px}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--night-ink-2);margin:0 0 28px}
+.h1Line{display:block}
 .h1{font-size:84px;line-height:82px;letter-spacing:-.025em;color:var(--night-ink-0);margin:0}
 .h2{font-family:var(--serif);font-size:48px;line-height:52px;letter-spacing:-.02em;color:var(--night-ink-1);margin:14px 0 0}
 .word{display:inline-block;animation:rise 520ms var(--ease-cine-out) both}
@@ -36,12 +37,12 @@
   padding:48px;box-shadow:0 40px 120px rgba(0,0,0,.55);color:var(--ink-0);
 }
 .cardLabel{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0}
-.cardValue{font-family:var(--mono);font-weight:500;font-size:56px;line-height:56px;letter-spacing:-.02em;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.cardValue{font-family:var(--mono);font-weight:500;font-size:56px;line-height:56px;letter-spacing:-.02em;margin:10px 0 4px;font-variant-numeric:tabular-nums}
 .cardRange{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin:0}
-.band{margin:18px 0 6px}
-.cardLine{font-size:18px;line-height:26px;color:var(--ink-0);margin:12px 0 0}
-.cardDeduction{font-size:12px;line-height:18px;color:var(--ink-2);margin:10px 0 0}
-.cardDivider{height:1px;background:var(--rule);margin:22px 0 14px}
+.band{margin:4px 0 0}
+.cardLine{font-size:18px;line-height:26px;color:var(--ink-0);margin:0}
+.cardDeduction{font-size:12px;line-height:18px;color:var(--ink-2);margin:6px 0 0}
+.cardDivider{height:1px;background:var(--rule);margin:16px 0 12px}
 .cardMeta{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin:0}
 
 @media(max-width:1279px){
@@ -59,6 +60,7 @@
   .card{width:100%}
 }
 @media(max-width:640px){
+  .h1Line{display:inline}
   .hero{min-height:92svh;padding-top:8px}
   .h1{font-size:44px;line-height:46px}
   .h2{font-size:32px;line-height:36px}

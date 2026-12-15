@@ -100,10 +100,12 @@ export function Hero(p: HeroProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const h1Words = COPY.hero.h1.split(' ');
+  // Authored break: "The sum insured" over "is a guess." at 1440 and 1024,
+  // dropped at 390 where the measure wraps naturally.
+  const h1Lines = ['The sum insured', 'is a guess.'];
   const h2Words = COPY.hero.h2.split(' ');
   const delayFor = (i: number) => `${i * 60}ms`;
-  const cardDelay = (h1Words.length + h2Words.length) * 60 + 40;
+  const cardDelay = (6 + h2Words.length) * 60 + 40;
 
   return (
     <section ref={root} className={styles.hero} aria-labelledby="hero-title">
@@ -120,15 +122,19 @@ export function Hero(p: HeroProps) {
         <div className={styles.left}>
           <p className={styles.eyebrow}>{COPY.hero.eyebrow}</p>
           <h1 id="hero-title" className={styles.h1}>
-            {h1Words.map((w, i) => (
-              <span key={`${w}-${i}`} className={styles.word} style={{ animationDelay: delayFor(i) }}>
-                {w}{i < h1Words.length - 1 ? '\u00A0' : ''}
+            {h1Lines.map((line, li) => (
+              <span key={line} className={styles.h1Line}>
+                {line.split(' ').map((w, wi) => (
+                  <span key={`${w}-${wi}`} className={styles.word} style={{ animationDelay: delayFor(li * 3 + wi) }}>
+                    {w}{wi < line.split(' ').length - 1 ? '\u00A0' : ''}
+                  </span>
+                ))}
               </span>
             ))}
           </h1>
           <p className={styles.h2}>
             {h2Words.map((w, i) => (
-              <span key={`${w}-${i}`} className={styles.word} style={{ animationDelay: delayFor(h1Words.length + i) }}>
+              <span key={`${w}-${i}`} className={styles.word} style={{ animationDelay: delayFor(6 + i) }}>
                 {w}{i < h2Words.length - 1 ? '\u00A0' : ''}
               </span>
             ))}

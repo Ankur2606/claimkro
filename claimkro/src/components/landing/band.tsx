@@ -70,8 +70,8 @@ export function Band({ gapLabel, lowPaise, highPaise, valuePaise, statedPaise, h
       <g opacity={draw}>
         <line x1={xValue} y1={baseY - 26} x2={xValue} y2={baseY + 14} stroke={ink} strokeWidth="2" />
         {labels && (
-          <text x={xValue} y={baseY - 32} textAnchor="middle" fontFamily="var(--mono)" fontSize="12" fill={labelInk}>
-            register
+          <text x={xValue} y={baseY - 34} textAnchor="middle" fontFamily="var(--mono)" fontSize="13" letterSpacing=".06em" fill={labelInk}>
+            REGISTER
           </text>
         )}
       </g>
@@ -80,8 +80,8 @@ export function Band({ gapLabel, lowPaise, highPaise, valuePaise, statedPaise, h
       <g opacity={draw}>
         <line x1={xStated} y1={baseY - 18} x2={xStated} y2={baseY + 14} stroke={cover} strokeWidth="2" />
         {labels && (
-          <text x={xStated} y={baseY + 28} textAnchor="middle" fontFamily="var(--mono)" fontSize="12" fill={cover}>
-            stated cover
+          <text x={xStated} y={baseY + 30} textAnchor="middle" fontFamily="var(--mono)" fontSize="13" letterSpacing=".06em" fill={cover}>
+            STATED COVER
           </text>
         )}
       </g>
