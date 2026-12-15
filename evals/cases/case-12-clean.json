@@ -1,0 +1,37 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-12-clean.png",
+  "items": [
+    {
+      "code": "MAGGI-70",
+      "qty": 5
+    },
+    {
+      "code": "LIFE-125",
+      "qty": 3
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 1
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 4
+    },
+    {
+      "code": "VIM-BAR",
+      "qty": 6
+    },
+    {
+      "code": "AMUL-BTR",
+      "qty": 2
+    },
+    {
+      "code": "AASH-ATTA",
+      "qty": 2
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-12-clean",
+  "family": "clean"
+}

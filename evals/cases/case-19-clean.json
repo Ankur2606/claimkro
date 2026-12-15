@@ -1,0 +1,37 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-19-clean.png",
+  "items": [
+    {
+      "code": "AMUL-BTR",
+      "qty": 5
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 5
+    },
+    {
+      "code": "COKE-750",
+      "qty": 3
+    },
+    {
+      "code": "TATA-SLT",
+      "qty": 1
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 2
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 2
+    },
+    {
+      "code": "BRIT-GD",
+      "qty": 1
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-19-clean",
+  "family": "clean"
+}

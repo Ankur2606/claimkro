@@ -1,0 +1,43 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-26-occluded.png",
+  "items": [
+    {
+      "code": "SPRITE-750",
+      "qty": 1
+    },
+    {
+      "code": "FORT-OIL",
+      "qty": 3
+    },
+    {
+      "code": "AMUL-BTR",
+      "qty": 6
+    },
+    {
+      "code": "AASH-ATTA",
+      "qty": 3
+    },
+    {
+      "code": "BRIT-GD",
+      "qty": 3
+    },
+    {
+      "code": "COLG-200",
+      "qty": 6
+    },
+    {
+      "code": "THUMS-750",
+      "qty": 3
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 3
+    }
+  ],
+  "hidden": [
+    "SUGAR-1K"
+  ],
+  "occluded": [],
+  "case_id": "case-26-occluded",
+  "family": "occluded"
+}

@@ -1,0 +1,25 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-15-clean.png",
+  "items": [
+    {
+      "code": "REDLBL-500",
+      "qty": 5
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 5
+    },
+    {
+      "code": "COKE-750",
+      "qty": 2
+    },
+    {
+      "code": "MAGGI-70",
+      "qty": 4
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-15-clean",
+  "family": "clean"
+}

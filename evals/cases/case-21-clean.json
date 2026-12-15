@@ -1,0 +1,41 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-21-clean.png",
+  "items": [
+    {
+      "code": "LIFE-125",
+      "qty": 3
+    },
+    {
+      "code": "THUMS-750",
+      "qty": 6
+    },
+    {
+      "code": "KURK-90",
+      "qty": 5
+    },
+    {
+      "code": "SPRITE-750",
+      "qty": 2
+    },
+    {
+      "code": "SURF-1K",
+      "qty": 1
+    },
+    {
+      "code": "AMUL-BTR",
+      "qty": 3
+    },
+    {
+      "code": "MAGGI-70",
+      "qty": 1
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 4
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-21-clean",
+  "family": "clean"
+}

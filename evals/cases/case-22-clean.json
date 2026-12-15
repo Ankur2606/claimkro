@@ -1,0 +1,25 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-22-clean.png",
+  "items": [
+    {
+      "code": "BRIT-GD",
+      "qty": 5
+    },
+    {
+      "code": "AASH-ATTA",
+      "qty": 3
+    },
+    {
+      "code": "COKE-750",
+      "qty": 3
+    },
+    {
+      "code": "KURK-90",
+      "qty": 5
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-22-clean",
+  "family": "clean"
+}

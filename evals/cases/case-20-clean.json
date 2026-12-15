@@ -1,0 +1,25 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-20-clean.png",
+  "items": [
+    {
+      "code": "SUGAR-1K",
+      "qty": 1
+    },
+    {
+      "code": "TATA-SLT",
+      "qty": 3
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 2
+    },
+    {
+      "code": "COKE-750",
+      "qty": 3
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-20-clean",
+  "family": "clean"
+}

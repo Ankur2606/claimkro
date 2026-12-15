@@ -1,0 +1,37 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-28-ambiguous.png",
+  "items": [
+    {
+      "code": "COLG-200",
+      "qty": 5
+    },
+    {
+      "code": "AASH-ATTA",
+      "qty": 2
+    },
+    {
+      "code": "AMUL-BTR",
+      "qty": 3
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 4
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 4
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 3
+    },
+    {
+      "code": "SPRITE-750",
+      "qty": 5
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-28-ambiguous",
+  "family": "ambiguous"
+}

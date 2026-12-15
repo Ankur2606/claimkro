@@ -1,0 +1,41 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-07-clean.png",
+  "items": [
+    {
+      "code": "REDLBL-500",
+      "qty": 1
+    },
+    {
+      "code": "FORT-OIL",
+      "qty": 2
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 6
+    },
+    {
+      "code": "THUMS-750",
+      "qty": 5
+    },
+    {
+      "code": "AMUL-BTR",
+      "qty": 4
+    },
+    {
+      "code": "LIFE-125",
+      "qty": 5
+    },
+    {
+      "code": "MAGGI-70",
+      "qty": 4
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 3
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-07-clean",
+  "family": "clean"
+}

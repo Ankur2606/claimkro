@@ -1,0 +1,25 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-14-clean.png",
+  "items": [
+    {
+      "code": "PARLEG-80",
+      "qty": 6
+    },
+    {
+      "code": "COLG-200",
+      "qty": 3
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 4
+    },
+    {
+      "code": "TATA-SLT",
+      "qty": 3
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-14-clean",
+  "family": "clean"
+}

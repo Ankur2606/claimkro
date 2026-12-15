@@ -1,0 +1,41 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-02-clean.png",
+  "items": [
+    {
+      "code": "LIFE-125",
+      "qty": 3
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 1
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 4
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 1
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 6
+    },
+    {
+      "code": "AMUL-BTR",
+      "qty": 4
+    },
+    {
+      "code": "BRIT-GD",
+      "qty": 6
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 3
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-02-clean",
+  "family": "clean"
+}

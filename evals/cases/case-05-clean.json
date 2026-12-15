@@ -1,0 +1,41 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-05-clean.png",
+  "items": [
+    {
+      "code": "SPRITE-750",
+      "qty": 2
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 1
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 6
+    },
+    {
+      "code": "COLG-200",
+      "qty": 5
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 6
+    },
+    {
+      "code": "AMUL-BTR",
+      "qty": 1
+    },
+    {
+      "code": "KURK-90",
+      "qty": 6
+    },
+    {
+      "code": "FORT-OIL",
+      "qty": 5
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-05-clean",
+  "family": "clean"
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+data/app.db
+data/uploads/
+data/packs/
+evals/cases/*.png
+.pytest_cache/

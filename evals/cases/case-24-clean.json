@@ -1,0 +1,33 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-24-clean.png",
+  "items": [
+    {
+      "code": "TOOR-DAL",
+      "qty": 3
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 1
+    },
+    {
+      "code": "BRIT-GD",
+      "qty": 1
+    },
+    {
+      "code": "KURK-90",
+      "qty": 6
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 5
+    },
+    {
+      "code": "SURF-1K",
+      "qty": 5
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-24-clean",
+  "family": "clean"
+}

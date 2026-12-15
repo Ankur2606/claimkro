@@ -1,0 +1,37 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-06-clean.png",
+  "items": [
+    {
+      "code": "MAGGI-70",
+      "qty": 6
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 5
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 3
+    },
+    {
+      "code": "KURK-90",
+      "qty": 5
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 4
+    },
+    {
+      "code": "TATA-SLT",
+      "qty": 6
+    },
+    {
+      "code": "LIFE-125",
+      "qty": 3
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-06-clean",
+  "family": "clean"
+}

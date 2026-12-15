@@ -1,0 +1,41 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-04-clean.png",
+  "items": [
+    {
+      "code": "AMUL-BTR",
+      "qty": 5
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 5
+    },
+    {
+      "code": "AASH-ATTA",
+      "qty": 4
+    },
+    {
+      "code": "LIFE-125",
+      "qty": 1
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 4
+    },
+    {
+      "code": "THUMS-750",
+      "qty": 5
+    },
+    {
+      "code": "BRIT-GD",
+      "qty": 5
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 4
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-04-clean",
+  "family": "clean"
+}

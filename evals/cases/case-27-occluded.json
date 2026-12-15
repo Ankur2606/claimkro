@@ -1,0 +1,27 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-27-occluded.png",
+  "items": [
+    {
+      "code": "TATA-SLT",
+      "qty": 1
+    },
+    {
+      "code": "THUMS-750",
+      "qty": 2
+    },
+    {
+      "code": "BRIT-GD",
+      "qty": 5
+    },
+    {
+      "code": "LIFE-125",
+      "qty": 1
+    }
+  ],
+  "hidden": [
+    "LIFE-125"
+  ],
+  "occluded": [],
+  "case_id": "case-27-occluded",
+  "family": "occluded"
+}

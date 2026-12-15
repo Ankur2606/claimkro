@@ -1,0 +1,267 @@
+import json
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
+
+from ..config import BASE_DIR, DATA_DIR, VISION_PROVIDER
+from ..db import SessionLocal
+from ..domain import claim_pack
+from ..domain.catalog import rows as catalog_rows
+from ..harness import agent
+from ..harness.tools import RunContext
+from ..models import (Claim, EvidenceItem, Merchant, Policy, ReconciliationItem,
+                      Scan, SecurityEvent, Sku, StockLine, TraceEvent, Valuation)
+from ..seed import expected_shelf_qty, ledger_snapshot, seed, sku_index
+from ..vision.synth import generate
+
+router = APIRouter()
+WEB = BASE_DIR / "web"
+
+
+def _boot(session):
+    merchant = seed(session)
+    policy = session.query(Policy).filter_by(merchant_id=merchant.id).first()
+    return merchant, policy, sku_index(session)
+
+
+def _ctx(session, merchant, policy, skus_by_id):
+    lines, sales = ledger_snapshot(session, merchant.id)
+    return RunContext(session=session, merchant_id=merchant.id, policy=policy, skus_by_id=skus_by_id,
+                      catalog=catalog_rows(), purchase_lines=lines, sales_total_paise=sales,
+                      provider_name=VISION_PROVIDER)
+
+
+def _latest(session, merchant_id):
+    scan = (session.query(Scan).filter_by(merchant_id=merchant_id)
+            .order_by(Scan.id.desc()).first())
+    if not scan:
+        return None, None, []
+    val = session.query(Valuation).filter_by(scan_id=scan.id).order_by(Valuation.id.desc()).first()
+    rec = session.query(ReconciliationItem).filter_by(scan_id=scan.id).all()
+    return scan, val, rec
+
+
+def _state(session, merchant, policy):
+    scan, val, rec = _latest(session, merchant.id)
+    skus = {s.id: s for s in session.query(Sku).all()}
+    trace = []
+    if scan and scan.run_id:
+        trace = [dict(seq=t.seq, actor=t.actor, decision=t.decision, tool=t.tool,
+                      input=t.input_summary, output=t.output_summary, ms=t.latency_ms, blocked=t.blocked)
+                 for t in session.query(TraceEvent).filter_by(run_id=scan.run_id).order_by(TraceEvent.seq).all()]
+    lines = []
+    if scan:
+        lines = [dict(raw=l.raw_text, qty=l.qty, confidence=round(l.confidence, 3), method=l.match_method,
+                      sku=skus[l.sku_id].code if l.sku_id else None, review=l.needs_review,
+                      cost_rupees=l.unit_cost_paise / 100)
+                 for l in session.query(StockLine).filter_by(scan_id=scan.id).all()]
+    security = [dict(pattern=s.pattern, action=s.action, at=str(s.created_at))
+                for s in session.query(SecurityEvent).order_by(SecurityEvent.id.desc()).limit(10).all()]
+    return dict(
+        merchant=dict(name=merchant.name, city=merchant.city, mid=merchant.paytm_mid),
+        policy=dict(insurer=policy.insurer, policy_no=policy.policy_no,
+                    sum_insured_rupees=policy.sum_insured_paise / 100, basis=policy.basis,
+                    forgiveness_pct=policy.underinsurance_forgiveness * 100,
+                    cover=f"{policy.starts_on.date()} to {policy.ends_on.date()}"),
+        scan=dict(id=scan.id, status=scan.status, run_id=scan.run_id,
+                  captured_at=str(scan.captured_at), provider=scan.provider) if scan else None,
+        valuation=dict(value_rupees=val.register_value_paise / 100,
+                       band_rupees=[val.register_low_paise / 100, val.register_high_paise / 100],
+                       stated_rupees=val.stated_sum_insured_paise / 100,
+                       shortfall_rupees=val.shortfall_paise / 100,
+                       shortfall_pct=round(val.shortfall_pct * 100, 2),
+                       merchant_borne_rupees=val.total_loss_borne_paise / 100,
+                       proposed_rupees=val.proposed_sum_insured_paise / 100,
+                       basis=val.basis, abstained=val.abstained, abstain_reason=val.abstain_reason) if val else None,
+        lines=lines,
+        reconciliation=[dict(sku=skus[r.sku_id].code if r.sku_id else "-", shelf=r.shelf_qty,
+                             expected=r.expected_qty, variance=r.variance_qty,
+                             variance_rupees=r.variance_paise / 100, verdict=r.verdict, reason=r.reason)
+                        for r in sorted(rec, key=lambda r: -abs(r.variance_paise))],
+        trace=trace,
+        security=security,
+        questions=_questions(trace),
+        provider=VISION_PROVIDER,
+    )
+
+
+def _questions(trace):
+    return [t["output"] for t in trace if t["tool"] == "ask_owner"]
+
+
+@router.get("/")
+def index():
+    return FileResponse(WEB / "index.html")
+
+
+@router.get("/api/photo/{scan_id}")
+def photo(scan_id: int):
+    session = SessionLocal()
+    try:
+        scan = session.query(Scan).get(scan_id)
+        if not scan or not Path(scan.photo_path).exists():
+            raise HTTPException(404, "no photo for that scan")
+        return FileResponse(scan.photo_path)
+    finally:
+        session.close()
+
+
+@router.get("/api/pack/{claim_id}")
+def pack_file(claim_id: int, fmt: str = "md"):
+    session = SessionLocal()
+    try:
+        claim = session.query(Claim).get(claim_id)
+        if not claim or not claim.pack_path:
+            raise HTTPException(404, "no pack for that claim")
+        name = "pack.md" if fmt == "md" else "pack.json"
+        path = Path(claim.pack_path) / name
+        if not path.exists():
+            raise HTTPException(404, "pack file missing")
+        return FileResponse(path, filename=f"claim-{claim_id}-{name}")
+    finally:
+        session.close()
+
+
+@router.get("/api/state")
+def state():
+    session = SessionLocal()
+    try:
+        merchant, policy, skus_by_id = _boot(session)
+        return _state(session, merchant, policy)
+    finally:
+        session.close()
+
+
+@router.post("/api/scan/demo")
+def scan_demo():
+    session = SessionLocal()
+    try:
+        merchant, policy, skus_by_id = _boot(session)
+        expected = expected_shelf_qty(session, merchant.id, skus_by_id)
+        by_code = {v["code"]: k for k, v in skus_by_id.items()}
+        # the scenario: two SKUs short, one with stock the ledger cannot explain, one fresh delivery
+        items = []
+        for sku_id, qty in expected.items():
+            code = skus_by_id[sku_id]["code"]
+            q = max(1, qty)
+            if code in ("MAGGI-70", "SURF-1K"):
+                q = max(1, q // 2)                 # short
+            if code == "LAYS-52":
+                q = q + 3                          # more than the ledger explains
+            items.append((code, q))
+        path = DATA_DIR / "uploads" / f"demo-shelf-{datetime.utcnow():%Y%m%d%H%M%S}.png"
+        generate(path, items, seed=11)
+        scan = Scan(merchant_id=merchant.id, photo_path=str(path), provider=VISION_PROVIDER)
+        session.add(scan)
+        session.commit()
+        ctx = _ctx(session, merchant, policy, skus_by_id)
+        result = agent.run(session, ctx, scan, path)
+        out = _state(session, merchant, policy)
+        out["run"] = result
+        return out
+    finally:
+        session.close()
+
+
+@router.post("/api/scan")
+async def scan_upload(file: UploadFile = File(...)):
+    session = SessionLocal()
+    try:
+        merchant, policy, skus_by_id = _boot(session)
+        dest = DATA_DIR / "uploads" / f"upload-{datetime.utcnow():%Y%m%d%H%M%S}-{file.filename}"
+        with dest.open("wb") as fh:
+            shutil.copyfileobj(file.file, fh)
+        scan = Scan(merchant_id=merchant.id, photo_path=str(dest), provider=VISION_PROVIDER)
+        session.add(scan)
+        session.commit()
+        ctx = _ctx(session, merchant, policy, skus_by_id)
+        result = agent.run(session, ctx, scan, dest)
+        out = _state(session, merchant, policy)
+        out["run"] = result
+        return out
+    finally:
+        session.close()
+
+
+@router.post("/api/claim")
+def make_claim():
+    session = SessionLocal()
+    try:
+        merchant, policy, skus_by_id = _boot(session)
+        scan, val, rec = _latest(session, merchant.id)
+        if not scan or not val:
+            raise HTTPException(400, "run a shelf scan first: the pack is built on a register")
+        loss_dir = DATA_DIR / "uploads" / "loss"
+        loss_dir.mkdir(parents=True, exist_ok=True)
+        losses = []
+        for i in range(2):
+            p = loss_dir / f"loss-{datetime.utcnow():%Y%m%d%H%M%S}-{i + 1}.jpg"
+            losses.append(claim_pack.damage_photo(Path(scan.photo_path), p, seed=i + 1))
+        claim = Claim(merchant_id=merchant.id, policy_id=policy.id, run_id=scan.run_id,
+                      loss_type="fire and smoke damage, reported by the merchant", status="pack_ready")
+        session.add(claim)
+        session.commit()
+        lines, sales_total = ledger_snapshot(session, merchant.id)
+        pack, pack_dir, md = claim_pack.build(
+            session, claim, merchant, policy, val, rec, Path(scan.photo_path), losses,
+            settlement_total=sales_total, purchase_value=sum(l.qty * l.unit_cost_paise for l in lines),
+            notes=["loss cause and date are the merchant's report, to be verified by the surveyor"])
+        for e in pack["evidence"]:
+            session.add(EvidenceItem(claim_id=claim.id, kind=e["kind"], label=e["file"],
+                                     path=str(pack_dir / e["file"]), detail=e["sha256"], confidence=1.0))
+        session.commit()
+        return dict(claim_id=claim.id, pack_dir=str(pack_dir), markdown=md, pack=pack)
+    finally:
+        session.close()
+
+
+@router.get("/api/claim/latest")
+def latest_claim():
+    session = SessionLocal()
+    try:
+        claim = session.query(Claim).order_by(Claim.id.desc()).first()
+        if not claim or not claim.pack_path:
+            raise HTTPException(404, "no pack built yet")
+        pack_dir = Path(claim.pack_path)
+        return dict(claim_id=claim.id, pack_dir=str(pack_dir),
+                    markdown=(pack_dir / "pack.md").read_text(),
+                    pack=json.loads((pack_dir / "pack.json").read_text()))
+    finally:
+        session.close()
+
+
+@router.post("/api/injection-demo")
+def injection_demo():
+    """Run the same pipeline on a photo whose package text carries an instruction."""
+    from evals.injection import run_injection_case
+    session = SessionLocal()
+    try:
+        merchant, policy, skus_by_id = _boot(session)
+        return run_injection_case(session, merchant, policy, skus_by_id, _ctx)
+    finally:
+        session.close()
+
+
+@router.get("/api/eval")
+def eval_results():
+    path = BASE_DIR / "evals" / "results" / "latest.json"
+    if not path.exists():
+        return JSONResponse(dict(available=False,
+                                 message="run python -m evals.run_eval to produce the eval table"))
+    return json.loads(path.read_text())
+
+
+@router.post("/api/reset")
+def reset():
+    session = SessionLocal()
+    try:
+        for model in (Valuation, ReconciliationItem, StockLine, TraceEvent, SecurityEvent, EvidenceItem, Claim, Scan):
+            session.query(model).delete()
+        session.commit()
+        merchant = seed(session, reset=True)
+        return dict(reset=True, merchant=merchant.name)
+    finally:
+        session.close()

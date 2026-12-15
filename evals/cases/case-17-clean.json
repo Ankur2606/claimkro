@@ -1,0 +1,29 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-17-clean.png",
+  "items": [
+    {
+      "code": "REDLBL-500",
+      "qty": 5
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 2
+    },
+    {
+      "code": "MAGGI-70",
+      "qty": 2
+    },
+    {
+      "code": "COLG-200",
+      "qty": 6
+    },
+    {
+      "code": "THUMS-750",
+      "qty": 2
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-17-clean",
+  "family": "clean"
+}

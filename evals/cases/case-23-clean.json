@@ -1,0 +1,25 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-23-clean.png",
+  "items": [
+    {
+      "code": "AMUL-BTR",
+      "qty": 3
+    },
+    {
+      "code": "TATA-SLT",
+      "qty": 1
+    },
+    {
+      "code": "COKE-750",
+      "qty": 1
+    },
+    {
+      "code": "SPRITE-750",
+      "qty": 4
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-23-clean",
+  "family": "clean"
+}

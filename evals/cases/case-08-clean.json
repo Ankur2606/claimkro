@@ -1,0 +1,29 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-08-clean.png",
+  "items": [
+    {
+      "code": "SPRITE-750",
+      "qty": 4
+    },
+    {
+      "code": "REDLBL-500",
+      "qty": 5
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 6
+    },
+    {
+      "code": "COLG-200",
+      "qty": 1
+    },
+    {
+      "code": "SURF-1K",
+      "qty": 3
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-08-clean",
+  "family": "clean"
+}

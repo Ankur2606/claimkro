@@ -1,0 +1,33 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-16-clean.png",
+  "items": [
+    {
+      "code": "SUGAR-1K",
+      "qty": 6
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 2
+    },
+    {
+      "code": "LAYS-52",
+      "qty": 1
+    },
+    {
+      "code": "FORT-OIL",
+      "qty": 6
+    },
+    {
+      "code": "BRIT-GD",
+      "qty": 5
+    },
+    {
+      "code": "KURK-90",
+      "qty": 1
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-16-clean",
+  "family": "clean"
+}

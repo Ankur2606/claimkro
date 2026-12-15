@@ -1,0 +1,25 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-10-clean.png",
+  "items": [
+    {
+      "code": "THUMS-750",
+      "qty": 1
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 1
+    },
+    {
+      "code": "MAGGI-70",
+      "qty": 1
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 4
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-10-clean",
+  "family": "clean"
+}

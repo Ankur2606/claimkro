@@ -1,0 +1,37 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-03-clean.png",
+  "items": [
+    {
+      "code": "SPRITE-750",
+      "qty": 1
+    },
+    {
+      "code": "AASH-ATTA",
+      "qty": 5
+    },
+    {
+      "code": "SURF-1K",
+      "qty": 5
+    },
+    {
+      "code": "FORT-OIL",
+      "qty": 3
+    },
+    {
+      "code": "LAYS-52",
+      "qty": 3
+    },
+    {
+      "code": "LIFE-125",
+      "qty": 4
+    },
+    {
+      "code": "COKE-750",
+      "qty": 2
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-03-clean",
+  "family": "clean"
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stock register</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot"></span>
+    <div>
+      <h1>Stock register</h1>
+      <p class="sub" id="merchant">loading</p>
+    </div>
+  </div>
+  <div class="policy" id="policy"></div>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="kicker" id="heroKicker">Stock register</p>
+    <p class="heroLine" id="heroLine">Run a shelf scan to see what this shop is really carrying.</p>
+  </div>
+  <div class="heroSide">
+    <div class="stat"><span class="statk">Register value</span><span class="statv" id="heroValue">&ndash;</span></div>
+    <div class="stat"><span class="statk">Stated cover</span><span class="statv" id="heroStated">&ndash;</span></div>
+    <div class="stat risk"><span class="statk">He carries on a total loss</span><span class="statv" id="heroBorne">&ndash;</span></div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="shelf" class="active">1. Shelf</button>
+  <button data-tab="register">2. Register vs sum insured</button>
+  <button data-tab="claim">3. Claim pack</button>
+  <button data-tab="proof">Proof layer</button>
+</nav>
+
+<main>
+  <section id="shelf" class="tab active">
+    <div class="row">
+      <div class="card photo">
+        <div class="cardhead">
+          <h2>Shelf photo</h2>
+          <div class="actions">
+            <button id="run-demo" class="primary">Scan the shelf</button>
+            <label class="upload">Upload a photo<input type="file" id="upload" accept="image/*" hidden></label>
+          </div>
+        </div>
+        <div class="photoWrap"><img id="shelfPhoto" alt="shelf photo" /></div>
+        <p class="hint" id="providerNote"></p>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h2>What the agent saw</h2><span class="pill" id="scanStatus">no scan</span></div>
+        <table class="grid" id="linesTable">
+          <thead><tr><th>Package</th><th class="num">Qty</th><th>Confidence</th><th>SKU</th><th>How</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="questions"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register" class="tab">
+    <div class="cards" id="valueCards"></div>
+    <div class="card">
+      <div class="cardhead"><h2>Reconciliation, 90 days of Paytm payments and settlements</h2></div>
+      <table class="grid" id="recTable">
+        <thead><tr><th>SKU</th><th class="num">Shelf</th><th class="num">Expected</th><th class="num">Variance</th><th class="num">Rupees</th><th>Verdict</th><th>Why</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="claim" class="tab">
+    <div class="card">
+      <div class="cardhead">
+        <h2>Claim evidence pack</h2>
+        <button id="make-claim" class="primary">Build the pack</button>
+      </div>
+      <p class="hint">Photos are hashed, the register the policy was priced on is attached, and the surveyor handoff note states what the pack does not decide.</p>
+      <div id="claimOut"></div>
+    </div>
+  </section>
+
+  <section id="proof" class="tab">
+    <div class="cards" id="evalCards"></div>
+    <div class="row">
+      <div class="card">
+        <div class="cardhead"><h2>Injection test</h2></div>
+        <div id="injection"></div>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h2>Agent trace, last run</h2><span class="pill" id="traceMeta">-</span></div>
+        <ol class="trace" id="trace"></ol>
+      </div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h2>Eval cases</h2><span class="hint">30 synthetic shelf photos with ground truth</span></div>
+      <table class="grid" id="evalTable">
+        <thead><tr><th>Case</th><th>Family</th><th class="num">Recall</th><th class="num">Precision</th><th class="num">True value</th><th class="num">Register</th><th class="num">Variance</th><th>Abstained</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer><span id="foot"></span></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

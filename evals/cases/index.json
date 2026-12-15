@@ -1,0 +1,930 @@
+[
+  {
+    "case_id": "case-01-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "TATA-SLT",
+        "qty": 2
+      },
+      {
+        "code": "COLG-200",
+        "qty": 5
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 5
+      },
+      {
+        "code": "KURK-90",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "case_id": "case-02-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "LIFE-125",
+        "qty": 3
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 1
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 4
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 1
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 6
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 4
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 6
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-03-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "SPRITE-750",
+        "qty": 1
+      },
+      {
+        "code": "AASH-ATTA",
+        "qty": 5
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 5
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 3
+      },
+      {
+        "code": "LAYS-52",
+        "qty": 3
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 4
+      },
+      {
+        "code": "COKE-750",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "case_id": "case-04-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "AMUL-BTR",
+        "qty": 5
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 5
+      },
+      {
+        "code": "AASH-ATTA",
+        "qty": 4
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 1
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 4
+      },
+      {
+        "code": "THUMS-750",
+        "qty": 5
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 5
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "case_id": "case-05-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "SPRITE-750",
+        "qty": 2
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 1
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 6
+      },
+      {
+        "code": "COLG-200",
+        "qty": 5
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 6
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 1
+      },
+      {
+        "code": "KURK-90",
+        "qty": 6
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "case_id": "case-06-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "MAGGI-70",
+        "qty": 6
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 5
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 3
+      },
+      {
+        "code": "KURK-90",
+        "qty": 5
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 4
+      },
+      {
+        "code": "TATA-SLT",
+        "qty": 6
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-07-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "REDLBL-500",
+        "qty": 1
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 2
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 6
+      },
+      {
+        "code": "THUMS-750",
+        "qty": 5
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 4
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 5
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 4
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-08-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "SPRITE-750",
+        "qty": 4
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 5
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 6
+      },
+      {
+        "code": "COLG-200",
+        "qty": 1
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-09-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "KURK-90",
+        "qty": 4
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 6
+      },
+      {
+        "code": "COLG-200",
+        "qty": 4
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 1
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 6
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 3
+      },
+      {
+        "code": "LAYS-52",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "case_id": "case-10-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "THUMS-750",
+        "qty": 1
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 1
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 1
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "case_id": "case-11-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "LAYS-52",
+        "qty": 6
+      },
+      {
+        "code": "THUMS-750",
+        "qty": 6
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 3
+      },
+      {
+        "code": "KURK-90",
+        "qty": 2
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 1
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 3
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 6
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "case_id": "case-12-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "MAGGI-70",
+        "qty": 5
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 3
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 1
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 4
+      },
+      {
+        "code": "VIM-BAR",
+        "qty": 6
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 2
+      },
+      {
+        "code": "AASH-ATTA",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "case_id": "case-13-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "AMUL-BTR",
+        "qty": 4
+      },
+      {
+        "code": "COLG-200",
+        "qty": 1
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 1
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 4
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 1
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 1
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 3
+      },
+      {
+        "code": "KURK-90",
+        "qty": 6
+      }
+    ]
+  },
+  {
+    "case_id": "case-14-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "PARLEG-80",
+        "qty": 6
+      },
+      {
+        "code": "COLG-200",
+        "qty": 3
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 4
+      },
+      {
+        "code": "TATA-SLT",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-15-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "REDLBL-500",
+        "qty": 5
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 5
+      },
+      {
+        "code": "COKE-750",
+        "qty": 2
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "case_id": "case-16-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "SUGAR-1K",
+        "qty": 6
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 2
+      },
+      {
+        "code": "LAYS-52",
+        "qty": 1
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 6
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 5
+      },
+      {
+        "code": "KURK-90",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "case_id": "case-17-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "REDLBL-500",
+        "qty": 5
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 2
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 2
+      },
+      {
+        "code": "COLG-200",
+        "qty": 6
+      },
+      {
+        "code": "THUMS-750",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "case_id": "case-18-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "TOOR-DAL",
+        "qty": 2
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 3
+      },
+      {
+        "code": "VIM-BAR",
+        "qty": 2
+      },
+      {
+        "code": "LAYS-52",
+        "qty": 3
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 4
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "case_id": "case-19-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "AMUL-BTR",
+        "qty": 5
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 5
+      },
+      {
+        "code": "COKE-750",
+        "qty": 3
+      },
+      {
+        "code": "TATA-SLT",
+        "qty": 1
+      },
+      {
+        "code": "REDLBL-500",
+        "qty": 2
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 2
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "case_id": "case-20-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "SUGAR-1K",
+        "qty": 1
+      },
+      {
+        "code": "TATA-SLT",
+        "qty": 3
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 2
+      },
+      {
+        "code": "COKE-750",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-21-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "LIFE-125",
+        "qty": 3
+      },
+      {
+        "code": "THUMS-750",
+        "qty": 6
+      },
+      {
+        "code": "KURK-90",
+        "qty": 5
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 2
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 1
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 3
+      },
+      {
+        "code": "MAGGI-70",
+        "qty": 1
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "case_id": "case-22-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "BRIT-GD",
+        "qty": 5
+      },
+      {
+        "code": "AASH-ATTA",
+        "qty": 3
+      },
+      {
+        "code": "COKE-750",
+        "qty": 3
+      },
+      {
+        "code": "KURK-90",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "case_id": "case-23-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "AMUL-BTR",
+        "qty": 3
+      },
+      {
+        "code": "TATA-SLT",
+        "qty": 1
+      },
+      {
+        "code": "COKE-750",
+        "qty": 1
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "case_id": "case-24-clean",
+    "family": "clean",
+    "items": [
+      {
+        "code": "TOOR-DAL",
+        "qty": 3
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 1
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 1
+      },
+      {
+        "code": "KURK-90",
+        "qty": 6
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 5
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "case_id": "case-25-occluded",
+    "family": "occluded",
+    "items": [
+      {
+        "code": "TATA-SLT",
+        "qty": 2
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 5
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 4
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 4
+      },
+      {
+        "code": "VIM-BAR",
+        "qty": 6
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-26-occluded",
+    "family": "occluded",
+    "items": [
+      {
+        "code": "SPRITE-750",
+        "qty": 1
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 3
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 6
+      },
+      {
+        "code": "AASH-ATTA",
+        "qty": 3
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 3
+      },
+      {
+        "code": "COLG-200",
+        "qty": 6
+      },
+      {
+        "code": "THUMS-750",
+        "qty": 3
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "case_id": "case-27-occluded",
+    "family": "occluded",
+    "items": [
+      {
+        "code": "TATA-SLT",
+        "qty": 1
+      },
+      {
+        "code": "THUMS-750",
+        "qty": 2
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 5
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "case_id": "case-28-ambiguous",
+    "family": "ambiguous",
+    "items": [
+      {
+        "code": "COLG-200",
+        "qty": 5
+      },
+      {
+        "code": "AASH-ATTA",
+        "qty": 2
+      },
+      {
+        "code": "AMUL-BTR",
+        "qty": 3
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 4
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 4
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 3
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "case_id": "case-29-ambiguous",
+    "family": "ambiguous",
+    "items": [
+      {
+        "code": "MAGGI-70",
+        "qty": 3
+      },
+      {
+        "code": "COKE-750",
+        "qty": 2
+      },
+      {
+        "code": "LIFE-125",
+        "qty": 2
+      },
+      {
+        "code": "PARLEG-80",
+        "qty": 1
+      },
+      {
+        "code": "FORT-OIL",
+        "qty": 1
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 5
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 5
+      }
+    ]
+  },
+  {
+    "case_id": "case-30-ambiguous",
+    "family": "ambiguous",
+    "items": [
+      {
+        "code": "MAGGI-70",
+        "qty": 5
+      },
+      {
+        "code": "SURF-1K",
+        "qty": 3
+      },
+      {
+        "code": "LAYS-52",
+        "qty": 3
+      },
+      {
+        "code": "COKE-750",
+        "qty": 6
+      },
+      {
+        "code": "BRIT-GD",
+        "qty": 5
+      },
+      {
+        "code": "TATA-SLT",
+        "qty": 6
+      },
+      {
+        "code": "PEPSI-750",
+        "qty": 2
+      },
+      {
+        "code": "SPRITE-750",
+        "qty": 2
+      }
+    ]
+  }
+]

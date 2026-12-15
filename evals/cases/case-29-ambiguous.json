@@ -1,0 +1,37 @@
+{
+  "path": "/downloads/stock-register/evals/cases/case-29-ambiguous.png",
+  "items": [
+    {
+      "code": "MAGGI-70",
+      "qty": 3
+    },
+    {
+      "code": "COKE-750",
+      "qty": 2
+    },
+    {
+      "code": "LIFE-125",
+      "qty": 2
+    },
+    {
+      "code": "PARLEG-80",
+      "qty": 1
+    },
+    {
+      "code": "FORT-OIL",
+      "qty": 1
+    },
+    {
+      "code": "PEPSI-750",
+      "qty": 5
+    },
+    {
+      "code": "SPRITE-750",
+      "qty": 5
+    }
+  ],
+  "hidden": [],
+  "occluded": [],
+  "case_id": "case-29-ambiguous",
+  "family": "ambiguous"
+}
