@@ -1,0 +1,44 @@
+ClaimKro: third-party provenance
+
+1. piyush-mk/Awaaz
+   Repository: https://github.com/piyush-mk/Awaaz
+   Commit referenced: 09c04ea9 (branch main, last push 2026-10-31)
+   Authors: Piyush Mohapatra, aadarsh73
+   Licence: the repository declares none. It is included here on the product
+   owner's explicit instruction (Bhavya Pratap Singh Tomar, 16 December 2026),
+   and this note exists so the origin is recorded and nothing is presented as
+   original work.
+
+   What came from it, file by file:
+   - src/lib/voice/quantity.ts
+     * the number word tables, Roman and Devanagari, 1 to 99
+     * the multiplier table (sau, hazaar, hundred, thousand)
+     * the fraction table (aadha, paav, dedh, dhai, paun)
+     * the prefix table (sava, paune, saadhe)
+     * the unit table with kinds and base factors (weight, volume, count)
+     * the quantity expression reader, including the digit+unit token form
+       ("250g", "2kg"), the hundreds-then-tens edge case ("do sau pachaas gram"),
+       the amount form ("bees rupaye ki"), and the "de do" stop-word guard
+     * amountToQuantity, rounded down to 10 g / 10 ml
+     Source file: backend/services/quantity.py
+   Ours in that file: the exported API shape, parseAllQuantities, isConfirmation,
+   readBack, and the TypeScript types.
+
+2. Behaviour observed and reimplemented, no code taken:
+   - src/lib/voice/recorder.ts: push to talk plus energy based detection at 100 ms
+     onset, 700 ms trailing silence, 12 s cap, MediaRecorder recycled every 2.5 s,
+     mime negotiation. Read from frontend/src/hooks/useRecorder.js and rewritten.
+   - src/lib/voice/speech.ts: Sarvam translit mode, keyterms as a prompt, empty
+     transcript on failure, second provider behind the same interface. Read from
+     backend/services/sarvam.py and rewritten.
+
+3. Dependencies and their licences:
+   Next.js, React, React DOM, bcryptjs, zod, tsx: MIT
+   Prisma, Prisma Client: Apache-2.0
+   next-auth: ISC
+   Fonts, self hosted, no CDN: Instrument Serif, Geist, Geist Mono, Noto Sans
+   Devanagari: SIL Open Font Licence 1.1
+
+4. Not used: the Awaaz application, its data model, its UI. The insurance domain
+   here (policy, sum insured, basis of valuation, perils, exclusions, intimation,
+   surveyor handoff, hashed evidence) is ours.
