@@ -4,6 +4,7 @@
  * Nothing here animates. The figure is the headline, it is server rendered at
  * its real size, and it does not move after paint.
  */
+import type { ReactNode } from 'react';
 import { COPY } from '@/lib/copy';
 import { groupIndian, rupees } from '@/lib/money';
 import { Arrow } from './arrow';
@@ -17,9 +18,11 @@ type Props = {
   statedPaise: number;
   valuePaise: number;
   href?: string;
+  /** the band belongs to the figure's column, so the scale reads as a scale */
+  band?: ReactNode;
 };
 
-export function Hero({ shop, city, runAtLabel, carriedPaise, statedPaise, valuePaise, href = '/demo' }: Props) {
+export function Hero({ shop, city, runAtLabel, carriedPaise, statedPaise, valuePaise, href = '/demo', band }: Props) {
   const sub = COPY.hero.sub
     .replace('{cover}', rupees(statedPaise))
     .replace('{register}', rupees(valuePaise));
@@ -29,8 +32,11 @@ export function Hero({ shop, city, runAtLabel, carriedPaise, statedPaise, valueP
       <div className={`shell ${styles.inner}`}>
         <p className="eyebrow">{COPY.hero.label}</p>
 
-        <div className="hero-grid">
-          <div className={styles.figureRow}>
+        {/* three rows: the figure, the sentence that says what it is, then the
+            band at the figure's own width. The band is the number's scale, so it
+            is never wider than the number above it. */}
+        <div className={styles.grid}>
+          <div className={styles.figureCol}>
             <p className={styles.figure} aria-label={`${rupees(carriedPaise)} carried on a total loss`}>
               <span className={styles.currency} aria-hidden="true">Rs</span>
               <span className={styles.number} aria-hidden="true">{groupIndian(carriedPaise / 100)}</span>
@@ -50,6 +56,8 @@ export function Hero({ shop, city, runAtLabel, carriedPaise, statedPaise, valueP
               <Arrow />
             </a>
           </div>
+
+          {band && <div className={styles.bandSlot}>{band}</div>}
         </div>
       </div>
     </section>

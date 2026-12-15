@@ -13,8 +13,7 @@ import { Sources, Clause, Measured, Refusals, Close, Footer } from '@/components
 
 export const dynamic = 'force-dynamic';
 
-/** The register, the evidence pack and the raise request: three pages, one run. */
-const DOCUMENT_PAGES = 3;
+import { DOCUMENT_PAGES } from '@/lib/document';
 
 /**
  * The page: the number, the band and the document on the ink ground; then the
@@ -75,21 +74,19 @@ export default function LandingPage() {
           carriedPaise={run.cover.carried_paise}
           statedPaise={run.cover.stated_paise}
           valuePaise={run.register.value_paise}
-        />
-
-        <div className="shell">
-          <div className="band-top">
+          band={
             <Band
               valuePaise={run.register.value_paise}
               lowPaise={run.register.band_low_paise}
               highPaise={run.register.band_high_paise}
               statedPaise={run.cover.stated_paise}
             />
-          </div>
-          <div className="band-foot">
-            <p>{COPY.hero.caveat}</p>
-          </div>
-        </div>
+          }
+        />
+
+        <section className="shell caveat-row">
+          <p>{COPY.hero.caveat}</p>
+        </section>
 
         <section className="shell" id="register">
           <p className="eyebrow">{COPY.register.eyebrow}</p>

@@ -3,7 +3,7 @@
 .sheet{
   position:relative;background:var(--paper-0);color:var(--ink-0);
   border:1px solid var(--rule-strong);border-radius:2px;
-  padding:36px 34px 22px;overflow:hidden;
+  padding:36px 34px 18px;overflow:hidden;
   box-shadow:0 28px 70px rgba(0,0,0,.5);
   font-family:var(--serif);
 }
@@ -32,7 +32,7 @@
 .signLine{display:block;height:1px;background:var(--ink-1)}
 .signEmpty{background:var(--rule-strong)}
 .signLabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.foot{display:flex;justify-content:space-between;gap:16px;margin-top:26px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);position:relative}
+.foot{display:flex;justify-content:space-between;gap:16px;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);position:relative}
 @media(max-width:640px){
   .sheet{padding:22px 18px 16px}
   .head{flex-direction:column;gap:5px;padding-right:76px}

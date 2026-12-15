@@ -24,9 +24,9 @@ function VerdictChip({ verdict }: { verdict: string }) {
 }
 
 const CAPTURES = [
-  { src: '/sweep-storeroom.png', label: 'Storeroom', time: '22:24 UTC', hash: '2795b6cc', w: 458, h: 414 },
-  { src: '/sweep-counter.png', label: 'Counter', time: '22:24 UTC', hash: '2795b6cc', w: 458, h: 419 },
-  { src: '/sweep-backshelf.png', label: 'Back shelf', time: '22:24 UTC', hash: '2795b6cc', w: 458, h: 288 },
+  { src: '/sweep-storeroom.jpg', label: 'Storeroom', time: '22:24 UTC', hash: '2795b6cc' },
+  { src: '/sweep-counter.jpg', label: 'Counter', time: '22:24 UTC', hash: '2795b6cc' },
+  { src: '/sweep-backshelf.jpg', label: 'Back shelf', time: '22:24 UTC', hash: '2795b6cc' },
 ];
 
 /**
@@ -46,7 +46,7 @@ export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPai
           {CAPTURES.map((cap) => (
             <figure key={cap.src} className={styles.capture}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cap.src} alt={`${cap.label} shelf as captured by the sweep: rows of packaged stock on four shelves`} width={cap.w} height={cap.h} className={styles.captureImg} loading="lazy" decoding="async" />
+              <img src={cap.src} alt={`${cap.label} shelf as the sweep captured it: twelve rows of packaged stock, each package read for its label`} width={560} height={373} className={styles.captureImg} decoding="async" />
               <figcaption className={styles.captureCap}>
                 <span>{cap.label}</span>
                 <span>{cap.time}</span>

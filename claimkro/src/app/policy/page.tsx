@@ -1,0 +1,94 @@
+import '@/app/cine.css';
+import Link from 'next/link';
+import { buildDemoRun, demoDetail } from '@/lib/demo/run';
+import { IRDAI_CIRCULAR, TIMELINES } from '@/lib/domain/timelines';
+import { rupees } from '@/lib/money';
+import { DISCLAIMER } from '@/lib/copy';
+
+export const dynamic = 'force-dynamic';
+
+/** The policy the demo shop holds, and the clocks that apply to a claim on it. */
+export default function PolicyPage() {
+  const run = buildDemoRun();
+  const d = demoDetail();
+  const policy = d.policy as {
+    insurer: string; policy_no: string; sum_insured_rupees: number;
+    basis: string; forgiveness_pct: number; cover: string;
+  };
+  const [from, to] = policy.cover.split(' to ');
+
+  return (
+    <div className="cine policy">
+      <header className="shell nav">
+        <Link href="/" className="wordmark">ClaimKro</Link>
+        <nav className="links" aria-label="Sections">
+          <Link href="/#number">The number</Link>
+          <Link href="/#clause">The clause</Link>
+          <Link href="/demo">The demo shop</Link>
+        </nav>
+        <div className="right">
+          <Link className="nav-link" href="/">Back to the page</Link>
+        </div>
+      </header>
+
+      <section className="shell demo-head">
+        <p className="eyebrow">The policy · demo shop</p>
+        <h1>The cover on this shop, and the clocks on a claim</h1>
+        <p className="demo-lede">
+          The policy is the insurer&apos;s. ClaimKro reads it, prices the gap against the register
+          and builds the evidence pack. It does not price, underwrite or issue cover.
+        </p>
+      </section>
+
+      <section className="shell demo-block">
+        <h2>The schedule</h2>
+        <dl className="demo-figures">
+          <div><dt>Insurer</dt><dd>{policy.insurer}</dd></div>
+          <div><dt>Policy number</dt><dd>{policy.policy_no}</dd></div>
+          <div><dt>Sum insured</dt><dd>{rupees(Math.round(policy.sum_insured_rupees * 100))}</dd></div>
+          <div><dt>Cover</dt><dd>{from} to {to}</dd></div>
+          <div><dt>Basis</dt><dd>{policy.basis}</dd></div>
+          <div><dt>Band</dt><dd>{policy.forgiveness_pct} percent</dd></div>
+          <div><dt>Register value at the last sweep</dt><dd>{rupees(run.register.value_paise)}</dd></div>
+          <div><dt>Carried on a total loss</dt><dd className="deficit">{rupees(run.cover.carried_paise)}</dd></div>
+        </dl>
+      </section>
+
+      <section className="shell demo-block">
+        <h2>The regulator&apos;s clocks</h2>
+        <p className="demo-note">
+          {IRDAI_CIRCULAR.name}, {IRDAI_CIRCULAR.reference}, dated {IRDAI_CIRCULAR.dated}.
+        </p>
+        <ul className="demo-checks">
+          {TIMELINES.map((t) => (
+            <li key={t.key}>
+              <span className="demo-check-name">{t.label}</span>
+              <span className="demo-check-reason">{t.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="shell demo-block">
+        <h2>What ClaimKro is not</h2>
+        <p className="demo-note">{DISCLAIMER}</p>
+        <p className="demo-note">
+          The demo merchant and its ninety days of payments are synthetic. Three of the ten checks
+          have no third party source and say SAMPLE. The detector in this build runs offline.
+        </p>
+      </section>
+
+      <footer className="foot">
+        <div className="shell">
+          <div className="cols">
+            <div>
+              <Link href="/">The page</Link>
+              <Link href="/demo">The demo shop</Link>
+            </div>
+            <div>Nothing here is submitted to Paytm.</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

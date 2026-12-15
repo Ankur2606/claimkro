@@ -89,6 +89,7 @@ export function Band({ valuePaise, lowPaise, highPaise, statedPaise, tone = 'ink
       {/* the whisker's own ends, named, so no tick on this axis is unlabelled */}
       <p className={styles.rangeRow}>
         <span className={styles.rangeZero}>Rs 0</span>
+        <span className={styles.rangeDot} aria-hidden="true">·</span>
         <span className={styles.rangeK}>Register range</span>
         <span className={styles.rangeV}>{rupees(lowPaise)}</span>
         <span className={styles.rangeDash} aria-hidden="true" />

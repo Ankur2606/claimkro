@@ -2,7 +2,7 @@
 .dark{background:var(--ink-ground);color:var(--ink-text);position:relative;isolation:isolate}
 .paper{background:var(--paper-0);color:var(--ink-0);position:relative;isolation:isolate}
 
-.fold{position:relative;height:236px;overflow:hidden}
+.fold{position:relative;height:220px;overflow:hidden}
 .halfNight{position:absolute;left:0;right:0;top:0;height:50%;background:var(--ink-ground)}
 .halfPaper{position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--paper-0)}
 .rule{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink-rule-strong)}
@@ -23,12 +23,12 @@
 .hatchNight{
   top:0;
   background-image:repeating-linear-gradient(-45deg,var(--deficit) 0 1.4px,transparent 1.4px 5.66px);
-  opacity:.62;
+  opacity:.34;
 }
 .hatchPaper{
   bottom:0;
   background-image:repeating-linear-gradient(-45deg,var(--deficit-paper) 0 1.4px,transparent 1.4px 5.66px);
-  opacity:.5;
+  opacity:.4;
 }
 
 @media(max-width:1024px){

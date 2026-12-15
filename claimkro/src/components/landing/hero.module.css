@@ -1,34 +1,45 @@
-.hero{padding:56px 0 0}
+.hero{padding:34px 0 0}
 .inner{display:flex;flex-direction:column}
-.figureRow{display:flex;flex-direction:column;gap:10px}
-.figure{display:flex;align-items:baseline;gap:10px;margin:0;color:var(--deficit)}
-.currency{font-family:var(--sans);font-weight:500;font-size:clamp(20px,2.4vw,38px);letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:min-content 1fr;column-gap:48px;margin-top:14px}
+/* the column is sized by the figure's own ink, and the band takes that width */
+.figureCol{grid-column:1;grid-row:1;display:grid;grid-template-columns:min-content;max-width:100%}
+.bandSlot{grid-column:1;grid-row:3;margin-top:30px;width:100%;min-width:0}
+.bandSlot :global(svg){width:100%;min-width:0;display:block}
+/* the figure: the currency is cap aligned to the digits, not sitting on their
+   baseline. 0.34em of the digit size, 0.066em of its own to bring the two cap
+   heights level, and a 0.01em gap between them. */
+/* The fit rule, not a set of sizes: the largest figure that fits the content
+   column with its 0.34em prefix, capped at 190. 20vw holds the longest figure
+   the product can produce (Rs plus nine digits) inside the column at every
+   width, and 18vw holds it at the mobile padding. */
+.figure{display:flex;align-items:flex-start;gap:.01em;margin:0 0 4px;color:var(--deficit);font-size:min(190px,calc(21.74vw - 13.9px))}
+.currency{font-family:var(--sans);font-weight:500;font-size:.34em;line-height:1;letter-spacing:-.01em;margin-top:.066em}
 /* the only colour on the page, and the largest thing on it */
 .number{
   font-family:var(--sans);font-weight:600;
-  font-size:clamp(52px,11.4vw,168px);
-  line-height:.86;letter-spacing:-.045em;
-  font-variant-numeric:tabular-nums;
+  font-size:1em;
+  line-height:.94;letter-spacing:-.045em;
   white-space:nowrap;
 }
 .figureLabel{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-label);margin:0}
-.copy{display:flex;flex-direction:column;gap:16px;padding-top:6px;max-width:440px}
-.h1{font-size:34px;line-height:38px;letter-spacing:-.025em;color:var(--ink-text);max-width:20ch}
+.copy{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;gap:13px;padding-top:2px;max-width:430px;justify-self:end}
+.h1{font-size:32px;line-height:36px;letter-spacing:-.025em;color:var(--ink-text);max-width:20ch}
 .sub{font-size:16px;line-height:25px;color:var(--ink-text-2);margin:0;max-width:44ch}
 .cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:4px}
 .friction{font-family:var(--mono);font-size:12px;line-height:17px;letter-spacing:.04em;color:var(--ink-label);margin:0}
 
 @media(max-width:1024px){
-  .hero{padding:36px 0 0}
-  .copy{max-width:100%;padding-top:0}
+  .hero{padding:30px 0 0}
+  .grid{column-gap:0}
+  .copy{max-width:100%;justify-self:stretch;min-width:0}
   .h1{font-size:26px;line-height:31px;max-width:22ch}
   .sub{font-size:15px;line-height:23px}
 }
 @media(max-width:640px){
   .hero{padding:28px 0 0}
   .figureRow{margin-top:18px}
-  .number{font-size:clamp(54px,15.2vw,64px);letter-spacing:-.04em}
-  .currency{font-size:20px}
+.figure{font-size:clamp(56px,20vw,84px)}
+  .number{letter-spacing:-.04em}
   .h1{font-size:23px;line-height:28px;max-width:26ch}
   .sub{font-size:15px;line-height:24px}
   .cta{gap:10px}
