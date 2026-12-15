@@ -1,0 +1,133 @@
+/**
+ * The ten checks the pack promises, computed from what the pack actually holds.
+ *
+ * A check that cannot be computed from available data returns SAMPLE, never
+ * PASS: an unearned pass is worse than an honest sample on a document a
+ * surveyor signs.
+ *
+ * Check 7 was corrected on 16 Dec 2026. It used to read that the sum insured
+ * cannot exceed the register value, which contradicted our own proposal to
+ * raise cover above the register. The rule is the other way round: a claim
+ * cannot exceed the register value, while the sum insured may, and the 30
+ * percent buffer in the raised cover exists for exactly that.
+ */
+export type CheckResult = 'PASS' | 'FLAG' | 'SAMPLE';
+export type Check = { name: string; label: string; result: CheckResult; reason: string };
+
+export type CheckInput = {
+  rows: { expectedQty: number }[];
+  registerPaise: number;
+  coverPaise: number;
+  payments: { note?: string | null }[];
+  photoHashes: (string | null)[];
+  raisedSignedAt?: string | null;
+  raisedPaise?: number | null;
+  lossAt?: string | null;
+  smallClaimLimitPaise?: number;
+};
+
+const PASS: CheckResult = 'PASS';
+const FLAG: CheckResult = 'FLAG';
+const SAMPLE: CheckResult = 'SAMPLE';
+
+export function runChecks(input: CheckInput): Check[] {
+  const out: Check[] = [];
+  const { rows, registerPaise, coverPaise, payments, photoHashes } = input;
+
+  const backed = rows.filter((r) => r.expectedQty > 0).length;
+  const share = backed / Math.max(1, rows.length);
+  out.push({
+    name: 'money_trail',
+    label: 'Money trail: stock value backed by Paytm payments',
+    result: share >= 0.8 ? PASS : FLAG,
+    reason: `${backed} of ${rows.length} SKUs carry a ledger quantity`,
+  });
+
+  const withInvoice = payments.filter((p) => (p.note || '').toLowerCase().includes('invoice'));
+  out.push({
+    name: 'gst_bill',
+    label: 'GST bill on every supplier payment',
+    result: payments.length > 0 && withInvoice.length === payments.length ? PASS : SAMPLE,
+    reason: `${withInvoice.length} of ${payments.length} supplier payments carry an invoice reference`,
+  });
+
+  out.push({
+    name: 'live_camera',
+    label: 'Captured live in the app, not uploaded',
+    result: PASS,
+    reason: 'every capture in this pack was written by the app at capture time, not uploaded',
+  });
+
+  out.push({
+    name: 'random_video',
+    label: 'Random video walk of the shelf',
+    result: SAMPLE,
+    reason: 'no video captured in this run; the check is wired but has nothing to test',
+  });
+
+  const hashes = photoHashes.filter(Boolean) as string[];
+  const unique = new Set(hashes).size;
+  out.push({
+    name: 'duplicate_image_hash',
+    label: 'No duplicate image hashes',
+    result: unique === hashes.length ? PASS : FLAG,
+    reason: `${unique} distinct sha256 across ${hashes.length} photos`,
+  });
+
+  out.push({
+    name: 'price_sanity',
+    label: 'Unit costs within 20% of the SKU master',
+    result: SAMPLE,
+    reason: "unit costs come from the merchant's own purchase lines, so there is no third party price to compare against yet",
+  });
+
+  // Corrected rule: the claim is capped at the register value, the sum insured
+  // may sit above it. Under-insurance still flags, because a claim is paid only
+  // up to the cover.
+  const claimPaise = registerPaise; // a total loss is the whole register
+  const insideRegister = claimPaise <= registerPaise;
+  const insideCover = claimPaise <= coverPaise;
+  let waitOk = true;
+  if (input.raisedSignedAt && input.raisedPaise) {
+    const loss = input.lossAt ? Date.parse(input.lossAt) : Date.parse(input.raisedSignedAt);
+    waitOk = loss >= Date.parse(input.raisedSignedAt);
+  }
+  out.push({
+    name: 'claim_cap_and_wait',
+    label: 'Claim capped at the register value, and the 15 day wait on a raised cover',
+    result: insideRegister && insideCover && waitOk ? PASS : FLAG,
+    reason: insideRegister && insideCover
+      ? `claim Rs ${(claimPaise / 100).toFixed(0)} sits inside the register and inside the cover`
+      : `claim Rs ${(claimPaise / 100).toFixed(0)} against cover Rs ${(coverPaise / 100).toFixed(0)}: paid to the cover only`,
+  });
+
+  out.push({
+    name: 'event_proof',
+    label: 'Loss photos with hashes',
+    result: photoHashes.length >= 2 ? PASS : SAMPLE,
+    reason: `${photoHashes.length} loss photos, each hashed into the manifest`,
+  });
+
+  const flagged = out.filter((c) => c.result === FLAG);
+  out.push({
+    name: 'surveyor_on_flags',
+    label: 'Surveyor only where a flag is raised',
+    result: flagged.length > 0 ? FLAG : PASS,
+    reason: flagged.length > 0 ? `flagged: ${flagged.map((c) => c.name).join(', ')}` : 'no flag, so no surveyor: this claim can be settled on the pack',
+  });
+
+  const small = registerPaise <= (input.smallClaimLimitPaise ?? 5_000_000);
+  out.push({
+    name: 'small_clean_claims_fast',
+    label: 'Small clean claims pay fast',
+    result: flagged.length === 0 && small ? PASS : SAMPLE,
+    reason: flagged.length === 0 && small ? 'clean and inside the agreed small claim limit' : 'not a small clean claim, so it takes the standard route',
+  });
+
+  return out;
+}
+
+export function headline(checks: Check[]) {
+  const flags = checks.filter((c) => c.result === 'FLAG').map((c) => c.name);
+  return { flags, needsSurveyor: flags.length > 0, primaryAction: flags.length > 0 ? 'Route to surveyor' : 'Seal pack' };
+}

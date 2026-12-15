@@ -1,0 +1,54 @@
+.wrap{position:relative;height:720vh;background:transparent}
+.sticky{position:sticky;top:0;height:100vh;display:flex;align-items:stretch}
+.card{background:var(--paper-0);border:1px solid var(--night-rule-strong);overflow:hidden;flex:1;display:flex}
+.canvas{position:relative;flex:1;padding:48px 56px 72px;overflow:hidden}
+.frames{position:absolute;inset:48px 56px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.frame{display:flex;flex-direction:column;gap:10px}
+.tick{width:14px;height:14px;border:1px solid var(--rule-strong);border-radius:1px}
+.frameBox{height:180px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-1);display:grid;grid-template-columns:repeat(6,1fr);align-content:center;justify-items:center;gap:8px;padding:12px}
+.pack{width:14px;height:22px;border:1px solid var(--ink-2);border-radius:2px;display:block}
+.frameLabel{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.table{position:absolute;inset:52px 56px auto auto;width:46%;display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:78px 1fr 54px 64px;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--ink-1)}
+.rowSku{color:var(--ink-0)}
+.rowBar{height:3px;background:var(--paper-1);border-radius:1px;overflow:hidden}
+.rowBar > span{display:block;height:100%;background:var(--ink-2)}
+.rowQty{text-align:right;color:var(--ink-2)}
+.chipCell{text-align:right}
+.numberBlock{position:absolute;inset:auto 56px 96px;text-align:center}
+.bigValue{font-family:var(--mono);font-size:64px;line-height:1;margin:0;color:var(--ink-0);font-variant-numeric:tabular-nums}
+.rangeLine{font-family:var(--mono);font-size:11px;color:var(--ink-2);margin:8px 0 0}
+.bandWrap{margin:12px auto 0;max-width:640px}
+.figures{display:flex;gap:24px;justify-content:center;margin-top:8px;font-family:var(--mono);font-size:12px}
+.figGap{color:var(--gap)}
+.seam{font-size:15px;color:var(--ink-1);margin:20px 0 0}
+.claim{position:absolute;inset:64px 56px auto;display:grid;grid-template-columns:220px 1fr;gap:32px}
+.lossTile{height:180px;background:#2a2622;border-radius:2px;display:flex;align-items:flex-end;padding:10px;color:#f5f2ea;font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+.manifest{display:flex;flex-direction:column;gap:8px}
+.checkRow{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-1);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.chipPass,.chipGap,.chipAsk{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:1px 5px;border-radius:2px;border:1px solid currentColor}
+.chipPass{color:var(--cover)}
+.chipGap{color:var(--gap)}
+.chipAsk{color:var(--ask)}
+.seal{margin-top:12px;border:1px solid var(--ink-0);border-radius:2px;padding:10px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-0)}
+.proofBlock{position:absolute;inset:auto 56px 96px}
+.proof4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.pk{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.pv{font-family:var(--mono);font-size:32px;color:var(--ink-0);margin-top:4px}
+.trace{margin-top:20px;display:flex;flex-direction:column;gap:6px}
+.traceRow{display:grid;grid-template-columns:32px 1fr;gap:12px;font-family:var(--mono);font-size:11px;color:var(--ink-2);border-bottom:1px solid var(--rule);padding-bottom:4px}
+.caption{position:absolute;left:56px;bottom:28px;font-size:15px;color:var(--ink-1);margin:0}
+@media(max-width:1024px){
+  .wrap{height:auto}
+  .sticky{position:static;height:auto}
+  .canvas{padding:32px 20px 64px;min-height:70vh}
+  .frames{position:static;grid-template-columns:1fr;gap:14px;margin-bottom:24px}
+  .frameBox{height:110px}
+  .table{position:static;width:auto;margin-top:18px}
+  .numberBlock{position:static;margin-top:24px}
+  .bigValue{font-size:40px}
+  .claim{position:static;grid-template-columns:1fr;margin-top:24px}
+  .proofBlock{position:static;margin-top:24px}
+  .proof4{grid-template-columns:1fr 1fr}
+  .caption{position:static;margin-top:24px}
+}
