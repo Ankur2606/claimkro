@@ -84,6 +84,7 @@ export const COPY = {
 
   refuses: {
     eyebrow: '06 · What it refuses to do',
+    lede: 'The best published shelf counter on the standard benchmark is off by about fifteen items on a shelf of a hundred and fifty, so this product does not show a count it cannot stand behind.',
     items: [
       { h: 'It abstains', p: 'On two of thirty cases it declined to answer rather than guess.' },
       { h: 'It says SAMPLE', p: 'Three of ten checks have no third party source and pass nothing off as verified.' },

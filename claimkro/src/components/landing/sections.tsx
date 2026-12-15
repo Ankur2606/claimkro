@@ -190,6 +190,7 @@ export function Refusals({ sampled, total, abstained, cases }: { sampled: number
     <section className="paper-sec tint sec" id="refuses">
       <div className="shell">
         <p className="sec-eyebrow">{COPY.refuses.eyebrow}</p>
+        <p className={styles.refuseLede}>{COPY.refuses.lede}</p>
         <div className={styles.refuseGrid}>
           {COPY.refuses.items.map((item, i) => (
             <div key={item.h} className={styles.refuse}>
