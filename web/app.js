@@ -130,30 +130,32 @@ function renderRegister(s) {
 }
 
 function drawBand(svg, v) {
-  const W = 1000, H = 220, y = 150, pad = 40;
-  const max = Math.max(v.value_rupees, v.stated_rupees, v.band_rupees[1]) * 1.06;
-  const x = (val) => pad + (val / max) * (W - pad * 2);
+  const W = 1000, H = 220, axis = 120, pad = 60;
+  const top = Math.max(v.value_rupees, v.stated_rupee_hi || 0, v.stated_rupees, v.band_rupees[1]) * 1.04;
+  const x = (val) => pad + (val / top) * (W - pad * 2);
   const xc = x(v.stated_rupees), xr = x(v.value_rupees);
   const xlo = x(v.band_rupees[0]), xhi = x(v.band_rupees[1]);
   const gapAmt = Math.max(0, v.value_rupees - v.stated_rupees);
-  const hatch = gapAmt > 0 ? `<defs><pattern id="h" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#9E2B20" stroke-width="1"/></pattern></defs>
-    <rect x="${xc}" y="${y}" width="${Math.max(0, xr - xc)}" height="28" fill="#F6E4E0"/>
-    <rect x="${xc}" y="${y}" width="${Math.max(0, xr - xc)}" height="28" fill="url(#h)" opacity="0.55"/>` : '';
+  const mid = (xc + xr) / 2;
   svg.innerHTML = `
-    <line x1="${pad}" y1="${y}" x2="${W - pad}" y2="${y}" stroke="#C9C2B0" stroke-width="1"/>
-    ${hatch}
-    <line x1="${xlo}" y1="${y - 12}" x2="${xhi}" y2="${y - 12}" stroke="#7A7768" stroke-width="1"/>
-    <line x1="${xlo}" y1="${y - 18}" x2="${xlo}" y2="${y - 6}" stroke="#7A7768" stroke-width="1"/>
-    <line x1="${xhi}" y1="${y - 18}" x2="${xhi}" y2="${y - 6}" stroke="#7A7768" stroke-width="1"/>
-    <text x="${xlo}" y="${y - 24}" font-family="Geist Mono" font-size="11" fill="#7A7768" text-anchor="middle">${fmt(v.band_rupees[0])}</text>
-    <text x="${xhi}" y="${y - 24}" font-family="Geist Mono" font-size="11" fill="#7A7768" text-anchor="middle">${fmt(v.band_rupees[1])}</text>
-    <line x1="${xc}" y1="${y - 8}" x2="${xc}" y2="${y + 8}" stroke="#0F4C3A" stroke-width="2"/>
-    <line x1="${xr}" y1="${y - 8}" x2="${xr}" y2="${y + 8}" stroke="#17160F" stroke-width="2"/>
-    <text x="${xc}" y="${y + 30}" font-family="Geist Mono" font-size="11" fill="#0F4C3A" text-anchor="middle">Cover you bought</text>
-    <text x="${xr}" y="${y + 30}" font-family="Geist Mono" font-size="11" fill="#17160F" text-anchor="middle">Stock you hold</text>
-    ${gapAmt > 0 ? `<text x="${(xc + xr) / 2}" y="${y - 46}" font-family="Geist Mono" font-size="32" fill="#9E2B20" text-anchor="middle">${fmt(gapAmt)}</text>
-      <text x="${(xc + xr) / 2}" y="${y - 28}" font-family="Geist Mono" font-size="11" fill="#9E2B20" text-anchor="middle">${v.shortfall_pct.toFixed(2)}%</text>` : ''}`;
+    <defs><pattern id="h" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#9E2B20" stroke-width="1"/></pattern></defs>
+    <line x1="${pad}" y1="${axis}" x2="${W - pad}" y2="${axis}" stroke="#C9C2B0" stroke-width="1"/>
+    ${gapAmt > 0 ? `<rect x="${xc}" y="${axis}" width="${Math.max(0, xr - xc)}" height="22" fill="#F6E4E0"/>
+    <rect x="${xc}" y="${axis}" width="${Math.max(0, xr - xc)}" height="22" fill="url(#h)" opacity="0.6"/>` : ''}
+    <text x="${mid}" y="${axis - 34}" font-family="Geist Mono" font-size="30" fill="#9E2B20" text-anchor="middle">${fmt(gapAmt)}</text>
+    <text x="${mid}" y="${axis - 14}" font-family="Geist Mono" font-size="11" letter-spacing="1.5" fill="#9E2B20" text-anchor="middle">GAP NOT COVERED  ${v.shortfall_pct.toFixed(2)}%</text>
+    <line x1="${xc}" y1="${axis - 7}" x2="${xc}" y2="${axis + 7}" stroke="#0F4C3A" stroke-width="2"/>
+    <line x1="${xr}" y1="${axis - 7}" x2="${xr}" y2="${axis + 7}" stroke="#17160F" stroke-width="2"/>
+    <text x="${xc}" y="${axis + 34}" font-family="Geist Mono" font-size="11" fill="#0F4C3A" text-anchor="middle">Cover you bought</text>
+    <text x="${xc}" y="${axis + 49}" font-family="Geist Mono" font-size="12" fill="#0F4C3A" text-anchor="middle">${fmt(v.stated_rupees)}</text>
+    <text x="${xr}" y="${axis + 34}" font-family="Geist Mono" font-size="11" fill="#17160F" text-anchor="middle">Stock you hold</text>
+    <text x="${xr}" y="${axis + 49}" font-family="Geist Mono" font-size="12" fill="#17160F" text-anchor="middle">${fmt(v.value_rupees)}</text>
+    <path d="M${xlo} ${axis + 74} L${xlo} ${axis + 66} L${xhi} ${axis + 66} L${xhi} ${axis + 74}"
+          fill="none" stroke="#7A7768" stroke-width="1"/>
+    <text x="${xlo}" y="${axis + 90}" font-family="Geist Mono" font-size="11" fill="#7A7768" text-anchor="middle">${fmt(v.band_rupees[0])}</text>
+    <text x="${xhi}" y="${axis + 90}" font-family="Geist Mono" font-size="11" fill="#7A7768" text-anchor="middle">${fmt(v.band_rupees[1])}</text>
+    <text x="${(xlo + xhi) / 2}" y="${axis + 90}" font-family="Geist Mono" font-size="11" fill="#7A7768" text-anchor="middle">register range</text>`;
 }
 
 // ---------------- claim ----------------

@@ -250,7 +250,7 @@ def make_claim():
         refusals = [dict(source="shelf_photo_text", pattern=e.pattern, excerpt=e.excerpt)
                     for e in session.query(SecurityEvent).filter_by(run_id=scan.run_id).all()]
         pack, pack_dir, md = claim_pack.build(
-            session, claim, merchant, policy, val, rec, Path(_photo_paths(scan)[0]), losses,
+            session, claim, merchant, policy, val, rec, [Path(p) for p in _photo_paths(scan)], losses,
             settlement_total=sales_total, purchase_value=sum(l.qty * l.unit_cost_paise for l in lines),
             notes=["loss cause and date are the merchant's report, to be verified by the surveyor"],
             payments=payments, refusals=refusals)

@@ -47,14 +47,17 @@ def _sha(path: Path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(session, claim, merchant, policy, valuation, reconciliation_rows, shelf_photo: Path,
+def build(session, claim, merchant, policy, valuation, reconciliation_rows, shelf_photos,
           loss_photos, settlement_total, purchase_value, notes=None, payments=None, refusals=None):
     pack_dir = DATA_DIR / "packs" / f"claim-{claim.id}"
     pack_dir.mkdir(parents=True, exist_ok=True)
 
     files = []
-    if shelf_photo and Path(shelf_photo).exists():
-        files.append(("shelf_scan", Path(shelf_photo)))
+    if isinstance(shelf_photos, (str, Path)):
+        shelf_photos = [shelf_photos]
+    for shot in shelf_photos:
+        if shot and Path(shot).exists():
+            files.append(("shelf_scan", Path(shot)))
     for p in loss_photos:
         files.append(("loss_photo", Path(p)))
 
