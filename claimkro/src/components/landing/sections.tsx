@@ -124,7 +124,10 @@ export function Clause({ rows, sharePct, paidSharePct, coverPaise }: { rows: Cla
             <thead>
               <tr>
                 <th scope="col">{COPY.clause.colLoss}</th>
-                <th scope="col">{COPY.clause.colPaid.replace('{cover}', rupees(coverPaise))}</th>
+                <th scope="col">
+                  <span className={styles.wideOnly}>{COPY.clause.colPaid.replace('{cover}', rupees(coverPaise))}</span>
+                  <span className={styles.narrowOnly}>{COPY.clause.colPaidShort}</span>
+                </th>
                 <th scope="col">{COPY.clause.colCarries}</th>
               </tr>
             </thead>

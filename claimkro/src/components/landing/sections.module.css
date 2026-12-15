@@ -18,7 +18,7 @@
 .clauseGrid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start;margin-top:40px;border-top:1px solid var(--rule-strong);padding-top:32px}
 .note{font-size:12px;line-height:19px;color:var(--ink-2);margin:20px 0 0;max-width:46ch;border-top:1px solid var(--rule);padding-top:14px}
 .claimTable{width:100%;border-collapse:collapse;font-family:var(--mono);font-variant-numeric:tabular-nums}
-.claimTable th,.claimTable td{text-align:right;padding:14px 0;border-bottom:1px solid var(--rule);font-weight:400;font-size:13px;color:var(--ink-0)}
+.claimTable th,.claimTable td{text-align:right;padding:14px 0;border-bottom:1px solid var(--rule);font-weight:400;font-size:13px;color:var(--ink-0);white-space:nowrap}
 .claimTable thead th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--rule-strong);padding-bottom:10px}
 .claimTable thead th:first-child,.claimTable tbody th{text-align:left}
 .claimTable tbody th{display:flex;flex-direction:column;gap:2px}
@@ -27,6 +27,11 @@
 .ceiling{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .totalRow th,.totalRow td{border-bottom:1px solid var(--rule-strong);padding-top:18px}
 .gapCell{color:var(--deficit-paper);font-weight:500}
+.narrowOnly{display:none}
+@media(max-width:640px){
+  .wideOnly{display:none}
+  .narrowOnly{display:inline}
+}
 
 /* 05 */
 .proof4{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:44px 0 0;border-top:1px solid var(--rule-strong);padding-top:26px}

@@ -65,6 +65,7 @@ export const COPY = {
     scenarios: 'The two partial rows are illustrative losses. The cover, the register and the total loss row are this run\u2019s own.',
     colLoss: 'Loss',
     colPaid: 'Paid at a cover of {cover}',
+    colPaidShort: 'Paid',
     colCarries: 'He carries',
     totalLoss: 'Total loss',
     partial: 'Partial loss',
