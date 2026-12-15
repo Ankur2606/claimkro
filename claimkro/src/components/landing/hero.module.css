@@ -6,9 +6,17 @@
   --px:50%; --py:50%; --lfx:0px; --lfy:0px;
 }
 .ledger{position:absolute;inset:0;overflow:hidden}
-.ledgerRules{position:absolute;inset:0;background-image:repeating-linear-gradient(to bottom,var(--night-rule) 0 1px,transparent 1px 24px);opacity:.55}
-.marginRule{position:absolute;top:0;bottom:0;left:88px;width:1px;background:var(--night-rule)}
-.ledgerFade{position:absolute;inset:0;background:linear-gradient(to right,rgba(14,14,13,.15) 0%,rgba(14,14,13,.55) 55%,rgba(14,14,13,.9) 100%)}
+/* The dark zone is the register: hairline column rules at the register's real
+   column positions, on the app's 52px row rhythm, at night-1 on night-0 so it
+   reads as a ruled page rather than a grid. */
+.ledgerRules{position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(to bottom,var(--night-1) 0 1px,transparent 1px 52px),
+    linear-gradient(to right,transparent 0 var(--col1),var(--night-1) var(--col1) calc(var(--col1) + 1px),transparent calc(var(--col1) + 1px) var(--col2),var(--night-1) var(--col2) calc(var(--col2) + 1px),transparent calc(var(--col2) + 1px) var(--col3),var(--night-1) var(--col3) calc(var(--col3) + 1px),transparent calc(var(--col3) + 1px) var(--col4),var(--night-1) var(--col4) calc(var(--col4) + 1px),transparent calc(var(--col4) + 1px));
+  --col1:33%; --col2:58%; --col3:71%; --col4:86%;
+  opacity:.9}
+.marginRule{position:absolute;top:0;bottom:0;left:88px;width:1px;background:var(--night-rule-strong);opacity:.7}
+.ledgerFade{position:absolute;inset:0;background:linear-gradient(to right,rgba(14,14,13,.05) 0%,rgba(14,14,13,.35) 50%,rgba(14,14,13,.82) 100%)}
 .mobileNumber{display:none}
 .spotlight{
   position:absolute;inset:0;pointer-events:none;
@@ -64,7 +72,6 @@
   .card{width:100%}
 }
 @media(max-width:640px){
-  .h1Line{display:inline}
   .marginRule{left:16px}
   .mobileNumber{display:block;margin:0 0 20px}
   .mobileNumberLabel{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--night-ink-2)}

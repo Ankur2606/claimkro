@@ -87,7 +87,7 @@ export function DataStrip({ initial }: { initial: DemoRun }) {
             <div className="k" style={{ color: hover === i ? 'var(--night-ink-0)' : undefined }}>{c.label}</div>
             <div className={`v mono${c.gap ? ' gap' : ''}`}>
               {c.value}
-              {c.sub && <span className="sub">{c.sub}</span>}
+              {c.sub && <span className="sub">{" "}{c.sub}</span>}
             </div>
             {hover === i && (
               <div
