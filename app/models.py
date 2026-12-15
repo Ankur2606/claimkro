@@ -31,6 +31,10 @@ class Policy(Base):
     underinsurance_forgiveness = Column(Float, default=0.15)
     starts_on = Column(DateTime)
     ends_on = Column(DateTime)
+    raise_requested_paise = Column(Integer)
+    raise_requested_at = Column(DateTime)
+    raise_signed_paise = Column(Integer)
+    raise_signed_at = Column(DateTime)
     merchant = relationship("Merchant")
 
 
@@ -106,6 +110,8 @@ class StockLine(Base):
     match_method = Column(String(40))
     needs_review = Column(Boolean, default=False)
     quarantined = Column(Boolean, default=False)
+    photo_index = Column(Integer, default=0)
+    photo_label = Column(String(20), default="S")
     sku = relationship("Sku")
 
 
@@ -151,8 +157,10 @@ class Claim(Base):
     run_id = Column(String(40))
     loss_type = Column(String(60))
     loss_at = Column(DateTime, default=now)
-    status = Column(String(30), default="draft")
+    status = Column(String(30), default="draft")   # draft | pack_ready | sealed | routed
     pack_path = Column(String(300))
+    sealed_at = Column(DateTime)
+    routed_at = Column(DateTime)
     created_at = Column(DateTime, default=now)
 
 

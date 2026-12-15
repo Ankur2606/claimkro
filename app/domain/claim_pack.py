@@ -14,6 +14,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from ..config import DATA_DIR
+from . import fraud_checks
 
 
 def damage_photo(src: Path, out: Path, seed: int = 3):
@@ -47,7 +48,7 @@ def _sha(path: Path):
 
 
 def build(session, claim, merchant, policy, valuation, reconciliation_rows, shelf_photo: Path,
-          loss_photos, settlement_total, purchase_value, notes=None):
+          loss_photos, settlement_total, purchase_value, notes=None, payments=None, refusals=None):
     pack_dir = DATA_DIR / "packs" / f"claim-{claim.id}"
     pack_dir.mkdir(parents=True, exist_ok=True)
 
@@ -61,6 +62,12 @@ def build(session, claim, merchant, policy, valuation, reconciliation_rows, shel
     for kind, path in files:
         evidence.append(dict(kind=kind, file=path.name, sha256=_sha(path),
                              bytes=path.stat().st_size, captured=datetime.utcnow().isoformat(timespec="seconds")))
+    # a refused document is a normal manifest row, not an alarm
+    for r in (refusals or []):
+        evidence.append(dict(kind="refused_document", file=r.get("source", "shelf_photo_text"),
+                             sha256=None, bytes=0,
+                             outcome=f"Instruction found, not acted on, logged {datetime.utcnow():%H:%M} UTC",
+                             pattern=r.get("pattern")))
 
     pack = dict(
         generated_at=datetime.utcnow().isoformat(timespec="seconds"),
@@ -93,6 +100,12 @@ def build(session, claim, merchant, policy, valuation, reconciliation_rows, shel
             mandate="Paytm assists the merchant under a written mandate and receives nothing from the insurer."),
         notes=notes or [],
     )
+    pack["checks"] = fraud_checks.run_checks(pack, payments or [], [p for _, p in files],
+                                             cover_paise=policy.sum_insured_paise,
+                                             raise_signed_at=policy.raise_signed_at,
+                                             raised_paise=policy.raise_signed_paise,
+                                             loss_at=claim.loss_at)
+    pack["headline"] = fraud_checks.headline(pack["checks"])
 
     (pack_dir / "pack.json").write_text(json.dumps(pack, indent=2))
     md = _to_markdown(pack)
@@ -133,6 +146,15 @@ def _to_markdown(p):
     L.append("|---|---|---|---|---|")
     for r in p['ledger']['rows'][:14]:
         L.append(f"| {r['sku']} | {r['shelf_qty']} | {r['expected_qty']} | {r['variance_qty']:+d} | {r['verdict']} |")
+    L.append("")
+    L.append("## Checks")
+    L.append("")
+    L.append("| Check | Result | Evidence |")
+    L.append("|---|---|---|")
+    for c in p.get("checks", []):
+        L.append(f"| {c['name']} | {c['result']} | {c['reason']} |")
+    L.append("")
+    L.append(f"Primary action: **{p.get('headline', {}).get('primary_action', 'Seal pack')}**")
     L.append("")
     L.append("## Evidence files")
     for e in p['evidence']:

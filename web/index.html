@@ -4,104 +4,163 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Stock register</title>
+<link rel="stylesheet" href="/static/fonts/instrument.css" />
+<link rel="stylesheet" href="/static/fonts/geist.css" />
+<link rel="stylesheet" href="/static/fonts/geist-mono.css" />
+<link rel="stylesheet" href="/static/fonts/devanagari.css" />
 <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
-<header class="top">
+<header class="appbar">
   <div class="brand">
-    <span class="dot"></span>
-    <div>
-      <h1>Stock register</h1>
-      <p class="sub" id="merchant">loading</p>
-    </div>
+    <span class="mark"></span>
+    <span class="wordmark">Stock register</span>
+    <span class="divider"></span>
+    <span class="merchant" id="merchant">loading</span>
   </div>
-  <div class="policy" id="policy"></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="shelf" class="active">Shelf</button>
+    <button data-tab="register">Register</button>
+    <button data-tab="claim">Claim pack</button>
+    <button data-tab="proof">Proof</button>
+  </nav>
 </header>
 
-<section class="hero">
-  <div>
-    <p class="kicker" id="heroKicker">Stock register</p>
-    <p class="heroLine" id="heroLine">Run a shelf scan to see what this shop is really carrying.</p>
-  </div>
-  <div class="heroSide">
-    <div class="stat"><span class="statk">Register value</span><span class="statv" id="heroValue">&ndash;</span></div>
-    <div class="stat"><span class="statk">Stated cover</span><span class="statv" id="heroStated">&ndash;</span></div>
-    <div class="stat risk"><span class="statk">He carries on a total loss</span><span class="statv" id="heroBorne">&ndash;</span></div>
-  </div>
-</section>
-
-<nav class="tabs" id="tabs">
-  <button data-tab="shelf" class="active">1. Shelf</button>
-  <button data-tab="register">2. Register vs sum insured</button>
-  <button data-tab="claim">3. Claim pack</button>
-  <button data-tab="proof">Proof layer</button>
-</nav>
-
 <main>
-  <section id="shelf" class="tab active">
-    <div class="row">
-      <div class="card photo">
-        <div class="cardhead">
-          <h2>Shelf photo</h2>
-          <div class="actions">
-            <button id="run-demo" class="primary">Scan the shelf</button>
-            <label class="upload">Upload a photo<input type="file" id="upload" accept="image/*" hidden></label>
-          </div>
-        </div>
-        <div class="photoWrap"><img id="shelfPhoto" alt="shelf photo" /></div>
-        <p class="hint" id="providerNote"></p>
+  <!-- ============ SHELF ============ -->
+  <section id="shelf" class="screen active">
+    <div class="shelfhead">
+      <div>
+        <h2 class="serif" id="weekTitle">This week's sweep</h2>
+        <p class="meta" id="weekMeta">Three shelves, summed into one register.</p>
       </div>
-      <div class="card">
-        <div class="cardhead"><h2>What the agent saw</h2><span class="pill" id="scanStatus">no scan</span></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="actions">
+        <button id="run-demo" class="btn primary">Scan the week</button>
+        <label class="btn ghost">Record live video instead<input type="file" id="upload" accept="image/*" hidden></label>
+      </div>
+    </div>
+    <div class="twopane">
+      <div class="pane capture">
+        <div id="tiles" class="tiles"></div>
+        <p class="micro" id="sweepNote"></p>
+      </div>
+      <div class="pane">
+        <div class="panetitle">
+          <h3>Lines from the sweep</h3>
+          <span class="micro" id="lineCount"></span>
+        </div>
         <table class="grid" id="linesTable">
-          <thead><tr><th>Package</th><th class="num">Qty</th><th>Confidence</th><th>SKU</th><th>How</th></tr></thead>
+          <thead><tr>
+            <th>SKU</th><th class="c">Shelf</th><th class="r">Qty</th><th class="r">Unit cost</th>
+            <th class="r">Value</th><th>Confidence</th>
+          </tr></thead>
           <tbody></tbody>
         </table>
-        <div id="questions"></div>
+        <div id="questionCard"></div>
       </div>
     </div>
   </section>
 
-  <section id="register" class="tab">
-    <div class="cards" id="valueCards"></div>
-    <div class="card">
-      <div class="cardhead"><h2>Reconciliation, 90 days of Paytm payments and settlements</h2></div>
-      <table class="grid" id="recTable">
-        <thead><tr><th>SKU</th><th class="num">Shelf</th><th class="num">Expected</th><th class="num">Variance</th><th class="num">Rupees</th><th>Verdict</th><th>Why</th></tr></thead>
-        <tbody></tbody>
-      </table>
+  <!-- ============ REGISTER ============ -->
+  <section id="register" class="screen">
+    <div class="policystrip">
+      <div class="psLeft">
+        <span class="paytm"><span class="cydot"></span>Paytm</span>
+        <span class="mono" id="psPolicy">POLICY</span>
+        <span id="psProduct">Fire, shop and stock</span>
+        <span class="mono" id="psCover">Cover</span>
+      </div>
+      <div class="psRight">
+        <span id="psBasis">Register basis: highest point in the month</span>
+        <span id="psPlaced">Placed by Paytm Insurance Broking, IRDAI reg 700</span>
+      </div>
+    </div>
+
+    <div class="bandwrap">
+      <svg id="band" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-label="cover against register"></svg>
+      <div class="stamp" id="stamp">UNDER<br>INSURED</div>
+      <p class="bandline" id="bandSentence"></p>
+    </div>
+
+    <div class="twocol">
+      <div class="pane">
+        <div class="panetitle"><h3>Reconciliation, 90 days of payments and settlements</h3></div>
+        <table class="grid" id="recTable">
+          <thead><tr><th>SKU</th><th class="r">Shelf</th><th class="r">Ledger</th><th class="r">Variance</th><th class="r">Rupees</th><th>Verdict</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="micro" id="recNote"></p>
+      </div>
+      <div class="pane">
+        <div class="slip">
+          <h3 class="serif slipTitle">Average clause</h3>
+          <pre class="arith" id="arith"></pre>
+          <div class="raise">
+            <button class="btn secondary" id="raiseBtn">Raise cover</button>
+            <p class="micro" id="raiseBasis">Register value plus 30% for price moves between purchase and claim</p>
+            <p class="micro">Starts after 15 days</p>
+            <button class="btn ghost" id="signBtn">Send for his signature</button>
+            <p class="chip" id="signedChip" hidden></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footerstrip">
+      <span class="mono" id="asOf"></span>
+      <button class="linkbtn" id="recalc">Recalculate</button>
     </div>
   </section>
 
-  <section id="claim" class="tab">
-    <div class="card">
-      <div class="cardhead">
-        <h2>Claim evidence pack</h2>
-        <button id="make-claim" class="primary">Build the pack</button>
+  <!-- ============ CLAIM ============ -->
+  <section id="claim" class="screen">
+    <div class="claimbar">
+      <h2 class="serif">Claim evidence pack</h2>
+      <button class="btn primary" id="make-claim">Build the pack</button>
+    </div>
+    <div class="twocol claim">
+      <div class="pane">
+        <div class="panetitle"><h3>Manifest</h3><span class="micro" id="manifestCount"></span></div>
+        <div id="manifest" class="manifest"></div>
+        <div class="stamp small" id="sealStamp" hidden>SEALED</div>
       </div>
-      <p class="hint">Photos are hashed, the register the policy was priced on is attached, and the surveyor handoff note states what the pack does not decide.</p>
-      <div id="claimOut"></div>
+      <div class="pane">
+        <div class="doc" id="handoff"></div>
+      </div>
+    </div>
+    <div class="pane checks">
+      <div class="panetitle"><h3>Checks</h3><span class="micro" id="checkSummary"></span></div>
+      <div id="checkRows"></div>
+      <p class="micro">Only flagged claims meet a surveyor. Clean claims under the agreed limit are paid in days.</p>
+    </div>
+    <div class="bottombar">
+      <button class="btn primary" id="sealBtn">Seal pack</button>
+      <button class="btn ghost" id="routeBtn">Route to surveyor</button>
+      <a class="linkbtn" id="zipBtn" href="#" hidden>Download ZIP</a>
     </div>
   </section>
 
-  <section id="proof" class="tab">
-    <div class="cards" id="evalCards"></div>
-    <div class="row">
-      <div class="card">
-        <div class="cardhead"><h2>Injection test</h2></div>
-        <div id="injection"></div>
+  <!-- ============ PROOF ============ -->
+  <section id="proof" class="screen">
+    <div class="figures" id="figures"></div>
+    <p class="micro note">This is an ordinary sum insured policy. A declaration policy is an opt in add on for crore plus stock and is not this merchant.</p>
+    <div class="twocol proof">
+      <div class="pane">
+        <div class="panetitle"><h3>Eval, 30 cases</h3><span class="micro" id="evalNote"></span></div>
+        <table class="grid" id="evalTable">
+          <thead><tr><th>Case</th><th class="r">Expected</th><th class="r">Register</th><th class="r">Variance</th><th>Verdict</th></tr></thead>
+          <tbody></tbody>
+        </table>
       </div>
-      <div class="card">
-        <div class="cardhead"><h2>Agent trace, last run</h2><span class="pill" id="traceMeta">-</span></div>
+      <div class="pane">
+        <div class="panetitle"><h3>Trace, last run</h3><span class="micro" id="traceMeta"></span></div>
         <ol class="trace" id="trace"></ol>
+        <div class="costcard" id="costCard"></div>
       </div>
     </div>
-    <div class="card">
-      <div class="cardhead"><h2>Eval cases</h2><span class="hint">30 synthetic shelf photos with ground truth</span></div>
-      <table class="grid" id="evalTable">
-        <thead><tr><th>Case</th><th>Family</th><th class="num">Recall</th><th class="num">Precision</th><th class="num">True value</th><th class="num">Register</th><th class="num">Variance</th><th>Abstained</th></tr></thead>
-        <tbody></tbody>
-      </table>
+    <div class="pane injection">
+      <div class="panetitle"><h3>Receipt with an instruction</h3></div>
+      <div id="injection"></div>
     </div>
   </section>
 </main>

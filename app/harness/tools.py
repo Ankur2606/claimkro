@@ -58,11 +58,12 @@ def get_provider(name: str):
     raise ValueError(f"unknown vision provider {name}")
 
 
-def tool_vision_extract(ctx, image_path):
+def tool_vision_extract(ctx, image_path, shelf_name=None):
     provider = get_provider(ctx.provider_name)
     lines = provider.extract(image_path)
     if ctx.trace:
-        ctx.trace.record("tool", f"read the shelf photo, {len(lines)} package groups found",
+        where = f"the {shelf_name} capture" if shelf_name else "the shelf photo"
+        ctx.trace.record("tool", f"read {where}, {len(lines)} package groups found",
                          tool="vision_extract", input_summary=str(image_path),
                          output_summary="; ".join(f"{l.label_rgb} x{l.qty} ({l.confidence})" for l in lines[:8]))
     return lines

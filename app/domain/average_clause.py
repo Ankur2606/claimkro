@@ -50,10 +50,14 @@ def evaluate(register_value_paise: int, stated_sum_insured_paise: int, forgivene
     )
 
 
-def propose_sum_insured(register_high_paise: int, forgiveness: float = 0.15) -> int:
-    """Declare on the highest value the register supports, rounded up to the
-    nearest 10,000 rupees, because an under-declared number is the only one
-    that can cost the merchant money."""
-    floor = int(register_high_paise / (1 - forgiveness))
+def propose_sum_insured(register_high_paise: int, forgiveness: float = 0.15,
+                        margin: float = 0.30) -> int:
+    """Raised cover basis: the register value plus 30 percent for price moves
+    between purchase and claim, rounded up to the next 10,000 rupees.
+
+    The margin is set so the proposal sits above the register's own high end,
+    which means the average clause cannot bite even at the top of the band.
+    """
+    target = int(register_high_paise * (1 + margin))
     step = 1_000_000  # 10,000 rupees in paise
-    return int((floor + step - 1) // step * step)
+    return int((target + step - 1) // step * step)

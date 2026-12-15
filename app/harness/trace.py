@@ -10,6 +10,7 @@ class Trace:
         self.run_id = run_id or uuid.uuid4().hex[:12]
         self.seq = 0
         self._t0 = time.perf_counter()
+        self._last = self._t0
         self._session = session
         self.events = []
         self.tokens = 0
@@ -18,9 +19,12 @@ class Trace:
     def record(self, actor, decision, tool=None, input_summary="", output_summary="",
                latency_ms=None, tokens=0, cost_paise=0, blocked=False, session=None):
         self.seq += 1
+        now = time.perf_counter()
+        step_ms = int((now - self._last) * 1000)
+        self._last = now
         ev = dict(run_id=self.run_id, seq=self.seq, actor=actor, decision=decision, tool=tool,
                   input_summary=str(input_summary)[:2000], output_summary=str(output_summary)[:2000],
-                  latency_ms=int(latency_ms if latency_ms is not None else (time.perf_counter() - self._t0) * 1000),
+                  latency_ms=int(latency_ms if latency_ms is not None else step_ms),
                   tokens=tokens, cost_paise=cost_paise, blocked=blocked)
         self.events.append(ev)
         self.tokens += tokens

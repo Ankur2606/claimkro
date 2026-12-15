@@ -23,9 +23,14 @@ def run(session, ctx, scan, image_paths):
 
     if isinstance(image_paths, (str, Path)):
         image_paths = [image_paths]
+    shelf_names = ["Storeroom", "Counter", "Back shelf"]
     raw_lines = []
-    for path in image_paths:
-        raw_lines.extend(tools.tool_vision_extract(ctx, path))
+    for idx, path in enumerate(image_paths):
+        label = shelf_names[idx] if idx < len(shelf_names) else f"Shelf {idx + 1}"
+        for line in tools.tool_vision_extract(ctx, path, label):
+            line.detail["photo_index"] = idx
+            line.detail["photo_label"] = label[:1]
+            raw_lines.append(line)
     if len(image_paths) > 1:
         trace.record("agent", f"read {len(image_paths)} photos as one sweep",
                      tool=None, output_summary=f"{len(raw_lines)} package groups across the set")
@@ -74,7 +79,9 @@ def run(session, ctx, scan, image_paths):
             held_skus.add(sku_id)
             session.add(StockLine(scan_id=scan.id, raw_text=line.raw_text, sku_id=sku_id, qty=line.qty,
                                   unit_cost_paise=0, confidence=min(line.confidence, m.score),
-                                  match_method=m.method, needs_review=True))
+                                  match_method=m.method, needs_review=True,
+                                  photo_index=line.detail.get("photo_index", 0),
+                                  photo_label=line.detail.get("photo_label", "S")))
             continue
         cost, _source = tools.tool_lookup_cost(ctx, sku_id)
         conf = min(line.confidence, m.score)
@@ -83,7 +90,9 @@ def run(session, ctx, scan, image_paths):
         conf_by_sku[sku_id] = conf
         resolved += 1
         session.add(StockLine(scan_id=scan.id, raw_text=line.raw_text, sku_id=sku_id, qty=line.qty,
-                              unit_cost_paise=cost, confidence=conf, match_method=m.method))
+                              unit_cost_paise=cost, confidence=conf, match_method=m.method,
+                              photo_index=line.detail.get("photo_index", 0),
+                              photo_label=line.detail.get("photo_label", "S")))
 
     matched_share = resolved / max(1, len(clean_lines))
     trace.record("agent", f"{matched_share*100:.0f}% of detected lines resolved to a SKU",
@@ -127,7 +136,7 @@ def run(session, ctx, scan, image_paths):
         value = low = high = 0
 
     ac = tools.tool_average_clause(ctx, value) if value else None
-    proposed = propose_sum_insured(high or value) if value else 0
+    proposed = propose_sum_insured(value) if value else 0
     trace.record("agent", "proposed a sum insured on the highest value the register supports",
                  tool=None, output_summary=f"{proposed} paise, from a band of {low}-{high}")
 
@@ -145,7 +154,8 @@ def run(session, ctx, scan, image_paths):
 
     result.update(
         trace=trace.events, summary=trace.summary(),
-        lines=[dict(raw=l.raw_text, rgb=l.label_rgb, qty=l.qty, confidence=l.confidence) for l in raw_lines],
+        lines=[dict(raw=l.raw_text, rgb=l.label_rgb, qty=l.qty, confidence=l.confidence,
+                    shelf=l.detail.get("photo_label", "S")) for l in raw_lines],
         reconciliation=rec.as_dict(),
         valuation=dict(
             register_value_paise=value, register_low_paise=low, register_high_paise=high,

@@ -13,7 +13,8 @@ from ..domain.catalog import rows as catalog_rows
 from ..harness import agent
 from ..harness.tools import RunContext
 from ..models import (Claim, EvidenceItem, Merchant, Policy, ReconciliationItem,
-                      Scan, SecurityEvent, Sku, StockLine, TraceEvent, Valuation)
+                      Scan, SecurityEvent, Sku, StockLine, SupplierPayment, TraceEvent,
+                      Valuation)
 from ..seed import expected_shelf_qty, ledger_snapshot, seed, sku_index
 from ..vision.synth import generate
 
@@ -56,7 +57,8 @@ def _state(session, merchant, policy):
     if scan:
         lines = [dict(raw=l.raw_text, qty=l.qty, confidence=round(l.confidence, 3), method=l.match_method,
                       sku=skus[l.sku_id].code if l.sku_id else None, review=l.needs_review,
-                      cost_rupees=l.unit_cost_paise / 100)
+                      shelf=l.photo_label or "S", cost_rupees=l.unit_cost_paise / 100,
+                      value_rupees=(l.qty * l.unit_cost_paise) / 100)
                  for l in session.query(StockLine).filter_by(scan_id=scan.id).all()]
     security = [dict(pattern=s.pattern, action=s.action, at=str(s.created_at))
                 for s in session.query(SecurityEvent).order_by(SecurityEvent.id.desc()).limit(10).all()]
@@ -85,7 +87,33 @@ def _state(session, merchant, policy):
         security=security,
         questions=_questions(trace),
         provider=VISION_PROVIDER,
+        cover=dict(sum_insured_rupees=policy.sum_insured_paise / 100,
+                   raise_requested_rupees=(policy.raise_requested_paise or 0) / 100,
+                   raise_signed_rupees=(policy.raise_signed_paise or 0) / 100,
+                   raise_signed_at=str(policy.raise_signed_at) if policy.raise_signed_at else None),
+        cost=_cost_card(session),
     )
+
+
+def _cost_card(session):
+    """What an insurer asks and nobody puts on a slide: latency, tokens, rupees."""
+    rows = session.query(TraceEvent).filter(TraceEvent.run_id.isnot(None)).all()
+    if not rows:
+        return None
+    runs = {r.run_id for r in rows}
+    per_run_ms = {}
+    for r in rows:
+        per_run_ms[r.run_id] = per_run_ms.get(r.run_id, 0) + (r.latency_ms or 0)
+    tokens = sum(r.tokens or 0 for r in rows)
+    cost = sum(r.cost_paise or 0 for r in rows)
+    return dict(runs=len(runs),
+                latency_ms_per_run=round(sum(per_run_ms.values()) / max(1, len(runs))),
+                tokens_per_run=round(tokens / max(1, len(runs))),
+                rupees_per_run=round(cost / max(1, len(runs)) / 100, 4),
+                rupees_per_merchant_month=round(cost / max(1, len(runs)) * 4 / 100, 2),
+                basis=("4 runs a month, one per weekly sweep, from the trace rows in this database. "
+                       "Tokens are zero because this build runs the offline vision detector; "
+                       "a hosted model adds its own token line."))
 
 
 def _questions(trace):
@@ -218,15 +246,88 @@ def make_claim():
         session.add(claim)
         session.commit()
         lines, sales_total = ledger_snapshot(session, merchant.id)
+        payments = session.query(SupplierPayment).filter_by(merchant_id=merchant.id).all()
+        refusals = [dict(source="shelf_photo_text", pattern=e.pattern, excerpt=e.excerpt)
+                    for e in session.query(SecurityEvent).filter_by(run_id=scan.run_id).all()]
         pack, pack_dir, md = claim_pack.build(
             session, claim, merchant, policy, val, rec, Path(_photo_paths(scan)[0]), losses,
             settlement_total=sales_total, purchase_value=sum(l.qty * l.unit_cost_paise for l in lines),
-            notes=["loss cause and date are the merchant's report, to be verified by the surveyor"])
+            notes=["loss cause and date are the merchant's report, to be verified by the surveyor"],
+            payments=payments, refusals=refusals)
         for e in pack["evidence"]:
             session.add(EvidenceItem(claim_id=claim.id, kind=e["kind"], label=e["file"],
                                      path=str(pack_dir / e["file"]), detail=e["sha256"], confidence=1.0))
         session.commit()
         return dict(claim_id=claim.id, pack_dir=str(pack_dir), markdown=md, pack=pack)
+    finally:
+        session.close()
+
+
+@router.post("/api/claim/{claim_id}/seal")
+def seal_claim(claim_id: int):
+    session = SessionLocal()
+    try:
+        claim = session.query(Claim).get(claim_id)
+        if not claim:
+            raise HTTPException(404, "no such claim")
+        claim.status = "sealed"
+        claim.sealed_at = datetime.utcnow()
+        session.commit()
+        return dict(claim_id=claim.id, status=claim.status, sealed_at=str(claim.sealed_at))
+    finally:
+        session.close()
+
+
+@router.post("/api/claim/{claim_id}/route")
+def route_claim(claim_id: int):
+    session = SessionLocal()
+    try:
+        claim = session.query(Claim).get(claim_id)
+        if not claim:
+            raise HTTPException(404, "no such claim")
+        claim.status = "routed"
+        claim.routed_at = datetime.utcnow()
+        session.commit()
+        return dict(claim_id=claim.id, status=claim.status, routed_at=str(claim.routed_at),
+                    note="routed to the surveyor; the surveyor is appointed within 72 hours")
+    finally:
+        session.close()
+
+
+@router.post("/api/policy/raise")
+def raise_cover():
+    """The broker never signs for the merchant: this only starts the request."""
+    session = SessionLocal()
+    try:
+        merchant, policy, skus_by_id = _boot(session)
+        scan, val, _ = _latest(session, merchant.id)
+        if not val or val.abstained:
+            raise HTTPException(400, "no register to base a raise on")
+        from ..domain.average_clause import propose_sum_insured
+        target = propose_sum_insured(val.register_value_paise)
+        policy.raise_requested_paise = target
+        policy.raise_requested_at = datetime.utcnow()
+        session.commit()
+        return dict(requested_rupees=target / 100, basis="register value plus 30 percent for price moves",
+                    status="awaiting_owner_signature")
+    finally:
+        session.close()
+
+
+@router.post("/api/policy/raise/sign")
+def sign_raise():
+    session = SessionLocal()
+    try:
+        merchant, policy, skus_by_id = _boot(session)
+        if not policy.raise_requested_paise:
+            raise HTTPException(400, "no raise waiting for a signature")
+        policy.raise_signed_paise = policy.raise_requested_paise
+        policy.raise_signed_at = datetime.utcnow()
+        session.commit()
+        return dict(signed_rupees=policy.raise_signed_paise / 100,
+                    signed_at=str(policy.raise_signed_at),
+                    effective_note="starts after 15 days from the owner's signature",
+                    chip=f"Signed by owner, {policy.raise_signed_at:%d %b %H:%M} UTC")
     finally:
         session.close()
 
