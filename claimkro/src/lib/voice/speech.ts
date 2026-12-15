@@ -1,0 +1,98 @@
+/**
+ * Speech provider interface.
+ *
+ * Sarvam is the primary path: speech to text in translit mode, flash TTS. A
+ * second provider sits behind the same interface, because one vendor down must
+ * not take the voice product with it. Nothing here fabricates a transcript: a
+ * failed call returns empty text with the reason and the caller decides.
+ */
+
+export type Transcript =
+  | { text: string; provider: string; ms: number }
+  | { text: ''; provider: string; error: string };
+
+export interface SpeechProvider {
+  name: string;
+  transcribe(audio: Blob, opts?: { keyterms?: string[]; language?: string }): Promise<Transcript>;
+  speak(text: string, language?: string): Promise<ArrayBuffer | null>;
+}
+
+export class SarvamProvider implements SpeechProvider {
+  name = 'sarvam';
+  constructor(private apiKey: string | undefined) {}
+
+  async transcribe(audio: Blob, opts?: { keyterms?: string[]; language?: string }): Promise<Transcript> {
+    const started = Date.now();
+    if (!this.apiKey) return { text: '', provider: this.name, error: 'no_api_key' };
+    const form = new FormData();
+    form.append('file', audio, 'clip.webm');
+    form.append('model', 'saarika:v2');
+    form.append('mode', 'translit');
+    form.append('language_code', opts?.language ?? 'hi-IN');
+    if (opts?.keyterms?.length) form.append('prompt', opts.keyterms.slice(0, 40).join(', '));
+    try {
+      const res = await fetch('https://api.sarvam.ai/speech-to-text', {
+        method: 'POST',
+        headers: { 'api-subscription-key': this.apiKey },
+        body: form,
+      });
+      if (!res.ok) return { text: '', provider: this.name, error: `http_${res.status}` };
+      const data = (await res.json()) as { transcript?: string };
+      const text = (data.transcript ?? '').trim();
+      if (!text) return { text: '', provider: this.name, error: 'empty_transcript' };
+      return { text, provider: this.name, ms: Date.now() - started };
+    } catch (err) {
+      return { text: '', provider: this.name, error: (err as Error).message };
+    }
+  }
+
+  async speak(text: string, language = 'hi-IN'): Promise<ArrayBuffer | null> {
+    if (!this.apiKey) return null;
+    try {
+      const res = await fetch('https://api.sarvam.ai/text-to-speech', {
+        method: 'POST',
+        headers: { 'api-subscription-key': this.apiKey, 'content-type': 'application/json' },
+        body: JSON.stringify({ inputs: [text], target_language_code: language, speaker: 'meera', model: 'bulbul:v2' }),
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as { audios?: string[] };
+      const b64 = data.audios?.[0];
+      if (!b64) return null;
+      const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      return bin.buffer;
+    } catch {
+      return null;
+    }
+  }
+}
+
+/** Fallback: the browser's own voice, same interface, same contract. */
+export class BrowserProvider implements SpeechProvider {
+  name = 'browser';
+  async transcribe(): Promise<Transcript> {
+    return { text: '', provider: this.name, error: 'browser_recogniser_is_push_only' };
+  }
+  async speak(text: string): Promise<ArrayBuffer | null> {
+    if (typeof window === 'undefined' || !window.speechSynthesis) return null;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'hi-IN';
+    window.speechSynthesis.speak(u);
+    return null;
+  }
+}
+
+export function speechRouter(keys: { sarvam?: string }) {
+  const providers: SpeechProvider[] = [new SarvamProvider(keys.sarvam), new BrowserProvider()];
+  return {
+    providers: providers.map((p) => p.name),
+    async transcribe(audio: Blob, opts?: { keyterms?: string[]; language?: string }): Promise<Transcript> {
+      const errors: string[] = [];
+      for (const p of providers) {
+        const out = await p.transcribe(audio, opts);
+        if ('error' in out) { errors.push(`${p.name}:${out.error}`); continue; }
+        return out;
+      }
+      return { text: '', provider: 'none', error: errors.join('|') || 'all_providers_failed' };
+    },
+  };
+}
