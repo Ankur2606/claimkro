@@ -120,7 +120,7 @@ type Tok =
 const DIGIT = /^(\d+(?:\.\d+)?)([a-z\u0900-\u097F]+)?$/;
 
 function tokenize(text: string): string[] {
-  return text.toLowerCase().replace(/[^\p{L}\p{N}\s.]/gu, ' ').split(/\s+/).filter(Boolean);
+  return text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s.]/gu, ' ').split(/\s+/).filter(Boolean);
 }
 
 function classify(word: string): Tok {
