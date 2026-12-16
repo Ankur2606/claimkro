@@ -3,11 +3,12 @@
 .page { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
 .bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
 .mark { text-decoration: none; color: var(--g-text); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-.count { font-size: 13px; font-weight: 600; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
+.count { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
 .shell { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 8px 20px 40px; box-sizing: border-box; }
 
-/* four marks, filled as the merchant moves through them */
-.marks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 22px; }
+/* four marks and the count on the same line, filled as the merchant moves */
+.progress { display: flex; align-items: center; gap: 14px; margin: 4px 0 22px; }
+.marks { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .marks span { height: 3px; border-radius: 999px; background: rgb(255 255 255 / 12%); transition: background 320ms var(--g-ease); }
 .marks .markOn { background: var(--g-accent); }
 
@@ -80,7 +81,6 @@
 .error { margin: 4px 0 0; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--g-loss); }
 .closing { margin: 22px 0 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--g-text); }
 .em { font-family: var(--g-serif); font-style: italic; font-weight: 400; font-size: 1.18em; letter-spacing: 0.01em; }
-.claimLink { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--g-accent); text-decoration: none; }
 .foot { margin: 22px 0 0; text-align: center; }
 .footLink { font-size: 14px; color: var(--g-text-3); text-decoration: none; }
 

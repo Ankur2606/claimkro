@@ -20,6 +20,17 @@ const rupees = (paise: number) => money(paise);
 
 const STEPS: Step[] = ['shop', 'cover', 'photos', 'done'];
 
+/** dd/mm/yyyy in, yyyy-mm-dd out, so what posts is never ambiguous. */
+function toIso(value: string): string | null {
+  const m = value.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const year = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
 export default function MerchantOnboarding() {
   const [step, setStep] = useState<Step>('shop');
   const [busy, setBusy] = useState(false);
@@ -80,8 +91,14 @@ export default function MerchantOnboarding() {
 
   const saveCover = async (event: React.FormEvent) => {
     event.preventDefault();
-    setBusy(true);
     setError(null);
+    const starts = toIso(startsOn);
+    const ends = toIso(endsOn);
+    if (!starts || !ends) {
+      setError('Write the dates as dd/mm/yyyy, for example 01/04/2026.');
+      return;
+    }
+    setBusy(true);
     try {
       const r = await fetch('/api/policy', {
         method: 'POST',
@@ -90,8 +107,8 @@ export default function MerchantOnboarding() {
           insurer: insurer.trim(),
           policyNo: policyNo.trim(),
           sumInsuredRupees: Number(cover),
-          startsOn,
-          endsOn,
+          startsOn: starts,
+          endsOn: ends,
         }),
       });
       const body = (await r.json().catch(() => ({}))) as { error?: string };
@@ -115,16 +132,16 @@ export default function MerchantOnboarding() {
         <Link href="/" className={s.mark} aria-label="ClaimKro">
           <Wordmark size={24} />
         </Link>
-        <span className={s.count}>
-          {at + 1} of 4
-        </span>
       </header>
 
       <main className={s.shell}>
-        <div className={s.marks} aria-hidden="true">
-          {STEPS.map((k, i) => (
-            <span key={k} className={i <= at ? s.markOn : undefined} />
-          ))}
+        <div className={s.progress}>
+          <div className={s.marks} aria-hidden="true">
+            {STEPS.map((k, i) => (
+              <span key={k} className={i <= at ? s.markOn : undefined} />
+            ))}
+          </div>
+          <span className={s.count}>{at + 1} of 4</span>
         </div>
 
         {step === 'shop' && (
@@ -175,11 +192,11 @@ export default function MerchantOnboarding() {
               <div className={s.two}>
                 <label className={s.field}>
                   <span>Cover starts</span>
-                  <input type="date" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} required />
+                  <input value={startsOn} onChange={(e) => setStartsOn(e.target.value)} inputMode="numeric" placeholder="dd/mm/yyyy" autoComplete="off" required />
                 </label>
                 <label className={s.field}>
                   <span>Cover ends</span>
-                  <input type="date" value={endsOn} onChange={(e) => setEndsOn(e.target.value)} required />
+                  <input value={endsOn} onChange={(e) => setEndsOn(e.target.value)} inputMode="numeric" placeholder="dd/mm/yyyy" autoComplete="off" required />
                 </label>
               </div>
               <button type="submit" className={s.clay} disabled={busy}>
@@ -227,15 +244,12 @@ export default function MerchantOnboarding() {
               <Link href="/app" className={s.clay}>
                 Open the app
               </Link>
-              <button type="button" className={s.quiet} onClick={() => { setNote(null); void load(); }}>
-                Refresh
-              </button>
+              {sweeps > 0 && (
+                <Link href="/claims" className={s.quiet}>
+                  File a claim
+                </Link>
+              )}
             </div>
-            {sweeps > 0 && (
-              <Link href="/claims" className={s.claimLink}>
-                File a claim on this sweep
-              </Link>
-            )}
             <p className={s.closing}>
               Nothing here is <em className={s.em}>guessed</em>.
             </p>
