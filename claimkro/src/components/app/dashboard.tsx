@@ -32,6 +32,8 @@ export type DashboardView = {
   trendNote: string;
   policy: { insurer: string; policyNo: string; product: string; sumInsured: string; renews: string } | null;
   claim: { stage: string; filed: boolean; waiting: string; checks: number; flagged: number; evidence: number };
+  /** True when this is the sample shop rather than the visitor's own. */
+  isSample: boolean;
   money: {
     rows: { id: string; at: string; who: string; ref: string; amount: string; dir: 'out' | 'in'; balance: string; seeded: boolean }[];
     totals: { paid: string; settled: string; net: string; closing: string; payments: number; settlements: number };
@@ -78,6 +80,7 @@ function Trend({ points }: { points: { at: string; register: number; cover: numb
 
 export function Dashboard({ view }: { view: DashboardView }) {
   const [leaving, setLeaving] = useState(false);
+  const [tab, setTab] = useState<'cover' | 'claim' | 'money'>('cover');
   const { band, claim, policy, money, trend } = view;
   const uncoveredShare = Math.round((1 - view.sharePct / 100) * 1000) / 10;
 
@@ -127,8 +130,37 @@ export function Dashboard({ view }: { view: DashboardView }) {
           </div>
         </header>
 
+        {view.isSample ? (
+          <div className={s.sampleBar}>
+            <span>You are looking at the sample shop.</span>
+            <Link href="/welcome" className={s.sampleLink}>
+              Set up my own
+            </Link>
+          </div>
+        ) : null}
+
+        <nav className={s.tabs} aria-label="Views of this shop">
+          {(
+            [
+              ['cover', 'Cover'],
+              ['claim', 'Claim'],
+              ['money', 'Money'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              className={s.tab}
+              aria-current={tab === key ? 'page' : undefined}
+              onClick={() => setTab(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+
         <main className={s.board}>
-          <section className={`${s.card} ${s.cover}`} id="cover" aria-label="Cover and exposure">
+          <section className={`${s.card} ${s.cover}${tab === 'cover' ? '' : ' ' + s.hidden}`} id="cover" aria-label="Cover and exposure">
             <div className={s.cardHead}>
               <p className={s.kicker}>Not covered</p>
               <span className={s.note}>{view.captures} photos</span>
@@ -178,7 +210,7 @@ export function Dashboard({ view }: { view: DashboardView }) {
             </dl>
           </section>
 
-          <section className={s.card} id="trend" aria-label="Register against cover">
+          <section className={`${s.card}${tab === 'cover' ? '' : ' ' + s.hidden}`} id="trend" aria-label="Register against cover">
             <div className={s.cardHead}>
               <p className={s.kicker}>Register against cover</p>
               <span className={s.note}>{view.trendNote}</span>
@@ -186,11 +218,11 @@ export function Dashboard({ view }: { view: DashboardView }) {
             {trend ? (
               <Trend points={trend.points} />
             ) : (
-              <p className={s.empty}>One sweep so far. A trend needs a second sweep, so there is nothing to draw yet.</p>
+              <p className={s.empty}>A trend needs a second sweep on the same register, so there is nothing to draw yet.</p>
             )}
           </section>
 
-          <section className={s.card} id="claim" aria-label="Your claim">
+          <section className={`${s.card}${tab === 'claim' ? '' : ' ' + s.hidden}`} id="claim" aria-label="Your claim">
             <div className={s.cardHead}>
               <p className={s.kicker}>Your claim</p>
               <span className={claim.filed ? s.pillOn : s.pillOff}>{claim.stage}</span>
@@ -215,7 +247,7 @@ export function Dashboard({ view }: { view: DashboardView }) {
             </Link>
           </section>
 
-          <section className={s.card} id="policy" aria-label="Your policy">
+          <section className={`${s.card}${tab === 'cover' ? '' : ' ' + s.hidden}`} id="policy" aria-label="Your policy">
             <div className={s.cardHead}>
               <p className={s.kicker}>Your policy</p>
             </div>
@@ -246,7 +278,7 @@ export function Dashboard({ view }: { view: DashboardView }) {
             )}
           </section>
 
-          <section className={s.card} id="ledger" aria-label="What the ledger says about the stock">
+          <section className={`${s.card}${tab === 'money' ? '' : ' ' + s.hidden}`} id="ledger" aria-label="What the ledger says about the stock">
             <div className={s.cardHead}>
               <p className={s.kicker}>What the ledger says</p>
               <span className={s.note}>
@@ -265,7 +297,7 @@ export function Dashboard({ view }: { view: DashboardView }) {
             </ul>
           </section>
 
-          <section className={`${s.card} ${s.wide}`} id="money" aria-label="Money trail">
+          <section className={`${s.card} ${s.wide}${tab === 'money' ? '' : ' ' + s.hidden}`} id="money" aria-label="Money trail">
             <div className={s.cardHead}>
               <p className={s.kicker}>Money trail</p>
               {money ? (
@@ -320,7 +352,7 @@ export function Dashboard({ view }: { view: DashboardView }) {
             )}
           </section>
 
-          <section className={s.card} id="documents" aria-label="Documents">
+          <section className={`${s.card}${tab === 'claim' ? '' : ' ' + s.hidden}`} id="documents" aria-label="Documents">
             <div className={s.cardHead}>
               <p className={s.kicker}>Documents</p>
             </div>

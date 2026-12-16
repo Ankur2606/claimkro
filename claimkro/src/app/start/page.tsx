@@ -4,6 +4,7 @@ import { rupees } from '@/lib/money';
 import { packHash, hashShort } from '@/lib/pack/hash';
 import { getAccount } from '@/lib/auth/account';
 import { TopBar, TabBar } from '@/components/k/chrome';
+import { GroupLabel, ICON, Rows } from '@/components/k/ui';
 import { AccountActions } from '@/components/k/account-actions';
 import { InstallHint } from '@/components/pwa/register';
 import { SignOut } from '@/components/k/sign-out';
@@ -32,24 +33,21 @@ export default async function You() {
         {run.shop.city} · {account ? account.email : 'demo shop, no account'}
       </p>
 
-      <ul className="k-rows" style={{ marginTop: 28 }}>
-        <li className="k-row">
-          <span className="k-rl">Policy</span>
-          <span className="k-rv">{policy.insurer} {policy.policy_no}</span>
-        </li>
-        <li className="k-row">
-          <span className="k-rl">Cover</span>
-          <span className="k-rv">{rupees(run.cover.stated_paise)}</span>
-        </li>
-        <li className="k-row">
-          <span className="k-rl">Register</span>
-          <span className="k-rv">{rupees(run.register.value_paise)}</span>
-        </li>
-        <li className="k-row">
-          <span className="k-rl">Pack</span>
-          <span className="k-rv">{hash}</span>
-        </li>
-      </ul>
+      <GroupLabel>What is held</GroupLabel>
+      <Rows
+        label="What is held"
+        items={[
+          {
+            icon: ICON.shield,
+            label: 'Policy',
+            sub: `${policy.insurer} ${policy.policy_no}`,
+            value: rupees(run.cover.stated_paise),
+            href: '/policy',
+          },
+          { icon: ICON.register, label: 'Register', sub: 'Priced from the last sweep', value: rupees(run.register.value_paise), href: '/app' },
+          { icon: ICON.pack, label: 'Pack', sub: 'Sealed evidence', value: hash, href: '/claims' },
+        ]}
+      />
 
       <p className="k-body" style={{ marginTop: 26 }}>
         The register, the photographs and the pack are yours. ClaimKro holds them so you can hand them to a
@@ -61,20 +59,18 @@ export default async function You() {
         <AccountActions signedIn={Boolean(account)} />
       </div>
 
-      <div style={{ marginTop: 22 }}>
-        <Link className="k-rowlink" href="/profile">
-          <span>Profile</span>
-          <span className="k-chev">Open</span>
-        </Link>
-        <Link className="k-rowlink" href="/transactions">
-          <span>Transactions</span>
-          <span className="k-chev">Open</span>
-        </Link>
-        <Link className="k-rowlink" href="/claims">
-          <span>Your claim</span>
-          <span className="k-chev">Open</span>
-        </Link>
-      </div>
+      <GroupLabel>Where to go</GroupLabel>
+      <Rows
+        label="Where to go"
+        items={[
+          { icon: ICON.you, label: 'Profile', sub: 'Who the shop is held for', href: '/profile' },
+          { icon: ICON.money, label: 'Transactions', sub: 'What went out, what came in', href: '/transactions' },
+          { icon: ICON.file, label: 'Your claim', sub: 'The frames and the checks', href: '/claims' },
+          { icon: ICON.shield, label: 'Policies', sub: 'Every policy held, and its renewal', href: '/policies' },
+          { icon: ICON.pack, label: 'Documents', sub: 'The library, with what each file is', href: '/documents' },
+          { icon: ICON.clock, label: 'The policy read', sub: 'What the cover pays, and the clocks', href: '/policy' },
+        ]}
+      />
 
       <div className="k-block" style={{ marginTop: 22, paddingBottom: 18 }}>
         {account ? (

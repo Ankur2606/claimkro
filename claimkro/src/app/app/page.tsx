@@ -5,6 +5,7 @@ import { readAnySession } from '@/lib/auth/session';
 import { rupees, toPaise } from '@/lib/money';
 import { Dashboard, type DashboardView } from '@/components/app/dashboard';
 import { InstallHint } from '@/components/pwa/register';
+import { InstallGate } from '@/components/pwa/install-gate';
 import { EmptyShop } from '@/components/app/empty-shop';
 import { DEMO_EMAIL } from '@/lib/auth/demo';
 import { getAccount } from '@/lib/auth/account';
@@ -66,9 +67,12 @@ export default async function AppHome() {
   let isSampleShop = false;
   let account: { email: string; merchantId: string } | null = null;
   const session = readAnySession(cookies());
+  // No shop yet: the first screen is the two doors, not a dashboard with
+  // nothing behind it and not a sign up form for someone who only wants to look.
+  if (!session) redirect('/welcome');
   if (session) {
     account = await getAccount();
-    if (!account) redirect('/start');
+    if (!account) redirect('/welcome');
     isSampleShop = account.email === DEMO_EMAIL;
   }
 
@@ -158,13 +162,21 @@ export default async function AppHome() {
     ledger,
     ledgerTotal: rows.length,
     ledgerAgree: agrees,
+    // A trend is only drawn when the newest sweep on record is the sweep this
+    // card is printing: two different registers on one screen would be two
+    // answers to one question.
     trend:
-      history.length >= 2
+      history.filter((p) => p.registerPaise === register).length >= 2
         ? {
-            points: history.map((p) => ({ at: SHORT_DAY(p.capturedAt), register: p.registerPaise, cover: p.coverPaise })),
+            points: history
+              .filter((p) => p.registerPaise === register)
+              .map((p) => ({ at: SHORT_DAY(p.capturedAt), register: p.registerPaise, cover: p.coverPaise })),
           }
         : null,
-    trendNote: history.length >= 2 ? `${history.length} sweeps` : 'One sweep so far.',
+    trendNote:
+      history.filter((p) => p.registerPaise === register).length >= 2
+        ? `${history.filter((p) => p.registerPaise === register).length} sweeps`
+        : 'One sweep so far.',
     policy: shop?.policy
       ? {
           insurer: shop.policy.insurer,
@@ -175,11 +187,13 @@ export default async function AppHome() {
         }
       : null,
     claim: claimView(claim),
+    isSample: isSampleShop,
     money,
   };
 
   return (
     <div className="g">
+      <InstallGate />
       <Dashboard view={view} />
       <InstallHint />
     </div>

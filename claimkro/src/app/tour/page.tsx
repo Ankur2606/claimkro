@@ -58,10 +58,11 @@ export default async function Tour({ searchParams }: { searchParams: { step?: st
         {step.key === 'shelf' && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sweep-storeroom.jpg" alt="A storeroom shelf, photographed for the demo" width={900} height={600} style={{ width: '100%', height: 'auto', borderRadius: 16, border: '1px solid var(--line)' }} />
+            <img src="/photos/shelves-1600.webp" alt="A shop shelf, photographed on a phone" width={900} height={600} style={{ width: '100%', height: 'auto', borderRadius: 16, border: '1px solid var(--line)' }} />
             <p className="k-sec" style={{ marginTop: 14 }}>
-              This is the storeroom capture the run reads. The photograph is the evidence: it is hashed on the phone
-              before anything leaves it.
+              A real shelf, photographed on a phone. The photograph is the evidence: it is hashed on the phone before
+              anything leaves it. This shelf is not the sample shop&rsquo;s, so the register in the app comes from a
+              different sweep.
             </p>
           </>
         )}

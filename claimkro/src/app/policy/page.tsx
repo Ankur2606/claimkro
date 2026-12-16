@@ -7,11 +7,19 @@ import { DISCLAIMER } from '@/lib/copy';
 import { getAccount } from '@/lib/auth/account';
 import { RUN_TRUSTWORTHY } from '@/lib/demo/trust';
 import { withDatabase } from '@/lib/db';
+import { Seg } from '@/components/k/ui';
 
 export const dynamic = 'force-dynamic';
 
 /** The policy the demo shop holds, and the clocks that apply to a claim on it. */
-export default async function PolicyPage() {
+export default async function PolicyPage({
+  searchParams,
+}: {
+  searchParams: { view?: string };
+}) {
+  const view = ['schedule', 'clocks', 'clause'].includes(searchParams.view ?? '')
+    ? (searchParams.view as string)
+    : 'schedule';
   const account = await getAccount();
   const own = account
     ? await withDatabase((db) =>
@@ -53,7 +61,18 @@ export default async function PolicyPage() {
         </p>
       </section>
 
-      <section className="shell demo-block">
+      <section className="shell">
+        <Seg
+          label="Parts of the policy"
+          items={[
+            { label: 'The schedule', href: '/policy', active: view === 'schedule' },
+            { label: 'The clocks', href: '/policy?view=clocks', active: view === 'clocks' },
+            { label: 'The clause', href: '/policy?view=clause', active: view === 'clause' },
+          ]}
+        />
+      </section>
+
+      <section className="shell demo-block" hidden={view !== 'schedule'}>
         <h2>{own ? 'Your policy' : 'The schedule'}</h2>
         {own ? (
           <dl className="demo-figures">
@@ -81,7 +100,7 @@ export default async function PolicyPage() {
         </p>
       </section>
 
-      <section className="shell demo-block">
+      <section className="shell demo-block" hidden={view !== 'clocks'}>
         <h2>The regulator&apos;s clocks</h2>
         <p className="demo-note">
           {IRDAI_CIRCULAR.name}, {IRDAI_CIRCULAR.reference}, dated {IRDAI_CIRCULAR.dated}.
@@ -96,7 +115,7 @@ export default async function PolicyPage() {
         </ul>
       </section>
 
-      <section className="shell demo-block">
+      <section className="shell demo-block" hidden={view !== 'clause'}>
         <h2>What ClaimKro is not</h2>
         <p className="demo-note">{DISCLAIMER}</p>
         <p className="demo-note">
