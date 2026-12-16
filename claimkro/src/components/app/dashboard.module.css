@@ -102,3 +102,6 @@
   .inner { grid-area: nav; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .figure { font-size: clamp(40px, 4.4vw, 56px); }
 }
+/* the one way out of the gap: the premium screen, reached from the figure the
+   merchant is looking at rather than from a typed URL */
+.payLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--g-text); text-decoration: none; border-bottom: 1px solid var(--g-glass-edge); }

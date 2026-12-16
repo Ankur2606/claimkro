@@ -52,6 +52,9 @@ export default function PolicyPage() {
           <div><dt>Register value at the last sweep</dt><dd>{rupees(run.register.value_paise)}</dd></div>
           <div><dt>Carried on a total loss</dt><dd className="deficit">{rupees(run.cover.carried_paise)}</dd></div>
         </dl>
+        <p className="demo-note" style={{ marginBottom: 12 }}>
+          <Link href="/pay" className="pay-link">What cover costs</Link>
+        </p>
       </section>
 
       <section className="shell demo-block">

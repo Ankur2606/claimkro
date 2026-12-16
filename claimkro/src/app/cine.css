@@ -206,6 +206,9 @@
 .cine .demo-note{font-size:14px;line-height:22px;color:var(--ink-2);margin:20px 0 0;max-width:76ch}
 .cine .demo-note a{color:var(--ink-0);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
 .cine .demo-note a:hover{border-color:var(--ink-0)}
+/* a way out of a document page has to be tappable on a phone, not a line of text */
+.cine .pay-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--ink-0);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+.cine .pay-link:hover{border-color:var(--ink-0)}
 .cine.legal .demo-block:last-of-type{padding-bottom:72px}
 /* the sources document: the figure, the thing it came out of, and what kind of
    source that is, in one row that becomes a paragraph on a phone */

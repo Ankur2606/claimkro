@@ -186,6 +186,9 @@ export function Landing(p: Props) {
               <Link href="/proof" className={s.quiet}>
                 See the numbers
               </Link>
+              <Link href="/start/merchant" className={s.quiet}>
+                Open a shop
+              </Link>
             </div>
           </div>
           <div className={s.heroShot}>
@@ -325,6 +328,7 @@ export function Landing(p: Props) {
             <Link href="/policy">Policy</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/privacy">Privacy</Link>
+            <Link href="/about">About</Link>
           </nav>
         </footer>
       </main>

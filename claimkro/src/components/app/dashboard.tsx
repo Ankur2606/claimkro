@@ -91,6 +91,9 @@ export function Dashboard({
               <span className={`${s.pairV} ${s.loss}`}>{gap}</span>
             </div>
           </div>
+          <Link href="/pay" className={s.payLink}>
+            What cover costs
+          </Link>
         </section>
 
         <section className={`${s.panel} ${s.seq}`} aria-label="How the number was made">
