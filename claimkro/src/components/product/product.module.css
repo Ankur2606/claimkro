@@ -27,13 +27,13 @@
 .shell{position:relative;isolation:isolate;background:#070a0d;color:#eef4f2}
 .shell:before{content:'';position:fixed;inset:-30vh -20vw auto -20vw;height:130vh;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(46vw 46vw at 8% 2%,rgba(53,201,127,.22),transparent 62%),
-    radial-gradient(40vw 40vw at 96% 16%,rgba(64,140,255,.18),transparent 60%),
-    radial-gradient(50vw 40vw at 58% 100%,rgba(150,86,255,.14),transparent 66%);
+    radial-gradient(46vw 46vw at 6% 0%,rgba(53,201,127,.34),transparent 60%),
+    radial-gradient(42vw 42vw at 98% 14%,rgba(64,140,255,.30),transparent 58%),
+    radial-gradient(52vw 44vw at 56% 100%,rgba(150,86,255,.22),transparent 64%);
   filter:blur(8px)}
 .card,.metric,.option,.installOverlay .card{
-  background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.026) 46%,rgba(255,255,255,.055));
-  border:1px solid rgba(255,255,255,.12);border-radius:22px;
+  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 46%,rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.16);border-radius:22px;
   -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);
   box-shadow:0 26px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.17)}
 .header{position:sticky;top:0;z-index:30;padding:0 14px;border-radius:0 0 18px 18px;
