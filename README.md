@@ -59,9 +59,12 @@ actually serves and checks it against the payload, at 390 and at 1440, with ever
 
 ## What is in the repository
 
+The product is `claimkro/`. Everything else is either the record of how it got here or the
+documents around it.
+
 - `claimkro/` the product, a Next.js 14 app in the App Router. This is the whole of what ships.
-- `app/`, `web/`, `evals/` the earlier Python prototype, its static page and the detector
-  cases. Kept for the detection and claim pack model. Not deployed, not the product.
+- `legacy/` the earlier Python prototype, its static page, the detector cases and the old
+  Dockerfile. Kept for the record. Not deployed, and not the product.
 - `docs/` the demo script, the design notes and the build state.
 
 ## The honest limits

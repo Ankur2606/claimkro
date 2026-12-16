@@ -26,7 +26,7 @@ const flag = (name: string, fallback?: string) => {
   return i >= 0 ? args[i + 1] : fallback;
 };
 
-const casesDir = path.resolve(flag('cases', '../evals/cases') as string);
+const casesDir = path.resolve(flag('cases', '../legacy/evals/cases') as string);
 const limit = Number(flag('limit', '0'));
 const outDir = path.resolve(flag('out', 'harness/eval/results') as string);
 fs.mkdirSync(outDir, { recursive: true });
