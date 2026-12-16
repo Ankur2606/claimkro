@@ -44,8 +44,8 @@ export async function POST(request: Request) {
   let read;
   try {
     read = await readPhoto(bytes, shelf);
-  } catch {
-    return NextResponse.json({ error: 'that frame could not be decoded as a PNG' }, { status: 400 });
+  } catch (error) {
+    return NextResponse.json({ error: (error as Error).message }, { status: 503 });
   }
 
   if (read.groups.length === 0) {

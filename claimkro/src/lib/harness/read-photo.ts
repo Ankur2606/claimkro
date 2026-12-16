@@ -55,20 +55,22 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
         ms: Date.now() - started,
       };
     } catch (error) {
-      const groups = toReadGroups(groupPlacements(detectorPlacements(bytes), DETECTOR_GROUP_RGB));
-      return {
-        groups,
-        reader: 'baseline',
-        note: `The model could not read this frame (${(error as Error).message.slice(0, 140)}), so the offline detector read it instead.`,
-        ms: Date.now() - started,
-      };
+      // A model that cannot answer is a failed read, not a reason to hand the
+      // merchant a weaker reader without saying so. The offline detector counts
+      // palette masks rather than packs, so on a real photograph it produces
+      // confident nonsense, and falling back to it silently is how a demo ends up
+      // showing 53 bags of jaggery. The frame is already stored, so the next poll
+      // retries it.
+      throw new Error(
+        `the vision model could not read this frame (${(error as Error).message.slice(0, 140)}). Nothing was guessed, and the frame is still queued, so try again in a moment`,
+      );
     }
   }
 
   return {
     groups: toReadGroups(groupPlacements(detectorPlacements(bytes), DETECTOR_GROUP_RGB)),
     reader: 'baseline',
-    note: 'No vision model is configured on this deployment, so the offline detector read the pixels.',
+    note: 'No vision model is configured on this deployment, so the offline palette detector read the pixels. It counts blobs of catalogue colours rather than packs, so on a real photograph treat its quantities as a demonstration of the pipeline and not as a measurement of this shelf.',
     ms: Date.now() - started,
   };
 }
