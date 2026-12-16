@@ -165,12 +165,17 @@ export default async function AppHome() {
     // card is printing: two different registers on one screen would be two
     // answers to one question.
     trend:
-      history.length >= 2 && history[history.length - 1].registerPaise === register
+      history.filter((p) => p.registerPaise === register).length >= 2
         ? {
-            points: history.map((p) => ({ at: SHORT_DAY(p.capturedAt), register: p.registerPaise, cover: p.coverPaise })),
+            points: history
+              .filter((p) => p.registerPaise === register)
+              .map((p) => ({ at: SHORT_DAY(p.capturedAt), register: p.registerPaise, cover: p.coverPaise })),
           }
         : null,
-    trendNote: history.length >= 2 ? `${history.length} sweeps` : 'One sweep so far.',
+    trendNote:
+      history.filter((p) => p.registerPaise === register).length >= 2
+        ? `${history.filter((p) => p.registerPaise === register).length} sweeps`
+        : 'One sweep so far.',
     policy: shop?.policy
       ? {
           insurer: shop.policy.insurer,
