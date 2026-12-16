@@ -74,9 +74,9 @@ export async function GET(_request: Request, { params }: { params: { id: string 
     // One bounded attempt inside the request, not the whole read. A dense bay can
     // take longer than the gateway will wait, and a request that dies at the
     // gateway leaves the job stuck in "reading" even though the model answered.
-    // Aborting at eighteen seconds hands the frame back to the queue and the next
+    // Aborting at twelve seconds hands the frame back to the queue and the next
     // poll tries again, which is what the queue is for.
-    const read = await readPhoto(Buffer.from(job.image, 'base64'), job.shelf, { timeoutMs: 18_000 });
+    const read = await readPhoto(Buffer.from(job.image, 'base64'), job.shelf, { timeoutMs: 12_000 });
     await traceStage('packs placed', `${read.groups.length} groups of packs, read in ${(read.ms / 1000).toFixed(1)} s`);
     await stage('packs placed');
     if (read.groups.length > 0) await stage('priced and matched');
