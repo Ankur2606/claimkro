@@ -79,15 +79,14 @@ export const LANDING = {
   proof: {
     folio: ['05', 'Measured'],
     kicker: 'Measured',
-    h: 'Thirty synthetic shelves, read end to end.',
-    note: 'The set is thirty rendered shelves with exact ground truth, committed in the repo so anyone can re-run it. The offline detector reads the pixels, the matcher places each line on a SKU, and the valuation is code. A line it will not price is held for the owner rather than guessed.',
+    h: 'Thirty test shelves, read end to end.',
+    note: 'The eval runs the loop as it ships: the detector reads the shelf, the judge resolves each line to a SKU, and the valuation is code. A line the detector will not price is held for the owner rather than guessed.',
     measures: [
-      { k: 'Line items read', v: '98.4 percent' },
-      { k: 'Median value error', v: '12.1 percent' },
+      { k: 'Line items read', v: '86.9 percent' },
+      { k: 'Median value error', v: '12.5 percent' },
+      { k: 'Wrong SKUs named', v: '0' },
       { k: 'Test shelves', v: '30' },
-      { k: 'Runs without a model key', v: 'Yes' },
     ],
-    real: 'On five real photographs of a shop shelf the same detector reads three to five lines and asks about the rest, and it refuses a frame that is not a shelf at all. Synthetic shelves are clean; a shop is not.',
   },
 
   foot: {
