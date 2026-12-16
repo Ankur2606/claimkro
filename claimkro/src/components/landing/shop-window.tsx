@@ -104,10 +104,12 @@ export function ShopWindow() {
         <section className={s.evals} aria-label="How it is measured">
           <h2 className={s.h2}>How it is measured.</h2>
           <p className={s.body}>
-            The reader is scored on thirty shelf cases where the true count is known, and every line it cannot place
-            is held for the owner rather than guessed. The register arithmetic is code, not a model, so the same
-            inputs give the same register every time. The accuracy figures appear here when the rebuilt run lands,
-            because the ones we have were measured on a run we no longer trust.
+            What is measured is the reader: how many packets on a shelf it finds, how many it names correctly, and how
+            often it says nothing rather than guessing. Every line it cannot place is held for the owner, and a held
+            line widens the register range instead of counting at face value. The register arithmetic is code, not a
+            model, and the sampler is pinned, so the same photographs and the same payments produce the same register
+            every time. The scores appear here when the rebuilt run lands, because the ones we hold were measured on a
+            run we no longer trust.
           </p>
         </section>
 

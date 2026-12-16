@@ -282,16 +282,22 @@
   max-width: 40ch;
 }
 .primary {
-  display: inline-block;
-  font-size: 14px;
+  /* the ink system's one primary action, not a paper-coloured rectangle */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  font-size: 16px;
   line-height: 20px;
-  color: #0d0d0d;
-  background: #f7f7f4;
+  font-weight: 700;
+  color: #090d10;
+  background: var(--accent, #42f58d);
   border: 0;
-  border-radius: 2px;
-  padding: 10px 16px;
+  border-radius: 16px;
+  padding: 0 22px;
   cursor: pointer;
   text-decoration: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 34%), inset 0 -2px 0 rgb(0 0 0 / 18%), 0 3px 0 rgb(0 0 0 / 45%);
 }
 .primary:disabled {
   opacity: 0.6;
