@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { ServiceWorker } from '@/components/k/install';
+import { ProductInstall } from '@/components/product/install';
 import './globals.css';
 import './tokens.css';
 import './direction.css';
 
 export const metadata: Metadata = {
-  title: 'ClaimKro: the sum insured is a guess',
-  description:
-    'ClaimKro turns a merchant\u2019s Paytm supplier payments, settlements and a weekly three-photo sweep into a stock register, prices the under-insurance in rupees, and builds the claim evidence pack.',
+  title: 'ClaimKro · Stock and claims',
+  description: 'Build a stock register from shelf photos and supplier records, compare your cover, and save evidence for a claim.',
   manifest: '/manifest.webmanifest',
   applicationName: 'ClaimKro',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'ClaimKro' },
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        {children}
+        <ProductInstall>{children}</ProductInstall>
         <ServiceWorker />
       </body>
     </html>

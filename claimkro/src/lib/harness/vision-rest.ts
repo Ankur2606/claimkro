@@ -65,14 +65,14 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
   const started = Date.now();
 
   const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       signal: AbortSignal.timeout(opts.timeoutMs ?? 30_000),
       body: JSON.stringify({
         contents: [{ parts: [{ text: PLACE_PROMPT }, { inline_data: { mime_type: mime, data: bytes.toString('base64') } }] }],
-        generationConfig: { temperature: 0, topK: 1, topP: 1, seed: 42, candidateCount: 1, responseMimeType: 'application/json' },
+        generationConfig: { temperature: 0, topK: 1, topP: 1, seed: 42, candidateCount: 1, maxOutputTokens: 4096, responseMimeType: 'application/json', ...(/^gemini-2\.5-flash(?:-lite)?(?:$|-)/.test(model) ? {thinkingConfig:{thinkingBudget:0}} : {}) },
       }),
     },
   );

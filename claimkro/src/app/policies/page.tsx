@@ -1,93 +1,14 @@
 import Link from 'next/link';
-import { getAccount } from '@/lib/auth/account';
-import { database } from '@/lib/db';
+import { ArrowRight } from 'lucide-react';
+import { WorkspaceShell } from '@/components/product/shell';
+import { workspacePage } from '@/lib/product/page-access';
+import { dateLong } from '@/lib/product/money-trail';
 import { rupees } from '@/lib/money';
-import { TopBar, TabBar } from '@/components/k/chrome';
-import { GroupLabel, ICON, Rows } from '@/components/k/ui';
-
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Policies · ClaimKro' };
-
-const DAY = (d: Date) => d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
-
-/** What each policy is doing today, in the merchant's terms. */
-function standing(endsOn: Date): { badge: string; tone: 'ok' | 'wait' | 'bad' } {
-  const days = Math.ceil((endsOn.getTime() - Date.now()) / 86400000);
-  if (days < 0) return { badge: 'ended', tone: 'bad' };
-  if (days <= 30) return { badge: `${days} days left`, tone: 'wait' };
-  return { badge: 'in force', tone: 'ok' };
-}
-
-/**
- * Every policy the shop holds, not one card: what it covers, for how much, and
- * when it comes up for renewal. A merchant with two policies should see two.
- */
-export default async function Policies() {
-  const account = await getAccount();
-  const db = database();
-  const policies =
-    account && db
-      ? await db.policy.findMany({
-          where: { merchantId: account.merchantId },
-          orderBy: { endsOn: 'asc' },
-          select: {
-            id: true,
-            insurer: true,
-            policyNo: true,
-            product: true,
-            sumInsured: true,
-            startsOn: true,
-            endsOn: true,
-          },
-        })
-      : [];
-
-  const cover = policies.reduce((sum, p) => sum + p.sumInsured, 0);
-
-  return (
-    <div className="k-page has-tabs">
-      <TopBar link="Your account" href="/start" />
-
-      <p className="k-label" style={{ marginTop: 24 }}>Policies</p>
-      <h1 className="k-d2" style={{ marginTop: 12 }}>The cover this shop holds</h1>
-      <p className="k-sec" style={{ marginTop: 10 }}>
-        {policies.length === 0
-          ? 'No policy on this shop yet.'
-          : `${policies.length} ${policies.length === 1 ? 'policy' : 'policies'}, ${rupees(cover)} of cover between them.`}
-      </p>
-
-      {policies.length > 0 ? (
-        <>
-          <GroupLabel>In order of renewal</GroupLabel>
-          <Rows
-            label="Policies"
-            items={policies.map((p) => {
-              const state = standing(p.endsOn);
-              return {
-                icon: ICON.shield,
-                label: p.insurer,
-                sub: `${p.product} · ${p.policyNo} · renews ${DAY(p.endsOn)}`,
-                value: rupees(p.sumInsured),
-                badge: state.badge,
-                tone: state.tone,
-                href: '/policy',
-              };
-            })}
-          />
-        </>
-      ) : (
-        <p className="k-note">
-          <b>Nothing on file</b>
-          A policy is read from the insurer&rsquo;s own document. Until one is on file, the register can be priced but
-          the gap cannot be compared to cover.
-        </p>
-      )}
-
-      <p className="k-sec" style={{ marginTop: 22 }}>
-        <Link href="/policy" style={{ borderBottom: '1px solid var(--ink)' }}>What the policy pays, and the clocks on a claim</Link>
-      </p>
-
-      <TabBar active="/start" />
-    </div>
-  );
+import s from '@/components/product/product.module.css';
+export const dynamic='force-dynamic';
+export const metadata={title:'Saved policies · ClaimKro'};
+export default async function Policies(){
+ const {db,shop,sample}=await workspacePage();
+ const policies=await db.policy.findMany({where:{merchantId:shop.id},orderBy:{endsOn:'asc'},select:{id:true,insurer:true,policyNo:true,sumInsured:true,startsOn:true,endsOn:true}});
+ return <WorkspaceShell active="/start" title="Policies" label={sample?'Sample policies':'Account · Insurance'}><section className={s.card} style={{marginTop:18}}><h2>On file</h2>{policies.length?policies.map(p=><div className={s.row} key={p.id}><span>{p.insurer} · {p.policyNo}<small style={{display:'block'}}>{dateLong(p.startsOn)} to {dateLong(p.endsOn)}</small></span><b>{rupees(p.sumInsured)}</b></div>):<p className={s.note}>No saved policies.</p>}<div className={s.sectionActions}><Link className={s.outline} href="/policy">{sample?'View schedule':'View or add current policy'} <ArrowRight size={16}/></Link></div></section></WorkspaceShell>;
 }

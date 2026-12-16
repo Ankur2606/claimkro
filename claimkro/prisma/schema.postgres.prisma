@@ -275,6 +275,8 @@ model ProductClaim {
   id             String @id @default(cuid())
   merchantId     String
   merchant       Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  // Snapshot reference only: the saved lines and policy amounts remain readable even
+  // if a sweep is later retired. Shop deletion still removes the claim via merchantId.
   scanId         String
   clientKey      String
   state          String @default("draft")

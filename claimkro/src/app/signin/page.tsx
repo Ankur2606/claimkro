@@ -1,4 +1,6 @@
-import { Portal } from '@/components/auth/portal';
-import { TopBar } from '@/components/k/chrome';
+import Link from 'next/link';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { EmailAccess } from '@/components/product/email-access';
+import s from '@/components/product/product.module.css';
 export const metadata={title:'Sign in · ClaimKro'};
-export default function SignIn(){return <main className="k-page"><TopBar link="Walkthrough" href="/walkthrough"/><div style={{marginTop:38}}><p className="k-label">Your workspace</p><Portal heading="Sign in or create an account"/></div></main>;}
+export default function SignIn(){return <div className={s.shell}><header className={s.header}><Link href="/" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/walkthrough" className={s.outline}>Walkthrough <ArrowRight size={16}/></Link></header><main className={s.content} style={{marginTop:40}}><section className={`${s.card} ${s.signinPanel}`}><p className={s.eyebrow}>Your workspace</p><EmailAccess/></section></main></div>;}

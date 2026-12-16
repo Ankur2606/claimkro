@@ -19,6 +19,7 @@
     "@langchain/google-genai": "^2.3.10",
     "@langchain/langgraph": "^1.8.1",
     "@prisma/client": "5.22.0",
+    "@radix-ui/react-tabs": "^1.2.4",
     "csv-parse": "^7.0.3",
     "framer-motion": "^11.18.2",
     "lucide-react": "^1.93.0",
@@ -28,6 +29,7 @@
     "pngjs": "^7.0.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
+    "recharts": "^3.11.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {

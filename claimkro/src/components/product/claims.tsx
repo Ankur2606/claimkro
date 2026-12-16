@@ -6,6 +6,7 @@ import { rupees } from '@/lib/money';
 import { loadFrame } from '@/lib/product/browser-frame';
 import type { ClaimSource, ProductClaimView } from '@/lib/product/types';
 import s from './product.module.css';
+import { WorkspaceHeader } from './shell';
 
 type Photo={name:string;url:string};
 export function ProductClaims({shopName,sample,source,saved,today}:{shopName:string;sample:boolean;source:ClaimSource|null;saved:ProductClaimView|null;today:string}){
@@ -38,7 +39,7 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
  const items=source?.lines.filter(l=>l.name.toLowerCase().includes(filter.trim().toLowerCase()))??[];
  const picked=Object.values(qty).filter(value=>Number(value)>0).length;
  const title=!draft&&file?file.state==='sealed'?'Sealed for download':file.state==='needs_review'?'Needs review':'Draft saved':'Claim file';
- return <div className={s.shell}><header className={s.header}><Link href="/app" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/app" className={s.outline}>Dashboard <ArrowRight size={16}/></Link></header>
+ return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/claims"/>
  <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName} · {sample?'Sample claim workspace':'Claims workspace'}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>{title}</h1>
  <p className={s.lead}>Put your loss photos, damaged quantities and costs from a saved register in one file. Nothing is sent to an insurer.</p>
  {error&&<p className={s.notice} role="alert" style={{marginBottom:10}}>{error}</p>}

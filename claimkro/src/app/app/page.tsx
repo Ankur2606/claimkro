@@ -1,201 +1,25 @@
-import { buildDemoRun, demoDetail } from '@/lib/demo/run';
-import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { readAnySession } from '@/lib/auth/session';
-import { rupees, toPaise } from '@/lib/money';
-import { Dashboard, type DashboardView } from '@/components/app/dashboard';
-import { InstallHint } from '@/components/pwa/register';
-import { InstallGate } from '@/components/pwa/install-gate';
-import { EmptyShop } from '@/components/app/empty-shop';
-import { DEMO_EMAIL } from '@/lib/auth/demo';
-import { getAccount } from '@/lib/auth/account';
-import { database } from '@/lib/db';
-import { loadDashboard } from '@/lib/account/dashboard';
-import { loadLatestClaim, loadSweepHistory, type ClaimRow } from '@/lib/account/sweep-history';
-
-/* The rebuilt run is in the tree: five bays read by the model, priced through
-   the same functions the app uses, reconciled against the sample ledger. This
-   flag is what puts it on the dashboard, and it goes false again only if the
-   payload is withdrawn. */
-const REGISTER_READY = true;
-
-export const dynamic = 'force-dynamic';
-
-/** The shop's own clock: every date on this screen is a date in Bhopal. */
-const WHEN = (iso: string) =>
-  new Date(iso).toLocaleString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'Asia/Kolkata',
-  });
-const DAY = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
-const SHORT_DAY = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
-
-/** Where the claim is, in the merchant's terms, and what is waiting on them. */
-function claimView(claim: ClaimRow | null): DashboardView['claim'] {
-  if (!claim) {
-    return { stage: 'Not filed', filed: false, waiting: 'No claim on this shop yet.', checks: 0, flagged: 0, evidence: 0 };
-  }
-  const filed = claim.status !== 'draft' || claim.sealedAt !== null || claim.routedAt !== null;
-  const stage = claim.routedAt ? 'With the surveyor' : claim.sealedAt ? 'Sealed, ready to send' : 'Draft, not filed';
-  const waiting =
-    claim.flagged > 0
-      ? `${claim.flagged} of ${claim.checks} checks need an answer from you.`
-      : claim.routedAt
-        ? 'Nothing. The surveyor is reading it.'
-        : claim.sealedAt
-          ? 'Send it when you are ready.'
-          : 'Nothing yet. It has not been filed.';
-  return { stage, filed, waiting, checks: claim.checks, flagged: claim.flagged, evidence: claim.evidence };
-}
-
-/**
- * The app, at /app, which is also the manifest start_url so an installed app
- * opens here. No name, no email, no waiting: the shop is already open.
- */
-export default async function AppHome() {
-  // A session with no shop behind it has nothing here to look at, so it goes to
-  // the account screen to open one. The check is here rather than in the sign in
-  // link, so every way into the app lands a new merchant in the right place.
-  // The rebuilt run belongs to the sample shop. A real merchant whose own shelf
-  // has not been scanned must never be shown these figures as if they were his,
-  // so the dashboard below is drawn from the sample run only for the sample shop.
-  let isSampleShop = false;
-  let account: { email: string; merchantId: string } | null = null;
-  const session = readAnySession(cookies());
-  // No shop yet: the first screen is the two doors, not a dashboard with
-  // nothing behind it and not a sign up form for someone who only wants to look.
-  if (!session) redirect('/signin');
-  if (session) {
-    account = await getAccount();
-    if (!account) redirect('/start/merchant');
-    isSampleShop = account.email === DEMO_EMAIL;
-  }
-
-  const run = buildDemoRun();
-  const register = run.register.value_paise;
-  const cover = run.cover.stated_paise;
-  const gap = run.cover.carried_paise;
-  const sharePct = Number(((cover / register) * 100).toFixed(2));
-
-  // The ledger panel is the proof that the stock figure reconciles against what
-  // the shop actually bought and sold. The five largest variances, so the rows
-  // that need explaining are the rows shown.
-  const rows = demoDetail().reconciliation;
-  const ledger = [...rows]
-    .sort((a, b) => Math.abs(b.variance_rupees) - Math.abs(a.variance_rupees))
-    .slice(0, 6)
-    .map((r) => ({
-      sku: r.sku,
-      amount: rupees(toPaise(Math.abs(r.variance_rupees))),
-      state:
-        r.verdict === 'match'
-          ? 'agrees'
-          : r.verdict === 'timing'
-            ? 'not scanned yet'
-            : 'short',
-    }));
-  const agrees = rows.filter((r) => r.verdict === 'match').length;
-
-  // The coverage band is drawn from the run's own band, so a merchant can see
-  // where their cover stops and the stock carries on without a number to read.
-  const bandHigh = run.register.band_high_paise;
-  const bandLow = run.register.band_low_paise;
-  const band = {
-    coverPct: Number(((cover / bandHigh) * 100).toFixed(2)),
-    lowPct: Number(((bandLow / bandHigh) * 100).toFixed(2)),
-    registerPct: Number(((register / bandHigh) * 100).toFixed(2)),
-  };
-
-  if (!REGISTER_READY || !isSampleShop) return <div className="g"><EmptyShop /></div>;
-
-  // The shop's own rows, beside the run: the money trail with the API's totals,
-  // the policy on file, the latest claim and the sweeps before this one.
-  const db = database();
-  const [shop, history, claim] = db && account && session
-    ? await Promise.all([
-        loadDashboard(db, session.userId, account.merchantId),
-        loadSweepHistory(db, account.merchantId),
-        loadLatestClaim(db, account.merchantId),
-      ])
-    : [null, [], null];
-
-  const money = shop
-    ? {
-        rows: shop.transactions.slice(0, 12).map((t) => ({
-          id: t.id,
-          at: SHORT_DAY(t.at),
-          who: t.counterparty,
-          ref: t.reference,
-          amount: rupees(t.amountPaise),
-          dir: t.direction,
-          balance: rupees(t.balancePaise),
-          seeded: t.seeded,
-        })),
-        totals: {
-          paid: rupees(shop.totals.paidOutPaise),
-          settled: rupees(shop.totals.settledInPaise),
-          net: rupees(shop.totals.netPaise),
-          closing: rupees(shop.totals.closingBalancePaise),
-          payments: shop.totals.payments,
-          settlements: shop.totals.settlements,
-        },
-        seededShop: shop.seededShop,
-      }
-    : null;
-
-  const view: DashboardView = {
-    shop: shop?.shop ? { name: shop.shop.name, city: shop.shop.city } : null,
-    email: shop?.email ?? account?.email ?? '',
-    sweptAt: shop?.sweep ? WHEN(shop.sweep.capturedAt) : null,
-    register: rupees(register),
-    cover: rupees(cover),
-    gap: rupees(gap),
-    sharePct,
-    packets: run.sweep.lines,
-    captures: run.sweep.captures,
-    band,
-    ledger,
-    ledgerTotal: rows.length,
-    ledgerAgree: agrees,
-    // A trend is only drawn when the newest sweep on record is the sweep this
-    // card is printing: two different registers on one screen would be two
-    // answers to one question.
-    trend:
-      history.filter((p) => p.registerPaise === register).length >= 2
-        ? {
-            points: history
-              .filter((p) => p.registerPaise === register)
-              .map((p) => ({ at: SHORT_DAY(p.capturedAt), register: p.registerPaise, cover: p.coverPaise })),
-          }
-        : null,
-    trendNote:
-      history.filter((p) => p.registerPaise === register).length >= 2
-        ? `${history.filter((p) => p.registerPaise === register).length} sweeps`
-        : 'One sweep so far.',
-    policy: shop?.policy
-      ? {
-          insurer: shop.policy.insurer,
-          policyNo: shop.policy.policyNo,
-          product: shop.policy.product,
-          sumInsured: rupees(shop.policy.sumInsuredPaise),
-          renews: DAY(shop.policy.endsOn),
-        }
-      : null,
-    claim: claimView(claim),
-    isSample: isSampleShop,
-    money,
-  };
-
-  return (
-    <div className="g">
-      <InstallGate />
-      <Dashboard view={view} />
-      <InstallHint />
-    </div>
-  );
+import { productAccess, ProductError } from '@/lib/product/access';
+import { dateLong,dateShort,loadMoneyTrail } from '@/lib/product/money-trail';
+import { WorkspaceShell } from '@/components/product/shell';
+import { ProductDashboard } from '@/components/product/dashboard';
+export const dynamic='force-dynamic';
+export const metadata={title:'Dashboard · ClaimKro'};
+export default async function Dashboard(){
+ try{
+   const access=await productAccess();const {db,shop,sample}=access;
+   const [rows,policy,claim,money]=await Promise.all([
+     db.scan.findMany({where:{merchantId:shop.id,valuation:{isNot:null}},take:12,orderBy:[{capturedAt:'desc'},{id:'desc'}],select:{id:true,runId:true,capturedAt:true,photos:true,valuation:{select:{registerValue:true,statedCover:true}},_count:{select:{lines:true}}}}),
+     db.policy.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{insurer:true,policyNo:true,sumInsured:true,endsOn:true}}),
+     db.productClaim.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{id:true,estimatePaise:true,coverCeiling:true,state:true}}),
+     loadMoneyTrail(access,12),
+   ]);
+   const last=rows[0];
+   const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true}}):null;
+   const sweep=last?.valuation?{id:last.id,runId:saved?.id??null,date:dateLong(last.capturedAt),register:last.valuation.registerValue,photos:last.photos,lines:last._count.lines,cover:last.valuation.statedCover||null}:null;
+   const trend=rows.reverse().flatMap(r=>r.valuation?[{date:dateShort(r.capturedAt),register:r.valuation.registerValue,cover:r.valuation.statedCover||null}]:[]);
+   return <WorkspaceShell active="/app" title={shop.name} label={sample?'Sample workspace':'Shop dashboard'} detail={sample?'Sample supplier and settlement records. Your sweeps and claim files here are private tests.':shop.city}>
+    <ProductDashboard sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state}:null} money={{paid:money.paid,in:money.in,payments:money.payments,settlements:money.settlements}}/>
+   </WorkspaceShell>;
+ }catch(error){if(error instanceof ProductError){if(error.status===401)redirect('/signin');if(error.status===409)redirect('/start/merchant');}throw error;}
 }

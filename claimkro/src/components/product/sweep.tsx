@@ -7,6 +7,7 @@ import { loadFrame, type LocalFrame } from '@/lib/product/browser-frame';
 import { rupees } from '@/lib/money';
 import type { ProductFrameView, ProductLine, ProductRun } from '@/lib/product/types';
 import s from './product.module.css';
+import { WorkspaceHeader } from './shell';
 
 const samplePhotos=[{name:'Good light',src:'/samples/shelf-good-light.jpg'},{name:'Low light',src:'/samples/shelf-low-light.jpg'},{name:'Not a shelf',src:'/samples/not-a-shelf.jpg'}];
 const frameLabel={upload:'Uploaded photo',camera:'Camera photo',sample:'Sample photo',video:'Still from video'};
@@ -91,7 +92,7 @@ export function ProductSweep({sample,resumeId,shopName}:{sample:boolean;resumeId
  const pendingFrames=run?.frames.filter(f=>f.status==='queued')??[];
  const canSave=Boolean(run?.frames.length)&&run?.frames.every(f=>f.status==='done')&&!run?.questions&&Boolean(run?.totalPaise);
  const events=run?.events??[];
- return <div className={s.shell}><header className={s.header}><Link href="/app" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/app" className={s.outline}>Dashboard <ArrowRight size={16}/></Link></header>
+ return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/sweep"/>
  <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName}{sample?' · Sample workspace':''}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>Shelf sweep</h1><p className={s.lead}>Add a frame for each distinct shelf. We’ll read the photos and price only the stock with a matched supplier cost.</p>
  <div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card} aria-labelledby="frame-title"><h2 id="frame-title">{finished?'Saved frames':'Add frames'}</h2>
  {!finished&&<><div className={s.picker}><label className={s.outline}><Camera size={17}/> Camera<input type="file" accept="image/*" capture="environment" aria-label="Take a photo" disabled={busy||loading||(run?.frames.length??0)>=4} onChange={e=>{pick(e.target.files,'camera');e.target.value='';}}/></label><label className={s.outline}><FileImage size={17}/> Upload photos<input type="file" multiple accept="image/*" aria-label="Upload photos" disabled={busy||loading||(run?.frames.length??0)>=4} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label><label className={s.outline}><Film size={17}/> Use video still<input type="file" accept="video/*" aria-label="Upload a short clip" disabled={busy||loading||(run?.frames.length??0)>=4} onChange={e=>{pick(e.target.files,'video');e.target.value='';}}/></label></div><p className={s.note}>Up to 4 non-overlapping frames. A clip contributes one still and is not a video authenticity check.</p></>}

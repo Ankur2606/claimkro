@@ -12,7 +12,7 @@
  * So the offline screen is a fixed document with no figures on it, and every
  * route that carries a number waits for the network.
  */
-const VERSION = 'claimkro-v4';
+const VERSION = 'claimkro-product-v1';
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
 

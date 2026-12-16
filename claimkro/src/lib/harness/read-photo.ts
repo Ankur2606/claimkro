@@ -30,6 +30,7 @@ export type ReadGroup = {
 export type ReaderResult = {
   groups: ReadGroup[];
   reader: 'model' | 'baseline';
+  modelName?: string;
   note: string;
   ms: number;
 };
@@ -64,17 +65,18 @@ function detectorPlacements(bytes: Buffer): Placement[] {
   }));
 }
 
-export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number } = {}): Promise<ReaderResult> {
+export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number; model?: string } = {}): Promise<ReaderResult> {
   const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   const started = Date.now();
 
   if (key) {
     try {
-      const reading = await placePacks(bytes, 'image/png', { timeoutMs: opts.timeoutMs });
+      const reading = await placePacks(bytes, 'image/png', { timeoutMs: opts.timeoutMs, model: opts.model });
       const groups = toReadGroups(groupPlacements(reading.placements));
       return {
         groups,
         reader: 'model',
+        modelName: reading.model,
         note: `The vision model placed ${reading.placements.length} packs in ${(reading.ms / 1000).toFixed(1)} s, and identical packs grouped into ${groups.length} lines. Each line is placed on a catalogue item, and the confidence you see is that match, not the model's opinion of itself.`,
         ms: Date.now() - started,
       };

@@ -1,101 +1,18 @@
 import Link from 'next/link';
-import { getAccount } from '@/lib/auth/account';
-import { database } from '@/lib/db';
-import { TopBar, TabBar } from '@/components/k/chrome';
-import { GroupLabel, ICON, Rows } from '@/components/k/ui';
-
-export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Documents · ClaimKro' };
-
-const DAY = (d: Date) => d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
-
-/**
- * The library: every file the product holds about this shop, what it is, and
- * when it was made. A pack nobody can date is a pack a surveyor cannot rely on.
- */
-export default async function Documents() {
-  const account = await getAccount();
-  const db = database();
-
-  const [sweep, claim, policy] = account && db
-    ? await Promise.all([
-        db.scan.findFirst({
-          where: { merchantId: account.merchantId },
-          orderBy: { capturedAt: 'desc' },
-          select: { capturedAt: true, photos: true, _count: { select: { lines: true } } },
-        }),
-        db.claim.findFirst({
-          where: { merchantId: account.merchantId },
-          orderBy: { lossAt: 'desc' },
-          select: { id: true, status: true, sealedAt: true, evidence: { select: { id: true, kind: true, file: true, addedAt: true } } },
-        }),
-        db.policy.findFirst({
-          where: { merchantId: account.merchantId },
-          orderBy: { createdAt: 'desc' },
-          select: { policyNo: true, createdAt: true },
-        }),
-      ])
-    : [null, null, null];
-
-  const items = [
-    {
-      icon: ICON.file,
-      label: 'The evidence pack',
-      sub: sweep ? `Every row about this shop · made ${DAY(sweep.capturedAt)}` : 'Made when the shelf is first swept',
-      value: 'JSON',
-      href: '/api/shop/export',
-    },
-    ...(policy
-      ? [
-          {
-            icon: ICON.shield,
-            label: 'The policy read',
-            sub: `Policy ${policy.policyNo} · read ${DAY(policy.createdAt)}`,
-            value: 'Screen',
-            href: '/policy',
-          },
-        ]
-      : []),
-    ...(claim
-      ? [
-          {
-            icon: ICON.pack,
-            label: 'The claim file',
-            sub: `Status ${claim.status}${claim.sealedAt ? ` · sealed ${DAY(claim.sealedAt)}` : ''}`,
-            value: 'Screen',
-            href: '/claims',
-          },
-          ...claim.evidence.map((item) => ({
-            icon: ICON.camera,
-            label: item.file,
-            sub: `${item.kind} · added ${DAY(item.addedAt)}`,
-            value: 'Frame',
-            href: '/claims',
-          })),
-        ]
-      : []),
-  ];
-
-  return (
-    <div className="k-page has-tabs">
-      <TopBar link="Your account" href="/start" />
-
-      <p className="k-label" style={{ marginTop: 24 }}>Documents</p>
-      <h1 className="k-d2" style={{ marginTop: 12 }}>Everything held about this shop</h1>
-      <p className="k-sec" style={{ marginTop: 10 }}>
-        {sweep
-          ? `The last sweep kept ${sweep.photos} photographs and ${sweep._count.lines} priced lines.`
-          : 'Nothing is held yet. The first sweep makes the first file.'}
-      </p>
-
-      <GroupLabel>The library</GroupLabel>
-      <Rows label="Documents" items={items} />
-
-      <p className="k-sec" style={{ marginTop: 22 }}>
-        <Link href="/api/shop/export" style={{ borderBottom: '1px solid var(--ink)' }}>Download the evidence pack</Link>
-      </p>
-
-      <TabBar active="/start" />
-    </div>
-  );
+import { Download, FolderClosed } from 'lucide-react';
+import { WorkspaceShell } from '@/components/product/shell';
+import { workspacePage } from '@/lib/product/page-access';
+import { dateLong } from '@/lib/product/money-trail';
+import { rupees } from '@/lib/money';
+import s from '@/components/product/product.module.css';
+export const dynamic='force-dynamic';
+export const metadata={title:'Documents · ClaimKro'};
+export default async function Documents(){
+ const {db,shop,sample}=await workspacePage();
+ const [sweeps,claims]=await Promise.all([
+   db.productSweep.findMany({where:{merchantId:shop.id,status:'saved'},orderBy:{createdAt:'desc'},take:30,select:{id:true,createdAt:true,frames:{select:{id:true,name:true}}}}),
+   db.productClaim.findMany({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},take:30,select:{id:true,lossType:true,createdAt:true,estimatePaise:true,state:true,photos:{select:{id:true,name:true}}}}),
+ ]);
+ return <WorkspaceShell active="/start" title="Documents" label={sample?'Sample workspace library':'Workspace library'} detail="Saved sweeps, loss photos and claim files. These links require your account."><div className={s.sweepGrid}><section className={`${s.card} ${s.tableCard}`}><h2>Sweeps and photos</h2>{!sweeps.length&&<p className={s.note}>Nothing saved yet. <Link href="/sweep">Start a sweep.</Link></p>}{sweeps.map(run=><details key={run.id}><summary><b>Sweep · {dateLong(run.createdAt)}</b> <span className={s.muted}>· {run.frames.length} frames</span></summary><div className={s.sectionActions}><Link className={s.outline} href={`/sweep?run=${run.id}`}>Open saved sweep</Link>{run.frames.map(f=><a className={s.outline} key={f.id} href={`/api/product/sweeps/${run.id}/frames/${f.id}`}><FolderClosed size={15}/> {f.name}</a>)}</div></details>)}</section>
+ <section className={`${s.card} ${s.tableCard}`}><h2>Claim files</h2>{!claims.length&&<p className={s.note}>No claim files yet.</p>}{claims.map(c=><details key={c.id}><summary><b>{c.lossType} · {rupees(c.estimatePaise)}</b> <span className={s.muted}>· {dateLong(c.createdAt)} · {c.state==='needs_review'?'Needs review':c.state==='sealed'?'Sealed':'Draft'}</span></summary><div className={s.sectionActions}><Link className={s.outline} href={`/claims?id=${c.id}`}>Open claim</Link><a href={`/api/product/claims/${c.id}/export`} className={s.outline}><Download size={16}/> Download</a>{c.photos.map(p=><a className={s.outline} key={p.id} href={`/api/product/claims/${c.id}/photos/${p.id}`}>{p.name}</a>)}</div></details>)}</section></div><p className={s.note} style={{marginTop:12}}>Showing up to 30 recently saved items in each section.</p></WorkspaceShell>;
 }

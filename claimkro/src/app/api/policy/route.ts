@@ -1,5 +1,4 @@
-import { getAccount } from '@/lib/auth/account';
-import { database } from '@/lib/db';
+import { productAccess, productError, ProductError } from '@/lib/product/access';
 import { savePolicy } from '@/lib/shop/store';
 
 export const dynamic = 'force-dynamic';
@@ -12,12 +11,9 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
  * figure, and the term runs forwards.
  */
 export async function POST(request: Request) {
-  const account = await getAccount();
-  if (!account) return Response.json({ error: 'sign in to save your policy' }, { status: 401 });
-
-  const db = database();
-  if (!db) return Response.json({ error: 'this deployment runs on a fixture and holds no rows' }, { status: 503 });
-
+  let access;
+  try{access=await productAccess();if(access.sample)throw new ProductError('Sample cover is not editable.',403);}catch(e){return productError(e);}
+  const {db,shop}=access;
   let body: Record<string, unknown>;
   try {
     body = (await request.json()) as Record<string, unknown>;
@@ -45,10 +41,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'the term has to end after it starts' }, { status: 400 });
   }
 
-  const shop = await db.merchant.findUnique({ where: { id: account.merchantId }, select: { id: true } });
-  if (!shop) return Response.json({ error: 'save the shop before the policy' }, { status: 409 });
-
-  const policy = await savePolicy(db, account.merchantId, {
+  const policy = await savePolicy(db, shop.id, {
     insurer,
     policyNo,
     sumInsuredPaise: Math.round(sumInsured * 100),

@@ -84,8 +84,8 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    const hasVision=Boolean(process.env.GEMINI_API_KEY||process.env.GOOGLE_API_KEY||process.env.GOOGLE_GENERATIVE_AI_API_KEY);
    if(!hasVision&&!sample)throw new ProductError('The image reader is not configured. No value was guessed.',503);
    await event(db,id,stage,'active',hasVision?'Sending this frame to the image reader.':'Running the labelled sample-only pixel detector.',frameId);
-   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000});
-   await event(db,id,stage,'done',`${read.groups.length} group${read.groups.length===1?'':'s'} read in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?'vision model':'sample-only pixel detector'}.`,frameId);
+   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite'});
+   await event(db,id,stage,'done',`${read.groups.length} group${read.groups.length===1?'':'s'} read in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?read.modelName||'vision model':'sample-only pixel detector'}.`,frameId);
    const safe=read.groups.filter(g=>!scanText(`${g.name} ${g.brand}`).quarantined);
    const quarantined=read.groups.length-safe.length;
    if(read.groups.length)await event(db,id,'Check shelf text','done',quarantined?`${quarantined} instruction-shaped line${quarantined===1?' was':'s were'} excluded.`:'No instruction-shaped text found in the returned shelf labels.',frameId);
@@ -122,7 +122,7 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    const asks=lines.filter(l=>l.decision==='ask').length;
    const counted=lines.filter(l=>l.decision==='accept').length;
    await db.$transaction(async tx=>{
-     const done=await tx.productFrame.updateMany({where:{id:frameId,lease,status:'reading'},data:{status:'done',lease:null,leaseAt:null,reader:read.reader,lines:asJson(lines)}});
+     const done=await tx.productFrame.updateMany({where:{id:frameId,lease,status:'reading'},data:{status:'done',lease:null,leaseAt:null,reader:read.modelName||read.reader,lines:asJson(lines)}});
      if(!done.count)return;
      await event(tx,id,stage,'done',counted||asks?`${counted} included, ${asks} need confirmation, ${lines.length-counted-asks} excluded.`:'No lines from this frame can be counted.',frameId);
    });
