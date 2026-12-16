@@ -207,3 +207,65 @@ div.cine.k-legal td{padding:12px 0;border-bottom:1px solid var(--line);color:var
   div.cine.k-legal h1{font-size:40px;line-height:42px}
   div.cine.k-legal h2{font-size:24px;line-height:28px}
 }
+
+/* ---- the proof page, which carries its own class names -------------------
+   It had its own paper stylesheet inside the page, which is why it was the one
+   screen the shared conversion could not reach. Same ink, same edge, same rule:
+   one accent on the one action. */
+.proof{padding:0 0 96px;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.proof .shell{max-width:860px;margin:0 auto;padding:0 var(--gutter)}
+.proof .eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:24px 0 20px}
+.proof .eyebrow a{color:var(--ink3);text-decoration:none}
+.proof h1{font-size:30px;line-height:33px;font-weight:600;letter-spacing:-.03em;margin:0 0 16px;color:var(--ink)}
+.proof .lede{font-size:15px;line-height:23px;color:var(--ink2);margin:0 0 28px;max-width:62ch}
+.proof h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin:40px 0 14px;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0}
+.facts dt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.facts dd{margin:6px 0 0;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums;word-break:break-word}
+.trace{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.trace li{padding:14px 0;border-bottom:1px solid var(--line)}
+.trace li.blocked{background:rgba(160,92,85,.10)}
+.t-head{display:flex;gap:10px;align-items:baseline;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);flex-wrap:wrap}
+.t-step{font-variant-numeric:tabular-nums;color:var(--ink3)}
+.t-node{color:var(--ink);font-weight:600}
+.t-tool{color:var(--ink2)}
+.t-tokens{margin-left:auto;color:var(--ink3)}
+.t-decision{margin:8px 0 2px;font-size:15px;line-height:22px;color:var(--ink)}
+.t-reason{margin:0;font-size:13px;color:var(--ink2);line-height:20px}
+.t-output{margin:6px 0 0;font-size:12px;color:var(--ink3);line-height:18px;word-break:break-word}
+.questions{margin:0;padding:0;list-style:none}
+.questions li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink2)}
+.q-state{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#C4817A;margin-top:4px}
+.asked{border:1px solid var(--line);border-radius:24px;background:var(--sunk);padding:20px;margin:0 0 8px}
+.asked h2{margin:0 0 12px}
+.asked-q{margin:0;font-size:17px;line-height:24px;color:var(--ink);font-weight:500}
+.asked-why{margin:10px 0 0;font-size:13px;line-height:20px;color:var(--ink2)}
+.asked-a{margin:12px 0 0;font-size:15px;line-height:22px;color:var(--ink)}
+.asked-a b{font-weight:600}
+.live{margin-top:40px;border:1px solid var(--line);border-radius:24px;background:var(--sunk);padding:20px}
+.live-head{display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
+.live h2{margin:0 0 8px}
+.live p{font-size:14px;line-height:21px;color:var(--ink2);margin:0;max-width:54ch}
+.live button{background:var(--accent);color:#090D10;border:0;border-radius:16px;padding:12px 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 rgb(255 255 255 / 34%),inset 0 -2px 0 rgb(0 0 0 / 18%),0 3px 0 rgb(0 0 0 / 45%)}
+.live button:disabled{background:transparent;color:var(--ink3);border:1px solid var(--line-strong);box-shadow:none;cursor:default}
+.live-error{color:#C4817A;margin-top:14px;font-size:13px}
+.live-out{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.live-summary{font-size:13px;color:var(--ink)}
+.live-trace{list-style:none;margin:0;padding:0;font-size:13px}
+.live-trace li{padding:8px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.live-trace .t-node{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+.live-questions{margin-top:12px;font-size:13px;color:#C4817A}
+.foot-note{margin-top:32px;font-size:12px;color:var(--ink3);line-height:19px}
+.foot-note code{background:rgb(255 255 255 / 8%);padding:1px 4px;border-radius:3px}
+/* the live run button carries a sentence, not a word, so it wraps on a phone
+   rather than pushing the page 83 pixels wider than the screen */
+.live button{white-space:normal;text-align:left;max-width:100%}
+@media(max-width:899px){
+  .live-head{flex-direction:column;gap:14px}
+}
+@media(min-width:900px){
+  .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .proof h1{font-size:40px;line-height:42px}
+  .live{padding:24px}
+  .live button{white-space:nowrap;text-align:center}
+}

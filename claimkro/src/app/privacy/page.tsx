@@ -5,7 +5,7 @@ import { DISCLAIMER } from '@/lib/copy';
 export const dynamic = 'force-dynamic';
 
 const HELD: { what: string; detail: string }[] = [
-  { what: 'Sign in', detail: 'An email address, and a sign in link sent to it. No password, so there is nothing to hash, reset or leak.' },
+  { what: 'Sign in', detail: 'Your email address, your name, and a password stored hashed. A sign in link is sent to the same address.' },
   { what: 'Your shops', detail: 'Name, city, and the Paytm merchant id of each shop you register.' },
   {
     what: 'The policy',

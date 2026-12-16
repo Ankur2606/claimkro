@@ -29,6 +29,15 @@ export default function ProofPage() {
   const asked = run.judgments.filter((j) => j.decision === 'ask').length;
   const rejected = run.judgments.filter((j) => j.decision === 'reject').length;
 
+  /* the first question the run asked and the owner settled, with the reason the
+     graph recorded for the line it could not place */
+  const answered = (() => {
+    const q = questions.find((item) => item.answer && item.answer.trim().length > 0);
+    if (!q) return null;
+    const judged = run.judgments.find((j) => j.lineId === q.lineId);
+    return { question: q.question, answer: String(q.answer), reason: judged ? String(judged.reason) : '' };
+  })();
+
   return (
     <main className="proof">
       <div className="shell">
@@ -80,6 +89,20 @@ export default function ProofPage() {
           </div>
         </dl>
 
+        {/* A count of questions is a statistic. One question, with what it could
+            not choose between and what the owner answered, is the product. It
+            renders only when the stored run carries an answered question. */}
+        {asked && (
+          <section className="asked">
+            <h2>One question it stopped on</h2>
+            <p className="asked-q">{asked.question}</p>
+            {asked.reason && <p className="asked-why">{asked.reason}</p>}
+            <p className="asked-a">
+              The owner answered: <b>{asked.answer}</b>
+            </p>
+          </section>
+        )}
+
         <h2>The run</h2>
         <ol className="trace">
           {run.trace.map((row) => (
@@ -117,52 +140,7 @@ export default function ProofPage() {
         </p>
       </div>
 
-      <style>{`
-        .proof { padding: 40px 0 96px; background: #fff; color: #111; }
-        .proof .shell { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-        .proof .eyebrow { font-size: 13px; color: #666; margin: 0 0 24px; }
-        .proof .eyebrow a { color: #666; text-decoration: none; }
-        .proof h1 { font-size: 40px; line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
-        .proof .lede { font-size: 17px; line-height: 1.6; color: #333; margin: 0 0 32px; max-width: 62ch; }
-        .proof h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #666; margin: 48px 0 16px; }
-        .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; border-top: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6; padding: 16px 0; }
-        .facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #888; }
-        .facts dd { margin: 4px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
-        .trace { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e6e6e6; }
-        .trace li { padding: 14px 0; border-bottom: 1px solid #e6e6e6; }
-        .trace li.blocked { background: #fff7f5; }
-        .t-head { display: flex; gap: 10px; align-items: baseline; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #888; }
-        .t-step { font-variant-numeric: tabular-nums; color: #bbb; }
-        .t-node { color: #111; font-weight: 600; }
-        .t-tool { color: #b3402f; }
-        .t-tokens { margin-left: auto; }
-        .t-decision { margin: 6px 0 2px; font-size: 15px; line-height: 1.45; }
-        .t-reason { margin: 0; font-size: 13px; color: #555; line-height: 1.5; }
-        .t-output { margin: 6px 0 0; font-size: 12px; color: #777; line-height: 1.5; word-break: break-word; }
-        .questions { margin: 0; padding: 0; list-style: none; }
-        .questions li { padding: 10px 0; border-bottom: 1px solid #e6e6e6; font-size: 14px; line-height: 1.5; }
-        .q-state { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #b3402f; margin-top: 4px; }
-        .live { margin-top: 48px; border: 1px solid #e6e6e6; border-radius: 4px; padding: 24px; }
-        .live-head { display: flex; gap: 24px; align-items: flex-start; justify-content: space-between; }
-        .live h2 { margin: 0 0 8px; }
-        .live p { font-size: 14px; line-height: 1.55; color: #444; margin: 0; max-width: 54ch; }
-        .live button { background: #111; color: #fff; border: 0; border-radius: 3px; padding: 10px 16px; font-size: 13px; cursor: pointer; white-space: nowrap; }
-        .live button:disabled { opacity: 0.5; cursor: default; }
-        .live-error { color: #b3402f; margin-top: 16px; font-size: 13px; }
-        .live-out { margin-top: 20px; border-top: 1px solid #e6e6e6; padding-top: 16px; }
-        .live-summary { font-size: 13px; color: #111; margin-bottom: 12px; }
-        .live-trace { list-style: none; margin: 0; padding: 0; font-size: 13px; }
-        .live-trace li { padding: 8px 0; border-bottom: 1px solid #f0f0f0; display: grid; gap: 2px; }
-        .live-trace .t-node { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #888; }
-        .live-questions { margin-top: 12px; font-size: 13px; color: #b3402f; }
-        .foot-note { margin-top: 40px; font-size: 12px; color: #777; line-height: 1.6; }
-        .foot-note code { background: #f4f4f4; padding: 1px 4px; border-radius: 2px; }
-        @media (max-width: 640px) {
-          .proof h1 { font-size: 30px; }
-          .facts { grid-template-columns: repeat(2, 1fr); }
-          .live-head { flex-direction: column; }
-        }
-      `}</style>
+
     </main>
   );
 }

@@ -129,6 +129,10 @@ type Props = {
   reader: string;
 };
 
+/* The proof block ships when the run it reports exists. Until then it is off,
+   because a label with no number under it is a promise the page cannot keep. */
+const PROOF_READY = false;
+
 export function Landing(p: Props) {
   const [claim, setClaim] = useState<number | null>(null);
   const claimRef = useRef<HTMLOListElement | null>(null);
@@ -279,10 +283,11 @@ export function Landing(p: Props) {
           </Reveal>
         </section>
 
-        {/* 5. the numbers the harness measured. The values are empty on purpose:
-            the run that replaces them is being measured, and a figure from the
-            old pipeline is worse than a blank. The labels and the reader are the
-            shape it will take. */}
+        {/* 5. the numbers the harness measured. The block is hidden whole until
+            the new run lands: four labels with nothing beside them reads as
+            broken, not as pending. When it comes back it comes back complete,
+            with the values and the reader name set from one place. */}
+        {PROOF_READY && (
         <section className={s.proof} aria-label="What the harness measured">
           <Reveal className={s.proofInner}>
             <div className={s.proofGrid}>
@@ -306,6 +311,7 @@ export function Landing(p: Props) {
             <p className={s.proofReader}>Read by {p.reader}</p>
           </Reveal>
         </section>
+        )}
 
         {/* 6. the foot */}
         <footer className={s.foot}>
