@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { buildDemoRun } from '@/lib/demo/run';
 import { rupees } from '@/lib/money';
+import { COPY } from '@/lib/copy';
 import { TopBar, SiteFooter } from '@/components/k/chrome';
 
 export const dynamic = 'force-dynamic';
@@ -91,8 +92,7 @@ export default function Landing() {
       </ol>
 
       <p className="k-sec" style={{ marginTop: 24 }}>
-        On the demo shop the cover is {rupees(cover)} against a register of {rupees(register)}. On a total loss
-        he carries {rupees(carried)} of it himself.
+        {COPY.measured.foot}
       </p>
 
       <p style={{ marginTop: 32 }}>

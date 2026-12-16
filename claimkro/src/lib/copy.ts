@@ -27,7 +27,7 @@ export const COPY = {
     primary: 'Open the demo shop',
     secondary: 'See where the number comes from',
     friction: 'No sign up · nothing submitted · staged demo data',
-    caveat: 'Demo merchant with a synthetic ledger. The detector in this build runs offline and spends no tokens.',
+    caveat: 'Demo merchant with a synthetic ledger. The sweep is a real harness run read by a vision model; the accuracy figures are measured on thirty test shelves.',
     figureLabel: '',
   },
 
