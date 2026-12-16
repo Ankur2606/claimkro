@@ -102,6 +102,10 @@ export function ClaimLocationCard({location}:{location:ClaimLocation|null}){
      {snap&&<div className={s.row}><span>Shop verified</span><b style={{textAlign:'right'}}>{methodWords(snap.method)}{snap.verifiedAt?<small style={{display:'block',opacity:.7}}>{ist(snap.verifiedAt)}</small>:null}</b></div>}
      {location.lossPhoto&&<div className={s.row}><span>Loss photo</span><b>{location.lossPhoto.measured?`${metres(location.lossPhoto.distanceToShopM)} from the address`:'Not measured'}</b></div>}
    </div>
-   <p className={s.note}><CircleAlert size={14} aria-hidden="true"/> Proves the phone was at the address. Does not prove who held it. No map is printed: coordinates and distance are what a surveyor can put in a phone.</p>
+   {/* The same rule the check rows keep: a card with no measurement describes the
+       absence of evidence, and never what the evidence would prove. */}
+   {location.verdict==='not_measured'
+     ?<p className={s.note}><CircleAlert size={14} aria-hidden="true"/> No location evidence was recorded, so this card cannot establish where the phone was. No map is printed: coordinates and distance are what a surveyor can put in a phone.</p>
+     :<p className={s.note}><CircleAlert size={14} aria-hidden="true"/> Proves the phone was at the address. Does not prove who held it. No map is printed: coordinates and distance are what a surveyor can put in a phone.</p>}
  </section>;
 }
