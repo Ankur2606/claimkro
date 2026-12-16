@@ -295,7 +295,7 @@
   --ink-0:#F2F6F4; --ink-1:#A9B6B4; --ink-2:#71807F;
   --rule:rgb(255 255 255 / 10%); --rule-strong:rgb(255 255 255 / 18%);
   --cover:#42F58D; --cover-tint:rgba(66,245,141,.14);
-  --gap:#A05C55; --gap-tint:rgba(160,92,85,.16);
+  --gap:#B5716A; --gap-tint:rgba(181,113,106,.16);
   --ask:#A9B6B4; --ask-tint:rgba(255,255,255,.08); --ask-text:#F2F6F4;
   background:#090D10; color:#F2F6F4;
 }
@@ -307,7 +307,7 @@
 .cine .bv-a .bv-val{color:#42F58D}
 .cine .bv-bar{border-color:rgb(255 255 255 / 18%);background:rgba(160,92,85,.16);border-radius:999px;height:12px}
 .cine .bv-fill{background:#42F58D}
-.cine .bv-gap{border-left:0;background:#A05C55}
+.cine .bv-gap{border-left:0;background:#B5716A}
 .cine .bv-stamp{display:none}
 .cine .demo-table th,.cine .demo-table td{color:#A9B6B4;border-bottom:1px solid rgb(255 255 255 / 10%)}
 .cine .demo-table thead th{color:#71807F;border-bottom:1px solid rgb(255 255 255 / 18%)}
