@@ -48,7 +48,7 @@ export default function Welcome() {
         </Link>
       </div>
 
-      <p className="k-fine" style={{ marginTop: 24 }}>
+      <p style={{ marginTop: 24, fontSize: 12, lineHeight: '18px', color: 'var(--ink3)' }}>
         The sample shop is a real shop inside the product, with its own sweep and its own ledger. Nothing on it is yours,
         and it is marked as a sample wherever it appears.
       </p>
