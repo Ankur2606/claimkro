@@ -197,7 +197,7 @@ export function Dashboard({ view }: { view: DashboardView }) {
             {trend ? (
               <Trend points={trend.points} />
             ) : (
-              <p className={s.empty}>One sweep so far. A trend needs a second sweep, so there is nothing to draw yet.</p>
+              <p className={s.empty}>A trend needs a second sweep on the same register, so there is nothing to draw yet.</p>
             )}
           </section>
 

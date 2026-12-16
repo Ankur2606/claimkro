@@ -161,8 +161,11 @@ export default async function AppHome() {
     ledger,
     ledgerTotal: rows.length,
     ledgerAgree: agrees,
+    // A trend is only drawn when the newest sweep on record is the sweep this
+    // card is printing: two different registers on one screen would be two
+    // answers to one question.
     trend:
-      history.length >= 2
+      history.length >= 2 && history[history.length - 1].registerPaise === register
         ? {
             points: history.map((p) => ({ at: SHORT_DAY(p.capturedAt), register: p.registerPaise, cover: p.coverPaise })),
           }

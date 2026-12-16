@@ -807,3 +807,9 @@
   border-bottom: 1px solid var(--g-accent-18, rgba(66, 245, 141, 0.18));
   white-space: nowrap;
 }
+
+/* the legend is small enough that a comma starts reading as a full stop */
+.legend {
+  font-size: 12px;
+  line-height: 18px;
+}
