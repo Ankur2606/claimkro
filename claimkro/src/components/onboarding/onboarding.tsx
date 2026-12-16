@@ -145,6 +145,12 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
   const [error, setError] = useState('');
   const [resent, setResent] = useState(false);
   const [camera, setCamera] = useState<'idle' | 'denied'>('idle');
+  const [link, setLink] = useState('');
+  const [sending, setSending] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleted, setDeleted] = useState(false);
+  const [accountNote, setAccountNote] = useState('');
+  const [fixtureNote, setFixtureNote] = useState('');
 
   const current = STEPS[step];
   const progress = useMemo(() => Math.round(((step + 1) / STEPS.length) * 100), [step]);
@@ -155,6 +161,55 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  async function sendLink() {
+    setError('');
+    setSending(true);
+    setResent(false);
+    try {
+      const response = await fetch('/api/auth/start', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const body = (await response.json()) as { link?: string; error?: string; note?: string };
+      if (!response.ok) {
+        if (response.status === 503) {
+          setFixtureNote(body.error ?? 'This deployment runs on the demo fixture, so there is no account to create.');
+          return;
+        }
+        setError(body.error ?? 'The link could not be made.');
+        return;
+      }
+      setLink(body.link ?? '');
+      if (step === 6) go(7);
+      else setResent(true);
+    } catch {
+      setError('The link could not be made. Check the connection and try again.');
+    } finally {
+      setSending(false);
+    }
+  }
+
+  async function deleteAccount() {
+    setError('');
+    setDeleting(true);
+    try {
+      const response = await fetch('/api/shop', { method: 'DELETE' });
+      const body = (await response.json()) as { error?: string; removed?: Record<string, number> };
+      if (!response.ok) {
+        setAccountNote(body.error ?? 'The account could not be deleted.');
+        return;
+      }
+      await fetch('/api/auth/signout', { method: 'POST' });
+      setDeleted(true);
+      setAccountNote('The shop and everything hanging off it is gone, and the session has ended.');
+    } catch {
+      setAccountNote('The account could not be deleted. Check the connection and try again.');
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   function advance() {
     setError('');
     if (current.kind === 'account') {
@@ -162,6 +217,8 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
         const value = email.trim();
         if (!value) return setError('Enter an email address.');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return setError('That does not look like an email address.');
+        void sendLink();
+        return;
       }
       if (step === 8) {
         if (!shopName.trim()) return setError('The name over the shutter, even if it is painted.');
@@ -215,19 +272,25 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
           {step === 7 && (
             <div className={styles.sent}>
               <p className={styles.sentTo}>
-                Sent to <strong>{email || 'your email address'}</strong>
+                {link ? (
+                  <>This demo has no mail server, so the link is here instead of in an inbox.</>
+                ) : (
+                  <>Sent to <strong>{email || 'your email address'}</strong></>
+                )}
               </p>
-              <button
-                type="button"
-                className={styles.resend}
-                disabled={resent}
-                onClick={() => setResent(true)}
-              >
-                {resent ? 'Sent again. Give it a minute.' : 'Send another link'}
+              {link && (
+                <p style={{ margin: '10px 0 0' }}>
+                  <a className="btn btn-ink" href={link}>
+                    Open the sign-in link
+                  </a>
+                </p>
+              )}
+              <button type="button" className={styles.resend} disabled={sending} onClick={sendLink}>
+                {sending ? 'Making a new link' : resent ? 'A new link is ready above' : 'Make another link'}
               </button>
               <p className={styles.small}>
-                An expired link says so plainly and offers a new one. Nothing is lost and nothing needs a
-                password.
+                The link works once and expires in fifteen minutes. An expired link says so plainly and
+                offers a new one. Nothing is lost and nothing needs a password.
               </p>
             </div>
           )}
@@ -271,6 +334,25 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
             </div>
           )}
 
+          {step === 11 && (
+            <div className={styles.consent}>
+              <p className={styles.small}>
+                Your data is yours. Export takes a copy of the shop, the policy and the register as a JSON
+                file. Delete removes them from this account and ends the session with it.
+              </p>
+              <p style={{ display: 'flex', gap: 18, flexWrap: 'wrap', margin: '10px 0 0' }}>
+                <a className={styles.resend} href="/api/shop/export" download>
+                  Export my data
+                </a>
+                <button type="button" className={styles.resend} onClick={deleteAccount} disabled={deleting || deleted}>
+                  {deleted ? 'Account deleted' : deleting ? 'Deleting' : 'Delete my account'}
+                </button>
+              </p>
+              {accountNote && <p className={styles.small}>{accountNote}</p>}
+            </div>
+          )}
+
+          {fixtureNote && <p className={styles.small}>{fixtureNote}</p>}
           {error && <p className={styles.error}>{error}</p>}
 
           <div className={styles.actions}>

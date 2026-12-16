@@ -20,6 +20,19 @@ model User {
   name      String
   createdAt DateTime  @default(now())
   merchants Merchant[]
+  tokens    LoginToken[]
+}
+
+// One row per sign in link. The token itself is never stored, only its hash,
+// so a copy of this table cannot be used to sign in as anyone.
+model LoginToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
 }
 
 model Merchant {
