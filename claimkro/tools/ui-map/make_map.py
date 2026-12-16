@@ -38,7 +38,8 @@ SUB = {
 }
 
 data = json.load(open(SRC))
-routes = [r for r, v in data.items() if 'error' not in v]
+routes = [r for r, v in data.items() if not r.startswith('_') and 'error' not in v]
+dead = data.get('_dead', [])
 body = {r: [t for t in data[r]['body'] if t in routes] for r in routes}
 chrome = {r: [t for t in data[r]['chrome'] if t in routes and t != r] for r in routes}
 
@@ -75,6 +76,7 @@ findings = {
     'no inbound link at all': sorted(r for r in routes if not in_body[r] and not in_chrome[r]),
     'only chrome links in': sorted(r for r in routes if not in_body[r] and in_chrome[r]),
     'not reachable from the landing': unreached,
+    'links into nothing': [d['href'] for d in dead],
 }
 
 # ---- layout
@@ -135,10 +137,23 @@ for r, (x, y) in pos.items():
 
 
 def arrow(x1, y1, x2, y2, curve=0.0):
-    mx, my = (x1 + x2) / 2, (y1 + y2) / 2 - curve
+    """An elbow, not a diagonal: down out of the source, along a bus between the
+    two lanes, then down into the target. A diagonal would cut across whatever
+    sits between the two boxes, and every crossing makes the figure harder to
+    read than the finding it carries."""
+    mid = y1 + (y2 - y1) / 2
+    r = 8
+    if abs(x2 - x1) < 6:
+        parts.append(
+            f'<path d="M {x1} {y1} L {x2} {y2}" fill="none" stroke="{ACCENT}" '
+            f'stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>'
+        )
+        return
+    sx = 1 if x2 > x1 else -1
     parts.append(
-        f'<path d="M {x1} {y1} Q {mx} {my}, {x2} {y2}" fill="none" stroke="{ACCENT}" '
-        f'stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>'
+        f'<path d="M {x1} {y1} L {x1} {mid - r} Q {x1} {mid}, {x1 + sx * r} {mid} '
+        f'L {x2 - sx * r} {mid} Q {x2} {mid}, {x2} {mid + r} L {x2} {y2}" '
+        f'fill="none" stroke="{ACCENT}" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>'
     )
 
 
@@ -165,9 +180,21 @@ for label, rs in findings.items():
 for i, line in enumerate(lines[:6]):
     parts.append(f'<text class="s" x="{PADX + 470}" y="{note_y - 6 + i * 18}">{line}</text>')
 
+if dead:
+    parts.append(f'<text class="u" x="{PADX}" y="{note_y + len(lines[:6]) * 18 + 6}">dead links found: {", ".join(d["href"] for d in dead)}</text>')
+
 parts.append('</svg>')
 open(OUT, 'w').write('\n'.join(parts))
 print('wrote', OUT, f'{W}x{H}')
 for k, v in findings.items():
     print(f'{k}: {v}')
 print('lanes:', {d: lanes[d] for d in rows})
+# this figure is a test, not a document: a page with no way in fails it
+fails = [r for r in routes if not in_body[r] and not in_chrome[r]]
+if dead or fails:
+    for r in fails:
+        print(f'FAIL no way in: {r}')
+    for d in dead:
+        print(f'FAIL dead link: {d["href"]} ({d["status"]})')
+    raise SystemExit(1)
+print('PASS every page has a way in, and every link points at a page that answers')
