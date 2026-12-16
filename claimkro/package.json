@@ -19,6 +19,7 @@
     "@langchain/google-genai": "^2.3.10",
     "@langchain/langgraph": "^1.8.1",
     "@prisma/client": "5.22.0",
+    "framer-motion": "^15.0.3",
     "next": "^14.2.35",
     "next-auth": "4.24.10",
     "pngjs": "^7.0.0",
