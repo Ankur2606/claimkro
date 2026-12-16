@@ -81,7 +81,9 @@ export function EnrolLocation({initial}:{initial:ShopLocationStatus}){
      <div className={s.row}><span>How</span><b>{methodWords(status.verificationMethod)}</b></div>
      <div className={s.row}><span>Radius checked</span><b>{status.radiusM} m</b></div>
      {status.addressLabel&&<div className={s.row}><span>Address on record</span><b style={{textAlign:'right'}}>{status.addressLabel}<small style={{display:'block',opacity:.7}}>{attribution(status.labelSource)}</small></b></div>}
-     <div className={s.row}><span>Frames measured</span><b>{status.frames.measured} of {status.frames.total}{status.frames.total?` · ${status.frames.inside} inside`:''}</b></div>
+     {status.frames.total
+     ?<div className={s.row}><span>Frames measured</span><b>{status.frames.measured} of {status.frames.total}{status.frames.total?` · ${status.frames.inside} inside`:''}</b></div>
+     :<div className={s.row}><span>Frames</span><b>No frames recorded</b></div>}
    </div>}
    {!status.enrolled&&<p className={s.note}><Info size={14} aria-hidden="true"/> No shop point yet. Sweeps are still recorded; their location row reads not measured.</p>}
  </section>;
@@ -95,7 +97,9 @@ export function ClaimLocationCard({location}:{location:ClaimLocation|null}){
    <h2>Sweep location</h2>
    <p className={s.note}>{location.statement}</p>
    <div className={s.table} style={{marginTop:12}}>
-     <div className={s.row}><span>Frames with a measured fix</span><b>{location.framesWithFix} of {location.framesTotal}</b></div>
+     {location.framesTotal
+      ?<div className={s.row}><span>Frames with a measured fix</span><b>{location.framesWithFix} of {location.framesTotal}</b></div>
+      :<div className={s.row}><span>Frames</span><b>No frames recorded</b></div>}
      {location.maxDistanceM!==null&&<div className={s.row}><span>Furthest from the insured address</span><b>{metres(location.maxDistanceM)}</b></div>}
      {location.worstAccuracyM!==null&&<div className={s.row}><span>Worst fix accuracy</span><b>plus or minus {location.worstAccuracyM} m</b></div>}
      {snap?.lat!==null&&snap?.lon!==null&&<div className={s.row}><span>Insured address point</span><b>{point(snap?.lat??null,snap?.lon??null)}</b></div>}
