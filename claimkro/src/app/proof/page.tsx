@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { demoDetail } from '@/lib/demo/run';
 import { LiveRunButton } from './live';
+import { RUN_TRUSTWORTHY } from '@/lib/demo/trust';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,7 +81,7 @@ export default function ProofPage() {
           </div>
           <div>
             <dt>register</dt>
-            <dd>{run.valuation ? rupees(run.valuation.registerValuePaise) : '—'}</dd>
+            <dd>{RUN_TRUSTWORTHY && run.valuation ? rupees(run.valuation.registerValuePaise) : 'Being rebuilt'}</dd>
           </div>
           <div>
             <dt>lines</dt>

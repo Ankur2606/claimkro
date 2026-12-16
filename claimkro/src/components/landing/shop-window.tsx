@@ -1,0 +1,64 @@
+import Link from 'next/link';
+import { Wordmark } from '@/components/mark';
+import s from './landing.module.css';
+
+/**
+ * The shop window. A headline, one paragraph, two paths and a footer.
+ *
+ * No figure on this page, because a figure here would be a number about somebody
+ * else's shop standing in for the product. The numbers live in the tour, where
+ * they are shown rather than described, and behind the login, where they are the
+ * merchant's own.
+ */
+export function ShopWindow() {
+  return (
+    <div className={`g ${s.page}`}>
+      <header className={s.bar}>
+        <Link href="/" className={s.mark} aria-label="ClaimKro">
+          <Wordmark size={26} />
+        </Link>
+        <Link href="/signin" className={s.ghost}>
+          Sign in
+        </Link>
+      </header>
+
+      <main>
+        <section className={s.hero}>
+          <div className={s.heroCopy}>
+            <h1 className={s.h1}>
+              Your shop, <em className={s.em}>counted</em> and covered.
+            </h1>
+            <p className={s.lede}>
+              Photograph the shelf and ClaimKro prices the stock, shows what the cover pays and builds the file a
+              surveyor reads.
+            </p>
+            <div className={s.actions}>
+              <Link href="/tour" className={s.quiet}>
+                Try a tour
+              </Link>
+              <Link href="/portal" className={s.clay}>
+                Try it
+              </Link>
+            </div>
+          </div>
+          <div className={s.heroShot}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/astra/shelf.jpg" alt="A shop shelf and counter" width={1672} height={940} loading="eager" decoding="async" />
+          </div>
+        </section>
+
+        <footer className={s.foot}>
+          <Link href="/" className={s.footMark} aria-label="ClaimKro">
+            <Wordmark size={22} />
+          </Link>
+          <nav className={s.footNav} aria-label="Pages">
+            <Link href="/about">About</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/sources">Sources</Link>
+          </nav>
+        </footer>
+      </main>
+    </div>
+  );
+}

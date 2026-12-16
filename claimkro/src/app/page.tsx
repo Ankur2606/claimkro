@@ -1,6 +1,6 @@
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
 import { rupees } from '@/lib/money';
-import { Landing } from '@/components/landing/landing';
+import { ShopWindow } from '@/components/landing/shop-window';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,18 +18,6 @@ export default function Home() {
   const reader = String(demoDetail().harness.provider).replace(/^model:/, '');
 
   return (
-    <Landing
-      register={rupees(register)}
-      cover={rupees(cover)}
-      gap={rupees(gap)}
-      sharePct={sharePct}
-      packets={run.sweep.lines}
-      captures={run.sweep.captures}
-      recall={`${proof.recall_pct}%`}
-      variance={`${proof.variance_median_pct}%`}
-      wrong={100 - proof.sku_precision_pct}
-      shelves={proof.cases}
-      reader={reader}
-    />
+    <ShopWindow />
   );
 }

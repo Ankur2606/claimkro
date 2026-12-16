@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
 import { IRDAI_CIRCULAR } from '@/lib/domain/timelines';
 import { rupees } from '@/lib/money';
+import { RUN_TRUSTWORTHY } from '@/lib/demo/trust';
 import { DISCLAIMER } from '@/lib/copy';
 
 export const dynamic = 'force-dynamic';
@@ -25,37 +26,37 @@ export default function SourcesPage() {
 
   const rows: { what: string; where: string; kind: string }[] = [
     {
-      what: `Register value, ${rupees(run.register.value_paise)}`,
+      what: RUN_TRUSTWORTHY ? `Register value, ${rupees(run.register.value_paise)}` : 'Register value',
       where: `${run.sweep.lines} lines priced from ${run.sweep.captures} shelf captures, at cost, each line carrying the detector's own confidence. ${run.sweep.held} lines were held rather than priced.`,
       kind: 'Measured',
     },
     {
-      what: `Register range, ${rupees(run.register.band_low_paise)} to ${rupees(run.register.band_high_paise)}`,
+      what: RUN_TRUSTWORTHY ? `Register range, ${rupees(run.register.band_low_paise)} to ${rupees(run.register.band_high_paise)}` : 'Register range',
       where: 'Built line by line from that confidence, so an unsure line widens the range instead of counting at face value.',
       kind: 'Measured',
     },
     {
-      what: `Cover, ${rupees(run.cover.stated_paise)}`,
+      what: RUN_TRUSTWORTHY ? `Cover, ${rupees(run.cover.stated_paise)}` : 'Cover',
       where: 'The policy schedule the insurer issued for this shop.',
       kind: 'Policy',
     },
     {
-      what: `Carried on a total loss, ${rupees(run.cover.carried_paise)}`,
+      what: RUN_TRUSTWORTHY ? `Carried on a total loss, ${rupees(run.cover.carried_paise)}` : 'Carried on a total loss',
       where: "The register less the cover. On a total loss the sum insured is the ceiling, so the whole gap is the merchant's.",
       kind: 'Arithmetic',
     },
     {
-      what: `Average clause deduction, ${rupees(run.cover.average_clause_deduction_paise)}`,
+      what: RUN_TRUSTWORTHY ? `Average clause deduction, ${rupees(run.cover.average_clause_deduction_paise)}` : 'Average clause deduction',
       where: 'The average clause on a claim at full register value, with the fifteen percent band the standard shop product carries. This is a different number from the carried figure and is labelled as such wherever it appears.',
       kind: 'Policy',
     },
     {
-      what: `Purchases, ${rupees(paidPaise)} over ninety days`,
+      what: RUN_TRUSTWORTHY ? `Purchases, ${rupees(paidPaise)} over ninety days` : 'Purchases over ninety days',
       where: 'Supplier payments out of the Paytm merchant account the shop already holds, each with its invoice reference.',
       kind: 'Ledger',
     },
     {
-      what: `Settlements, ${rupees(bankedPaise)} over ninety days`,
+      what: RUN_TRUSTWORTHY ? `Settlements, ${rupees(bankedPaise)} over ninety days` : 'Settlements over ninety days',
       where: 'Paytm settlements into the same account over the same window. Cash takings never appear here, which is why the two trails are not expected to meet.',
       kind: 'Ledger',
     },
