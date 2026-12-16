@@ -119,3 +119,10 @@
   border:2px solid rgba(255,255,255,.22);border-top-color:#2f8dff;animation:ckSpin .8s linear infinite}
 @keyframes ckSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+
+/* A check row says what it is: passed, needs review, or not a check at all. */
+.trace li[data-outcome=unchecked]>svg{color:var(--muted)}
+.trace li[data-outcome=failed] b{color:#e8b4ad}
+.checkBadge{margin-left:8px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;
+  color:#f3c7c1;background:rgba(196,117,107,.18);border:1px solid rgba(196,117,107,.45);vertical-align:1px}
+.checkBadge[data-tone=none]{color:#9fb2c6;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
