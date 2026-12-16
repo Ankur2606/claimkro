@@ -7,7 +7,7 @@
  * against the cover. The read route, the queued read and the answer route all
  * go through here, so the screen and the stored sweep cannot disagree.
  */
-import { matchPlacement, ACCEPT_RGB, type PlacementMatch } from '@/lib/harness/placements';
+import { priceGroup, ACCEPT_RGB, type PlacementMatch } from '@/lib/harness/placements';
 import type { ReadGroup, ReaderResult } from '@/lib/harness/read-photo';
 import { valueRegister, type Policy, type Valuation } from '@/lib/harness/valuation';
 import { getAccount } from '@/lib/auth/account';
@@ -16,6 +16,10 @@ import { database } from '@/lib/db';
 export type RegisterLine = {
   lineId: string;
   shelf: string;
+  /** The reader's own words for this line, kept so a price can be traced back to what it saw. */
+  said: string;
+  /** How the line was priced: the reader named it, or shape and colour placed it. */
+  matchedBy: 'named' | 'colour' | 'none';
   skuCode: string;
   skuName: string | null;
   qty: number;
@@ -43,7 +47,7 @@ export type Register = {
   groups: number;
 };
 
-function questionFor(qty: number, match: ReturnType<typeof matchPlacement>): string | null {
+function questionFor(qty: number, match: PlacementMatch): string | null {
   if (match.method === 'ambiguous' && match.candidates.length > 1) {
     const [a, b] = match.candidates;
     return `${qty} ${a.brand} ${a.pack} hai ya ${b.brand} ${b.pack}? Dono ek jaise dikh rahe hain, ek baar bata dijiye.`;
@@ -64,7 +68,19 @@ function questionFor(qty: number, match: ReturnType<typeof matchPlacement>): str
  * four lines and three rejects. A group that two items fit equally well stays
  * its own line and goes to the owner as a question.
  */
-export type Placed = { match: PlacementMatch; qty: number; packs: number };
+export type Placed = { match: PlacementMatch; qty: number; packs: number; said: string };
+
+function words(group: ReadGroup): string {
+  return `${group.name ?? ''} ${group.brand ?? ''}`.trim();
+}
+
+/** Two groups on one line, both named: keep both names, three at most. */
+function mergeSaid(a: string, b: string): string {
+  if (!b || a.includes(b)) return a;
+  if (!a) return b;
+  const parts = a.split(' | ');
+  return parts.length >= 3 ? a : `${a} | ${b}`;
+}
 
 export function placeGroups(groups: ReadGroup[]): Placed[] {
   const placed: Placed[] = [];
@@ -73,7 +89,7 @@ export function placeGroups(groups: ReadGroup[]): Placed[] {
   const byQuestion = new Map<string, Placed>();
 
   for (const group of groups) {
-    const match = matchPlacement(group);
+    const match = priceGroup(group);
     if (match.band === 'ask' && match.candidates.length > 1) {
       // The same question asked four times down one shelf is one question. Groups
       // that could be any of the same items are added up and asked once.
@@ -82,39 +98,77 @@ export function placeGroups(groups: ReadGroup[]): Placed[] {
       if (asked) {
         asked.qty += group.qty;
         asked.packs += 1;
+        asked.said = mergeSaid(asked.said, words(group));
         continue;
       }
-      const entry: Placed = { match, qty: group.qty, packs: 1 };
+      const entry: Placed = { match, qty: group.qty, packs: 1, said: words(group) };
       byQuestion.set(key, entry);
       placed.push(entry);
       continue;
     }
     if (!match.sku || match.band === 'ask') {
-      placed.push({ match, qty: group.qty, packs: 1 });
+      placed.push({ match, qty: group.qty, packs: 1, said: words(group) });
       continue;
     }
     const hit = byCode.get(match.sku.code);
     if (hit) {
       hit.qty += group.qty;
       hit.packs += 1;
+      hit.said = mergeSaid(hit.said, words(group));
       continue;
     }
-    const entry: Placed = { match, qty: group.qty, packs: 1 };
+    const entry: Placed = { match, qty: group.qty, packs: 1, said: words(group) };
     byCode.set(match.sku.code, entry);
     placed.push(entry);
   }
   return placed;
 }
 
-export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reader: ReaderResult['reader']; policy: Policy; readMs: number }): Register {
-  const placed = placeGroups(input.groups);
+
+/**
+ * A price far out of line with the rest of the shelf is a question, not a line.
+ *
+ * One line priced at forty five times its neighbours does not look like an error
+ * on a total, it looks like a valuable shop, and that is the worst kind of wrong
+ * number. So a line that takes more than a third of the shelf while sitting at
+ * more than four times the middle price of what else the reader placed there is
+ * demoted to a question. Both tests have to hold, which keeps a genuinely
+ * expensive item on a shelf of cheap ones where it belongs.
+ */
+export function demoteOutliers(lines: RegisterLine[]): number {
+  const priced = lines.filter((l) => l.decision === 'accept' && l.unitCostPaise > 0);
+  if (priced.length < 3) return 0;
+  const total = priced.reduce((sum, l) => sum + l.valuePaise, 0);
+  if (total <= 0) return 0;
+  const units = priced.map((l) => l.unitCostPaise).sort((a, b) => a - b);
+  const median = units[Math.floor(units.length / 2)];
+  let demoted = 0;
+  for (const line of priced) {
+    const share = line.valuePaise / total;
+    const ratio = median > 0 ? line.unitCostPaise / median : 0;
+    if (share > 0.35 && ratio > 4) {
+      line.decision = 'ask';
+      line.confidence = Math.min(line.confidence, 0.5);
+      line.matchScore = Math.min(line.matchScore, 0.5);
+      line.reason = `${line.skuCode} is ${ratio.toFixed(1)} times the middle price on this shelf and ${Math.round(share * 100)}% of it, so the line is a question`;
+      line.question = `${line.qty} ${line.skuName ?? line.skuCode} ka daam baaki shelf se ${ratio.toFixed(1)} guna zyada aa raha hai. Yahi item hai ya kuch aur? Ek baar bata dijiye.`;
+      demoted += 1;
+    }
+  }
+  return demoted;
+}
+
+export function priceLines(groups: ReadGroup[], shelf: string): RegisterLine[] {
+  const placed = placeGroups(groups);
   const lines: RegisterLine[] = placed.map((entry, index) => {
     const match = entry.match;
     const confidence = match.score;
     const decision: RegisterLine['decision'] = match.band;
     return {
       lineId: `L${index + 1}`,
-      shelf: input.shelf,
+      shelf: shelf,
+      said: entry.said,
+      matchedBy: match.named ? 'named' : match.sku ? 'colour' : 'none',
       skuCode: match.sku?.code ?? '',
       skuName: match.sku?.name ?? null,
       qty: entry.qty,
@@ -130,7 +184,13 @@ export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reade
       candidates: match.candidates.map((c) => ({ code: c.code, name: c.name })),
     };
   });
+  return lines;
+}
 
+export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reader: ReaderResult['reader']; policy: Policy; readMs: number }): Register {
+  const lines = priceLines(input.groups, input.shelf);
+
+  const demoted = demoteOutliers(lines);
   const accepted = lines.filter((l) => l.decision === 'accept');
   const asked = lines.filter((l) => l.decision === 'ask');
   const rejected = lines.filter((l) => l.decision === 'reject');

@@ -16,12 +16,16 @@ export const DEFAULT_VISION_MODEL = 'gemini-2.5-flash';
 
 export const PLACE_PROMPT = `You are looking at one photograph of a kirana shop shelf, taken on a phone.
 
-Do not try to read brand names or small print. The label is too small to read at this size, and a guess at a name is worse than no name. Your job is to place the packs: what shape each one is, what colour it is, which shelf row it stands on, how far along that row, and how many identical packs stand together.
+Say what you see. Name each group of identical packs as plainly as you can, in the words a shopkeeper would use: "Parle-G biscuit", "loose toor dal", "clinic plus sachet strip". Read a brand off the pack only if you can actually read it; if you cannot, name the thing by what it is, "loose yellow dal", and leave the brand empty. A guess at a brand is worse than no brand. A price is never your job.
+
+A sack counts. Kirana stock is mostly bulk grain, and a bay can be a wall of sacks with almost nothing branded in it. An open sack of rice or atta with a scoop in it is one pack, named for what is in it, "open rice sack", with pack "bag". A stack of five identical closed atta sacks is one entry with qty 5. A heap of loose grain lying on the shelf is one pack, "loose rice heap", pack "bag". Count the container, never the weight. Do not skip a sack because it carries no printed label and no brand. Do not describe a whole bay as empty or as a wall: every sack standing on that bay is a pack, and the bays here hold far more sacks than boxes.
 
 Return JSON only, in exactly this shape:
-{"packs":[{"pack":"bag","colour":"#RRGGBB","row":1,"pos":1,"qty":1}]}
+{"packs":[{"name":"loose toor dal","brand":"","pack":"bag","colour":"#RRGGBB","row":1,"pos":1,"qty":1}]}
 
-- pack: one of bag, bottle, pouch, carton, bar, jar, tin. A bag is a tied polythene bag of loose grain or flour. A pouch is a sealed branded snack packet. A carton is a printed cardboard box of biscuits or tea. A bar is a wrapped soap or detergent bar. A bottle is rigid plastic or glass with a neck.
+- name: what the pack is, in your own words, up to six words. Never a price.
+- brand: the brand if you can read it, else an empty string.
+- pack: one of bag, bottle, pouch, carton, bar, jar, tin, strip. A bag is a tied polythene bag of loose grain or flour. A pouch is a sealed branded snack packet. A carton is a printed cardboard box of biscuits or tea. A bar is a wrapped soap or detergent bar. A bottle is rigid plastic or glass with a neck.
 - colour: the dominant colour of the pack body, read off the pixels, as #RRGGBB.
 - row: 1 for the top shelf in the photograph, counting down.
 - pos: 1 for the leftmost pack on that row, counting right.
@@ -29,7 +33,7 @@ Return JSON only, in exactly this shape:
 
 One entry per group of identical packs. Do not include the shelf board or the background. If the photograph does not show packs on a shelf, return {"packs":[]}.`;
 
-type RawPack = { pack?: unknown; colour?: unknown; row?: unknown; pos?: unknown; qty?: unknown };
+type RawPack = { name?: unknown; brand?: unknown; pack?: unknown; colour?: unknown; row?: unknown; pos?: unknown; qty?: unknown };
 
 function family(value: unknown): PackFamily | 'unknown' {
   const text = String(value ?? '').toLowerCase().trim();
@@ -65,10 +69,10 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
     {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 22_000),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 30_000),
       body: JSON.stringify({
         contents: [{ parts: [{ text: PLACE_PROMPT }, { inline_data: { mime_type: mime, data: bytes.toString('base64') } }] }],
-        generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+        generationConfig: { temperature: 0, topK: 1, topP: 1, seed: 42, candidateCount: 1, responseMimeType: 'application/json' },
       }),
     },
   );
@@ -95,7 +99,9 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
     const hex = colour(raw.colour);
     if (!hex) return [];
     const qty = whole(raw.qty, 1, 500);
-    return [{ pack: family(raw.pack), colour: hex, row: whole(raw.row, 0, 40), pos: whole(raw.pos, 0, 200), qty }];
+    const name = String(raw.name ?? '').trim().slice(0, 80);
+    const brand = String(raw.brand ?? '').trim().slice(0, 40);
+    return [{ name, brand, pack: family(raw.pack), colour: hex, row: whole(raw.row, 0, 40), pos: whole(raw.pos, 0, 200), qty }];
   });
 
   return { placements, ms: Date.now() - started, model };

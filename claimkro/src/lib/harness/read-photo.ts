@@ -17,7 +17,15 @@ import { placePacks } from '@/lib/harness/vision-rest';
  * Neither reader names a product. Naming happens in the match against the
  * catalogue, in register.ts, and that is the only place a confidence comes from.
  */
-export type ReadGroup = { pack: PackFamily | 'unknown'; colour: string; qty: number; rows: number[]; spots: number };
+export type ReadGroup = {
+  name: string;
+  brand: string;
+  pack: PackFamily | 'unknown';
+  colour: string;
+  qty: number;
+  rows: number[];
+  spots: number;
+};
 
 export type ReaderResult = {
   groups: ReadGroup[];
@@ -33,11 +41,27 @@ export type ReaderResult = {
 const DETECTOR_GROUP_RGB = 6;
 
 function toReadGroups(groups: PlacementGroup[]): ReadGroup[] {
-  return groups.map((g) => ({ pack: g.pack, colour: g.colour, qty: g.qty, rows: g.rows, spots: g.spots }));
+  return groups.map((g) => ({
+    name: g.name,
+    brand: g.brand,
+    pack: g.pack,
+    colour: g.colour,
+    qty: g.qty,
+    rows: g.rows,
+    spots: g.spots,
+  }));
 }
 
 function detectorPlacements(bytes: Buffer): Placement[] {
-  return readShelf(bytes, CATALOG).map((r, i) => ({ pack: 'unknown' as const, colour: r.labelRgb, row: 0, pos: i + 1, qty: r.qty }));
+  return readShelf(bytes, CATALOG).map((r, i) => ({
+    name: '',
+    brand: '',
+    pack: 'unknown' as const,
+    colour: r.labelRgb,
+    row: 0,
+    pos: i + 1,
+    qty: r.qty,
+  }));
 }
 
 export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number } = {}): Promise<ReaderResult> {

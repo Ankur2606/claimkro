@@ -25,7 +25,8 @@ const provider = (flag('provider', 'baseline') as 'baseline' | 'model') ?? 'base
 const dir = path.resolve(flag('photos', 'harness/photos') as string);
 const out = path.resolve(flag('out', 'src/data/harness-run.json') as string);
 
-const SHELVES = ['Storeroom', 'Counter', 'Back shelf'];
+const shelfArg = flag('shelves');
+const SHELVES = shelfArg ? String(shelfArg).split(',').map((s) => s.trim()) : ['Storeroom', 'Counter', 'Back shelf'];
 const photos: Photo[] = fs
   .readdirSync(dir)
   .filter((f) => /\.(png|jpe?g|webp)$/i.test(f))

@@ -18,19 +18,36 @@
  */
 import { CATALOG, type Sku } from '@/lib/domain/catalog';
 
-export type PackFamily = 'bag' | 'bottle' | 'pouch' | 'carton' | 'bar' | 'jar' | 'tin';
+export type PackFamily = 'bag' | 'bottle' | 'pouch' | 'carton' | 'bar' | 'jar' | 'tin' | 'strip';
 
-export const PACK_FAMILIES: PackFamily[] = ['bag', 'bottle', 'pouch', 'carton', 'bar', 'jar', 'tin'];
+export const PACK_FAMILIES: PackFamily[] = ['bag', 'bottle', 'pouch', 'carton', 'bar', 'jar', 'tin', 'strip'];
 
 export function packOf(sku: Sku): PackFamily {
   return sku.form;
 }
 
 /** One thing the reader saw: a shape, a colour, and where it stands. */
-export type Placement = { pack: PackFamily | 'unknown'; colour: string; row: number; pos: number; qty: number };
+export type Placement = {
+  /** What the reader called it, in its own words. Empty when it could not say. */
+  name?: string;
+  brand?: string;
+  pack: PackFamily | 'unknown';
+  colour: string;
+  row: number;
+  pos: number;
+  qty: number;
+};
 
 /** Identical packs standing together, counted once. */
-export type PlacementGroup = { pack: PackFamily | 'unknown'; colour: string; qty: number; rows: number[]; spots: number };
+export type PlacementGroup = {
+  name: string;
+  brand: string;
+  pack: PackFamily | 'unknown';
+  colour: string;
+  qty: number;
+  rows: number[];
+  spots: number;
+};
 
 /** Colours this close are the same pack, not two products. */
 export const GROUP_RGB = 6;
@@ -50,7 +67,12 @@ export function groupPlacements(list: Placement[], tolerance = GROUP_RGB): Place
   for (const item of list) {
     if (!Number.isFinite(item.qty) || item.qty <= 0) continue;
     const same = groups.find(
-      (g) => g.pack === item.pack && colourDistance(g.colour, item.colour) <= tolerance,
+      (g) =>
+        g.pack === item.pack &&
+        colourDistance(g.colour, item.colour) <= tolerance &&
+        // A name the reader gave is part of what makes two packs the same thing,
+        // so a red carton of tea never merges with a red carton of biscuits.
+        (!item.name || !g.name || g.name.toLowerCase() === item.name.toLowerCase()),
     );
     if (same) {
       same.qty += item.qty;
@@ -58,7 +80,15 @@ export function groupPlacements(list: Placement[], tolerance = GROUP_RGB): Place
       if (item.row && !same.rows.includes(item.row)) same.rows.push(item.row);
       continue;
     }
-    groups.push({ pack: item.pack, colour: item.colour, qty: item.qty, rows: item.row ? [item.row] : [], spots: 1 });
+    groups.push({
+      name: item.name ?? '',
+      brand: item.brand ?? '',
+      pack: item.pack,
+      colour: item.colour,
+      qty: item.qty,
+      rows: item.row ? [item.row] : [],
+      spots: 1,
+    });
   }
   return groups;
 }
@@ -81,6 +111,30 @@ export const AMBIGUITY_RGB = 14;
 export const ACCEPT_RGB = 70;
 export const ASK_RGB = 150;
 
+
+/**
+ * The words that mean the reader is looking at bulk rather than a retail pack.
+ *
+ * A sack of rice and a one kilo bag of rice are the same colour and the same
+ * shape, so colour and shape can never tell them apart. Only the reader's own
+ * words can, which is why a bulk line is considered when those words say sack,
+ * bora, gunny, tin or drum, and is left out of the catalogue entirely when they
+ * do not. Six rice bags then become six questions instead of one accepted line
+ * at forty five times the price.
+ */
+const BULK_WORDS = ['sack', 'bora', 'bori', 'gunny', 'bore', 'tin', 'drum', 'katta'];
+
+export function saysBulk(said: string): boolean {
+  const words = said.toLowerCase();
+  return BULK_WORDS.some((w) => words.includes(w));
+}
+
+/** The catalogue a group may be priced against: bulk only when the words asked for it. */
+export function eligible(said: string, catalog: Sku[] = CATALOG): Sku[] {
+  const bulk = saysBulk(said);
+  return bulk ? catalog : catalog.filter((sku) => !sku.bulk);
+}
+
 export type Band = 'accept' | 'ask' | 'reject';
 
 export type PlacementMatch = {
@@ -91,6 +145,8 @@ export type PlacementMatch = {
   distance: number;
   score: number;
   reason: string;
+  /** True when the reader's own words placed the line, false when shape and colour did. */
+  named?: boolean;
 };
 
 /**
@@ -100,7 +156,8 @@ export type PlacementMatch = {
  * fits just as well the line is ambiguous on purpose, and the caller asks.
  */
 export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG): PlacementMatch {
-  const sameShape = group.pack === 'unknown' ? catalog : catalog.filter((sku) => packOf(sku) === group.pack);
+  const allowed = eligible(`${group.name} ${group.brand}`, catalog);
+  const sameShape = group.pack === 'unknown' ? allowed : allowed.filter((sku) => packOf(sku) === group.pack);
   if (!sameShape.length) {
     return {
       sku: null,
@@ -157,4 +214,40 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
     score: confidence,
     reason: `${group.pack} ${group.colour} is ${Math.round(best.d)} from ${best.sku.code}, the only ${group.pack} that close`,
   };
+}
+
+/**
+ * Price a group the shop's catalogue can name.
+ *
+ * The reader's own words are tried first, because a name it could read beats
+ * every colour measurement: "parle-g" settles a yellow packet in one step. Only
+ * when the words do not land does shape and colour get a turn, and when neither
+ * lands the line is unpriced, which is a question for the merchant rather than a
+ * guess. A line the catalogue cannot price is never given a number.
+ */
+export function priceGroup(group: PlacementGroup, catalog: Sku[] = CATALOG): PlacementMatch & { named: boolean } {
+  const said = `${group.name} ${group.brand}`.toLowerCase().trim();
+  if (said.length > 2) {
+    const hits = eligible(said, catalog)
+      .map((sku) => ({ sku, key: sku.matchKeys.reduce((best, k) => (said.includes(k) && k.length > best ? k.length : best), 0) }))
+      .filter((h) => h.key > 0)
+      .sort((a, b) => b.key - a.key);
+    if (hits.length) {
+      const best = hits[0];
+      const rivals = hits.filter((h) => h.key === best.key && h.sku.code !== best.sku.code).map((h) => h.sku);
+      return {
+        sku: best.sku,
+        candidates: [best.sku, ...rivals],
+        method: 'colour_pack',
+        band: rivals.length ? 'ask' : 'accept',
+        distance: 0,
+        score: rivals.length ? 0.54 : 0.95,
+        named: true,
+        reason: rivals.length
+          ? `"${said}" could be ${[best.sku, ...rivals].map((s) => s.code).join(' or ')}`
+          : `"${said}" names ${best.sku.code}`,
+      };
+    }
+  }
+  return { ...matchPlacement(group, catalog), named: false };
 }

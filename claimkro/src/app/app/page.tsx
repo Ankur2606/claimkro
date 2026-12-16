@@ -6,11 +6,13 @@ import { rupees, toPaise } from '@/lib/money';
 import { Dashboard } from '@/components/app/dashboard';
 import { InstallHint } from '@/components/pwa/register';
 import { EmptyShop } from '@/components/app/empty-shop';
+import { DEMO_EMAIL } from '@/lib/auth/demo';
 
-/* The rebuilt run has not landed, so this shop has no register of its own and
-   the screen says so. The stored run stays where it belongs, on the staged demo
-   at /demo. One line to flip when the new run arrives. */
-const REGISTER_READY = false;
+/* The rebuilt run is in the tree: five bays read by the model, priced through
+   the same functions the app uses, reconciled against the sample ledger. This
+   flag is what puts it on the dashboard, and it goes false again only if the
+   payload is withdrawn. */
+const REGISTER_READY = true;
 
 export const dynamic = 'force-dynamic';
 
@@ -22,10 +24,15 @@ export default async function AppHome() {
   // A session with no shop behind it has nothing here to look at, so it goes to
   // the account screen to open one. The check is here rather than in the sign in
   // link, so every way into the app lands a new merchant in the right place.
+  // The rebuilt run belongs to the sample shop. A real merchant whose own shelf
+  // has not been scanned must never be shown these figures as if they were his,
+  // so the dashboard below is drawn from the sample run only for the sample shop.
+  let isSampleShop = false;
   if (readAnySession(cookies())) {
     const { getAccount } = await import('@/lib/auth/account');
     const account = await getAccount();
     if (!account) redirect('/start');
+    isSampleShop = account.email === DEMO_EMAIL;
   }
 
   const run = buildDemoRun();
@@ -63,7 +70,7 @@ export default async function AppHome() {
     registerPct: Number(((register / bandHigh) * 100).toFixed(2)),
   };
 
-  if (!REGISTER_READY) return <div className="g"><EmptyShop /></div>;
+  if (!REGISTER_READY || !isSampleShop) return <div className="g"><EmptyShop /></div>;
 
   return (
     <div className="g">
