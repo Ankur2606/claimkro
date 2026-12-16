@@ -74,7 +74,7 @@ type RunResult = {
   shelf: string;
   verdict: string;
   lines: RunLine[];
-  valuation: { registerValuePaise: number; bandLowPaise: number; bandHighPaise: number; shortfallPct: number; totalLossBornePaise: number; proposedSumInsuredPaise: number } | null;
+  valuation: { registerValuePaise: number; bandLowPaise: number; bandHighPaise: number; statedSumInsuredPaise?: number; shortfallPct: number; totalLossBornePaise: number; proposedSumInsuredPaise: number } | null;
   asked: number;
   accepted: number;
   note: string;
@@ -94,6 +94,38 @@ async function frameAsPng(url: string): Promise<string> {
   canvas.height = Math.round(bitmap.height * scale);
   canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL('image/png');
+}
+
+/**
+ * Hand the sweep to the claim screen.
+ *
+ * The claim is built from this register and these frame hashes, so the two
+ * screens cannot disagree about what the shelf held. Written on every change,
+ * including after an answer moves the register.
+ */
+function saveSweep(body: RunResult, frames: { key: string; url: string; hash: string }[]) {
+  if (!body.valuation || typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(
+      'claimkro.sweep',
+      JSON.stringify({
+        id: `sweep-${frames[0].hash.slice(0, 8)}`,
+        capturedAt: new Date().toISOString(),
+        registerPaise: body.valuation.registerValuePaise,
+        coverPaise: body.valuation.statedSumInsuredPaise ?? 0,
+        lines: body.lines.map((l) => ({
+          skuCode: l.skuCode,
+          skuName: l.skuName ?? l.skuCode,
+          qty: l.qty,
+          valuePaise: l.valuePaise,
+          decision: l.decision ?? 'ask',
+        })),
+        photoHashes: frames.map((f) => f.hash),
+      }),
+    );
+  } catch {
+    /* a browser with no storage still reads the shelf; it just cannot file a claim from it */
+  }
 }
 
 function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash: string }[]; onRead: () => void }) {
@@ -129,6 +161,7 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
       setRun((prev) =>
         prev ? { ...prev, lines: body.lines, valuation: body.valuation, accepted: body.accepted, asked: body.asked } : prev,
       );
+      saveSweep(body, frames);
     } catch {
       setNote('That answer did not reach the register.');
     } finally {
@@ -152,6 +185,7 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
         return;
       }
       setRun(body);
+      saveSweep(body, frames);
       onRead();
     } catch {
       setNote('The frame did not reach the server. It is still on this phone.');
@@ -238,9 +272,12 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
           />
         );
       })()}
-      <button type="button" className={styles.under} onClick={() => void save()} disabled={busy || saved || !run.valuation}>
-        {saved ? 'Saved' : busy ? 'Saving…' : 'Keep this sweep'}
-      </button>
+      <div className={styles.actions}>
+        <button type="button" className={styles.under} onClick={() => void save()} disabled={busy || saved || !run.valuation}>
+          {saved ? 'Saved' : busy ? 'Saving…' : 'Keep this sweep'}
+        </button>
+        {run.valuation && <Link className={styles.under} href="/claims">File a claim on this sweep</Link>}
+      </div>
       {note && <span className={styles.error}>{note}</span>}
     </div>
   );
