@@ -106,7 +106,6 @@ export function Dashboard({
           <div className={s.band} aria-hidden="true">
             <div className={s.bandTrack}>
               <span className={s.bandCover} style={{ width: `${band.coverPct}%` }} />
-              <span className={s.bandMark} style={{ left: `${band.registerPct}%` }} />
             </div>
             <div className={s.bandKeys}>
               <span>Cover ends here</span>
