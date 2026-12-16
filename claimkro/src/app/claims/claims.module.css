@@ -1,6 +1,7 @@
 .wrap {
   min-height: 100vh;
   background: var(--night, #0d0d0d);
+  color: var(--g-text, #f2f6f4);
   color: var(--paper, #f2f2ef);
   padding: 24px 20px 64px;
   max-width: 820px;
@@ -25,6 +26,7 @@
   margin: 0 0 6px;
 }
 .title {
+  color: var(--g-text, #f2f6f4);
   font-family: var(--sans);
   font-size: 26px;
   line-height: 32px;

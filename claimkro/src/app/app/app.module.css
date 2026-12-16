@@ -200,7 +200,7 @@
     'at who amt'
     'at who bal';
   gap: 2px var(--s-3, 12px);
-  background: var(--paper, #fbfaf7);
+  background: var(--paper, #090d10);
   padding: var(--s-2, 8px) var(--s-3, 12px);
   align-items: baseline;
 }
