@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { Wordmark } from '@/components/mark';
+import { HarnessFlow } from './harness-flow';
+import { buildDemoRun } from '@/lib/demo/run';
+import { packHash, hashShort } from '@/lib/pack/hash';
 import s from './landing.module.css';
 
 /**
@@ -11,6 +14,7 @@ import s from './landing.module.css';
  * merchant's own.
  */
 export function ShopWindow() {
+  const run = buildDemoRun();
   return (
     <div className={`g ${s.page}`}>
       <header className={s.bar}>
@@ -45,6 +49,12 @@ export function ShopWindow() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/astra/shelf.jpg" alt="A shop shelf and counter" width={1672} height={940} loading="eager" decoding="async" />
           </div>
+        </section>
+
+        {/* the harness, in the engineer's language: six stages, no percentage on
+            the reading step, and no register line until the rebuilt run lands */}
+        <section style={{ paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+          <HarnessFlow lines={run.sweep.lines} hash={hashShort(packHash(run))} />
         </section>
 
         <footer className={s.foot}>
