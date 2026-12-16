@@ -199,7 +199,12 @@ export function ClaimsClient({ signedIn }: { signedIn: boolean }) {
   );
 
   useEffect(() => {
-    if (state === 'ready' && sweep && !claim && !busy) void build('honest');
+    if (state !== 'ready' || !sweep || claim || busy) return;
+    // ?preset= opens one of the three claims directly, so a capture of the caught
+    // claim is the same claim every time rather than whatever was tapped first.
+    const want = new URLSearchParams(window.location.search).get('preset');
+    const key: Preset['key'] = want === 'reused' || want === 'unsupported' ? want : 'honest';
+    void build(key);
   }, [build, busy, claim, state, sweep]);
 
   if (state === 'anon') {

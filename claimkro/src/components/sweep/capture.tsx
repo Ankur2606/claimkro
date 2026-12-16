@@ -194,6 +194,13 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
       for (let pass = 0; pass < 40; pass += 1) {
         await new Promise((resolve) => setTimeout(resolve, pass === 0 ? 800 : 2500));
         const poll = await fetch(`/api/harness/jobs/${ticket.id}`, { cache: 'no-store' });
+        // A gateway timeout is not the read failing: the job is still on the
+        // server and the next poll picks it up. Parsing a 504 body as JSON used to
+        // end the read in front of the person who tapped it.
+        if (!poll.ok) {
+          setNote('The reader is still working on the frame. Nothing is lost, it is on the server.');
+          continue;
+        }
         const body = (await poll.json()) as RunResult & {
           state?: string;
           attempts?: number;
