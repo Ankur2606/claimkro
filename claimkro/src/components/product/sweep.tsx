@@ -7,6 +7,7 @@ import { loadFrame, sha256OfFrame, type LocalFrame } from '@/lib/product/browser
 import { rupees } from '@/lib/money';
 import type { ProductFrameView, ProductLine, ProductRun } from '@/lib/product/types';
 import s from './product.module.css';
+import { TraceTimeline } from './trace';
 import { WorkspaceHeader } from './shell';
 
 const samplePhotos=[{name:'Good light',src:'/samples/shelf-good-light.jpg'},{name:'Low light',src:'/samples/shelf-low-light.jpg'},{name:'Not a shelf',src:'/samples/not-a-shelf.jpg'}];
@@ -142,8 +143,6 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  </section>}
  </div><section className={s.card} aria-labelledby="trace-title"><p className={s.eyebrow}>Server activity</p><h2 id="trace-title">Sweep trace</h2>
  {focus&&<>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={`Frame: ${focus.name}`} className={s.activeFrame} src={focus.imageUrl}/><p className={s.note}>{focus.name} · {frameLabel[focus.source]}</p></>}
- {!events.length?<p className={s.note}>The trace starts when your first frame is added. Completed steps appear as the server records them.</p>:<ol className={s.trace} aria-live="polite"><AnimatePresence initial={false}>
- {events.filter((event,index)=>event.outcome!=='active'||!events.slice(index+1).some(e=>e.frameId===event.frameId&&(e.stage===event.stage||e.outcome==='failed'))).map(e=><motion.li key={e.id} data-outcome={e.outcome} initial={reduce?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.16}}>{e.outcome==='active'?<LoaderCircle size={18}/>:e.outcome==='failed'?<CircleAlert size={18}/>:<CheckCircle2 size={18}/>}<div><b>{e.stage}</b>{e.frameId&&<span className={s.muted}> · {run?.frames.find(f=>f.id===e.frameId)?.name}</span>}<p>{e.detail}</p></div></motion.li>)}
- </AnimatePresence></ol>}
+ <TraceTimeline events={events} frames={(run?.frames??[]).map(f=>({id:f.id,name:f.name}))} sweepId={run?.id??''} emptyAction={<p className={s.note}>The trace starts when your first frame is added. Completed steps appear as the server records them.</p>}/>
  </section></div></main></div>;
 }
