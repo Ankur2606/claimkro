@@ -7,9 +7,9 @@
  * against the cover. The read route, the queued read and the answer route all
  * go through here, so the screen and the stored sweep cannot disagree.
  */
-import { matchPlacement } from '@/lib/harness/placements';
+import { matchPlacement, ACCEPT_RGB, type PlacementMatch } from '@/lib/harness/placements';
 import type { ReadGroup, ReaderResult } from '@/lib/harness/read-photo';
-import { FLOOR, valueRegister, type Policy, type Valuation } from '@/lib/harness/valuation';
+import { valueRegister, type Policy, type Valuation } from '@/lib/harness/valuation';
 import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
 
@@ -49,31 +49,84 @@ function questionFor(qty: number, match: ReturnType<typeof matchPlacement>): str
     return `${qty} ${a.brand} ${a.pack} hai ya ${b.brand} ${b.pack}? Dono ek jaise dikh rahe hain, ek baar bata dijiye.`;
   }
   if (match.sku) {
-    return `${qty} ${match.sku.brand} ${match.sku.pack} pada hai? Match ${Math.round(match.score * 100)}% hai, ek baar confirm kar dijiye.`;
+    return `${qty} ${match.sku.name} pada hai? Colour match ${Math.round(match.score * 100)}% hai, ek baar confirm kar dijiye.`;
   }
   return null;
 }
 
-export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reader: ReaderResult['reader']; policy: Policy; readMs: number }): Register {
-  const lines: RegisterLine[] = input.groups.map((group, index) => {
+/**
+ * Place every group on the catalogue, then count the ones that land together.
+ *
+ * The reader reports packs, and a shelf holds several packs of the same thing,
+ * so the register is built the other way round from a nearest colour lookup:
+ * each group is placed on its own, and groups that land on the same item are
+ * added up into one line. Four bags of rice come back as one line of four, not
+ * four lines and three rejects. A group that two items fit equally well stays
+ * its own line and goes to the owner as a question.
+ */
+export type Placed = { match: PlacementMatch; qty: number; packs: number };
+
+export function placeGroups(groups: ReadGroup[]): Placed[] {
+  const placed: Placed[] = [];
+  const byCode = new Map<string, Placed>();
+
+  const byQuestion = new Map<string, Placed>();
+
+  for (const group of groups) {
     const match = matchPlacement(group);
+    if (match.band === 'ask' && match.candidates.length > 1) {
+      // The same question asked four times down one shelf is one question. Groups
+      // that could be any of the same items are added up and asked once.
+      const key = match.candidates.map((c) => c.code).sort().join('+');
+      const asked = byQuestion.get(key);
+      if (asked) {
+        asked.qty += group.qty;
+        asked.packs += 1;
+        continue;
+      }
+      const entry: Placed = { match, qty: group.qty, packs: 1 };
+      byQuestion.set(key, entry);
+      placed.push(entry);
+      continue;
+    }
+    if (!match.sku || match.band === 'ask') {
+      placed.push({ match, qty: group.qty, packs: 1 });
+      continue;
+    }
+    const hit = byCode.get(match.sku.code);
+    if (hit) {
+      hit.qty += group.qty;
+      hit.packs += 1;
+      continue;
+    }
+    const entry: Placed = { match, qty: group.qty, packs: 1 };
+    byCode.set(match.sku.code, entry);
+    placed.push(entry);
+  }
+  return placed;
+}
+
+export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reader: ReaderResult['reader']; policy: Policy; readMs: number }): Register {
+  const placed = placeGroups(input.groups);
+  const lines: RegisterLine[] = placed.map((entry, index) => {
+    const match = entry.match;
     const confidence = match.score;
-    const decision: RegisterLine['decision'] = !match.sku ? 'reject' : match.method === 'ambiguous' || confidence < FLOOR ? 'ask' : 'accept';
+    const decision: RegisterLine['decision'] = match.band;
     return {
       lineId: `L${index + 1}`,
       shelf: input.shelf,
       skuCode: match.sku?.code ?? '',
       skuName: match.sku?.name ?? null,
-      qty: group.qty,
+      qty: entry.qty,
       unitCostPaise: match.sku?.costPaise ?? 0,
-      valuePaise: match.sku ? match.sku.costPaise * group.qty : 0,
+      valuePaise: match.sku ? match.sku.costPaise * entry.qty : 0,
       confidence,
       matchScore: confidence,
       decision,
       reason: match.reason,
-      question: questionFor(group.qty, match),
-      pack: group.pack,
-      colour: group.colour,
+      question: questionFor(entry.qty, match),
+      pack: match.sku?.form ?? 'unknown',
+      colour: match.sku?.labelRgb ?? '',
       candidates: match.candidates.map((c) => ({ code: c.code, name: c.name })),
     };
   });
@@ -109,8 +162,8 @@ export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reade
       key: 'quantity',
       state: asked.length ? 'ask' : 'pass',
       reason: asked.length
-        ? `${asked.length} line${asked.length === 1 ? '' : 's'} went back as questions, either two catalogue items fit or the match is under the ${Math.round(FLOOR * 100)}% floor`
-        : 'every line cleared the match floor with one candidate',
+        ? `${asked.length} line${asked.length === 1 ? '' : 's'} went back as questions, either two catalogue items fit equally well or the colour was more than ${ACCEPT_RGB} away from the nearest one`
+        : `every line was within ${ACCEPT_RGB} of one catalogue item and nothing else fit it`,
       ms: 0,
     },
     {

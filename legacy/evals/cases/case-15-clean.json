@@ -2,20 +2,24 @@
   "path": "/downloads/stock-register/legacy/evals/cases/case-15-clean.png",
   "items": [
     {
-      "code": "REDLBL-500",
-      "qty": 5
+      "code": "SOAP-DET",
+      "qty": 3
     },
     {
-      "code": "SUGAR-1K",
-      "qty": 5
+      "code": "RICE-SELA",
+      "qty": 6
     },
     {
-      "code": "COKE-750",
-      "qty": 2
+      "code": "KABULI-CHANA",
+      "qty": 3
     },
     {
-      "code": "MAGGI-70",
-      "qty": 4
+      "code": "MASOOR-DAL",
+      "qty": 1
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 1
     }
   ],
   "hidden": [],

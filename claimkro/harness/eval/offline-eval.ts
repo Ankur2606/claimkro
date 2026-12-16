@@ -10,9 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readShelf } from '../../src/lib/harness/baseline';
-import { matchLine } from '../../src/lib/harness/match';
+import { groupPlacements, matchPlacement, type Placement } from '../../src/lib/harness/placements';
 import { CATALOG } from '../../src/lib/domain/catalog';
-import { FLOOR } from '../../src/lib/harness/valuation';
 
 type Case = { case_id: string; family: string; path: string; items: { code: string; qty: number }[] };
 
@@ -30,11 +29,14 @@ const perCase: Record<string, unknown>[] = [];
 for (const f of files) {
   const spec = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as Case;
   const img = fs.readFileSync(spec.path.replace('/downloads/stock-register/evals/cases', path.join(dir)));
-  const readings = readShelf(img, CATALOG);
-  const lines = readings.map((r) => {
-    const m = matchLine({ labelRgb: r.labelRgb, sizeClass: r.sizeClass });
-    const confidence = Math.min(r.confidence, m.score);
-    return { code: m.sku?.code ?? r.code, qty: r.qty, confidence, decision: confidence >= FLOOR ? 'accept' : 'ask' };
+  // The same path the deployment runs: blobs, grouped, placed on the catalogue,
+  // with the accept and ask bands deciding what is a fact and what is a question.
+  const placements: Placement[] = readShelf(img, CATALOG).map((r, i) => ({
+    pack: 'unknown' as const, colour: r.labelRgb, row: 0, pos: i + 1, qty: r.qty,
+  }));
+  const lines = groupPlacements(placements).map((group) => {
+    const m = matchPlacement(group);
+    return { code: m.sku?.code ?? '', qty: group.qty, confidence: m.score, decision: m.band };
   });
   const found = new Set(lines.map((l) => l.code));
   const caseHits = spec.items.filter((i) => found.has(i.code)).length;

@@ -2,36 +2,28 @@
   "path": "/downloads/stock-register/legacy/evals/cases/case-13-clean.png",
   "items": [
     {
-      "code": "AMUL-BTR",
+      "code": "TEA-LOOSE-250",
       "qty": 4
     },
     {
-      "code": "COLG-200",
-      "qty": 1
+      "code": "PICKLE-LEMON-500",
+      "qty": 5
     },
     {
-      "code": "TOOR-DAL",
-      "qty": 1
+      "code": "SOAP-WASH",
+      "qty": 2
     },
     {
-      "code": "FORT-OIL",
-      "qty": 4
+      "code": "MASOOR-DAL",
+      "qty": 5
     },
     {
-      "code": "MAGGI-70",
-      "qty": 1
-    },
-    {
-      "code": "SPRITE-750",
-      "qty": 1
-    },
-    {
-      "code": "SURF-1K",
-      "qty": 3
-    },
-    {
-      "code": "KURK-90",
+      "code": "MISHRI-500",
       "qty": 6
+    },
+    {
+      "code": "MOONG-DAL",
+      "qty": 5
     }
   ],
   "hidden": [],

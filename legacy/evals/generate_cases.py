@@ -16,7 +16,7 @@ from app.vision.synth import write_case
 
 OUT = Path(__file__).parent / "cases"
 CODES = [r["code"] for r in catalog_rows()]
-NEAR_TWINS = [("COKE-750", "THUMS-750"), ("PEPSI-750", "SPRITE-750"), ("COLG-200", "SURF-1K")]
+NEAR_TWINS = [("TOOR-DAL", "CHANA-DAL"), ("OIL-SUN-1L", "OIL-MUST-1L"), ("RICE-SELA", "SUGAR-1K")]
 
 
 def build(n_clean=24, n_occluded=3, n_ambiguous=3, seed=2026):

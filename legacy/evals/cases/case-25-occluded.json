@@ -2,32 +2,32 @@
   "path": "/downloads/stock-register/legacy/evals/cases/case-25-occluded.png",
   "items": [
     {
-      "code": "TATA-SLT",
+      "code": "MASOOR-DAL",
+      "qty": 4
+    },
+    {
+      "code": "RICE-SELA",
+      "qty": 1
+    },
+    {
+      "code": "BISCUIT-GLUCOSE",
+      "qty": 1
+    },
+    {
+      "code": "SOAP-DET",
       "qty": 2
     },
     {
-      "code": "SUGAR-1K",
-      "qty": 5
+      "code": "MOONG-WHOLE",
+      "qty": 1
     },
     {
-      "code": "BRIT-GD",
-      "qty": 4
-    },
-    {
-      "code": "FORT-OIL",
-      "qty": 4
-    },
-    {
-      "code": "VIM-BAR",
-      "qty": 6
-    },
-    {
-      "code": "AMUL-BTR",
-      "qty": 3
+      "code": "SOOJI-1K",
+      "qty": 1
     }
   ],
   "hidden": [
-    "AMUL-BTR"
+    "SOOJI-1K"
   ],
   "occluded": [],
   "case_id": "case-25-occluded",

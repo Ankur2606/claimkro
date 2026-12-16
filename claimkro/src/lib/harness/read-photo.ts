@@ -26,6 +26,12 @@ export type ReaderResult = {
   ms: number;
 };
 
+/**
+ * The detector cuts one package into several blobs, so its groups are merged more
+ * loosely than the model's, which reports a count per pack in the first place.
+ */
+const DETECTOR_GROUP_RGB = 6;
+
 function toReadGroups(groups: PlacementGroup[]): ReadGroup[] {
   return groups.map((g) => ({ pack: g.pack, colour: g.colour, qty: g.qty, rows: g.rows, spots: g.spots }));
 }
@@ -49,7 +55,7 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
         ms: Date.now() - started,
       };
     } catch (error) {
-      const groups = toReadGroups(groupPlacements(detectorPlacements(bytes)));
+      const groups = toReadGroups(groupPlacements(detectorPlacements(bytes), DETECTOR_GROUP_RGB));
       return {
         groups,
         reader: 'baseline',
@@ -60,7 +66,7 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
   }
 
   return {
-    groups: toReadGroups(groupPlacements(detectorPlacements(bytes))),
+    groups: toReadGroups(groupPlacements(detectorPlacements(bytes), DETECTOR_GROUP_RGB)),
     reader: 'baseline',
     note: 'No vision model is configured on this deployment, so the offline detector read the pixels.',
     ms: Date.now() - started,

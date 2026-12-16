@@ -2,32 +2,32 @@
   "path": "/downloads/stock-register/legacy/evals/cases/case-06-clean.png",
   "items": [
     {
-      "code": "MAGGI-70",
+      "code": "NAMKEEN-40",
+      "qty": 2
+    },
+    {
+      "code": "JAGGERY-1K",
+      "qty": 1
+    },
+    {
+      "code": "TEA-LOOSE-250",
       "qty": 6
     },
     {
-      "code": "REDLBL-500",
+      "code": "SOAP-BATH",
       "qty": 5
     },
     {
-      "code": "PEPSI-750",
-      "qty": 3
-    },
-    {
-      "code": "KURK-90",
-      "qty": 5
-    },
-    {
-      "code": "SUGAR-1K",
-      "qty": 4
-    },
-    {
-      "code": "TATA-SLT",
+      "code": "RICE-SELA",
       "qty": 6
     },
     {
-      "code": "LIFE-125",
-      "qty": 3
+      "code": "PEANUT-1K",
+      "qty": 1
+    },
+    {
+      "code": "MOONG-DAL",
+      "qty": 6
     }
   ],
   "hidden": [],

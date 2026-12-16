@@ -2,20 +2,20 @@
   "path": "/downloads/stock-register/legacy/evals/cases/case-01-clean.png",
   "items": [
     {
-      "code": "TATA-SLT",
-      "qty": 2
-    },
-    {
-      "code": "COLG-200",
+      "code": "OIL-MUST-1L",
       "qty": 5
     },
     {
-      "code": "SURF-1K",
+      "code": "KABULI-CHANA",
       "qty": 5
     },
     {
-      "code": "KURK-90",
-      "qty": 5
+      "code": "POHA-1K",
+      "qty": 6
+    },
+    {
+      "code": "SALT-1K",
+      "qty": 4
     }
   ],
   "hidden": [],

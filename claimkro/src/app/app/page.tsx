@@ -159,6 +159,11 @@ export default async function AccountHome() {
                   quantity no payment explains is the first thing a surveyor looks for.
                 </p>
               )}
+              <p className={s.meta}>
+                The premium is paid through Paytm, on the merchant account the shop already has. The sheet here runs the
+                real order and receipt shape with a simulated checkout, so nothing is charged.
+              </p>
+              <Link className={s.action} href="/pay">Pay the stock cover premium</Link>
             </div>
           </section>
         )}

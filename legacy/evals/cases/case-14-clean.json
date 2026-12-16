@@ -2,20 +2,20 @@
   "path": "/downloads/stock-register/legacy/evals/cases/case-14-clean.png",
   "items": [
     {
-      "code": "PARLEG-80",
-      "qty": 6
+      "code": "SALT-1K",
+      "qty": 5
     },
     {
-      "code": "COLG-200",
-      "qty": 3
-    },
-    {
-      "code": "REDLBL-500",
+      "code": "RAJMA-CHITRA",
       "qty": 4
     },
     {
-      "code": "TATA-SLT",
-      "qty": 3
+      "code": "MOONG-WHOLE",
+      "qty": 4
+    },
+    {
+      "code": "OIL-SUN-1L",
+      "qty": 2
     }
   ],
   "hidden": [],

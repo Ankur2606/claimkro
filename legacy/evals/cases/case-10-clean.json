@@ -2,20 +2,28 @@
   "path": "/downloads/stock-register/legacy/evals/cases/case-10-clean.png",
   "items": [
     {
-      "code": "THUMS-750",
-      "qty": 1
+      "code": "OIL-MUST-1L",
+      "qty": 6
+    },
+    {
+      "code": "POHA-1K",
+      "qty": 6
+    },
+    {
+      "code": "COOKIE-CHOC",
+      "qty": 5
+    },
+    {
+      "code": "SOAP-BATH",
+      "qty": 3
     },
     {
       "code": "TOOR-DAL",
-      "qty": 1
-    },
-    {
-      "code": "MAGGI-70",
-      "qty": 1
-    },
-    {
-      "code": "SUGAR-1K",
       "qty": 4
+    },
+    {
+      "code": "NAMKEEN-40",
+      "qty": 2
     }
   ],
   "hidden": [],

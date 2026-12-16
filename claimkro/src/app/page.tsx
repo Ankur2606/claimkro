@@ -185,6 +185,7 @@ export default function Landing() {
             <nav className={styles.footLinks} aria-label="The company">
               <a href="mailto:bhavyapratapsinghtomar@gmail.com">bhavyapratapsinghtomar@gmail.com</a>
               <a href="https://github.com/Ankur2606/claimkro">GitHub</a>
+              <Link href="/signin">Merchant sign in</Link>
               {COPY.footer.links.map((l) => (
                 <Link key={l.label} href={l.href}>
                   {l.label}
