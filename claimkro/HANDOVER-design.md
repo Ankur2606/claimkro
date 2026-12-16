@@ -6,7 +6,26 @@ rebuilt run lands), one ink manifest with the old white icons deleted, the PWA
 (worker, offline screen, install path), the account screens, and the prune where
 /demo redirects to /app and /demo/pack to /claims.
 
-## Next, in this order
+## Next, in this order (latest brief, 18:41)
+
+1. The tour, now, without waiting for the rebuilt run: one public anonymous
+   route, seven steps, no rupee figure on any step. The money steps say what
+   they will say instead of printing a number. A fixed line on every step that
+   says it is a tour and not the shop. Steps as a query parameter so old
+   /demo links land on the matching step. Anonymous /app renders the tour.
+   Then the hero in the same commit: headline, one paragraph, one accent
+   "See it work", one quiet "Get a shop", footer. "See the numbers" comes off
+   the landing. A later commit fills the figures and touches only numbers.
+2. Transactions against the money trail API, printing its own paidOut,
+   settledIn, net and closing balance, with the seeded flag shown per row.
+3. The trace against the stage channel, a real failed state on the step that
+   died, and the model stage shown as one honest step with no percentage.
+4. The rest of the audit list.
+
+Each tour step must show what the product actually did from a real run. A step
+that cannot be shown from a real run is not in the tour yet.
+
+## Superseded plan
 1. The shop window landing: one headline, one paragraph, three buttons (open the
    app, see it work, set up a shop), a four link footer (about, privacy, terms,
    sources). No figures, no screen shots, no feature list, no body links to the
