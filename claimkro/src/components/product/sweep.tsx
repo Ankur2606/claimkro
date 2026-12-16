@@ -1,0 +1,151 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Camera, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, Play, ShieldCheck, Trash2 } from 'lucide-react';
+import { rupees } from '@/lib/money';
+import type { ProductFrameView, ProductLine, ProductRun } from '@/lib/product/types';
+import s from './product.module.css';
+
+const samplePhotos=[{name:'Good light',src:'/samples/shelf-good-light.jpg'},{name:'Low light',src:'/samples/shelf-low-light.jpg'},{name:'Not a shelf',src:'/samples/not-a-shelf.jpg'}];
+const frameLabel={upload:'Uploaded photo',camera:'Camera photo',sample:'Sample photo',video:'Still from video'};
+const delay=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
+
+type LocalFrame={url:string;name:string;source:ProductFrameView['source']};
+async function png(image:CanvasImageSource,width:number,height:number){
+ if(width<32||height<32)throw new Error('Choose a photo with enough detail to read.');
+ for(const bound of [900,760,640,520,420]){
+   const ratio=Math.min(1,bound/Math.max(width,height));
+   const canvas=document.createElement('canvas');canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+   const ctx=canvas.getContext('2d');if(!ctx)break;
+   ctx.drawImage(image,0,0,canvas.width,canvas.height);
+   const data=canvas.toDataURL('image/png');
+   if(data.length<=1_460_000)return data;
+ }
+ throw new Error('This frame could not be reduced to a readable size.');
+}
+const mediaOnce=(target:HTMLVideoElement,success:string)=>new Promise<void>((resolve,reject)=>{
+ const clean=()=>{clearTimeout(timer);target.removeEventListener(success,ok);target.removeEventListener('error',bad);};
+ const ok=()=>{clean();resolve();};const bad=()=>{clean();reject(new Error('This browser could not read the video. Choose an MP4 or upload a photo.'));};
+ const timer=setTimeout(bad,8000);
+ target.addEventListener(success,ok,{once:true});target.addEventListener('error',bad,{once:true});
+});
+async function loadFrame(frame:LocalFrame){
+ if(frame.source==='video'){
+   const video=document.createElement('video');video.preload='auto';video.muted=true;video.playsInline=true;
+   try{
+     const ready=mediaOnce(video,'loadeddata');video.src=frame.url;await ready;
+     if(!Number.isFinite(video.duration)||video.duration<0.2||video.duration>31)throw new Error('Use a clip between 1 and 30 seconds.');
+     const seek=mediaOnce(video,'seeked');video.currentTime=video.duration/2;await seek;
+     return await png(video,video.videoWidth,video.videoHeight);
+   }finally{video.removeAttribute('src');video.load();}
+ }
+ const image=new Image();image.src=frame.url;
+ try{await image.decode();}catch{throw new Error('This image format could not be read. Try a JPEG or PNG.');}
+ return png(image,image.naturalWidth,image.naturalHeight);
+}
+async function request<T>(url:string,body?:Record<string,unknown>):Promise<T>{
+ const res=await fetch(url,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+ const data=await res.json().catch(()=>null);
+ if(!res.ok||!data)throw new Error(data?.error??'This step could not be completed. Check your connection and retry.');
+ return data as T;
+}
+
+function Question({frame,line,busy,answer}:{frame:string;line:ProductLine;busy:boolean;answer:(frame:string,id:string,val:Record<string,unknown>)=>void}){
+ const [sku,setSku]=useState(line.options.length===1?line.options[0].code:'');
+ const [qty,setQty]=useState(String(line.qty));
+ return <div className={s.question}><h3>{line.name}</h3><p className={s.note}>{line.reason}</p><form className={s.form} onSubmit={e=>{e.preventDefault();answer(frame,line.id,{skuCode:sku,qty:Number(qty)});}}>
+  {line.options.length>1&&<label>Which product is this?<select required value={sku} onChange={e=>setSku(e.target.value)}><option value="">Choose a product</option>{line.options.map(o=><option key={o.code} value={o.code}>{o.name}</option>)}</select></label>}
+  <label>How many packs? <input required type="number" min={1} max={10_000} step={1} value={qty} onChange={e=>setQty(e.target.value)}/></label>
+  <div className={s.actions}><button className={s.primary} disabled={busy||!sku}>Confirm</button><button type="button" className={s.outline} disabled={busy} onClick={()=>answer(frame,line.id,{exclude:true})}>Leave out</button></div>
+ </form></div>;
+}
+
+export function ProductSweep({sample,resumeId,shopName}:{sample:boolean;resumeId:string|null;shopName:string}){
+ const [run,setRun]=useState<ProductRun|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[pending,setPending]=useState(''),[activeId,setActiveId]=useState<string|null>(null);
+ const [loading,setLoading]=useState(Boolean(resumeId));
+ const abort=useRef(false),locked=useRef(false),reduce=useReducedMotion();
+ const refresh=async(id:string)=>{const state=await request<ProductRun>(`/api/product/sweeps/${id}`);if(!abort.current)setRun(state);return state;};
+ useEffect(()=>{abort.current=false;if(resumeId)refresh(resumeId).catch(e=>setError(e.message)).finally(()=>setLoading(false));return()=>{abort.current=true;};},[resumeId]);
+ useEffect(()=>{
+   if(busy||!run||run.status==='saved'||!run.frames.some(f=>f.status==='reading'))return;
+   const interval=setInterval(()=>void refresh(run.id).catch(()=>{}),1700);
+   return()=>clearInterval(interval);
+ },[busy,run]);
+ const endpoint=(id:string)=>`/api/product/sweeps/${id}`;
+ async function act(action:()=>Promise<void>){
+  if(locked.current)return;locked.current=true;setBusy(true);setError('');
+  try{await action();}catch(e){if(!abort.current)setError(e instanceof Error?e.message:'Could not finish this step.');}finally{locked.current=false;if(!abort.current){setBusy(false);setPending('');}}
+ }
+ async function process(id:string,frameId:string){
+  setActiveId(frameId);
+  setPending('Reading this frame');
+  let done=false;let error:unknown=null;
+  const worker=request(endpoint(id),{action:'process',frameId}).catch(e=>{error=e;}).finally(()=>{done=true;});
+  for(let i=0;i<90&&!done&&!abort.current;i++){
+   await delay(i===0?400:850);
+   if(!abort.current)await refresh(id).catch(()=>{});
+  }
+  await worker;
+  if(!abort.current)await refresh(id);
+  if(error)throw error;
+ }
+ async function add(frames:LocalFrame[],andRead=false){
+  await act(async()=>{
+   if(!frames.length)return;
+   let id=run?.id;
+   try{
+     const limit=4-(run?.frames.length??0);if(frames.length>limit)throw new Error(`You can add ${Math.max(0,limit)} more frames to this sweep.`);
+     for(const frame of frames){
+       setPending(frame.source==='video'?'Extracting one still from the clip':'Preparing frame');
+       const image=await loadFrame(frame);
+       if(!id){setPending('Setting up your sweep');const added=await request<{id:string}>('/api/product/sweeps',{});id=added.id;history.replaceState(null,'',`/sweep?run=${encodeURIComponent(id)}`);}
+       setPending('Storing frame');
+       const stored=await request<{id:string}>(endpoint(id),{action:'upload',image,source:frame.source,name:frame.name});
+       setActiveId(stored.id);await refresh(id);
+       if(andRead)await process(id,stored.id);
+     }
+   }finally{frames.filter(f=>f.url.startsWith('blob:')).forEach(f=>URL.revokeObjectURL(f.url));}
+  });
+ }
+ function pick(files:FileList|null,source:'upload'|'camera'|'video'){
+  if(!files)return;
+  const selected=Array.from(files);if(selected.some(f=>f.size>60_000_000)){setError('Choose files no larger than 60 MB.');return;}
+  const frames=selected.map((f,i)=>({url:URL.createObjectURL(f),source,name:`${source==='video'?'Video still':'Shelf'} ${(run?.frames.length??0)+i+1}`}));
+  void add(frames);
+ }
+ async function action(body:Record<string,unknown>){
+  if(!run)return;
+  await act(async()=>{await request(endpoint(run.id),body);await refresh(run.id);});
+ }
+ const focus=run?.frames.find(f=>f.id===activeId)??run?.frames.at(-1);
+ const finished=run?.status==='saved';
+ const pendingFrames=run?.frames.filter(f=>f.status==='queued')??[];
+ const canSave=Boolean(run?.frames.length)&&run?.frames.every(f=>f.status==='done')&&!run?.questions&&Boolean(run?.totalPaise);
+ const events=run?.events??[];
+ return <div className={s.shell}><header className={s.header}><Link href="/app" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/app" className={s.outline}>Dashboard <ArrowRight size={16}/></Link></header>
+ <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName}{sample?' · Sample workspace':''}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>Shelf sweep</h1><p className={s.lead}>Add a frame for each distinct shelf. We’ll read the photos and price only the stock with a matched supplier cost.</p>
+ <div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card} aria-labelledby="frame-title"><h2 id="frame-title">{finished?'Saved frames':'Add frames'}</h2>
+ {!finished&&<><div className={s.picker}><label className={s.outline}><Camera size={17}/> Camera<input type="file" accept="image/*" capture="environment" aria-label="Take a photo" disabled={busy||loading||(run?.frames.length??0)>=4} onChange={e=>{pick(e.target.files,'camera');e.target.value='';}}/></label><label className={s.outline}><FileImage size={17}/> Upload photos<input type="file" multiple accept="image/*" aria-label="Upload photos" disabled={busy||loading||(run?.frames.length??0)>=4} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label><label className={s.outline}><Film size={17}/> Use video still<input type="file" accept="video/*" aria-label="Upload a short clip" disabled={busy||loading||(run?.frames.length??0)>=4} onChange={e=>{pick(e.target.files,'video');e.target.value='';}}/></label></div><p className={s.note}>Up to 4 non-overlapping frames. A clip contributes one still and is not a video authenticity check.</p></>}
+ {sample&&!finished&&<><p className={s.note}><FlaskConical size={14} aria-hidden="true"/> Sample photos run through the same reader. Use non-sensitive photos when testing.</p><div className={s.samples}>{samplePhotos.map(photo=><button className={s.outline} key={photo.src} disabled={busy||loading||(run?.frames.length??0)>=4} onClick={()=>void add([{url:photo.src,name:photo.name,source:'sample'}],true)}>
+ {/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo.src} alt=""/>{photo.name}</button>)}</div></>}
+ <div className={s.frames}>{run?.frames.map(f=><article className={s.frame} key={f.id}><div className={s.frameMeta}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={f.imageUrl} alt={f.name}/><div><b>{f.name}</b><small>{frameLabel[f.source]} · {f.status==='done'?'Read':f.status==='reading'?'Reading':f.status==='failed'?'Needs retry':'Ready to read'}</small></div></div>{!finished&&<div className={s.actions}>{(f.status==='failed'||(f.status==='reading'&&!f.retryAfter))&&f.attempts<3&&<button className={s.outline} disabled={busy} onClick={()=>void act(()=>process(run.id,f.id))}>Retry</button>}{f.status!=='reading'&&<button title="Remove frame" aria-label={`Remove ${f.name}`} className={s.outline} disabled={busy} onClick={()=>void action({action:'remove',frameId:f.id})}><Trash2 size={16}/></button>}</div>}</article>)}</div>
+ {pendingFrames.length>0&&<button className={s.primary} style={{marginTop:12}} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length===1?'photo':'photos'}</button>}
+ {loading&&<p role="status" className={s.note}>Loading your saved sweep…</p>}{pending&&<p role="status" className={s.note}>{pending}…</p>}{error&&<p role="alert" className={s.notice} style={{marginTop:10}}>{error}</p>}
+ </section>
+ {run?.frames.some(f=>f.lines.length>0)&&<section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Confirmed items</p><h2>{run.questions?`${run.questions} ${run.questions===1?'line needs':'lines need'} your answer`:'Review the counted stock'}</h2>
+ {run.frames.filter(f=>f.lines.length).map(f=><div className={s.frameResult} key={f.id}><b>{f.name}</b>{f.lines.filter(l=>l.decision==='ask').map(l=><Question key={l.id} line={l} frame={f.id} busy={busy} answer={(frameId,lineId,val)=>void action({action:'answer',frameId,lineId,...val})}/>)}
+ {f.lines.filter(l=>l.decision==='accept').map(l=><div className={s.row} key={l.id}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.qty*l.unitCostPaise)}</b></div>)}
+ {f.lines.some(l=>l.decision==='excluded')&&<details className={s.helper}><summary>{f.lines.filter(l=>l.decision==='excluded').length} excluded</summary>{f.lines.filter(l=>l.decision==='excluded').map(l=><p key={l.id}>{l.name}: {l.reason}</p>)}</details>}</div>)}
+ <p className={s.eyebrow} style={{marginTop:16}}>{finished?'Saved register':'Confirmed stock at cost'}</p><p className={s.amount}>{run.accepted?rupees(run.totalPaise):'No value yet'}</p>
+ {run.coverPaise!==null&&<p className={s.note}>{rupees(run.coverPaise)} sum insured on file for this sweep.</p>}
+ {!finished&&!run.totalPaise&&<p className={s.note}>No purchase-backed costs have been confirmed. <Link href="/start/merchant">Add supplier records</Link> before starting a new read.</p>}
+ <div className={s.sectionActions}>{finished?<><Link href="/app" className={s.primary}>Open dashboard <ArrowRight size={16}/></Link><Link href="/claims" className={s.outline}>Open claim file</Link><Link href="/transactions" className={s.outline}>View money trail</Link></>:<button className={s.primary} disabled={!canSave||busy} onClick={()=>void action({action:'save'})}>Save stock register <ArrowRight size={16}/></button>}</div>
+ </section>}
+ </div><section className={s.card} aria-labelledby="trace-title"><p className={s.eyebrow}>Server activity</p><h2 id="trace-title">Sweep trace</h2>
+ {focus&&<>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={`Frame: ${focus.name}`} className={s.activeFrame} src={focus.imageUrl}/><p className={s.note}>{focus.name} · {frameLabel[focus.source]}</p></>}
+ {!events.length?<p className={s.note}>The trace starts when your first frame is added. Completed steps appear as the server records them.</p>:<ol className={s.trace} aria-live="polite"><AnimatePresence initial={false}>
+ {events.filter((event,index)=>event.outcome!=='active'||!events.slice(index+1).some(e=>e.frameId===event.frameId&&(e.stage===event.stage||e.outcome==='failed'))).map(e=><motion.li key={e.id} data-outcome={e.outcome} initial={reduce?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} transition={{duration:reduce?0:.16}}>{e.outcome==='active'?<LoaderCircle size={18}/>:e.outcome==='failed'?<CircleAlert size={18}/>:<CheckCircle2 size={18}/>}<div><b>{e.stage}</b>{e.frameId&&<span className={s.muted}> · {run?.frames.find(f=>f.id===e.frameId)?.name}</span>}<p>{e.detail}</p></div></motion.li>)}
+ </AnimatePresence></ol>}
+ </section></div></main></div>;
+}

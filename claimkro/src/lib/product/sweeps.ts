@@ -1,0 +1,183 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { Prisma } from '@prisma/client';
+import { readPhoto } from '@/lib/harness/read-photo';
+import { priceLines } from '@/lib/harness/register';
+import { scanText } from '@/lib/harness/guardrail';
+import { valueRegister } from '@/lib/harness/valuation';
+import { purchaseCosts } from '@/lib/shop/workspace';
+import { ProductError, type Access } from './access';
+import type { Candidate, ProductAnswer, ProductFrameView, ProductLine, ProductRun } from './types';
+
+const PREFIX=Buffer.from('89504e470d0a1a0a','hex');
+const MAX_IMAGE=1_100_000;
+const MAX_FRAMES=4;
+const MAX_ATTEMPTS=3;
+const LEASE_MS=65_000;
+const MAX_REGISTER=2_000_000_000;
+const sourceOptions=['camera','upload','sample','video'];
+const serial={isolationLevel:Prisma.TransactionIsolationLevel.Serializable,timeout:15_000};
+const numberMoney=(amount:number)=>`₹${(amount/100).toLocaleString('en-IN',{maximumFractionDigits:2})}`;
+
+function linesOf(value:Prisma.JsonValue|null):ProductLine[]{return Array.isArray(value)?value as unknown as ProductLine[]:[];}
+function asJson(lines:ProductLine[]):Prisma.InputJsonValue{return lines as unknown as Prisma.InputJsonValue;}
+async function event(db:Prisma.TransactionClient,id:string,stage:string,outcome:string,detail:string,frameId?:string){
+ await db.productTrace.create({data:{sweepId:id,frameId,stage,outcome,detail}});
+}
+async function policyAt(db:Prisma.TransactionClient,merchantId:string,at:Date){
+ const day=new Date(`${at.toISOString().slice(0,10)}T00:00:00.000Z`);
+ return db.policy.findFirst({where:{merchantId,startsOn:{lte:at},endsOn:{gte:day}},orderBy:{createdAt:'desc'},select:{sumInsured:true,forgiveness:true}});
+}
+
+export async function createSweep({db,shop}:Access){
+ return db.$transaction(async tx=>{
+   const recent=await tx.productSweep.count({where:{merchantId:shop.id,createdAt:{gte:new Date(Date.now()-86_400_000)}}});
+   if(recent>=12)throw new ProductError('You have reached the daily sweep limit. You can resume a saved draft.',429);
+   const sweep=await tx.productSweep.create({data:{merchantId:shop.id},select:{id:true}});
+   await event(tx,sweep.id,'Set up sweep','done','Opened an empty sweep for this shop.');
+   return sweep;
+ },serial);
+}
+
+export async function sweepView({db,shop}:Access,id:string):Promise<ProductRun>{
+ const run=await db.productSweep.findFirst({where:{id,merchantId:shop.id},select:{id:true,status:true,scanId:true,createdAt:true,frames:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,name:true,source:true,sha256:true,status:true,attempts:true,reader:true,lines:true,leaseAt:true}},events:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,frameId:true,stage:true,outcome:true,detail:true,createdAt:true}}}});
+ if(!run)throw new ProductError('That sweep is not in your workspace.',404);
+ const frames:ProductFrameView[]=run.frames.map(f=>({id:f.id,name:f.name,source:f.source as ProductFrameView['source'],status:f.status as ProductFrameView['status'],attempts:f.attempts,reader:f.reader,sha256:f.sha256,lines:linesOf(f.lines),imageUrl:`/api/product/sweeps/${id}/frames/${f.id}`,retryAfter:f.leaseAt?Math.max(0,f.leaseAt.getTime()+LEASE_MS-Date.now()):null}));
+ const lines=frames.flatMap(f=>f.lines);
+ const accepted=lines.filter(l=>l.decision==='accept');
+ const [saved,policy]=await Promise.all([run.scanId?db.valuation.findUnique({where:{scanId:run.scanId},select:{registerValue:true,statedCover:true}}):null,policyAt(db,shop.id,run.createdAt)]);
+ return {id,status:run.status,scanId:run.scanId,createdAt:run.createdAt.toISOString(),frames,coverPaise:saved?saved.statedCover||null:policy?.sumInsured??null,totalPaise:saved?.registerValue??accepted.reduce((total,l)=>total+l.qty*l.unitCostPaise,0),accepted:accepted.length,questions:lines.filter(l=>l.decision==='ask').length,events:run.events.map(e=>({...e,createdAt:e.createdAt.toISOString()}))};
+}
+
+export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<string,unknown>){
+ const name=typeof payload.name==='string'?payload.name.trim().slice(0,50):'';
+ const source=typeof payload.source==='string'&&sourceOptions.includes(payload.source)?payload.source:'';
+ if(!name||!source||(!sample&&source==='sample'))throw new ProductError('Choose a valid source for this frame.',400);
+ const data=typeof payload.image==='string'?payload.image:'';
+ if(data.length>Math.ceil(MAX_IMAGE/3)*4+30||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(data))throw new ProductError('The frame must be a PNG under 1.1 MB after resizing.',400);
+ const image=Buffer.from(data.slice(22),'base64');
+ if(image.length<64||image.length>MAX_IMAGE||!image.subarray(0,8).equals(PREFIX)||image.toString('ascii',12,16)!=='IHDR')throw new ProductError('This frame is not a valid PNG.',400);
+ const w=image.readUInt32BE(16),h=image.readUInt32BE(20);
+ if(w<32||h<32||w>1000||h>1000)throw new ProductError('The resized image must be between 32 and 1,000 pixels on each side.',400);
+ const sha256=createHash('sha256').update(image).digest('hex');
+ return db.$transaction(async tx=>{
+   const run=await tx.productSweep.findFirst({where:{id,merchantId:shop.id,status:'open'},select:{id:true,_count:{select:{frames:true}}}});
+   if(!run)throw new ProductError('Open an unsaved sweep before adding a photo.',404);
+   const duplicate=await tx.productFrame.findUnique({where:{sweepId_sha256:{sweepId:id,sha256}},select:{id:true}});
+   if(duplicate)throw new ProductError('This exact frame is already in the sweep.',409);
+   if(run._count.frames>=MAX_FRAMES)throw new ProductError('A sweep holds up to four frames.',400);
+   const frame=await tx.productFrame.create({data:{sweepId:id,name,source,sha256,image},select:{id:true}});
+   await event(tx,id,'Store frame','done',`${w} × ${h} pixels stored. Fingerprint ${sha256.slice(0,12)}.`,frame.id);
+   return frame;
+ },serial);
+}
+
+export async function removeFrame({db,shop}:Access,id:string,frameId:string){
+ return db.$transaction(async tx=>{
+   const removed=await tx.productFrame.deleteMany({where:{id:frameId,sweepId:id,sweep:{merchantId:shop.id,status:'open'},status:{not:'reading'}}});
+   if(!removed.count)throw new ProductError('This frame is still being read, already saved, or no longer in the sweep.',409);
+   await tx.productTrace.deleteMany({where:{sweepId:id,frameId}});
+ },serial);
+}
+
+export async function processFrame({db,shop,sample}:Access,id:string,frameId:string){
+ const now=new Date();
+ const lease=randomUUID();
+ const changed=await db.productFrame.updateMany({where:{id:frameId,sweepId:id,sweep:{merchantId:shop.id,status:'open'},attempts:{lt:MAX_ATTEMPTS},OR:[{status:{in:['queued','failed']}},{status:'reading',leaseAt:{lt:new Date(now.getTime()-LEASE_MS)}}]},data:{status:'reading',lease,leaseAt:now,attempts:{increment:1}}});
+ if(!changed.count)throw new ProductError('The frame is not available to read again yet.',409);
+ const frame=await db.productFrame.findFirst({where:{id:frameId,lease,sweep:{merchantId:shop.id}},select:{id:true,image:true,name:true,sweep:{select:{createdAt:true}}}});
+ if(!frame)throw new ProductError('That frame is no longer available.',409);
+ let stage='Read frame';
+ try{
+   const hasVision=Boolean(process.env.GEMINI_API_KEY||process.env.GOOGLE_API_KEY||process.env.GOOGLE_GENERATIVE_AI_API_KEY);
+   if(!hasVision&&!sample)throw new ProductError('The image reader is not configured. No value was guessed.',503);
+   await event(db,id,stage,'active',hasVision?'Sending this frame to the image reader.':'Running the labelled sample-only pixel detector.',frameId);
+   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000});
+   await event(db,id,stage,'done',`${read.groups.length} group${read.groups.length===1?'':'s'} read in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?'vision model':'sample-only pixel detector'}.`,frameId);
+   const safe=read.groups.filter(g=>!scanText(`${g.name} ${g.brand}`).quarantined);
+   const quarantined=read.groups.length-safe.length;
+   if(read.groups.length)await event(db,id,'Check shelf text','done',quarantined?`${quarantined} instruction-shaped line${quarantined===1?' was':'s were'} excluded.`:'No instruction-shaped text found in the returned shelf labels.',frameId);
+   stage='Match products';
+   await event(db,id,stage,'active','Matching reader output to the supported stock catalogue.',frameId);
+   const matches=priceLines(safe,frame.name);
+   await event(db,id,stage,'done',`${matches.filter(l=>l.skuCode).length} of ${matches.length} groups matched a catalogue item.`,frameId);
+   stage='Read purchase costs';
+   await event(db,id,stage,'active',sample?'Reading this workspace’s sample payments.':'Looking up recent supplier payments for this shop.',frameId);
+   const costs=await purchaseCosts(db,shop.id,frame.sweep.createdAt);
+   await event(db,id,stage,'done',`${costs.size} products have a cost on file in the 90 days before the sweep.`,frameId);
+   stage='Apply stock rules';
+   await event(db,id,stage,'active','Keeping only matched costs and checking which lines need confirmation.',frameId);
+   const lines:ProductLine[]=matches.map(l=>{
+     const match = l.skuCode ? [{code:l.skuCode,name:l.skuName??l.skuCode}] : [];
+     const options=[...new Map([...match,...l.candidates].map(x=>[x.code,x])).values()].flatMap((x):Candidate[]=>{
+       const unitCostPaise=costs.get(x.code);return unitCostPaise?[{...x,unitCostPaise}]:[];
+     });
+     const qty=Math.round(l.qty);
+     const cost=costs.get(l.skuCode)??0;
+     const canCount=qty>0&&qty<=10_000&&qty*cost<=MAX_REGISTER;
+     const decision=l.decision==='reject'||!options.length?'excluded':l.decision==='accept'&&cost&&canCount?'accept':'ask';
+     return {id:l.lineId,name:l.skuName||l.said||'Unplaced item',skuCode:l.skuCode,qty,unitCostPaise:decision==='accept'?cost:0,confidence:l.confidence,decision,reason:decision==='excluded'?(l.decision==='reject'?'No supported match':'No recent purchase-backed cost on file'):decision==='ask'?'Confirm what this item is and how many are on the shelf.':'Matched to supplier cost',options:decision==='ask'?options:[]};
+   });
+   // Prices more than four times the median and over a third of the frame are questions.
+   const priced=lines.filter(l=>l.decision==='accept');
+   if(priced.length>=3){
+     const median=priced.map(l=>l.unitCostPaise).sort((a,b)=>a-b)[Math.floor(priced.length/2)];
+     const all=priced.reduce((sum,l)=>sum+l.qty*l.unitCostPaise,0);
+     for(const l of priced) if(l.unitCostPaise>median*4&&l.unitCostPaise*l.qty>all/3){
+       l.options=[{code:l.skuCode,name:l.name,unitCostPaise:l.unitCostPaise}];l.unitCostPaise=0;l.decision='ask';l.reason='This item would make up more than a third of the frame value. Confirm the product and quantity.';
+     }
+   }
+   const asks=lines.filter(l=>l.decision==='ask').length;
+   const counted=lines.filter(l=>l.decision==='accept').length;
+   await db.$transaction(async tx=>{
+     const done=await tx.productFrame.updateMany({where:{id:frameId,lease,status:'reading'},data:{status:'done',lease:null,leaseAt:null,reader:read.reader,lines:asJson(lines)}});
+     if(!done.count)return;
+     await event(tx,id,stage,'done',counted||asks?`${counted} included, ${asks} need confirmation, ${lines.length-counted-asks} excluded.`:'No lines from this frame can be counted.',frameId);
+   });
+ }catch(error){
+   await db.$transaction(async tx=>{
+     const done=await tx.productFrame.updateMany({where:{id:frameId,lease,status:'reading'},data:{status:'failed',lease:null,leaseAt:null}});
+     if(done.count)await event(tx,id,stage,'failed',error instanceof ProductError?error.message:'The reader could not finish this step. Retry the frame or remove it.',frameId);
+   });
+   if(error instanceof ProductError)throw error;
+   throw new ProductError('The frame could not be read. No value was guessed.',503);
+ }
+}
+
+export async function answerLine({db,shop}:Access,id:string,frameId:string,lineId:string,answer:ProductAnswer){
+ return db.$transaction(async tx=>{
+   const frame=await tx.productFrame.findFirst({where:{id:frameId,sweepId:id,status:'done',sweep:{merchantId:shop.id,status:'open'}},select:{lines:true}});
+   const lines=linesOf(frame?.lines??null),line=lines.find(l=>l.id===lineId);
+   if(!line||line.decision!=='ask')throw new ProductError('That question is no longer waiting for an answer.',409);
+   const option=line.options.find(o=>o.code===answer.skuCode);
+   if(answer.exclude===true){line.decision='excluded';line.reason='Merchant excluded this line';}
+   else {
+     const qty=answer.qty;
+     if(!option||typeof qty!=='number'||!Number.isInteger(qty)||qty<1||qty>10000||qty*option.unitCostPaise>MAX_REGISTER)throw new ProductError('Choose a listed product and enter a valid whole quantity.',400);
+     Object.assign(line,{skuCode:option.code,name:option.name,qty,unitCostPaise:option.unitCostPaise,decision:'accept',reason:'Product and quantity confirmed by merchant'});
+   }
+   line.options=[];
+   await tx.productFrame.update({where:{id:frameId},data:{lines:asJson(lines)}});
+   await event(tx,id,'Merchant answer','done',answer.exclude!==true?`${line.name}, ${line.qty} confirmed; adds ${numberMoney(line.qty*line.unitCostPaise)}.`:'The merchant excluded one unconfirmed line.',frameId);
+ },serial);
+}
+
+export async function saveSweep({db,shop}:Access,id:string){
+ return db.$transaction(async tx=>{
+   const run=await tx.productSweep.findFirst({where:{id,merchantId:shop.id},select:{id:true,status:true,scanId:true,createdAt:true,frames:{select:{name:true,status:true,sha256:true,lines:true}}}});
+   if(!run)throw new ProductError('That sweep is not in your workspace.',404);
+   if(run.scanId)return {scanId:run.scanId};
+   if(run.status!=='open'||!run.frames.length||run.frames.some(f=>f.status!=='done'))throw new ProductError('Finish or remove every frame before saving.',409);
+   const lines=run.frames.flatMap(f=>linesOf(f.lines).map(l=>({...l,shelf:f.name})));
+   if(lines.some(l=>l.decision==='ask'))throw new ProductError('Answer or exclude the pending lines before saving.',409);
+   const accepted=lines.filter(l=>l.decision==='accept');
+   const amount=accepted.reduce((sum,l)=>sum+l.qty*l.unitCostPaise,0);
+   if(amount<=0||amount>MAX_REGISTER)throw new ProductError('No valid purchase-backed register can be saved from these frames.',409);
+   const policy=await policyAt(tx,shop.id,run.createdAt);
+   const value=valueRegister(amount,policy,'Confirmed quantities at supplier cost')!;
+   const scan=await tx.scan.create({data:{merchantId:shop.id,runId:run.id,capturedAt:run.createdAt,label:`sweep-${run.id.slice(-8)}`,photos:run.frames.length,photoHashes:run.frames.map(f=>f.sha256),status:'captured',lines:{create:lines.map(l=>({skuCode:l.skuCode||'UNPLACED',shelf:l.shelf,qty:l.qty,unitCost:l.unitCostPaise,confidence:l.confidence,held:l.decision!=='accept'}))},valuation:{create:{registerValue:value.registerValuePaise,bandLow:value.bandLowPaise,bandHigh:value.bandHighPaise,statedCover:value.statedSumInsuredPaise,shortfallPct:value.shortfallPct??0,merchantBorne:value.totalLossBornePaise??0,proposedCover:value.proposedSumInsuredPaise}}},select:{id:true}});
+   await event(tx,id,'Apply policy','done',policy?`Compared the register with ${numberMoney(policy.sumInsured)} of stock cover.`:'No policy on file for this date; no cover estimate was made.');
+   await tx.productSweep.update({where:{id},data:{status:'saved',scanId:scan.id}});
+   await event(tx,id,'Save stock register','done',`${accepted.length} confirmed lines; ${numberMoney(amount)} saved at supplier cost.`);
+   return {scanId:scan.id};
+ },serial);
+}

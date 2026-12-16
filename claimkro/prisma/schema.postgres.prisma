@@ -52,6 +52,7 @@ model Merchant {
   payments SupplierPayment[]
   settlements Settlement[]
   claims   Claim[]
+  productSweeps ProductSweep[]
 }
 
 model Policy {
@@ -222,4 +223,49 @@ model ReadJob {
   note      String?
   result    String?
   error     String?
+}
+
+// App-only tables. The original ClaimKro routes do not depend on these.
+model ProductSweep {
+  id         String @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  status     String @default("open")
+  scanId     String? @unique
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  frames     ProductFrame[]
+  events     ProductTrace[]
+  @@index([merchantId, createdAt])
+}
+
+model ProductFrame {
+  id         String @id @default(cuid())
+  sweepId    String
+  sweep      ProductSweep @relation(fields: [sweepId], references: [id], onDelete: Cascade)
+  name       String
+  source     String
+  sha256     String
+  image      Bytes
+  status     String @default("queued")
+  lease      String?
+  leaseAt    DateTime?
+  attempts   Int @default(0)
+  reader     String?
+  lines      Json?
+  createdAt  DateTime @default(now())
+  @@unique([sweepId, sha256])
+  @@index([sweepId, createdAt])
+}
+
+model ProductTrace {
+  id         String @id @default(cuid())
+  sweepId    String
+  sweep      ProductSweep @relation(fields: [sweepId], references: [id], onDelete: Cascade)
+  frameId    String?
+  stage      String
+  outcome    String
+  detail     String
+  createdAt  DateTime @default(now())
+  @@index([sweepId, createdAt])
 }

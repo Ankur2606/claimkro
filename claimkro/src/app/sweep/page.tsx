@@ -1,23 +1,11 @@
-import type { Metadata, Viewport } from 'next';
-import { SweepCapture } from '@/components/sweep/capture';
-
-export const viewport: Viewport = { themeColor: '#0D0D0D' };
-
-export const metadata: Metadata = {
-  title: 'Sweep a shelf · ClaimKro',
-  description: 'Three photographs, hashed on the phone, priced against ninety days of supplier payments.',
-};
-
-/**
- * The sweep screen. The one dark screen in the product, because it is the only
- * place the merchant is holding a camera at a shelf. A file input with
- * capture="environment" is the primary way in; getUserMedia is the viewfinder
- * behind it. Every frame is hashed in the browser before anything moves.
- */
-export default function Sweep() {
-  return (
-    <main className="sweep-page">
-      <SweepCapture />
-    </main>
-  );
+import { redirect } from 'next/navigation';
+import { productAccess, ProductError } from '@/lib/product/access';
+import { ProductSweep } from '@/components/product/sweep';
+export const dynamic='force-dynamic';
+export const metadata={title:'Shelf sweep · ClaimKro'};
+export default async function Sweep({searchParams}:{searchParams:{run?:string;fresh?:string}}){
+ let access;
+ try{access=await productAccess();}catch(e){if(e instanceof ProductError){if(e.status===401)redirect('/signin');if(e.status===409)redirect('/start/merchant');}throw e;}
+ const resumeId=typeof searchParams.run==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(searchParams.run)?searchParams.run:searchParams.fresh==='1'?null:(await access.db.productSweep.findFirst({where:{merchantId:access.shop.id,status:'open'},orderBy:{createdAt:'desc'},select:{id:true}}))?.id??null;
+ return <ProductSweep key={resumeId??'new'} sample={access.sample} resumeId={resumeId} shopName={access.shop.name}/>;
 }
