@@ -14,6 +14,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { AskVoice } from './answer';
 import styles from './capture.module.css';
 
 export type Slot = { key: string; label: string; note: string };
@@ -100,6 +101,40 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const [answers, setAnswers] = useState<Record<string, number | null>>({});
+
+  /**
+   * Send one answer back and take the register the server recomputes.
+   *
+   * The phone does not do the arithmetic: it sends the lines it was given and
+   * the answer, and the value that comes back was computed from the catalog.
+   */
+  const resolve = async (lineId: string, qty: number | null) => {
+    if (!run) return;
+    const next = { ...answers, [lineId]: qty };
+    setAnswers(next);
+    setBusy(true);
+    setNote(null);
+    try {
+      const response = await fetch('/api/harness/answer', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ lines: run.lines, answers: next }),
+      });
+      const body = (await response.json()) as RunResult & { error?: string };
+      if (!response.ok) {
+        setNote(body.error ?? 'That answer did not reach the register.');
+        return;
+      }
+      setRun((prev) =>
+        prev ? { ...prev, lines: body.lines, valuation: body.valuation, accepted: body.accepted, asked: body.asked } : prev,
+      );
+    } catch {
+      setNote('That answer did not reach the register.');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const runSweep = async () => {
     setBusy(true);
@@ -189,9 +224,20 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
           Register {rupeesFromPaise(run.valuation.registerValuePaise)} · band {rupeesFromPaise(run.valuation.bandLowPaise)} to {rupeesFromPaise(run.valuation.bandHighPaise)}
         </p>
       )}
-      {run.lines.filter((l) => l.decision === 'ask' && l.question).slice(0, 1).map((l) => (
-        <p key={`q-${l.lineId}`} className={styles.question}>{l.question}</p>
-      ))}
+      {(() => {
+        const next = run.lines.find((l) => l.decision === 'ask' && l.question && !(l.lineId in answers));
+        if (!next) {
+          return run.asked > 0 ? <p className={styles.askMeta}>Saare sawaalon ka jawab mil gaya.</p> : null;
+        }
+        return (
+          <AskVoice
+            key={next.lineId}
+            line={next}
+            disabled={busy}
+            onResolve={(qty) => void resolve(next.lineId, qty)}
+          />
+        );
+      })()}
       <button type="button" className={styles.under} onClick={() => void save()} disabled={busy || saved || !run.valuation}>
         {saved ? 'Saved' : busy ? 'Saving…' : 'Keep this sweep'}
       </button>

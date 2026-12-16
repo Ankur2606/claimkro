@@ -2,15 +2,13 @@ import { NextResponse } from 'next/server';
 import { readShelf } from '@/lib/harness/baseline';
 import { matchLine } from '@/lib/harness/match';
 import { CATALOG } from '@/lib/domain/catalog';
-import { evaluate } from '@/lib/domain/averageClause';
+import { FLOOR, valueRegister } from '@/lib/harness/valuation';
 import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-const BAND = 0.03;
-const FLOOR = 0.55;
 const SHELF_NAME: Record<string, string> = {
   storeroom: 'Storeroom',
   counter: 'Counter',
@@ -91,23 +89,7 @@ export async function POST(request: Request) {
         })
       : null;
 
-  const valuation =
-    registerPaise > 0
-      ? (() => {
-          const stated = policy?.sumInsured ?? 0;
-          const under = stated > 0 ? evaluate(registerPaise, stated, policy?.forgiveness ?? 0.15) : null;
-          return {
-            registerValuePaise: registerPaise,
-            bandLowPaise: Math.round(registerPaise * (1 - BAND)),
-            bandHighPaise: Math.round(registerPaise * (1 + BAND)),
-            statedSumInsuredPaise: stated,
-            shortfallPct: under ? Math.round(under.shortfallPct * 10000) / 100 : null,
-            totalLossBornePaise: under ? under.totalLossBornePaise : null,
-            proposedSumInsuredPaise: Math.round(registerPaise * (1 + BAND)),
-            basis: 'accepted lines only, at cost, from the offline detector on this frame',
-          };
-        })()
-      : null;
+  const valuation = valueRegister(registerPaise, policy);
 
   return NextResponse.json(
     {
