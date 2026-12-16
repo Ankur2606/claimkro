@@ -53,20 +53,31 @@ const index = JSON.parse(fs.readFileSync(path.join(casesDir, 'index.json'), 'utf
   items: { code: string; qty: number }[];
 }[];
 
-const todo = (limit > 0 ? index.slice(0, limit) : index).filter(
-  (c) => !fs.existsSync(path.join(outDir, `${c.case_id}.json`)),
-);
+const pending = index.filter((c) => !fs.existsSync(path.join(outDir, `${c.case_id}.json`)));
+const todo = limit > 0 ? pending.slice(0, limit) : pending;
 
 for (const entry of todo) {
   const photo = path.join(casesDir, `${entry.case_id}.png`);
   const truth = JSON.parse(fs.readFileSync(path.join(casesDir, `${entry.case_id}.json`), 'utf8')) as {
     items: { code: string; qty: number }[];
   };
-  const run = await runSweep({
-    runId: `eval-${entry.case_id}`,
-    photos: [{ path: photo, shelf: 'Shelf' }],
-    vision: baselineVision(),
-  });
+  let run;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      run = await runSweep({
+        runId: `eval-${entry.case_id}-${attempt}`,
+        photos: [{ path: photo, shelf: 'Shelf' }],
+        vision: baselineVision(),
+      });
+      break;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      const quota = /quota|rate/i.test(message);
+      if (!quota || attempt >= 4) throw err;
+      // the free tier is rate limited per minute; wait it out rather than lose the case
+      await new Promise((r) => setTimeout(r, 25_000));
+    }
+  }
 
   const gt = new Map(truth.items.map((i) => [i.code, i.qty]));
   const accepted: Record<string, number> = {};

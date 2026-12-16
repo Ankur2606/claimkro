@@ -34,7 +34,7 @@ import { tool } from '@langchain/core/tools';
 import { z } from 'zod';
 import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
 import { CATALOG } from '@/lib/domain/catalog';
-import { evaluate as averageClause, proposeSumInsured } from '@/lib/domain/averageClause';
+import { evaluate as averageClause } from '@/lib/domain/averageClause';
 import type { HarnessOptions, RunContext } from './context';
 import { scanText } from './guardrail';
 import { LEDGER, lastPurchaseOn, reconcile, unitCost } from './ledger';
@@ -627,7 +627,10 @@ export function buildHarness(opts: HarnessOptions) {
   const clause = async (state: S) => {
     const v = ctx.value!;
     const ac = averageClause(v.valuePaise, LEDGER.policy.sumInsuredPaise, LEDGER.policy.forgiveness);
-    const proposed = proposeSumInsured(v.valuePaise);
+    // The raise is the top of the register's own band and nothing else: it is the
+    // one number on the page that reconciles with a figure the merchant can see.
+    // A margin on the register was tried and taken out; it reconciled with nothing.
+    const proposed = v.high;
     const valuation: Valuation = {
       registerValuePaise: v.valuePaise,
       bandLowPaise: v.low,

@@ -1,0 +1,15 @@
+{
+ "case": "case-22-clean",
+ "family": "clean",
+ "gtItems": 4,
+ "hit": 2,
+ "recall": 0.5,
+ "precision": 1,
+ "trueValueRupees": 9978,
+ "registerValueRupees": 5556.42,
+ "variance": 0.4431,
+ "abstained": false,
+ "questions": 2,
+ "steps": 25,
+ "verdict": "valued"
+}
