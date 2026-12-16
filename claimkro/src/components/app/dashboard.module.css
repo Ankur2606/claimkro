@@ -783,3 +783,68 @@
 .rowWait {
   color: var(--g-text-3, #71807f);
 }
+
+/* ---------- the board as two columns ---------- */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.colL,
+.colR {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ---------- charts ---------- */
+
+.chartWrap {
+  width: 100%;
+  height: 188px;
+  margin-top: 2px;
+}
+
+.miniBar {
+  width: 100%;
+  height: 56px;
+  margin-top: 2px;
+}
+
+/* the icon sits with the label, at one size and one stroke everywhere */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.railNav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action,
+.actionTop {
+  gap: 8px;
+}
+
+@media (min-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+
+  .chartWrap {
+    height: 216px;
+  }
+}
