@@ -35,6 +35,7 @@ export async function POST(request: Request) {
 
   const token = signSession(user.id, Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
   if (!token) return NextResponse.json({ error: 'this deployment has no signing key' }, { status: 503 });
+  cookies().delete(DEMO_COOKIE);
   cookies().set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',

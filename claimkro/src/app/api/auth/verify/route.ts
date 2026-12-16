@@ -1,37 +1,33 @@
+import { cookies } from 'next/headers';
 import { database } from '@/lib/db';
-import { SESSION_COOKIE, SESSION_DAYS, hashToken, sessionCookieOptions, signSession } from '@/lib/auth/session';
+import { DEMO_COOKIE, SESSION_COOKIE, SESSION_DAYS, hashToken, sessionCookieOptions, signSession } from '@/lib/auth/session';
 
-export const dynamic = 'force-dynamic';
+export const dynamic='force-dynamic';
+const TOKEN=/^[A-Za-z0-9_-]{43}$/;
+const headers={'cache-control':'no-store','referrer-policy':'no-referrer'};
 
-/** One use, fifteen minutes, then it is spent. */
-export async function GET(request: Request) {
-  const url = new URL(request.url);
-  const token = url.searchParams.get('t') ?? '';
-  const db = database();
-  if (!db) return Response.json({ error: 'no database on this deployment' }, { status: 503 });
-  if (!token) return Response.json({ error: 'that link has no token' }, { status: 400 });
+export async function GET(request:Request){
+  const token=new URL(request.url).searchParams.get('t')??'';
+  if(!TOKEN.test(token)) return new Response(null,{status:303,headers:{...headers,location:'/signin'}});
+  return new Response(null,{status:303,headers:{...headers,location:`/signin/confirm?t=${token}`}});
+}
 
-  const row = await db.loginToken.findUnique({
-    where: { tokenHash: hashToken(token) },
-    select: { id: true, userId: true, expiresAt: true, usedAt: true },
-  });
-  if (!row) return Response.json({ error: 'that link is not one we made' }, { status: 404 });
-  if (row.usedAt) return Response.json({ error: 'that link has already been used' }, { status: 410 });
-  if (row.expiresAt.getTime() < Date.now()) return Response.json({ error: 'that link has expired' }, { status: 410 });
-
-  await db.loginToken.update({ where: { id: row.id }, data: { usedAt: new Date() } });
-
-  const maxAge = SESSION_DAYS * 24 * 60 * 60;
-  const session = signSession(row.userId, Date.now() + maxAge * 1000);
-  if (!session) return Response.json({ error: 'this deployment has no signing key' }, { status: 503 });
-
-  const o = sessionCookieOptions(maxAge);
-  const response = new Response(null, {
-    status: 303,
-    headers: {
-      location: new URL('/app', url.origin).toString(),
-      'set-cookie': `${SESSION_COOKIE}=${session}; Path=${o.path}; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${o.secure ? '; Secure' : ''}`,
-    },
-  });
-  return response;
+export async function POST(request:Request){
+  const form=await request.formData().catch(()=>null);
+  const token=form?.get('t');
+  const db=database();
+  const fail=()=>new Response(null,{status:303,headers:{...headers,location:'/signin/expired'}});
+  if(!db||typeof token!=='string'||!TOKEN.test(token)) return fail();
+  const row=await db.loginToken.findUnique({where:{tokenHash:hashToken(token)},select:{id:true,userId:true}});
+  if(!row) return fail();
+  const maxAge=SESSION_DAYS*86400;
+  const session=signSession(row.userId,Date.now()+maxAge*1000);
+  if(!session) return fail();
+  const now=new Date();
+  const used=await db.loginToken.updateMany({where:{id:row.id,usedAt:null,expiresAt:{gt:now}},data:{usedAt:now}});
+  if(used.count!==1) return fail();
+  const jar=cookies();
+  jar.delete(DEMO_COOKIE);
+  jar.set(SESSION_COOKIE,session,sessionCookieOptions(maxAge));
+  return new Response(null,{status:303,headers:{...headers,location:'/app'}});
 }

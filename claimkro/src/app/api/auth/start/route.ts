@@ -1,80 +1,45 @@
-import { sendSignInLink } from '@/lib/mail/signin';
+import { sendSignInLink, mailConfigured } from '@/lib/mail/signin';
 import { database } from '@/lib/db';
-import { newToken } from '@/lib/auth/session';
+import { newToken, sessionSigningAvailable } from '@/lib/auth/session';
+import { DEMO_EMAIL } from '@/lib/auth/demo';
 
 export const dynamic = 'force-dynamic';
+const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const headers = { 'cache-control': 'no-store' };
 
-/** Deployment wide, per day, counted in the database. */
-const DAILY_MAIL_CAP = 20;
-
-/**
- * Ask for a sign in link. The token is stored as a hash and expires in fifteen
- * minutes. This build has no mail server, so the link comes back in the
- * response and the screen shows it, with a line saying so.
- */
 export async function POST(request: Request) {
-  let email = '';
-  try {
-    const body = (await request.json()) as { email?: unknown };
-    email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  } catch {
-    return Response.json({ error: 'send an email address' }, { status: 400 });
+  const body = (await request.json().catch(() => null)) as { email?: unknown } | null;
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+  if (email.length > 254 || !EMAIL.test(email) || email === DEMO_EMAIL) {
+    return Response.json({ error: 'Enter an email address you can open.' }, { status: 400, headers });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    return Response.json({ error: 'that does not look like an email address' }, { status: 400 });
-  }
-
   const db = database();
-  if (!db) {
-    return Response.json(
-      { error: 'this deployment runs on the demo fixture, so there is no account to create' },
-      { status: 503 },
-    );
+  const origin = process.env.APP_ORIGIN || process.env.URL || (process.env.NODE_ENV !== 'production' ? new URL(request.url).origin : null);
+  if (!db || !origin || !mailConfigured() || !sessionSigningAvailable()) {
+    return Response.json({ error: 'Email sign-in is not available right now.' }, { status: 503, headers });
   }
-
-  // The cap that has to be real is the deployment wide one, so it lives in the
-  // database rather than in a module: one row per link asked for today, counted
-  // before another is made. A fresh serverless instance cannot forget it.
-  const since = new Date();
-  since.setHours(0, 0, 0, 0);
-  const sentToday = await db.loginToken.count({ where: { createdAt: { gte: since } } });
-  if (sentToday >= DAILY_MAIL_CAP) {
-    return Response.json(
-      {
-        error: `This deployment has sent its ${DAILY_MAIL_CAP} sign in links for today. Try again after midnight, or sign in with a password.`,
-      },
-      { status: 429 },
-    );
-  }
-
-  const user = await db.user.upsert({
-    where: { email },
-    update: {},
-    create: { email, name: email.split('@')[0] },
-    select: { id: true },
+  const now=Date.now();
+  const { token, hash }=newToken();
+  const result=await db.$transaction(async tx=>{
+    const hourAgo=new Date(now-60*60_000);
+    const recent = await tx.loginToken.count({where:{createdAt:{gte:hourAgo}}});
+    if(recent>=20) return null;
+    const user=await tx.user.upsert({where:{email},update:{},create:{email,name:email.split('@')[0]},select:{id:true}});
+    const last=await tx.loginToken.findFirst({where:{userId:user.id,createdAt:{gte:new Date(now-60_000)}},select:{id:true}});
+    if(last) return null;
+    return tx.loginToken.create({data:{userId:user.id,tokenHash:hash,expiresAt:new Date(now+15*60_000)},select:{id:true}});
+  }, {isolationLevel:'Serializable'}).catch((error: {code?:string})=>{
+    if(error.code==='P2034') return null;
+    throw error;
   });
-
-  const { token, hash } = newToken();
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
-  await db.loginToken.create({ data: { userId: user.id, tokenHash: hash, expiresAt } });
-
-  const origin = new URL(request.url).origin;
-  const link = `${origin}/api/auth/verify?t=${token}`;
-
-  // One token, one mail, and the link goes back in the response either way, so
-  // a failed send never leaves someone on a screen with no way in.
-  const mail = await sendSignInLink(email, link);
-
-  return Response.json(
-    {
-      ok: true,
-      emailed: mail.sent,
-      link,
-      expiresAt: expiresAt.toISOString(),
-      note: mail.sent
-        ? 'The link has been mailed, and it is also on this screen in case the mail is slow.'
-        : `The mail did not go: ${mail.reason ?? 'unknown reason'}. Use the link on this screen.`,
-    },
-    { headers: { 'cache-control': 'no-store' } },
-  );
+  if(!result) return Response.json({error:'Too many requests. Wait a minute and try again.'},{status:429,headers});
+  const link = new URL('/signin/confirm',origin);
+  link.searchParams.set('t',token);
+  const mail=await sendSignInLink(email,link.toString());
+  if(!mail.sent){
+    // An undelivered token cannot be used. Keep its request in the rate window.
+    await db.loginToken.update({where:{id:result.id},data:{expiresAt:new Date(0)}});
+    return Response.json({error:'The email could not be sent. Wait a minute and try again.'},{status:503,headers});
+  }
+  return Response.json({ok:true,emailed:true},{headers});
 }

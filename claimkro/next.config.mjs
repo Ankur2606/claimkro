@@ -10,8 +10,8 @@ const nextConfig = {
   // arithmetic is the argument.
   async redirects() {
     return [
-      { source: '/demo', destination: '/app', permanent: false },
-      { source: '/demo/pack', destination: '/claims', permanent: false },
+      { source: '/demo', destination: '/walkthrough', permanent: false },
+      { source: '/demo/pack', destination: '/walkthrough', permanent: false },
     ];
   } };
 export default nextConfig;

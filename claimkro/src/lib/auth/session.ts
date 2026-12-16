@@ -24,6 +24,8 @@ function key(): string | null {
   return value && value.length >= 32 ? value : null;
 }
 
+export function sessionSigningAvailable(): boolean { return key() !== null; }
+
 export function signSession(userId: string, expiresAtMs: number): string | null {
   const secret = key();
   if (!secret) return null;

@@ -69,10 +69,10 @@ export default async function AppHome() {
   const session = readAnySession(cookies());
   // No shop yet: the first screen is the two doors, not a dashboard with
   // nothing behind it and not a sign up form for someone who only wants to look.
-  if (!session) redirect('/welcome');
+  if (!session) redirect('/signin');
   if (session) {
     account = await getAccount();
-    if (!account) redirect('/welcome');
+    if (!account) redirect('/start/merchant');
     isSampleShop = account.email === DEMO_EMAIL;
   }
 
