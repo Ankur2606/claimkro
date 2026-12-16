@@ -97,7 +97,7 @@ export function Dashboard({
           <p className={s.panelK}>How we got the number</p>
           <ol className={s.steps}>
             {txn.map((say, i) => (
-              <li key={say} className={`${s.step} ${beat > i ? s.stepOn : ''} ${beat === i + 1 ? s.stepNow : ''}`}>
+              <li key={say} className={`${s.step} ${beat > i ? s.stepOn : ''} ${i === Math.min(beat, txn.length) - 1 ? s.stepNow : ''}`}>
                 <span className={s.tick} aria-hidden="true" />
                 {say}
               </li>
@@ -152,7 +152,7 @@ export function Dashboard({
               </p>
               <ol className={s.steps}>
                 {claimSteps.map((say, i) => (
-                  <li key={say} className={`${s.step} ${claim > i ? s.stepOn : ''} ${claim === i + 1 ? s.stepNow : ''}`}>
+                  <li key={say} className={`${s.step} ${claim > i ? s.stepOn : ''} ${i === Math.min(claim, claimSteps.length) - 1 ? s.stepNow : ''}`}>
                     <span className={s.tick} aria-hidden="true" />
                     {say}
                   </li>
