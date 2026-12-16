@@ -220,7 +220,12 @@
   color: var(--g-loss, #B5716A);
 }
 .check[data-result='PASS'] .checkResult {
-  color: var(--g-accent, #42f58d);
+  /* a pass is the quiet default, not a result worth colour: when the file is
+     caught, ten green rows above the finding is what made the verdict read wrong */
+  color: var(--g-text-3, #8b9691);
+}
+.check[data-result='SAMPLE'] .checkResult {
+  color: #e3b34a;
 }
 .checkBody {
   display: flex;
@@ -325,4 +330,75 @@
   .frames {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+
+/* the verdict, where the verdict is: above everything it explains */
+.verdict {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--g-glass-edge, rgb(255 255 255 / 10%));
+  background: var(--g-slate, #121a1e);
+}
+
+.verdictBadge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.verdict[data-route='surveyor'] .verdictBadge {
+  color: var(--g-loss, #c4756b);
+  border: 1px solid rgb(196 117 107 / 40%);
+  background: rgb(196 117 107 / 12%);
+}
+
+.verdict[data-route='seal'] .verdictBadge {
+  color: var(--g-accent, #35c97f);
+  border: 1px solid rgb(53 201 127 / 35%);
+  background: rgb(53 201 127 / 12%);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--g-text-2, #a9b6b4);
+  border: 1px solid var(--g-glass-edge, rgb(255 255 255 / 10%));
+}
+
+.reasons {
+  margin: 8px 0 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--g-text-2, #a9b6b4);
 }

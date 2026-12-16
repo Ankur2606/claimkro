@@ -12,6 +12,7 @@
  * are runChecks run on the server.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { rupees } from '@/lib/money';
 import Link from 'next/link';
 import styles from './claims.module.css';
 
@@ -66,12 +67,20 @@ type Preset = {
 
 type State = 'loading' | 'anon' | 'nosweep' | 'nopolicy' | 'ready' | 'error';
 
-const rupees = (paise: number) => `Rs ${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
-
 const day = (iso: string) => {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 };
+
+/** The finding keys, said the way a shopkeeper would say them. */
+const FLAG_WORDS: Record<string, string> = {
+  reused_photo: 'frame reused',
+  unexplained_line: 'quantity not explained',
+  over_cover: 'over the sum insured',
+  no_policy: 'no policy on file',
+};
+
+const flagWords = (flag: string) => FLAG_WORDS[flag] ?? flag.replace(/_/g, ' ');
 
 function presetsFor(sweep: Sweep): Preset[] {
   const accepted = sweep.lines.filter((l) => l.decision === 'accept');
@@ -289,6 +298,27 @@ export function ClaimsClient({ signedIn }: { signedIn: boolean }) {
               {claim.lossType} · loss on {day(claim.lossAt)} · built from {claim.sweep.id}
             </p>
           </div>
+
+          <div className={styles.verdict} data-route={claim.route}>
+            <span className={styles.verdictBadge}>
+              {claim.route === 'surveyor' ? 'Caught' : 'Clean'}
+            </span>
+            <ul className={styles.chips}>
+              {claim.headline.flags.length > 0 ? (
+                claim.headline.flags.map((flag) => <li key={flag}>{flagWords(flag)}</li>)
+              ) : (
+                <li>nothing flagged</li>
+              )}
+            </ul>
+          </div>
+
+          {claim.reasons.length > 0 ? (
+            <ul className={styles.reasons}>
+              {claim.reasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
+          ) : null}
 
           <div className={styles.money}>
             <p className={styles.moneyValue}>{rupees(claim.claimPaise)}</p>
