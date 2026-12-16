@@ -169,9 +169,9 @@ const ROUTES: { path: string; status: 'built' | 'queued' }[] = [
   { path: '/demo', status: 'built' },
   { path: '/policy', status: 'built' },
   { path: '/api/demo-run', status: 'built' },
-  { path: '/sources', status: 'queued' },
-  { path: '/privacy', status: 'queued' },
-  { path: '/terms', status: 'queued' },
+  { path: '/sources', status: 'built' },
+  { path: '/privacy', status: 'built' },
+  { path: '/terms', status: 'built' },
 ];
 
 async function main() {
@@ -312,6 +312,19 @@ try {
     }
 
     await page.close();
+  }
+
+  for (const route of ['/sources', '/privacy', '/terms']) {
+    await checkAsync(`${route} carries the disclaimer and no long dash`, async () => {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      await page.goto(`${URL_BASE}${route}`, { waitUntil: 'domcontentloaded' });
+      const body = await page.evaluate(() => document.body.innerText);
+      await page.close();
+      assert(body.includes('ClaimKro is a technology layer'), `${route} does not carry the disclaimer`);
+      assert(!/[—–]/.test(body), `${route} prints an em dash or an en dash`);
+      assert(!/\bTODO\b|\bTBD\b|lorem ipsum/i.test(body), `${route} carries a placeholder`);
+      return 'disclaimer present, no long dash, no placeholder';
+    });
   }
 
   await checkAsync('the pack id on the demo page is the hash of the run', async () => {

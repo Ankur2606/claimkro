@@ -142,13 +142,13 @@
 }
 
 /* the demo shop and the policy page: paper on ink, no hero */
-.cine.demo,.cine.policy{background:var(--paper-0);color:var(--ink-0)}
-.cine.demo .nav,.cine.policy .nav{border-bottom:1px solid var(--rule);height:72px}
-.cine.demo .wordmark,.cine.policy .wordmark{color:var(--ink-0)}
-.cine.demo .nav .links a,.cine.policy .nav .links a{color:var(--ink-2)}
-.cine.demo .nav .links a:hover,.cine.policy .nav .links a:hover{color:var(--ink-0);border-color:var(--rule-strong)}
-.cine.demo .nav-link,.cine.policy .nav-link{color:var(--ink-1);border-color:var(--rule-strong)}
-.cine.demo .eyebrow,.cine.policy .eyebrow{color:var(--ink-2)}
+.cine.demo,.cine.policy,.cine.legal{background:var(--paper-0);color:var(--ink-0)}
+.cine.demo .nav,.cine.policy .nav,.cine.legal .nav{border-bottom:1px solid var(--rule);height:72px}
+.cine.demo .wordmark,.cine.policy .wordmark,.cine.legal .wordmark{color:var(--ink-0)}
+.cine.demo .nav .links a,.cine.policy .nav .links a,.cine.legal .nav .links a{color:var(--ink-2)}
+.cine.demo .nav .links a:hover,.cine.policy .nav .links a:hover,.cine.legal .nav .links a:hover{color:var(--ink-0);border-color:var(--rule-strong)}
+.cine.demo .nav-link,.cine.policy .nav-link,.cine.legal .nav-link{color:var(--ink-1);border-color:var(--rule-strong)}
+.cine.demo .eyebrow,.cine.policy .eyebrow,.cine.legal .eyebrow{color:var(--ink-2)}
 .cine .demo-head{padding:56px 0 0}
 .cine .demo-head h1{font-size:44px;line-height:48px;letter-spacing:-.02em;color:var(--ink-0);max-width:620px;margin:14px 0 0}
 .cine .demo-lede{font-size:20px;line-height:30px;color:var(--ink-1);max-width:440px;margin:18px 0 0}
@@ -178,13 +178,28 @@
 .cine .demo-seal dt{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
 .cine .demo-seal dd{font-family:var(--mono);font-size:15px;color:var(--ink-0);margin:6px 0 0;word-break:break-all}
 .cine .demo-note{font-size:14px;line-height:22px;color:var(--ink-2);margin:20px 0 0;max-width:76ch}
+.cine .demo-note a{color:var(--ink-0);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+.cine .demo-note a:hover{border-color:var(--ink-0)}
+.cine.legal .demo-block:last-of-type{padding-bottom:72px}
+/* the sources document: the figure, the thing it came out of, and what kind of
+   source that is, in one row that becomes a paragraph on a phone */
+.cine .src-list{margin:28px 0 0;border-top:1px solid var(--rule-strong)}
+.cine .src-row{display:grid;grid-template-columns:300px 1fr 128px;gap:28px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.cine .src-what{font-family:var(--voice);font-weight:500;font-size:14px;line-height:22px;color:var(--ink-0);margin:0}
+.cine .src-where{font-size:14px;line-height:22px;color:var(--ink-1);margin:0}
+.cine .src-how{font-family:var(--voice);font-size:13px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:right;margin:0}
+.cine .legal-two{grid-template-columns:1fr 1fr}
+.cine .legal-two dd{font-family:var(--voice);font-size:14px;line-height:22px;color:var(--ink-1);margin:6px 0 0}
 @media(max-width:900px){
   .cine .demo-figures{grid-template-columns:1fr 1fr}
   .cine .demo-seal dl{grid-template-columns:1fr 1fr}
   .cine .demo-head h1{font-size:32px;line-height:38px}
+  .cine .src-row{grid-template-columns:1fr;gap:4px}
+  .cine .src-how{text-align:left}
 }
 @media(max-width:640px){
   .cine .demo-sheet{padding:36px 0 0}
   .cine .demo-checks li{grid-template-columns:1fr;gap:6px}
   .cine .demo-figures{grid-template-columns:1fr;gap:16px}
+  .cine .legal-two{grid-template-columns:1fr}
 }
