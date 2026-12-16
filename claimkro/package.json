@@ -10,11 +10,11 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "check:voice": "tsx scripts/voice-check.ts",
-    "gate": "tsx scripts/gate.ts"
+    "gate": "tsx scripts/gate.ts && tsx scripts/account-check.ts",
+    "check:account": "tsx scripts/account-check.ts"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",
-    "bcryptjs": "2.4.3",
     "next": "^14.2.35",
     "next-auth": "4.24.10",
     "react": "18.3.1",

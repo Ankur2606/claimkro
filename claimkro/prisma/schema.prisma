@@ -12,13 +12,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// The account is an email address and a sign in link. There is no password, so
+// there is nothing to hash, nothing to reset and nothing to leak.
 model User {
-  id           String    @id @default(cuid())
-  email        String    @unique
-  passwordHash String
-  name         String
-  createdAt    DateTime  @default(now())
-  merchants    Merchant[]
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String
+  createdAt DateTime  @default(now())
+  merchants Merchant[]
 }
 
 model Merchant {

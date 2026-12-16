@@ -314,6 +314,16 @@ try {
     await page.close();
   }
 
+  for (const route of ['/api/shop/export', '/api/shop']) {
+    await checkAsync(`${route} refuses a request with no account`, async () => {
+      const response = await fetch(`${URL_BASE}${route}`, { method: route === '/api/shop' ? 'DELETE' : 'GET' });
+      const body = await response.json().catch(() => ({}));
+      assert(response.status === 401, `${route} answered ${response.status} rather than 401`);
+      assert(typeof body.error === 'string' && body.error.length > 0, `${route} refuses without saying why`);
+      return `401, ${body.error}`;
+    });
+  }
+
   for (const route of ['/sources', '/privacy', '/terms']) {
     await checkAsync(`${route} carries the disclaimer and no long dash`, async () => {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

@@ -5,7 +5,7 @@ import { DISCLAIMER } from '@/lib/copy';
 export const dynamic = 'force-dynamic';
 
 const HELD: { what: string; detail: string }[] = [
-  { what: 'Sign in', detail: 'A phone number, and a one time code sent to it. No password.' },
+  { what: 'Sign in', detail: 'An email address, and a sign in link sent to it. No password, so there is nothing to hash, reset or leak.' },
   { what: 'Your shops', detail: 'Name, city, and the Paytm merchant id of each shop you register.' },
   {
     what: 'The policy',
@@ -118,18 +118,27 @@ export default function PrivacyPage() {
       <section className="shell demo-block">
         <h2>What it never holds</h2>
         <p className="demo-note">
-          Your Aadhaar number, your card number, and your face. The card stays with Paytm, the
-          identity documents stay where they were produced, and faces are blurred on capture. The
-          surveyor&apos;s line on a pack stays empty until a surveyor signs it.
+          Your Aadhaar number, your card number, your face, and your password. The card stays with
+          Paytm, the identity documents stay where they were produced, faces are blurred on capture,
+          and there is no password because sign in is a link. The surveyor&apos;s line on a pack stays
+          empty until a surveyor signs it.
         </p>
       </section>
 
       <section className="shell demo-block">
         <h2>Getting your data out</h2>
         <p className="demo-note">
-          There is no export button and no delete button yet, because there are no accounts yet. Both
-          exist before the first account does, and this page names the person who answers a data
-          request at the same time.
+          An export and a delete sit behind the account. The export downloads every row the product
+          holds about a shop as JSON, the policy, the payments with their lines, the settlements, the
+          sweeps with their priced lines and the register they produced, and the claims with their
+          evidence and checks. The delete removes the shop, and with it the sweeps, the registers and
+          the packs. It runs in one transaction, so a delete that fails leaves the shop as it was
+          rather than half gone.
+        </p>
+        <p className="demo-note">
+          Both are built. Both refuse while nobody is signed in, which is what you get today, because
+          accounts are not open. The person who answers a data request is named on this page at the
+          same time the first account opens.
         </p>
       </section>
 
