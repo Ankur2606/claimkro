@@ -15,7 +15,7 @@ const TEAM = [
 export default function About() {
   return (
     <div className="k-page">
-      <TopBar link="The product" href="/demo" />
+      <TopBar link="The product" href="/app" />
 
       <h1 className="k-d2" style={{ marginTop: 32 }}>Three of us, one register.</h1>
       <p className="k-body" style={{ marginTop: 14, color: 'var(--ink2)' }}>

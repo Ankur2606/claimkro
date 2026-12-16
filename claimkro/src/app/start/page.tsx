@@ -24,7 +24,7 @@ export default async function You() {
 
   return (
     <div className="k-page has-tabs">
-      <TopBar link="The register" href="/demo" />
+      <TopBar link="The register" href="/app" />
 
       <p className="k-label" style={{ marginTop: 24 }}>You</p>
       <h1 className="k-d2" style={{ marginTop: 12 }}>{run.shop.name}</h1>

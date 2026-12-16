@@ -199,9 +199,9 @@ export function Dashboard({
         </section>
 
         <nav className={s.inner} aria-label="Inside the app">
-          <Link href="/demo">Your stock</Link>
+          <Link href="/app">Your stock</Link>
           <Link href="/demo/clause">Your policy</Link>
-          <Link href="/demo/pack">Your claim file</Link>
+          <Link href="/claims">Your claim file</Link>
           <Link href="/proof">The evidence</Link>
         </nav>
       </main>

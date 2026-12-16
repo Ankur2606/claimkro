@@ -4,5 +4,14 @@ const nextConfig = {
   // travel with the serverless function that runs it
   outputFileTracingIncludes: {
     '/api/harness/run': ['./harness/photos/**'],
-  }, reactStrictMode: true };
+  }, reactStrictMode: true,
+  // the two staged pages are retired, not deleted: an old link or a bookmark
+  // lands on the live surface instead of a 404. The clause stays, because the
+  // arithmetic is the argument.
+  async redirects() {
+    return [
+      { source: '/demo', destination: '/app', permanent: false },
+      { source: '/demo/pack', destination: '/claims', permanent: false },
+    ];
+  } };
 export default nextConfig;

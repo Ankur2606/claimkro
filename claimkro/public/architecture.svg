@@ -3,7 +3,7 @@
 <desc id="archDesc">Three photographs are hashed on the phone, read, scanned for instructions, placed against the shop catalogue, reconciled against the supplier ledger, priced into a register, checked against the cover, and sealed into a pack a surveyor reads. Where the evidence cannot settle a line, the merchant is asked.</desc>
 <defs>
   <style>
-    @font-face { font-family: 'Archivo'; src: url('/fonts/archivo-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Archivo'; src: url('/fonts/archivo-var-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
     @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
     .t { font-family: 'Archivo', system-ui, sans-serif; font-size: 17px; font-weight: 600; fill: #F2F6F4; letter-spacing: -0.01em; }
     .s { font-family: 'Archivo', system-ui, sans-serif; font-size: 12.5px; font-weight: 400; fill: #9FB0AE; }

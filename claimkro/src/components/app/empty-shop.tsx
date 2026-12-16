@@ -46,7 +46,7 @@ export function EmptyShop() {
 
         <p className={s.emptyFine}>
           Want to see a finished one first?{' '}
-          <Link href="/demo" className={s.emptyLink}>The demo shop</Link> is a staged shelf with a full register.
+          <Link href="/app" className={s.emptyLink}>The demo shop</Link> is a staged shelf with a full register.
         </p>
 
         <InstallHint />

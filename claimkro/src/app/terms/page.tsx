@@ -14,12 +14,12 @@ export default function TermsPage() {
       <header className="shell nav">
         <Link href="/" className="wordmark">ClaimKro</Link>
         <nav className="links" aria-label="Sections">
-          <Link href="/demo#number">The number</Link>
-          <Link href="/demo#clause">The clause</Link>
-          <Link href="/demo/pack">The demo shop</Link>
+          <Link href="/app">The number</Link>
+          <Link href="/demo/clause">The clause</Link>
+          <Link href="/claims">The demo shop</Link>
         </nav>
         <div className="right">
-          <Link className="nav-link" href="/demo">Back to the product</Link>
+          <Link className="nav-link" href="/app">Back to the product</Link>
         </div>
       </header>
 
@@ -115,7 +115,7 @@ export default function TermsPage() {
               <Link href="/policy">Policy</Link>
               <Link href="/sources">Sources</Link>
               <Link href="/privacy">Privacy</Link>
-              <Link href="/demo/pack">The demo shop</Link>
+              <Link href="/claims">The demo shop</Link>
             </div>
             <div>Last changed 16 December 2026.</div>
           </div>

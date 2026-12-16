@@ -42,7 +42,7 @@ export default function ProofPage() {
     <main className="proof">
       <div className="shell">
         <p className="eyebrow">
-          <Link href="/demo">← the register</Link>
+          <Link href="/app">← the register</Link>
         </p>
         <h1>The harness, step by step</h1>
         <p className="lede">
@@ -50,6 +50,11 @@ export default function ProofPage() {
           places each line on a SKU with tools, sends what it cannot place to the owner as a question it stops on, and
           prices the register in arithmetic that no model touches. Below is the stored run the rest of the site reads,
           in the order it happened.
+        </p>
+        <p className="lede" style={{ marginTop: 14 }}>
+          <Link href="/demo/clause" style={{ borderBottom: '1px solid var(--rule-strong)', color: 'var(--ink-0)', textDecoration: 'none' }}>
+            The clause arithmetic, step by step
+          </Link>
         </p>
 
         <dl className="facts">

@@ -22,7 +22,7 @@ export default function Clause() {
 
   return (
     <div className="k-page has-tabs">
-      <TopBar link="The register" href="/demo" />
+      <TopBar link="The register" href="/app" />
 
       <p className="k-label" style={{ marginTop: 24 }}>The clause, as arithmetic</p>
       <p className="k-d1" style={{ marginTop: 12 }}>

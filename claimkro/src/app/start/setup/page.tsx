@@ -36,12 +36,12 @@ export default async function StartPage({ searchParams }: { searchParams: { in?:
       <header className="shell nav">
         <Link href="/" className="wordmark">ClaimKro</Link>
         <nav className="links" aria-label="Sections">
-          <Link href="/demo#number">The number</Link>
-          <Link href="/demo#clause">The clause</Link>
-          <Link href="/demo/pack">The demo shop</Link>
+          <Link href="/app">The number</Link>
+          <Link href="/demo/clause">The clause</Link>
+          <Link href="/claims">The demo shop</Link>
         </nav>
         <div className="right">
-          <Link className="nav-link" href="/demo">Back to the product</Link>
+          <Link className="nav-link" href="/app">Back to the product</Link>
         </div>
       </header>
 

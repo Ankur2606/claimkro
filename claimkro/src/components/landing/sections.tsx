@@ -242,7 +242,7 @@ export function Close() {
       <div className={`shell ${styles.closeGrid}`}>
         <h2 className={styles.closeH}>{COPY.close.h}</h2>
         <div className={styles.closeCta}>
-          <Link className="btn btn-ink" href="/demo">{COPY.close.primary}</Link>
+          <Link className="btn btn-ink" href="/app">{COPY.close.primary}</Link>
           <Link className="btn-ghost on-paper" href="/policy">
             {COPY.close.secondary}
             <Arrow />
@@ -265,8 +265,8 @@ export function Footer() {
         <div className="foot-cols">
           <div>
             <h3>Try it</h3>
-            <Link href="/demo">The product</Link>
-            <Link href="/demo/pack">The evidence pack</Link>
+            <Link href="/app">The product</Link>
+            <Link href="/claims">The evidence pack</Link>
             <Link href="/start">Set up a shop</Link>
           </div>
           <div>

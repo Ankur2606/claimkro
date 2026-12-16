@@ -43,7 +43,7 @@ export default async function Transactions() {
 
   return (
     <div className="k-page has-tabs">
-      <TopBar link="The register" href="/demo" />
+      <TopBar link="The register" href="/app" />
 
       <p className="k-label" style={{ marginTop: 24 }}>Transactions</p>
       <h1 className="k-d2" style={{ marginTop: 12 }}>What went out, what came in</h1>

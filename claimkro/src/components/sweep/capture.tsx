@@ -506,7 +506,7 @@ export function SweepCapture() {
     <div className={styles.wrap}>
       <div className={styles.head}>
         <p className={styles.shelf}>{slot.label}</p>
-        <Link className={styles.close} href="/demo">Close</Link>
+        <Link className={styles.close} href="/app">Close</Link>
       </div>
       <p className={styles.count}>{Math.min(index + 1, SLOTS.length)} of {SLOTS.length}</p>
       <div className={styles.rail} aria-hidden="true">

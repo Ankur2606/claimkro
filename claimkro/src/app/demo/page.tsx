@@ -26,7 +26,7 @@ export default function Register() {
 
   return (
     <div className="k-page has-tabs">
-      <TopBar link="The pack" href="/demo/pack" />
+      <TopBar link="The pack" href="/claims" />
 
       <p className="k-label" style={{ marginTop: 24 }}>The register</p>
       <p className="k-d1" style={{ marginTop: 12 }}>{rupees(register)}</p>
@@ -97,7 +97,7 @@ export default function Register() {
           </div>
         </details>
 
-        <Link className="k-rowlink" href="/demo/pack">
+        <Link className="k-rowlink" href="/claims">
           <span>Evidence pack</span>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
             <span className="k-side">Not sealed</span>

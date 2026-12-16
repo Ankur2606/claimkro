@@ -67,7 +67,7 @@ export const LANDING = {
     items: [
       { name: 'The register', route: '/demo', file: 'register' },
       { name: 'The clause', route: '/demo/clause', file: 'clause' },
-      { name: 'The pack', route: '/demo/pack', file: 'pack' },
+      { name: 'The pack', route: '/claims', file: 'pack' },
       { name: 'The first run', route: '/start', file: 'start' },
       { name: 'The camera', route: '/start/setup', file: 'setup' },
       { name: 'The sweep', route: '/sweep', file: 'sweep' },
