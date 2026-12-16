@@ -68,7 +68,9 @@
 
 /* hero: the figure holds the left column, the sentence hangs to its right */
 .cine .hero-grid{display:grid;grid-template-columns:7fr 5fr;column-gap:56px;align-items:start;margin-top:26px}
-.cine .caveat-row{padding:22px 0 64px}
+/* These blocks share the shell, which owns the side padding. A padding
+   shorthand here would zero it and put the text on the screen edge. */
+.cine .caveat-row{padding-top:22px;padding-bottom:64px}
 .cine .caveat-row p{margin:0;font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-label);max-width:620px}
 .cine .band-foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-top:18px;padding-bottom:56px;font-family:var(--mono);font-size:12px;line-height:18px}
 .cine .band-foot p{margin:0;color:var(--ink-label)}
@@ -108,6 +110,23 @@
 .cine .foot .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2)}
 .cine .foot a{color:var(--ink-1);text-decoration:none;margin-right:20px}
 .cine .foot a:hover{color:var(--ink-0)}
+.cine .team{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cine .team li{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--ink-rule);border-radius:3px;background:rgba(255,255,255,.02)}
+.cine .team-photo{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink-rule-strong);font-family:var(--mono);font-size:14px;color:var(--ink-label)}
+.cine .team-name{font-family:var(--voice);font-weight:500;font-size:15px;line-height:22px;color:var(--ink-text)}
+.cine .team-links{display:flex;gap:14px;font-family:var(--voice);font-size:12px;letter-spacing:.04em}
+.cine .team-links a{color:var(--ink-label);text-decoration:none;border-bottom:1px solid var(--ink-rule-strong)}
+.cine .team-links a:hover{color:var(--ink-text)}
+.cine .team-pending{color:var(--ink-rule-strong)}
+@media(max-width:640px){.cine .team{grid-template-columns:1fr}}
+.cine .foot-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.cine .foot-banner .wordmark{font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink-0)}
+.cine .foot-tag{font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2);margin:0}
+.cine .foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:24px 0 6px}
+.cine .foot-cols h3{font-family:var(--voice);font-weight:500;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+.cine .foot-cols a{display:block;font-family:var(--voice);font-size:13px;line-height:22px;color:var(--ink-1);text-decoration:none}
+.cine .foot-cols a:hover{color:var(--ink-0)}
+@media(max-width:640px){.cine .foot-cols{grid-template-columns:1fr;gap:20px}}
 .cine .foot .disclaimer{font-size:13px;line-height:20px;color:var(--ink-2);border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;max-width:100%}
 
 /* focus: visible, on both grounds */
@@ -153,15 +172,18 @@
 .cine.demo .nav .links a:hover,.cine.policy .nav .links a:hover,.cine.legal .nav .links a:hover,.cine.onboard .nav .links a:hover{color:var(--ink-0);border-color:var(--rule-strong)}
 .cine.demo .nav-link,.cine.policy .nav-link,.cine.legal .nav-link,.cine.onboard .nav-link{color:var(--ink-1);border-color:var(--rule-strong)}
 .cine.demo .eyebrow,.cine.policy .eyebrow,.cine.legal .eyebrow,.cine.onboard .eyebrow{color:var(--ink-2)}
-.cine .demo-head{padding:56px 0 0}
+.cine .demo-head{padding-top:56px}
 .cine .demo-head h1{font-size:44px;line-height:48px;letter-spacing:-.02em;color:var(--ink-0);max-width:620px;margin:14px 0 0}
 .cine .demo-lede{font-size:20px;line-height:30px;color:var(--ink-1);max-width:440px;margin:18px 0 0}
 .cine .demo-figures{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:36px 0 0;border-top:1px solid var(--rule-strong);padding-top:22px}
 .cine .demo-figures dt{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
 .cine .demo-figures dd{font-family:var(--mono);font-size:17px;line-height:24px;color:var(--ink-0);margin:6px 0 0}
 .cine .demo-figures dd.deficit{color:var(--deficit-paper)}
-.cine .demo-sheet{max-width:840px;padding:56px 0 0;margin-left:auto;margin-right:auto}
-.cine .demo-block{padding:64px 0 0}
+/* The shell owns the side padding; a padding shorthand here used to zero it, so
+   the sheet ran to both edges of a phone and its border sat on the screen edge
+   as if it had overflowed. Only the top is set here. */
+.cine .demo-sheet{max-width:840px;padding-top:56px;margin-left:auto;margin-right:auto}
+.cine .demo-block{padding-top:64px}
 .cine .demo-block h2{font-size:28px;line-height:34px;color:var(--ink-0);margin:0 0 18px;letter-spacing:-.02em}
 .cine .demo-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-variant-numeric:tabular-nums}
 .cine .demo-table th,.cine .demo-table td{text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:400;font-size:12px;color:var(--ink-0)}
@@ -176,7 +198,7 @@
 .cine .demo-flag.SAMPLE{background:var(--ask-tint);color:var(--ask-text)}
 .cine .demo-check-name{font-family:var(--voice);font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-0)}
 .cine .demo-check-reason{font-size:15px;line-height:23px;color:var(--ink-1)}
-.cine .demo-seal{padding:64px 0 96px}
+.cine .demo-seal{padding-top:64px;padding-bottom:96px}
 .cine .demo-seal h2{font-size:26px;line-height:32px;margin:0 0 18px}
 .cine .demo-seal dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--rule-strong);padding-top:22px}
 .cine .demo-seal dt{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
@@ -202,7 +224,7 @@
   .cine .src-how{text-align:left}
 }
 @media(max-width:640px){
-  .cine .demo-sheet{padding:36px 0 0}
+  .cine .demo-sheet{padding-top:36px}
   .cine .demo-checks li{grid-template-columns:1fr;gap:6px}
   .cine .demo-figures{grid-template-columns:1fr;gap:16px}
   .cine .legal-two{grid-template-columns:1fr}

@@ -258,11 +258,26 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="shell">
-        <div className="cols">
+        <div className="foot-banner">
+          <p className="wordmark">ClaimKro</p>
+          <p className="foot-tag">Stock cover priced from the shop&rsquo;s own record, and the pack to prove it.</p>
+        </div>
+        <div className="foot-cols">
           <div>
+            <h3>Try it</h3>
+            <Link href="/demo">The product</Link>
+            <Link href="/demo/pack">The evidence pack</Link>
+            <Link href="/start">Set up a shop</Link>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <a href="mailto:bhavyapratapsinghtomar@gmail.com">bhavyapratapsinghtomar@gmail.com</a>
+            <a href="https://github.com/Ankur2606/stock-register">GitHub</a>
+          </div>
+          <div>
+            <h3>The small print</h3>
             {COPY.footer.links.map((l) => <Link key={l.label} href={l.href}>{l.label}</Link>)}
           </div>
-          <div>{COPY.footer.note}</div>
         </div>
         <p className="disclaimer">{DISCLAIMER}</p>
       </div>

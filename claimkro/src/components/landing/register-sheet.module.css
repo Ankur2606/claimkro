@@ -41,4 +41,9 @@
   .headRight{padding-right:64px;font-size:9px}
   .signs{grid-template-columns:1fr;gap:22px;margin-top:26px}
   .foot{flex-direction:column;gap:4px}
+  /* at phone width the label column was squeezing the value into two lines and
+     the label into two more; the value holds one line and the label wraps */
+  .row{gap:10px;align-items:flex-start}
+  .row dt{font-size:11px;letter-spacing:.04em;flex:0 1 auto;max-width:44%}
+  .row dd{font-size:11.5px;flex:0 0 auto;white-space:nowrap}
 }

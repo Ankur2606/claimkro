@@ -122,12 +122,12 @@ export default function SourcesPage() {
       <header className="shell nav">
         <Link href="/" className="wordmark">ClaimKro</Link>
         <nav className="links" aria-label="Sections">
-          <Link href="/#number">The number</Link>
-          <Link href="/#clause">The clause</Link>
-          <Link href="/demo">The demo shop</Link>
+          <Link href="/demo#number">The number</Link>
+          <Link href="/demo#clause">The clause</Link>
+          <Link href="/demo/pack">The demo shop</Link>
         </nav>
         <div className="right">
-          <Link className="nav-link" href="/">Back to the page</Link>
+          <Link className="nav-link" href="/demo">Back to the product</Link>
         </div>
       </header>
 
@@ -200,7 +200,7 @@ export default function SourcesPage() {
               <Link href="/policy">Policy</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
-              <Link href="/demo">The demo shop</Link>
+              <Link href="/demo/pack">The demo shop</Link>
             </div>
             <div>Nothing here is submitted to Paytm.</div>
           </div>
