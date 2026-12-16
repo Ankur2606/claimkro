@@ -8,11 +8,12 @@ export function rupees(paise: number, opts: { paise?: boolean } = {}): string {
   const whole = showPaise ? Math.floor(abs / 100) : Math.round(abs / 100);
   const s = groupIndian(whole);
   const body = showPaise ? `${s}.${String(frac).padStart(2, '0')}` : s;
-  // the sign sits after the Rs, and a value that rounds to nothing carries no
+  // the sign sits after the mark, and a value that rounds to nothing carries no
   // sign at all, so a zero variance never prints as minus zero
   const sign = paise < 0 && (whole !== 0 || frac !== 0) ? '-' : '';
-  // a non breaking space keeps the mark with its digits at every width
-  return `Rs\u00A0${sign}${body}`;
+  // the rupee sign, then a non breaking space so the mark keeps its digits at
+  // every width
+  return `\u20B9\u00A0${sign}${body}`;
 }
 
 export function groupIndian(n: number): string {

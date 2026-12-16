@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { Bell, Camera, ClipboardList, FolderClosed, Search, ShieldCheck, UserRound, Wallet } from 'lucide-react';
 import { useState } from 'react';
-import * as Tabs from '@radix-ui/react-tabs';
 import { RowSparkline, StatusBadge } from './row-signals';
 import dynamic from 'next/dynamic';
 
@@ -23,7 +22,7 @@ export type StockItem={code:string;name:string;pack:string;colour:string;qty:num
 export type DashboardProps={
  shopName:string;
  items:StockItem[];
- sweep:{id:string;runId:string|null;reference:boolean;date:string;register:number;photos:number;lines:number;cover:number|null}|null;
+ sweep:{id:string;runId:string|null;reference:boolean;date:string;at?:string;register:number;photos:number;lines:number;cover:number|null}|null;
  claim:{id:string;amount:number;ceiling:number|null;state:string}|null;
  policy:{insurer:string;number:string;cover:number;end:string}|null;
  trend:{date:string;register:number;cover:number|null}[];
@@ -47,11 +46,16 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  const ratio=sweep&&coverage!==null?sweep.register>0?Math.min(100,coverage*100/sweep.register):0:null;
  const gap=sweep&&coverage!==null?Math.max(0,sweep.register-coverage):null;
  const coveredPct=ratio===null?null:Math.round(ratio);
+ // A record is stale once it is more than a month old: the value is a fact about
+ // the day of the scan, so the screen has to say which day that was.
+ const capturedAt=sweep?.at??null;
+ const staleDays=capturedAt?Math.floor((Date.now()-Date.parse(capturedAt))/86400000):null;
+ const stale=staleDays!==null&&staleDays>30?staleDays:null;
  const abovePct=coveredPct===null?null:100-coveredPct;
  return <>
  <div className={s.homeTop}>
   <div className={s.homeHead}>
-   <div><p className={s.shopName}>{shopName}</p><h1 className={s.homeTitle}>Your stock &amp; cover</h1><p className={s.homeSub}>{sweep?`Last recorded on ${sweep.date} · ${sweep.photos} shelf photos`:'Nothing recorded yet'}</p></div>
+   <div><p className={s.shopName}>{shopName}</p><h1 className={s.homeTitle}>Your stock &amp; cover</h1><p className={s.homeSub}>{sweep?`Last recorded ${sweep.date} · ${sweep.photos} shelf ${sweep.photos===1?'photo':'photos'}`:'Nothing recorded yet'}</p></div>
    <Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={19}/></Link>
   </div>
   <section className={s.heroCard}>
@@ -65,9 +69,10 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
      <div><p className={s.heroFigLabel}>Insurance cover</p><p className={s.heroFig}>{rupees(coverage!)}</p></div>
      <div><p className={s.heroFigLabel}>Value above cover</p><p className={s.heroFig} data-tone="above">{rupees(gap!)}</p></div>
     </div>
-    <p className={s.heroNote}>This compares the stock recorded at your last scan with the sum insured on your policy. It is not a prediction of what an insurer pays.</p>
-   </>:<p className={s.heroNote}>A comparison needs a saved scan with a policy on file for that date.</p>}
+    <p className={s.heroNote}>This compares your stock&rsquo;s value with your insurance cover. It is not an estimate of what a claim would pay.</p>
+   </>:<div className={s.partial}><b>No insurance cover on file</b><p>Add your policy and this card will show how much of the stock value it covers.</p><Link href="/policy" className={s.outline}>Add the policy</Link></div>}
   </section>
+  {stale!==null&&<p className={s.stale}><b>This record is {stale} days old.</b> Scan again before you rely on it or file a claim.</p>}
   <Link href="/sweep?fresh=1" className={s.scanBtn}><Camera size={20}/> Scan shelf</Link>
   <div className={s.quickRow}>
    <Link href="/documents" className={s.quick}><FolderClosed size={18}/><b>Saved records</b><small>{sweep?'1 record':'None yet'}</small></Link>
@@ -81,16 +86,13 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
    {!sweep&&!claim&&<p className={s.note}>Nothing recorded yet. Scan a shelf to start.</p>}
   </section>
  </div>
- <Tabs.Root defaultValue="stock" className={s.tabs}><Tabs.List aria-label="Dashboard sections" className={s.tabList}><Tabs.Trigger className={s.tab} value="stock">Stock cover</Tabs.Trigger><Tabs.Trigger className={s.tab} value="claims">Claims</Tabs.Trigger><Tabs.Trigger className={s.tab} value="money">Money trail</Tabs.Trigger></Tabs.List>
- <Tabs.Content value="stock" className={s.tabContent}>
  <div className={s.pills} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.pill} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div>
- <ul className={s.items}>{shown.map(item=><li key={item.code} className={s.item}>
+ {items.length?<ul className={s.items}>{shown.map(item=><li key={item.code} className={s.item}>
   <span className={s.thumb} style={{background:item.colour}} aria-hidden="true">{item.name.slice(0,1)}</span>
   <span className={s.itemText}><b>{item.name}</b><small>{item.pack} · {rupees(item.unitCost)} per pack · {item.qty} counted</small></span>
   <span className={s.itemEnd}><b>{rupees(item.qty*item.unitCost)}</b><StatusBadge state={item.held?'review':'complete'}/></span>
- </li>)}</ul>
- {!shown.length&&<p className={s.note}>{items.length?'Nothing matches that search.':'No stock counted yet.'} </p>}
- <div className={s.sweepGrid}><section className={s.card}><h2>Register trend</h2><StockTrend rows={trend}/>{trend.length>0&&<details className={s.helper}><summary>View saved amounts</summary>{trend.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details>}</section></div></Tabs.Content>
- <Tabs.Content value="claims" className={s.tabContent}><section className={s.card}><h2>{claim?'Latest claim file':'No claim file yet'}</h2>{claim&&<StatusBadge state={claim.state}/>}{claim?<><div className={s.row}><span>Damaged stock at cost</span><b>{rupees(claim.amount)}</b></div><div className={s.row}><span>Upper limit before policy terms</span><b>{claim.ceiling===null?'Not calculated':rupees(claim.ceiling)}</b></div></>:<p className={s.statMeta}>Save a register first, then enter damage quantities and add loss photos.</p>}<div className={s.sectionActions}><Link href={claim?`/claims?id=${claim.id}`:'/claims'} className={s.outline}>Open claim file</Link></div></section></Tabs.Content>
- <Tabs.Content value="money" className={s.tabContent}><section className={s.card}><p className={s.eyebrow}><Wallet size={17}/> On file</p><h2>Payments and settlements</h2><div className={s.row}><span>{money.payments} supplier payments</span><span className={s.metricRowEnd}><RowSparkline values={money.paidHistory} tone="out" label="Cumulative payments across the recent supplier records"/><b>{rupees(money.paid)} out</b></span></div><div className={s.row}><span>{money.settlements} settlements</span><span className={s.metricRowEnd}><RowSparkline values={money.settledHistory} label="Cumulative inflow across the recent settlements"/><b>{rupees(money.in)} in</b></span></div><div className={s.sectionActions}><Link href="/transactions" className={s.outline}>Open money trail</Link></div></section></Tabs.Content></Tabs.Root></>;
+ </li>)}</ul>:<div className={s.emptyCard}><b>No stock counted yet</b><p>Scan a shelf and ClaimKro builds the register from the photo, then values it at what you paid.</p><Link href="/sweep?fresh=1" className={s.outline}>Scan the first shelf</Link></div>}
+ {!!items.length&&!shown.length&&<p className={s.note}>Nothing matches that search.</p>}
+ {trend.length>1&&<section className={s.card} style={{marginTop:16}}><h2>Register over time</h2><StockTrend rows={trend}/><details className={s.helper}><summary>View saved amounts</summary>{trend.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details></section>}
+</>;
 }

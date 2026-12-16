@@ -189,3 +189,28 @@
 .segmented{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--ck-border);border-radius:12px;background:var(--ck-elevated);width:fit-content}
 .segment{min-height:40px;padding:6px 20px;border:0;border-radius:9px;background:transparent;color:var(--ck-text-2);font:inherit;font-weight:600;cursor:pointer}
 .segment[aria-pressed=true]{background:var(--ck-accent);color:var(--ck-on-accent)}
+
+/* States on Home, each one written out rather than left to a blank space. */
+.emptyCard{display:grid;gap:8px;justify-items:start;border:1px solid var(--ck-border);background:var(--ck-surface);border-radius:16px;padding:20px;margin-top:12px}
+.emptyCard b{font-size:16px;color:var(--ck-text)}
+.emptyCard p{margin:0;color:var(--ck-text-2);font-size:13px;line-height:1.5}
+.partial{display:grid;gap:8px;justify-items:start;border-top:1px solid var(--ck-hero-line);padding-top:12px;margin-top:12px}
+.partial b{font-size:14px;color:var(--ck-hero-ink)}
+.partial p{margin:0;font-size:12.5px;line-height:1.45;color:var(--ck-hero-ink-2)}
+.stale{margin:10px 0 0;padding:9px 12px;border-radius:10px;border:1px solid var(--ck-warning-soft);background:var(--ck-warning-soft);color:var(--ck-text);font-size:12.5px;line-height:1.45}
+.stale b{color:var(--ck-warning)}
+.itemEnd b,.actText small,.heroSub,.quick small{font-variant-numeric:tabular-nums}
+
+/* At 390 the one action that creates the value has to sit above the fold, so the
+   greeting and the cream card tighten rather than push it down. */
+@media(max-width:760px){
+ .homeHead{gap:8px}
+ .shopName{font-size:11px}
+ .homeTitle{font-size:24px;margin:2px 0 2px}
+ .homeSub{font-size:12px}
+ .heroCard{padding:14px 14px 12px;border-radius:16px;margin-top:10px}
+ .heroValue{font-size:36px;margin:2px 0 10px}
+ .heroFig{font-size:22px}
+ .heroNote{margin-top:10px;font-size:11.5px}
+ .scanBtn{margin-top:12px}
+}
