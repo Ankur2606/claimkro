@@ -42,7 +42,7 @@ export function Dashboard({
   ];
 
   useEffect(() => {
-    const t = window.setTimeout(() => setBeat((b) => (b < txn.length ? b + 1 : b)), 900);
+    const t = window.setTimeout(() => setBeat((b) => (b <= txn.length ? b + 1 : b)), 900);
     return () => window.clearTimeout(t);
   }, [beat, txn.length]);
 
@@ -94,12 +94,17 @@ export function Dashboard({
             ))}
           </ol>
           <p className={s.closing} aria-live="polite">
-            {beat >= txn.length ? 'That is the whole number. No one typed it in.' : 'Working it out from the photos.'}
+            {beat > txn.length ? (
+              <>
+                That is the whole number. <em className={s.em}>No one typed it in.</em>
+              </>
+            ) : (
+              'Working it out from the photos.'
+            )}
           </p>
         </section>
 
-        <section className={s.panel} aria-label="Claim">
-          <p className={s.panelK}>Claim</p>
+        <section className={s.panel} aria-label="File a claim">
           {claim === null ? (
             <button type="button" className={s.clay} onClick={() => setClaim(0)}>
               File a claim
@@ -115,7 +120,13 @@ export function Dashboard({
                 ))}
               </ol>
               <p className={s.closing} aria-live="polite">
-                {claim >= claimSteps.length ? 'Filed. We tell you when the insurer answers.' : 'Sending it now.'}
+                {claim >= claimSteps.length ? (
+                  <>
+                    Filed. <em className={s.em}>We tell you when the insurer answers.</em>
+                  </>
+                ) : (
+                  'Sending it now.'
+                )}
               </p>
               {claim < claimSteps.length ? (
                 <button type="button" className={s.ghostBtn} onClick={() => setClaim((c) => (c ?? 0) + 1)}>
@@ -127,10 +138,10 @@ export function Dashboard({
         </section>
 
         <nav className={s.inner} aria-label="Inside the app">
-          <Link href="/demo">The register</Link>
-          <Link href="/demo/clause">The clause</Link>
-          <Link href="/demo/pack">The pack</Link>
-          <Link href="/proof">Proof</Link>
+          <Link href="/demo">Your stock</Link>
+          <Link href="/demo/clause">Your policy</Link>
+          <Link href="/demo/pack">Your claim file</Link>
+          <Link href="/proof">The evidence</Link>
         </nav>
       </main>
     </div>

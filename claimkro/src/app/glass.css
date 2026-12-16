@@ -1,3 +1,11 @@
+/* The two faces. Archivo carries everything at text sizes: a tight grotesque
+   with a high x-height that holds up on a phone held at arm's length. Instrument
+   Serif italic carries one phrase per screen, drawn for display, so the change
+   of face does the emphasis and no word has to be shouted in bold. Both SIL OFL
+   1.1, latin, self-hosted, display swap. */
+@font-face{font-family:"Archivo";src:url(/fonts/archivo-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";src:url(/fonts/instrument-serif-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* Glass and clay on Astra's palette. Every value here is the one that was
    specified, not an approximation: ink, slate, graphite and one accent. */
 :root {
@@ -24,7 +32,8 @@
   --g-r-pill: 999px;
 
   --g-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --g-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --g-font: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --g-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
 }
 
 .g {
