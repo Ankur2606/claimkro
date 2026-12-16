@@ -31,10 +31,10 @@
   border:1px solid var(--ck-border);border-radius:18px;
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   box-shadow:0 18px 40px -30px var(--ck-shadow)}
-.metric{background:var(--ck-hero);border:1px solid var(--ck-hero-line);border-radius:16px;color:var(--ck-bg);
+.metric{background:var(--ck-hero);border:1px solid var(--ck-hero-line);border-radius:16px;color:var(--ck-hero-ink);
   box-shadow:0 14px 30px -26px var(--ck-shadow)}
 .metric .eyebrow,.metric small,.metric p{color:var(--ck-hero-ink-2)}
-.metric .metricValue,.metric b,.metric strong{color:var(--ck-bg)}
+.metric .metricValue,.metric b,.metric strong{color:var(--ck-hero-ink)}
 .header{position:sticky;top:0;z-index:30;padding:0 14px;border-radius:0 0 14px 14px;
   background:var(--ck-hero-line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   border-bottom:1px solid var(--ck-border);box-shadow:none}
@@ -140,7 +140,7 @@
   border:1px solid var(--ck-border);background:var(--ck-elevated);color:var(--ck-text);flex:none}
 .bell:active{transform:scale(.96)}
 
-.heroCard{background:var(--ck-hero);color:var(--ck-bg);border-radius:20px;padding:18px 18px 16px;
+.heroCard{background:var(--ck-hero);color:var(--ck-hero-ink);border-radius:20px;padding:18px 18px 16px;
   box-shadow:0 18px 40px -30px var(--ck-shadow)}
 .heroLabel{margin:0;font-size:13px;color:var(--ck-hero-ink-2)}
 .heroValue{color:var(--ck-hero-ink);margin:4px 0 14px;font-size:44px;line-height:1.02;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
