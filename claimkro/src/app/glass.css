@@ -23,7 +23,7 @@
 
   --g-glass: rgb(32 42 47 / 54%);
   --g-glass-blur: 24px;
-  --g-glass-sat: 115%;
+  --g-glass-sat: 100%;
   --g-glass-edge: rgb(255 255 255 / 10%);
   --g-glass-edge-top: rgb(255 255 255 / 22%);
 
@@ -43,30 +43,14 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* the wave: green light drifting left to right, 24px of travel, 12 seconds, and
-   it passes behind the glass so the panel softens and sharpens it as it goes.
-   That edge is the effect; the glow on its own is not. */
-.g::before {
-  content: '';
-  position: fixed;
-  inset: -10vh -10vw;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(40vw 26vw at 22% 30%, var(--g-accent-18), transparent 68%),
-    radial-gradient(34vw 22vw at 74% 66%, rgba(66, 245, 141, 0.14), transparent 70%);
-  filter: blur(18px) saturate(115%);
-  animation: g-wave 12s var(--g-ease) infinite alternate;
-  will-change: transform;
-}
-
-@keyframes g-wave {
-  from { transform: translate3d(-24px, 0, 0); }
-  to { transform: translate3d(24px, 0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .g::before { animation: none; }
+/* The ground is flat ink. No gradient, no bloom, no drifting light behind the
+   glass: a lit ground is what every generated interface looks like this year,
+   and it is the one thing no amount of craft on top can fix. Glass is a surface
+   with an edge, not a glow. The accent is a signal and it appears in three
+   places only: the one action on a screen, the live indicator, and the figure
+   the screen exists to show. Everywhere else it is decoration. */
+.g {
+  background: var(--g-ink);
 }
 
 .g :focus-visible {

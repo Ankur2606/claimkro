@@ -51,7 +51,7 @@
   outline: none;
   border-color: rgb(66 245 141 / 60%);
   background: rgb(255 255 255 / 9%);
-  box-shadow: 0 0 0 3px rgb(66 245 141 / 14%);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / 14%);
 }
 .field input[type='date'] { color-scheme: dark; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }

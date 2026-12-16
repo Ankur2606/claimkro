@@ -16,7 +16,7 @@ export function Mark({ size = 26 }: { size?: number }) {
       style={{ display: 'block', flex: '0 0 auto' }}
     >
       <path
-        fill="var(--g-accent)"
+        fill="currentColor"
         d={
           small
             ? 'M72 160H168V288H72ZM344 160H440V288H344ZM232 96H280V416H232ZM64 320H208V376H64ZM304 320H448V376H304Z'
@@ -33,7 +33,7 @@ export function Wordmark({ size = 26 }: { size?: number }) {
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
       <Mark size={size} />
       <span>
-        Claim<span style={{ color: 'var(--g-accent)' }}>Kro</span>
+        ClaimKro
       </span>
     </span>
   );
