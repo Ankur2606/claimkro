@@ -100,7 +100,11 @@
 .cine .vchip.UNRECORDED{background:var(--paper-1);color:var(--ink-1);border-color:var(--rule-strong)}
 .cine .vchip.HELD{background:var(--ask-tint);color:var(--ask-text)}
 
-.cine .foot{background:var(--paper-1);border-top:1px solid var(--rule-strong);padding:40px 0 56px}
+/* The host serves this site with a fixed badge in the bottom right corner. The
+   footer keeps enough space under its last line that the badge never sits on
+   top of it, on any route, at any width. */
+.cine .foot{background:var(--paper-1);border-top:1px solid var(--rule-strong);padding:40px 0 120px}
+.cine.onboard{padding-bottom:110px}
 .cine .foot .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2)}
 .cine .foot a{color:var(--ink-1);text-decoration:none;margin-right:20px}
 .cine .foot a:hover{color:var(--ink-0)}

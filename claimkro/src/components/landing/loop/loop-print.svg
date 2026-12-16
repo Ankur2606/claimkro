@@ -16,10 +16,20 @@
 <path d="M939.1 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
 <path d="M1059.6 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
 <path d="M1180.0 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<text x="96.0" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">1</text>
+<text x="216.4" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">2</text>
+<text x="336.9" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">3</text>
+<text x="457.3" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">4</text>
+<text x="577.8" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">5</text>
+<text x="698.2" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">6</text>
+<text x="818.7" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">7</text>
+<text x="939.1" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">8</text>
+<text x="1059.6" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">9</text>
+<text x="1180.0" y="324" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="middle">10</text>
 <text x="82" y="334" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".5" text-anchor="end">WEEK</text>
 <path d="M1180.0 123.5 V70.4 H1324.0" stroke="currentColor" stroke-opacity=".55"/>
 <text x="1324" y="50.4" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="end">starts after 15 days</text>
-<text x="1324" y="63.4" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".85" text-anchor="end">Raised to Rs 14,20,000</text>
+<text x="1324" y="63.4" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".85" text-anchor="end">Raised to Rs {{RAISED}}</text>
 <text x="104" y="114.5" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".85">Rs 10,91,539, the register at the loss</text>
 <text x="104" y="162.6" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".8">Cover bought, Rs 8,00,000</text>
 <text x="104" y="239.3" font-family="Geist Mono,monospace" font-size="10" fill="currentColor" fill-opacity=".45">Rs 8,00,000 covered</text>
