@@ -2,7 +2,9 @@
 // the register it produces, and the claim pack built from it.
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // Netlify runs functions on Amazon Linux, which is not the build image.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 // Local dev runs SQLite so the app boots with no services. Production sets
@@ -18,6 +20,7 @@ model User {
   id        String    @id @default(cuid())
   email     String    @unique
   name      String
+  passwordHash String?
   createdAt DateTime  @default(now())
   merchants Merchant[]
   tokens    LoginToken[]
@@ -106,6 +109,8 @@ model Scan {
   photos     Int      @default(0)
   capturedAt DateTime @default(now())
   status     String   @default("pending")
+  label      String?
+  photoHashes String[] @default([])
   lines      StockLine[]
   valuation  Valuation?
 }
@@ -119,6 +124,7 @@ model StockLine {
   qty        Int
   unitCost   Int
   confidence Float
+  decision   String  @default("accept")
   held       Boolean @default(false)
 }
 
@@ -183,4 +189,26 @@ model TraceEvent {
   provider String?
   tokens   Int      @default(0)
   createdAt DateTime @default(now())
+}
+
+// One frame on its way through the reader.
+//
+// The photograph is stored here so the request that took it can return before
+// anything has read it: submit stores the frame and answers with an id, and each
+// poll advances the read by one bounded attempt. A read that runs past the
+// function limit leaves the frame in the queue for the next poll instead of
+// dying with the tap. Rows are deleted once the register is on a scan.
+model ReadJob {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  shelf     String
+  sample    String?
+  image     String
+  state     String   @default("queued")
+  attempts  Int      @default(0)
+  reader    String?
+  note      String?
+  result    String?
+  error     String?
 }

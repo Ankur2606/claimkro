@@ -1,29 +1,33 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-16-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-16-clean.png",
   "items": [
     {
-      "code": "SUGAR-1K",
-      "qty": 6
+      "code": "OIL-MUST-1L",
+      "qty": 4
     },
     {
-      "code": "PEPSI-750",
-      "qty": 2
-    },
-    {
-      "code": "LAYS-52",
-      "qty": 1
-    },
-    {
-      "code": "FORT-OIL",
-      "qty": 6
-    },
-    {
-      "code": "BRIT-GD",
+      "code": "PICKLE-MIX-500",
       "qty": 5
     },
     {
-      "code": "KURK-90",
-      "qty": 1
+      "code": "RAJMA-RED",
+      "qty": 5
+    },
+    {
+      "code": "POHA-1K",
+      "qty": 2
+    },
+    {
+      "code": "RAJMA-CHITRA",
+      "qty": 2
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 5
+    },
+    {
+      "code": "BESAN-1K",
+      "qty": 5
     }
   ],
   "hidden": [],

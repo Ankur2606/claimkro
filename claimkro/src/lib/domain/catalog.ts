@@ -1,38 +1,107 @@
-/** Kirana SKU master used by the demo, the seed ledger and the eval set. */
+/**
+ * The shop's own stock list: what Sharma Kirana actually sells, at what pack,
+ * in what colour, at what cost.
+ *
+ * This is a loose goods shop. Most of what stands on those shelves is grain and
+ * pulse tied up in a polythene bag, or an unbranded soap, and there is no brand
+ * name to read off it at the size a phone frame arrives in. So the colour family
+ * and the pack shape are not a proxy for a name, they are the identity of the
+ * item: a deep red bag next to a cream one is rajma next to chitra rajma.
+ *
+ * The colours below were set from the five sample photographs, so the shelf in
+ * the picture and the catalogue describe the same shop. Unit cost is what the
+ * shop pays, per selling unit, and the register is valued at that, never at
+ * retail.
+ */
+export type PackForm = 'bag' | 'bottle' | 'pouch' | 'carton' | 'bar' | 'jar' | 'tin';
+
 export type Sku = {
-  code: string; name: string; brand: string; pack: string; unit: string;
-  mrpPaise: number; costPaise: number; labelRgb: string; sizeClass: 'S' | 'M' | 'L';
-  category: string; unitsPerCarton: number;
+  code: string;
+  name: string;
+  brand: string;
+  pack: string;
+  unit: string;
+  mrpPaise: number;
+  costPaise: number;
+  labelRgb: string;
+  sizeClass: 'S' | 'M' | 'L';
+  category: string;
+  unitsPerCarton: number;
+  form: PackForm;
 };
 
-type Row = [string, string, string, string, string, number, number, string, 'S' | 'M' | 'L', string, number];
+type Row = {
+  code: string;
+  name: string;
+  pack: string;
+  unit: string;
+  mrp: number;
+  cost: number;
+  rgb: string;
+  size: 'S' | 'M' | 'L';
+  category: string;
+  perCarton: number;
+  form: PackForm;
+  brand?: string;
+};
 
 const ROWS: Row[] = [
-  ['PARLEG-80', 'Parle-G Biscuit 80g', 'Parle', '80 g', 'pcs', 1000, 880, '#8C0707', 'S', 'biscuits', 24],
-  ['BRIT-GD', 'Good Day Cashew 100g', 'Britannia', '100 g', 'pcs', 3000, 2620, '#F97070', 'S', 'biscuits', 24],
-  ['LAYS-52', "Lay's Magic Masala 52g", "Lay's", '52 g', 'pcs', 2000, 1700, '#F28B24', 'S', 'snacks', 30],
-  ['KURK-90', 'Kurkure Masala Munch', 'Kurkure', '90 g', 'pcs', 2000, 1720, '#F2F224', 'S', 'snacks', 30],
-  ['MAGGI-70', 'Maggi 2-Min Noodles', 'Nestle', '70 g', 'pcs', 1400, 1200, '#8C8C07', 'S', 'instant', 48],
-  ['COKE-750', 'Coca-Cola 750ml', 'Coca-Cola', '750 ml', 'pcs', 4000, 3450, '#D6001C', 'L', 'beverages', 12],
-  ['THUMS-750', 'Thums Up 750ml', 'Thums Up', '750 ml', 'pcs', 4000, 3420, '#C8102E', 'L', 'beverages', 12],
-  ['PEPSI-750', 'Pepsi 750ml', 'Pepsi', '750 ml', 'pcs', 4000, 3380, '#F9F970', 'L', 'beverages', 12],
-  ['SPRITE-750', 'Sprite 750ml', 'Sprite', '750 ml', 'pcs', 4000, 3380, '#8BF224', 'L', 'beverages', 12],
-  ['AMUL-BTR', 'Amul Butter 500g', 'Amul', '500 g', 'pcs', 28500, 26400, '#24F224', 'M', 'dairy', 24],
-  ['TATA-SLT', 'Tata Salt 1kg', 'Tata', '1 kg', 'pcs', 2800, 2450, '#078C07', 'M', 'staples', 24],
-  ['AASH-ATTA', 'Aashirvaad Atta 5kg', 'Aashirvaad', '5 kg', 'bag', 27500, 25100, '#70F970', 'L', 'staples', 4],
-  ['FORT-OIL', 'Fortune Sunflower 1L', 'Fortune', '1 L', 'pcs', 16500, 15200, '#24F28B', 'M', 'staples', 12],
-  ['TOOR-DAL', 'Toor Dal 1kg loose', 'Local', '1 kg', 'kg', 16000, 14200, '#24F2F2', 'M', 'staples', 20],
-  ['SUGAR-1K', 'Sugar 1kg loose', 'Local', '1 kg', 'kg', 4800, 4300, '#078C8C', 'M', 'staples', 20],
-  ['REDLBL-500', 'Red Label Tea 500g', 'Brooke Bond', '500 g', 'pcs', 27000, 24800, '#70F9F9', 'M', 'beverages', 24],
-  ['COLG-200', 'Colgate Strong Teeth', 'Colgate', '200 g', 'pcs', 11500, 10200, '#248BF2', 'M', 'personal', 24],
-  ['LIFE-125', 'Lifebuoy Soap 125g', 'Lifebuoy', '125 g', 'pcs', 4500, 3900, '#2424F2', 'S', 'personal', 48],
-  ['SURF-1K', 'Surf Excel 1kg', 'Surf Excel', '1 kg', 'pcs', 22000, 20200, '#07078C', 'M', 'home', 12],
-  ['VIM-BAR', 'Vim Dishwash Bar 300g', 'Vim', '300 g', 'pcs', 3000, 2650, '#7070F9', 'S', 'home', 30],
+  // Grain and pulse, sold loose in a tied bag
+  { code: 'RICE-SELA', name: 'Sela Rice 1kg loose', pack: '1 kg', unit: 'kg', mrp: 5600, cost: 5200, rgb: '#F2F0E4', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'RICE-BAS', name: 'Basmati Rice 1kg loose', pack: '1 kg', unit: 'kg', mrp: 11000, cost: 9500, rgb: '#EDE6D2', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'WHEAT-1K', name: 'Gehu 1kg loose', pack: '1 kg', unit: 'kg', mrp: 3600, cost: 3200, rgb: '#C9A96A', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'TOOR-DAL', name: 'Toor Dal 1kg loose', pack: '1 kg', unit: 'kg', mrp: 16000, cost: 14200, rgb: '#D9A93A', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+  { code: 'MASOOR-DAL', name: 'Masoor Dal 1kg loose', pack: '1 kg', unit: 'kg', mrp: 11000, cost: 9800, rgb: '#D05C2E', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+  { code: 'CHANA-DAL', name: 'Chana Dal 1kg loose', pack: '1 kg', unit: 'kg', mrp: 10000, cost: 8800, rgb: '#E0B84A', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+  { code: 'KABULI-CHANA', name: 'Kabuli Chana 1kg loose', pack: '1 kg', unit: 'kg', mrp: 12000, cost: 10500, rgb: '#E3D6B4', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+  { code: 'MOONG-DAL', name: 'Moong Dal 1kg loose', pack: '1 kg', unit: 'kg', mrp: 13200, cost: 11800, rgb: '#D6D890', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+  { code: 'MOONG-WHOLE', name: 'Sabut Moong 1kg loose', pack: '1 kg', unit: 'kg', mrp: 12600, cost: 11200, rgb: '#B0AB56', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+  { code: 'RAJMA-RED', name: 'Rajma 1kg loose', pack: '1 kg', unit: 'kg', mrp: 16000, cost: 14500, rgb: '#6A2A33', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+  { code: 'RAJMA-CHITRA', name: 'Chitra Rajma 1kg loose', pack: '1 kg', unit: 'kg', mrp: 15200, cost: 13800, rgb: '#EDE8DC', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+
+  // Flour, sugar and the things that go with them
+  { code: 'SUGAR-1K', name: 'Sugar 1kg loose', pack: '1 kg', unit: 'kg', mrp: 4800, cost: 4300, rgb: '#F5F3EC', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'ATTA-5K', name: 'Atta 5kg', pack: '5 kg', unit: 'bag', mrp: 22500, cost: 21000, rgb: '#DEDACE', size: 'L', category: 'grain', perCarton: 4, form: 'bag' },
+  { code: 'SOOJI-1K', name: 'Sooji 1kg loose', pack: '1 kg', unit: 'kg', mrp: 5200, cost: 4800, rgb: '#EAD9A6', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'POHA-1K', name: 'Poha 1kg loose', pack: '1 kg', unit: 'kg', mrp: 6000, cost: 5500, rgb: '#EFE7D2', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'BESAN-1K', name: 'Besan 1kg loose', pack: '1 kg', unit: 'kg', mrp: 10400, cost: 9200, rgb: '#E3C24E', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'JAGGERY-1K', name: 'Gud 1kg', pack: '1 kg', unit: 'kg', mrp: 6600, cost: 5800, rgb: '#8A5A2B', size: 'M', category: 'grain', perCarton: 20, form: 'bag' },
+  { code: 'MISHRI-500', name: 'Mishri 500g', pack: '500 g', unit: 'pcs', mrp: 5200, cost: 4500, rgb: '#C6B77C', size: 'S', category: 'grain', perCarton: 24, form: 'bag' },
+  { code: 'PEANUT-1K', name: 'Moongphali 1kg loose', pack: '1 kg', unit: 'kg', mrp: 12200, cost: 11000, rgb: '#B47A52', size: 'M', category: 'pulse', perCarton: 20, form: 'bag' },
+
+  // Oil in bottles, pickle in jars
+  { code: 'OIL-SUN-1L', name: 'Sunflower Oil 1L', pack: '1 L', unit: 'pcs', mrp: 16500, cost: 15200, rgb: '#E6D26A', size: 'M', category: 'oil', perCarton: 12, form: 'bottle' },
+  { code: 'OIL-MUST-1L', name: 'Mustard Oil 1L', pack: '1 L', unit: 'pcs', mrp: 18200, cost: 16800, rgb: '#D9A32B', size: 'M', category: 'oil', perCarton: 12, form: 'bottle' },
+  { code: 'PICKLE-MIX-500', name: 'Mixed Pickle 500g', pack: '500 g', unit: 'pcs', mrp: 9500, cost: 8500, rgb: '#A6402A', size: 'M', category: 'pickle', perCarton: 12, form: 'jar' },
+  { code: 'PICKLE-LEMON-500', name: 'Lemon Pickle 500g', pack: '500 g', unit: 'pcs', mrp: 9200, cost: 8200, rgb: '#D8A93A', size: 'M', category: 'pickle', perCarton: 12, form: 'jar' },
+
+  // Unbranded soap, sold in stacks
+  { code: 'SOAP-WASH', name: 'Washing Soap 250g', pack: '250 g', unit: 'pcs', mrp: 3000, cost: 2500, rgb: '#ECEBE9', size: 'S', category: 'home', perCarton: 48, form: 'bar' },
+  { code: 'SOAP-DET', name: 'Detergent Bar 250g', pack: '250 g', unit: 'pcs', mrp: 3400, cost: 2800, rgb: '#C56D61', size: 'S', category: 'home', perCarton: 48, form: 'bar' },
+  { code: 'SOAP-BATH', name: 'Bath Soap 100g', pack: '100 g', unit: 'pcs', mrp: 3800, cost: 3200, rgb: '#DFBC5B', size: 'S', category: 'personal', perCarton: 48, form: 'bar' },
+
+  // The small packaged things on the counter shelf
+  { code: 'SALT-1K', name: 'Iodised Salt 1kg', pack: '1 kg', unit: 'pcs', mrp: 2600, cost: 2200, rgb: '#EDEDED', size: 'M', category: 'grain', perCarton: 24, form: 'pouch' },
+  { code: 'BISCUIT-GLUCOSE', name: 'Glucose Biscuit 100g', pack: '100 g', unit: 'pcs', mrp: 1200, cost: 1000, rgb: '#C2A987', size: 'S', category: 'snacks', perCarton: 24, form: 'carton' },
+  { code: 'BISCUIT-CREAM', name: 'Cream Biscuit 100g', pack: '100 g', unit: 'pcs', mrp: 1400, cost: 1200, rgb: '#ECCB97', size: 'S', category: 'snacks', perCarton: 24, form: 'carton' },
+  { code: 'COOKIE-CHOC', name: 'Chocolate Cookie 100g', pack: '100 g', unit: 'pcs', mrp: 2800, cost: 2500, rgb: '#5D443B', size: 'S', category: 'snacks', perCarton: 24, form: 'carton' },
+  { code: 'NAMKEEN-40', name: 'Namkeen Mixture 40g', pack: '40 g', unit: 'pcs', mrp: 1200, cost: 1000, rgb: '#F1A340', size: 'S', category: 'snacks', perCarton: 30, form: 'pouch' },
+  { code: 'TEA-LOOSE-250', name: 'Loose Tea 250g', pack: '250 g', unit: 'pcs', mrp: 10000, cost: 9000, rgb: '#B17A47', size: 'S', category: 'beverages', perCarton: 24, form: 'pouch' },
 ];
 
-export const CATALOG: Sku[] = ROWS.map(([code, name, brand, pack, unit, mrp, cost, rgb, size, category, per]) => ({
-  code, name, brand, pack, unit, mrpPaise: mrp, costPaise: cost, labelRgb: rgb,
-  sizeClass: size, category, unitsPerCarton: per,
+export const CATALOG: Sku[] = ROWS.map((r) => ({
+  code: r.code,
+  name: r.name,
+  brand: r.brand ?? 'Local',
+  pack: r.pack,
+  unit: r.unit,
+  mrpPaise: r.mrp,
+  costPaise: r.cost,
+  labelRgb: r.rgb,
+  sizeClass: r.size,
+  category: r.category,
+  unitsPerCarton: r.perCarton,
+  form: r.form,
 }));
 
 export const BY_CODE: Record<string, Sku> = Object.fromEntries(CATALOG.map((s) => [s.code, s]));

@@ -1,25 +1,33 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-17-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-17-clean.png",
   "items": [
     {
-      "code": "REDLBL-500",
+      "code": "PICKLE-MIX-500",
       "qty": 5
     },
     {
-      "code": "PARLEG-80",
+      "code": "POHA-1K",
+      "qty": 4
+    },
+    {
+      "code": "OIL-SUN-1L",
+      "qty": 1
+    },
+    {
+      "code": "MOONG-DAL",
       "qty": 2
     },
     {
-      "code": "MAGGI-70",
-      "qty": 2
-    },
-    {
-      "code": "COLG-200",
+      "code": "TEA-LOOSE-250",
       "qty": 6
     },
     {
-      "code": "THUMS-750",
+      "code": "PICKLE-LEMON-500",
       "qty": 2
+    },
+    {
+      "code": "WHEAT-1K",
+      "qty": 1
     }
   ],
   "hidden": [],

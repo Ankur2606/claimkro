@@ -1,23 +1,21 @@
 @import './glass.css';
 @import '/fonts/fonts.css';
+/* Every value here comes from tokens.css; this block only names the handful of
+   aliases the older screens still read. */
 :root{
-  --paper-0:#FBFAF7; --paper-1:#F3F0E8; --card:#FFFFFF;
-  --ink-0:#17160F; --ink-1:#46443A; --ink-2:#7A7768;
-  --rule:#E4DFD2; --rule-strong:#C9C2B0;
-  --cover:#0F4C3A; --cover-tint:#E4EEE8;
-  --gap:#9E2B20; --gap-tint:#F6E4E0;
-  --ask:#A96A00; --ask-tint:#FBF0D9;
-  /* Amber for text on the ask tint. --ask is the border tone; this is the
-     reading tone, 5.29 : 1 on the tint where --ask measured 3.91 : 1. */
-  --ask-text:#8C5800;
-  --navy:#012B72; --cyan:#00B9F1;
-  --sans:"Geist","Noto Sans Devanagari",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --paper-0:var(--paper-0); --paper-1:var(--paper-1); --card:var(--card);
+  --ink-0:var(--ink-0); --ink-1:var(--ink-1); --ink-2:var(--ink-2);
+  --rule:var(--rule); --rule-strong:var(--rule-strong);
+  --cover:var(--cover); --cover-tint:var(--cover-tint);
+  --gap:var(--gap); --gap-tint:var(--gap-tint);
+  --ask:var(--ask); --ask-tint:var(--ask-tint); --ask-text:var(--ask-text);
+  --sans:var(--text);
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --serif:"Instrument Serif",Georgia,serif;
+  --serif:var(--display);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper-0);color:var(--ink-0)}
-body{font:15px/24px var(--sans);-webkit-font-smoothing:antialiased}
+body{font:15px/24px var(--sans);-webkit-font-smoothing:antialiased;background:var(--paper-0);color:var(--ink-0)}
 a{color:var(--cover)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 48px}
 @media(max-width:1024px){.wrap{padding:0 24px}}
@@ -31,7 +29,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .nav a:hover{color:var(--ink-0)}
 .hero{display:grid;grid-template-columns:7fr 5fr;gap:64px;padding:96px 0 64px;align-items:start}
 @media(max-width:1024px){.hero{grid-template-columns:1fr;gap:40px;padding:56px 0 40px}}
-h1{font-family:var(--serif);font-weight:400;font-size:64px;line-height:60px;letter-spacing:-.02em;margin:0}
+h1{font-family:var(--serif);font-weight:400;font-size:64px;line-height:60px;letter-spacing:-.02em;margin:0;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1}
 h1 .second{display:block;font-size:40px;line-height:44px;margin-top:14px;color:var(--ink-1)}
 .lead{font-size:18px;line-height:28px;color:var(--ink-1);margin:28px 0 0;max-width:52ch}
 .figures-inline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:36px 0 0}

@@ -1,41 +1,41 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-26-occluded.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-26-occluded.png",
   "items": [
     {
-      "code": "SPRITE-750",
+      "code": "PICKLE-LEMON-500",
+      "qty": 5
+    },
+    {
+      "code": "RAJMA-CHITRA",
       "qty": 1
     },
     {
-      "code": "FORT-OIL",
+      "code": "SOAP-DET",
+      "qty": 4
+    },
+    {
+      "code": "POHA-1K",
       "qty": 3
     },
     {
-      "code": "AMUL-BTR",
-      "qty": 6
+      "code": "OIL-SUN-1L",
+      "qty": 5
     },
     {
-      "code": "AASH-ATTA",
-      "qty": 3
+      "code": "OIL-MUST-1L",
+      "qty": 2
     },
     {
-      "code": "BRIT-GD",
-      "qty": 3
+      "code": "TEA-LOOSE-250",
+      "qty": 4
     },
     {
-      "code": "COLG-200",
-      "qty": 6
-    },
-    {
-      "code": "THUMS-750",
-      "qty": 3
-    },
-    {
-      "code": "SUGAR-1K",
-      "qty": 3
+      "code": "SALT-1K",
+      "qty": 1
     }
   ],
   "hidden": [
-    "SUGAR-1K"
+    "SALT-1K"
   ],
   "occluded": [],
   "case_id": "case-26-occluded",

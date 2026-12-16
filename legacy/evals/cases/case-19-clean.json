@@ -1,33 +1,25 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-19-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-19-clean.png",
   "items": [
     {
-      "code": "AMUL-BTR",
-      "qty": 5
+      "code": "SOAP-DET",
+      "qty": 4
     },
     {
-      "code": "SUGAR-1K",
-      "qty": 5
-    },
-    {
-      "code": "COKE-750",
+      "code": "MISHRI-500",
       "qty": 3
     },
     {
-      "code": "TATA-SLT",
-      "qty": 1
-    },
-    {
-      "code": "REDLBL-500",
+      "code": "BISCUIT-GLUCOSE",
       "qty": 2
     },
     {
-      "code": "PEPSI-750",
-      "qty": 2
+      "code": "SALT-1K",
+      "qty": 3
     },
     {
-      "code": "BRIT-GD",
-      "qty": 1
+      "code": "CHANA-DAL",
+      "qty": 2
     }
   ],
   "hidden": [],

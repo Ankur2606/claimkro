@@ -4,3 +4,6 @@ node_modules/
 .env.local
 dev.db
 *.db
+
+# Local Netlify folder
+.netlify

@@ -1,37 +1,29 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-04-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-04-clean.png",
   "items": [
     {
-      "code": "AMUL-BTR",
+      "code": "COOKIE-CHOC",
       "qty": 5
     },
     {
-      "code": "PARLEG-80",
-      "qty": 5
+      "code": "MASOOR-DAL",
+      "qty": 3
     },
     {
-      "code": "AASH-ATTA",
-      "qty": 4
-    },
-    {
-      "code": "LIFE-125",
+      "code": "BISCUIT-CREAM",
       "qty": 1
     },
     {
-      "code": "SUGAR-1K",
-      "qty": 4
+      "code": "OIL-MUST-1L",
+      "qty": 6
     },
     {
-      "code": "THUMS-750",
-      "qty": 5
+      "code": "PICKLE-LEMON-500",
+      "qty": 3
     },
     {
-      "code": "BRIT-GD",
-      "qty": 5
-    },
-    {
-      "code": "REDLBL-500",
-      "qty": 4
+      "code": "BISCUIT-GLUCOSE",
+      "qty": 3
     }
   ],
   "hidden": [],

@@ -1,29 +1,37 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-18-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-18-clean.png",
   "items": [
     {
       "code": "TOOR-DAL",
+      "qty": 6
+    },
+    {
+      "code": "POHA-1K",
+      "qty": 1
+    },
+    {
+      "code": "BISCUIT-GLUCOSE",
       "qty": 2
     },
     {
-      "code": "LIFE-125",
-      "qty": 3
+      "code": "SOAP-DET",
+      "qty": 6
     },
     {
-      "code": "VIM-BAR",
+      "code": "OIL-MUST-1L",
+      "qty": 5
+    },
+    {
+      "code": "KABULI-CHANA",
       "qty": 2
     },
     {
-      "code": "LAYS-52",
-      "qty": 3
+      "code": "BESAN-1K",
+      "qty": 5
     },
     {
-      "code": "FORT-OIL",
-      "qty": 4
-    },
-    {
-      "code": "MAGGI-70",
-      "qty": 4
+      "code": "PICKLE-LEMON-500",
+      "qty": 2
     }
   ],
   "hidden": [],

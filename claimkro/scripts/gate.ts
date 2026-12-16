@@ -232,27 +232,33 @@ try {
       return `${rupees(register)}, bar at ${(drawnShare * 100).toFixed(2)} percent, clause at ${share.toFixed(4)}`;
     });
 
-    await checkAsync(`the landing draws the mechanism once, inside the column at ${width}`, async () => {
+    await checkAsync(`the landing draws the register against the cover, inside the column at ${width}`, async () => {
       const page2 = await browser.newPage({ viewport: { width, height: 900 } });
       await page2.goto(`${URL_BASE}/`, { waitUntil: 'domcontentloaded' });
       const drawn = await page2.evaluate(() => {
-        const diagrams = [...document.querySelectorAll('.k-diagram')];
-        const caps = [...document.querySelectorAll('.k-cap span')].map((s) => s.textContent ?? '');
-        const rail = document.querySelectorAll('.k-rail b').length;
-        const segs = [...document.querySelectorAll('.k-track > span')].map((s) => s.getBoundingClientRect().width);
-        const box = diagrams[0]?.getBoundingClientRect();
-        const gapEl = document.querySelector('.k-track .gapbar');
-        const red = gapEl ? getComputedStyle(gapEl).backgroundColor : '';
-        return { count: diagrams.length, caps, rail, segs, right: box ? Math.round(box.right) : 0, red };
+        const track = document.querySelector('[data-mechanism="band"]') as HTMLElement | null;
+        const covered = document.querySelector('[data-band="covered"]') as HTMLElement | null;
+        const gap = document.querySelector('[data-band="gap"]') as HTMLElement | null;
+        const rows = [...document.querySelectorAll('[data-band="foot"] dd')].map((d) => d.textContent ?? '');
+        const box = track?.getBoundingClientRect();
+        return {
+          present: !!track,
+          share: track && covered ? covered.offsetWidth / track.offsetWidth : 0,
+          gapImage: gap ? getComputedStyle(gap).backgroundImage : '',
+          rows,
+          right: box ? Math.round(box.right) : 0,
+        };
       });
       await page2.close();
-      assert(drawn.count === 1, `${drawn.count} diagrams on the landing`);
-      assert(drawn.caps.length === 4, `${drawn.caps.length} captions rather than four`);
-      assert(drawn.rail === 4, `${drawn.rail} rail steps rather than four`);
-      assert(drawn.segs.length === 2, `${drawn.segs.length} bar segments rather than two`);
-      assert(drawn.right <= width, `the diagram ends at ${drawn.right} in a ${width} column`);
-      assert(/166, 43, 31/.test(drawn.red), `the uncovered segment is ${drawn.red}, not the one red`);
-      return `one diagram, four captions, four steps, inside ${width}`;
+      assert(drawn.present, 'no band on the landing');
+      assert(drawn.rows.length === 3, `${drawn.rows.length} figures under the band rather than three`);
+      assert(digits(drawn.rows.join(' ')).includes(digits(rupees(run.cover.stated_paise))), `the band reads ${drawn.rows.join(', ')}`);
+      assert(digits(drawn.rows.join(' ')).includes(digits(rupees(run.register.value_paise))), `the band reads ${drawn.rows.join(', ')}`);
+      assert(digits(drawn.rows.join(' ')).includes(digits(rupees(run.cover.carried_paise))), `the band reads ${drawn.rows.join(', ')}`);
+      assert(Math.abs(drawn.share - share) < 0.005, `the bar draws ${(drawn.share * 100).toFixed(2)} percent against a share of ${(share * 100).toFixed(2)}`);
+      assert(/232, 96, 74/.test(drawn.gapImage), `the uncovered segment is ${drawn.gapImage}, not the one red`);
+      assert(drawn.right <= width, `the band ends at ${drawn.right} in a ${width} column`);
+      return `three figures, bar at ${(drawn.share * 100).toFixed(2)} percent, hatched in the one red, inside ${width}`;
     });
 
     await checkAsync(`no long dashes in what ${width} renders`, async () => {

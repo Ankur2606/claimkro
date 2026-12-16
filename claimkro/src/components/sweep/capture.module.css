@@ -17,9 +17,13 @@
 .note{font-size:15px;line-height:22px;margin:0;color:#E8E8E4;max-width:30ch}
 
 .shutter{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
-.dial{width:76px;height:76px;border-radius:999px;background:#F7F7F4;border:2px solid #F7F7F4;box-shadow:0 0 0 2px #0D0D0D,0 0 0 3px #6A6A64;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dial{width:76px;height:76px;border-radius:999px;background:#F7F7F4;border:2px solid #F7F7F4;box-shadow:0 0 0 2px #0D0D0D,0 0 0 3px #6A6A64;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-appearance:none;appearance:none}
+.dialMark{width:58px;height:58px;border-radius:999px;border:1px solid #0D0D0D;display:block}
 .dial[data-busy='yes']{opacity:.6}
 .input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* A file input a phone will actually open: rendered and in layout, never display:none.
+   iOS will not hand a hidden input to the camera app. */
+.fileHidden{position:fixed;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:-1}
 .under{font-size:14px;line-height:20px;color:#A8A8A2;background:none;border:0;padding:0;cursor:pointer}
 .actions{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px}
 .error{font-size:13px;line-height:20px;color:#E8A79E;text-align:center;margin:12px 0 0}
@@ -27,3 +31,106 @@
 .hash{font-size:11px;line-height:16px;color:#8A8A84;margin:6px 0 0;text-align:center;word-break:break-all}
 .done{margin-top:22px;text-align:center}
 .doneLine{font-size:15px;line-height:22px;color:#E8E8E4;margin:0}
+
+/* The one field the merchant states himself: what the stock on the shelf cost.
+   Everything below it is computed from his policy, not typed. */
+.saveWrap{display:flex;flex-direction:column;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
+.saveLabel{display:flex;flex-direction:column;gap:var(--s-2);font-size:var(--t-13);line-height:var(--lh-13);color:#A8A8A2;text-align:center}
+.saveInput{font-family:var(--mono);font-size:var(--t-18);line-height:var(--lh-18);color:#F2F2EF;background:transparent;border:1px solid #4A4A46;border-radius:2px;padding:var(--s-2) var(--s-3);text-align:center;width:180px}
+.saveInput::placeholder{color:#6A6A64}
+
+/* What the harness read back off the frame the phone just took. */
+.result{display:flex;flex-direction:column;gap:var(--s-3);margin-top:var(--s-4);width:100%}
+.resultHead{font-family:var(--mono);font-size:var(--t-11);line-height:var(--lh-11);letter-spacing:.08em;text-transform:uppercase;color:#8A8A84;margin:0;text-align:center}
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px;background:#2A2A26}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'name conf' 'meta conf';align-items:baseline;gap:2px var(--s-2);background:#0D0D0D;padding:var(--s-2) var(--s-3)}
+.lineName{grid-area:name;font-size:var(--t-13);line-height:var(--lh-13);color:#F2F2EF}
+.lineMeta{grid-area:meta;font-family:var(--mono);font-size:var(--t-11);line-height:var(--lh-11);color:#A8A8A2}
+
+.lineConf{grid-area:conf;font-family:var(--mono);font-size:var(--t-11);line-height:var(--lh-11);color:#8A8A84;text-align:right;white-space:nowrap}
+.lineConf[data-low='yes']{color:#E8A79E}
+.register{font-size:var(--t-13);line-height:var(--lh-13);color:#C9C9C4;margin:0;text-align:center}
+.question{font-size:var(--t-15);line-height:var(--lh-15);color:#F2F2EF;margin:0;text-align:center}
+
+/* The question, answered. */
+.ask{display:flex;flex-direction:column;gap:10px;border:1px solid #3A3A36;padding:14px;margin-top:14px;text-align:left}
+.askQ{font-size:15px;line-height:22px;color:#F2F2EF;margin:0}
+.askRow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.askBtn{font-size:14px;line-height:20px;color:#0D0D0D;background:#F7F7F4;border:0;border-radius:2px;padding:10px 16px;cursor:pointer}
+.askBtn[data-live='yes']{background:#E8A79E}
+.askBtn:disabled{opacity:.5;cursor:default}
+.askHeard{font-family:var(--mono);font-size:12px;line-height:18px;color:#F2F2EF;margin:0}
+.askMeta{font-family:var(--mono);font-size:11px;line-height:14px;letter-spacing:.06em;text-transform:uppercase;color:#8A8A84;margin:0}
+.askNote{font-size:13px;line-height:19px;color:#A8A8A2;margin:0}
+.askTyped{display:flex;align-items:center;gap:10px}
+.askInput{flex:1;font-size:14px;line-height:20px;color:#F2F2EF;background:transparent;border:1px solid #3A3A36;border-radius:2px;padding:8px 10px}
+.askInput::placeholder{color:#6A6A64}
+
+/* The sample photographs, and the chain of states behind a read. */
+.sampleRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2, 8px);
+  margin: var(--s-2, 8px) 0 var(--s-3, 12px);
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 var(--s-2, 8px);
+  background: transparent;
+  border: 1px solid #2a2a26;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sample[data-on='yes'] { border-color: #f2f2ef; }
+.sampleImg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.sampleName { font-size: var(--t-11, 11px); line-height: var(--lh-11, 14px); padding: 0 var(--s-2, 8px); color: #f2f2ef; }
+.sampleAbout { font-size: var(--t-11, 11px); line-height: var(--lh-11, 14px); padding: 0 var(--s-2, 8px); color: #8a8a84; }
+.steps {
+  list-style: none;
+  margin: var(--s-2, 8px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #1c1c19;
+  width: 100%;
+  text-align: left;
+}
+.step {
+  display: grid;
+  grid-template-columns: 64px 58px minmax(0, 1fr);
+  gap: var(--s-2, 8px);
+  background: #0d0d0d;
+  padding: var(--s-2, 8px) var(--s-3, 12px);
+  align-items: baseline;
+}
+.stepKey, .stepState {
+  font-family: var(--mono);
+  font-size: var(--t-11, 11px);
+  line-height: var(--lh-11, 14px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8a84;
+}
+.step[data-state='refused'] .stepState { color: #e8a79e; }
+.step[data-state='ask'] .stepState { color: #e8d79e; }
+.step[data-state='pass'] .stepState { color: #9ec9a4; }
+.stepReason { font-size: var(--t-13, 13px); line-height: var(--lh-13, 18px); color: #c8c8c2; }
+.refusal {
+  border-left: 2px solid #e8a79e;
+  padding: var(--s-2, 8px) 0 var(--s-2, 8px) var(--s-3, 12px);
+  margin: var(--s-2, 8px) 0 0;
+  text-align: left;
+}
+.refusalStep {
+  font-family: var(--mono);
+  font-size: var(--t-11, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8a79e;
+  margin: 0 0 4px;
+}
+.refusalText { font-size: var(--t-13, 13px); line-height: var(--lh-13, 18px); color: #f2f2ef; margin: 0; }

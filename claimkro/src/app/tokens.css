@@ -1,42 +1,54 @@
 /* ClaimKro design tokens. One file, one source of truth.
    Everything in src/ reads these custom properties; no component invents a
    colour, a size or a duration of its own. See design/README.md for the rules
-   and the contrast measurements behind each value. */
+   and the contrast measurements behind each value.
+
+   The palette is taken from the two risograph plates the landing is built on
+   (public/plates), because a print is a fixed set of inks and a screen should
+   be too: bone paper, one warm black, one vermilion. The vermilion is the only
+   saturated colour on the site and it is only ever the rupees that are not
+   covered. */
 
 :root {
   /* ---- grounds ---- */
-  --paper-0: #FBFAF7;   /* the page, daylight */
-  --paper-1: #F3F0E8;   /* a tinted band inside the page */
-  --card:    #FFFFFF;   /* a sheet laid on the paper */
-  --ink-ground: #0C120E; /* the night ground, landing and hero only */
-  --ink-panel:  #131713;
+  --paper-0: #F3EADA;    /* the page: the plates' own bone */
+  --paper-1: #EBDFC9;    /* a tinted band inside the page */
+  --paper-2: #E2D4B9;    /* the mat a photograph or a screen sits on */
+  --card:    #FBF6EC;    /* a sheet laid on the paper */
+  --ink-ground: #14130F; /* the night ground: hero and proof only */
+  --ink-panel:  #1C1B15;
 
   /* ---- ink ---- */
-  --ink-0: #17160F;     /* body on paper, 16.4:1 */
-  --ink-1: #46443A;     /* secondary on paper, 9.1:1 */
-  --ink-2: #6F6C5E;     /* labels on paper, 5.6:1 */
-  --ink-text:   #FBFAF7; /* body on the night ground, 18.2:1 */
-  --ink-text-2: #B9B5A6; /* secondary on the night ground, 9.4:1 */
-  --ink-label:  #A9A495; /* labels on the night ground, 7.6:1 */
+  --ink-0: #1A1815;     /* body on paper, 15.1:1 */
+  --ink-1: #46423A;     /* secondary on paper, 8.2:1 */
+  --ink-2: #6B6558;     /* labels on paper, 5.0:1 */
+  --ink-text:   #F3EADA; /* body on the night ground, 15.1:1 */
+  --ink-text-2: #C6BDA8; /* secondary on the night ground, 9.6:1 */
+  --ink-label:  #A79C84; /* labels on the night ground, 7.1:1 */
 
   /* ---- rules ---- */
-  --rule: #E4DFD2;
-  --rule-strong: #C9C2B0;
-  --ink-rule: #252A25;
-  --ink-rule-strong: #3A413B;
+  --rule: #D8CBB2;
+  --rule-strong: #B9A98C;
+  --ink-rule: #2B2922;
+  --ink-rule-strong: #3E3B32;
 
   /* ---- the one colour ----
      Red is only ever the uncovered rupees: the gap, the shortfall, the
-     shortfall's hatch, the deduction. It is never a brand accent, never a
-     button, never an error state for a form. Tuned per ground so it never
-     falls below 5.7:1. */
-  --deficit: #E0685A;        /* on the night ground, 5.78:1 */
-  --deficit-paper: #A8402F;  /* on paper, 5.71:1 */
+     shortfall's hatch, the deduction the clause makes. It is never a brand
+     accent, never a button, never a form error, never decoration. Three values
+     because one red cannot hold contrast on both grounds. */
+  --deficit: #E8604A;        /* on the night ground, 5.6:1 */
+  --deficit-paper: #A32A18;  /* on paper, 5.7:1, for text */
+  --signal: #D8361F;         /* on paper, large marks only: the hatch, the bar */
+  --signal-text: #A32A18;    /* the reading tone of the same red */
+  --signal-night: #E8604A;
+  --gap: #A32A18;            /* legacy alias, same value as --signal-text */
+  --gap-tint: #F3DCD4;
 
   /* ---- cover ----
      The one green, for money that is covered or a primary action on paper. */
-  --cover: #0F4C3A;
-  --cover-tint: #E4EEE8;
+  --cover: #1F5340;
+  --cover-tint: #DCE6DC;
 
   /* ---- attention ----
      Amber is a question we are asking the merchant, never a warning about him. */
@@ -45,17 +57,25 @@
   --ask-tint: #FBF0D9;
 
   /* ---- type ----
-     Four faces, four jobs. --figure is the one display face and it carries the
-     numbers; --voice speaks the page; --merchant speaks for the shop; --mono is
-     for anything a machine wrote (a hash, a time, a SKU). */
-  --voice: "Anek Latin", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --merchant: "Anek Devanagari", "Anek Latin", sans-serif;
-  --figure: "Archivo", "Anek Latin", sans-serif;
+     Two faces and a mono. --display is Fraunces, a soft serif with a wonk axis,
+     and it carries every sentence a person wrote, including the figures;
+     --text is Archivo, the newspaper grotesque that carries tables, labels and
+     anything that has to stay quiet beside a number; --mono is Geist Mono for
+     anything a machine wrote (a hash, a run id, a time). --deva is Mukta for
+     the shop's own Devanagari. All four are SIL OFL and self hosted. */
+  --display: "Fraunces", "Newsreader", Georgia, serif;
+  --text: "Archivo", "Anek Latin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --serif: "Newsreader", Georgia, serif;
-  --sans: var(--voice);
+  --deva: "Mukta", "Anek Devanagari", sans-serif;
 
-  /* type scale, 390 first: 11 / 13 / 15 / 18 / 22 / 28 / 34 / 44 / 62 */
+  /* the older names, pointed at the same faces so no screen had to change */
+  --serif: var(--display);
+  --sans: var(--text);
+  --voice: var(--text);
+  --figure: var(--display);
+  --merchant: var(--deva);
+
+  /* type scale, 390 first: 11 / 13 / 15 / 18 / 22 / 28 / 34 / 44 / 62 / 76 */
   --t-11: 11px;  --lh-11: 16px;
   --t-13: 13px;  --lh-13: 20px;
   --t-15: 15px;  --lh-15: 24px;
@@ -65,6 +85,8 @@
   --t-34: 34px;  --lh-34: 38px;
   --t-44: 44px;  --lh-44: 46px;
   --t-62: 62px;  --lh-62: 60px;
+  --t-76: 76px;  --lh-76: 72px;
+  --t-104: 104px; --lh-104: 96px;
 
   /* ---- space ----
      A 4px base, used in these steps only. */
@@ -74,19 +96,36 @@
 
   /* ---- shape ---- */
   --r-1: 2px;  /* the default: sheets and buttons are squared */
-  --r-2: 3px;
+  --r-2: 4px;
   --r-pill: 999px;
 
   /* ---- motion ----
-     One easing, three durations. Anything that moves uses these or does not
-     move. The workflow strip snaps at --d-snap and its beats cross-fade at
-     --d-beat. */
-  --ease: cubic-bezier(.22, .61, .36, 1);
-  --ease-snap: cubic-bezier(.2, .8, .2, 1);
-  --d-fast: 120ms;
-  --d-base: 220ms;
-  --d-beat: 520ms;
-  --d-snap: 640ms;
+     One easing, one snap curve, four durations. Anything that moves uses these
+     or does not move. Scroll driven work is in the component, not here; these
+     are for the transitions between states a scroll has already chosen. */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-snap: cubic-bezier(.2, .85, .25, 1);
+  --d-fast: 140ms;
+  --d-base: 260ms;
+  --d-beat: 600ms;
+  --d-snap: 760ms;
+
+
+  /* ---- names the design branch uses ----
+     The landing rebuild names a few tokens this file did not carry yet. They
+     are defined here against the values above so a screen can be written once
+     and re-skinned by swapping this file, not by editing components. */
+  --paper-2: var(--paper-1);
+  --display: var(--serif);
+  --text: var(--voice);
+  --deva: var(--merchant);
+  --signal: var(--deficit-paper);
+  --signal-text: var(--deficit-paper);
+  --signal-night: var(--deficit);
+  --gap: var(--deficit-paper);
+  --gap-tint: var(--paper-1);
+  --t-76: 76px;  --lh-76: 72px;
+  --t-104: 104px; --lh-104: 96px;
 
   /* ---- measure ---- */
   --measure: 1240px;
@@ -99,4 +138,9 @@
 }
 @media (max-width: 640px) {
   :root { --gutter: var(--gutter-sm); }
+}
+
+/* Every animated surface on the site jumps to its end state instead. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-fast: 1ms; --d-base: 1ms; --d-beat: 1ms; --d-snap: 1ms; }
 }

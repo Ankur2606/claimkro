@@ -1,37 +1,33 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-11-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-11-clean.png",
   "items": [
     {
-      "code": "LAYS-52",
-      "qty": 6
-    },
-    {
-      "code": "THUMS-750",
-      "qty": 6
-    },
-    {
-      "code": "PEPSI-750",
-      "qty": 3
-    },
-    {
-      "code": "KURK-90",
+      "code": "MASOOR-DAL",
       "qty": 2
     },
     {
-      "code": "BRIT-GD",
-      "qty": 1
-    },
-    {
-      "code": "FORT-OIL",
-      "qty": 3
-    },
-    {
-      "code": "SPRITE-750",
+      "code": "OIL-MUST-1L",
       "qty": 6
     },
     {
-      "code": "MAGGI-70",
-      "qty": 5
+      "code": "MOONG-WHOLE",
+      "qty": 4
+    },
+    {
+      "code": "BISCUIT-CREAM",
+      "qty": 2
+    },
+    {
+      "code": "BESAN-1K",
+      "qty": 4
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 1
+    },
+    {
+      "code": "TOOR-DAL",
+      "qty": 1
     }
   ],
   "hidden": [],

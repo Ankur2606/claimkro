@@ -352,7 +352,7 @@ export function Onboarding({
       </div>
 
       <div className={styles.grid}>
-        <div className={styles.copy}>
+        <div className={styles.copy} key={step} data-step={step}>
           <p className="eyebrow">{current.eyebrow}</p>
           <h1 className={styles.h1}>{current.h}</h1>
           <p className={styles.body}>{current.body}</p>
@@ -473,6 +473,12 @@ export function Onboarding({
                   <div><dt>Gap</dt><dd>{rupees(Math.max(0, Math.round(facts.registerRupees * 100) - savedCoverPaise))}</dd></div>
                 </dl>
               )}
+              {policySaved && (
+                <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '14px 0 0' }}>
+                  <a className={styles.resend} href="/sweep">Take your first sweep</a>
+                  <a className={styles.resend} href="/app">Open your dashboard</a>
+                </p>
+              )}
               <p className={styles.small}>
                 {policySaved
                   ? 'The shop and the policy are saved to this account. Export takes a copy of both as a JSON file, and delete removes them and ends the session.'
@@ -502,11 +508,29 @@ export function Onboarding({
           {error && <p className={styles.error}>{error}</p>}
 
           <div className={styles.actions}>
-            <button type="button" className="btn btn-ink" onClick={advance} disabled={saving}>
-              {saving ? 'Saving' : current.action}
+            <button
+              type="button"
+              className="btn btn-ink"
+              onClick={advance}
+              disabled={saving || sending}
+              aria-busy={saving || sending}
+            >
+              {saving ? (
+                <span className={styles.busy}>
+                  <span className={styles.dot} aria-hidden="true" />
+                  Saving
+                </span>
+              ) : sending ? (
+                <span className={styles.busy}>
+                  <span className={styles.dot} aria-hidden="true" />
+                  Sending the link
+                </span>
+              ) : (
+                current.action
+              )}
             </button>
             {step > 0 && (
-              <button type="button" className={styles.back} onClick={() => go(step - 1)}>
+              <button type="button" className={styles.back} onClick={() => go(step - 1)} disabled={saving || sending}>
                 Back
               </button>
             )}

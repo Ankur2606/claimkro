@@ -1,33 +1,29 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-03-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-03-clean.png",
   "items": [
     {
-      "code": "SPRITE-750",
+      "code": "PICKLE-LEMON-500",
       "qty": 1
     },
     {
-      "code": "AASH-ATTA",
-      "qty": 5
+      "code": "SOAP-BATH",
+      "qty": 6
     },
     {
-      "code": "SURF-1K",
-      "qty": 5
-    },
-    {
-      "code": "FORT-OIL",
+      "code": "ATTA-5K",
       "qty": 3
     },
     {
-      "code": "LAYS-52",
-      "qty": 3
+      "code": "SOAP-WASH",
+      "qty": 1
     },
     {
-      "code": "LIFE-125",
-      "qty": 4
+      "code": "JAGGERY-1K",
+      "qty": 5
     },
     {
-      "code": "COKE-750",
-      "qty": 2
+      "code": "OIL-MUST-1L",
+      "qty": 5
     }
   ],
   "hidden": [],

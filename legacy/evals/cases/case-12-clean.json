@@ -1,32 +1,32 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-12-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-12-clean.png",
   "items": [
     {
-      "code": "MAGGI-70",
-      "qty": 5
-    },
-    {
-      "code": "LIFE-125",
-      "qty": 3
-    },
-    {
-      "code": "PEPSI-750",
+      "code": "CHANA-DAL",
       "qty": 1
     },
     {
-      "code": "REDLBL-500",
-      "qty": 4
+      "code": "OIL-SUN-1L",
+      "qty": 5
     },
     {
-      "code": "VIM-BAR",
+      "code": "SOAP-BATH",
+      "qty": 3
+    },
+    {
+      "code": "KABULI-CHANA",
       "qty": 6
     },
     {
-      "code": "AMUL-BTR",
-      "qty": 2
+      "code": "MOONG-DAL",
+      "qty": 6
     },
     {
-      "code": "AASH-ATTA",
+      "code": "TOOR-DAL",
+      "qty": 3
+    },
+    {
+      "code": "NAMKEEN-40",
       "qty": 2
     }
   ],

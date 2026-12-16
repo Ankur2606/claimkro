@@ -7,6 +7,16 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 export const SESSION_COOKIE = 'ck_session';
+
+/**
+ * The demo shop's own cookie.
+ *
+ * Separate from the merchant session on purpose. A judge can tap Try it and
+ * then sign up in another tab without the demo shop appearing to vanish, and a
+ * merchant session always wins, so nothing a merchant does can write to the
+ * demo shop. Only /api/auth/demo sets this cookie.
+ */
+export const DEMO_COOKIE = 'ck_demo';
 export const SESSION_DAYS = 30;
 
 function key(): string | null {
@@ -55,4 +65,13 @@ export function sessionCookieOptions(maxAgeSeconds: number) {
     path: '/',
     maxAge: maxAgeSeconds,
   };
+}
+
+/** The merchant session if there is one, otherwise the demo session. */
+export function readAnySession(cookies: { get(name: string): { value: string } | undefined }): { userId: string; demo: boolean } | null {
+  const merchant = readSession(cookies.get(SESSION_COOKIE)?.value);
+  if (merchant) return { userId: merchant.userId, demo: false };
+  const demo = readSession(cookies.get(DEMO_COOKIE)?.value);
+  if (demo) return { userId: demo.userId, demo: true };
+  return null;
 }

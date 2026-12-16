@@ -1,21 +1,37 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-23-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-23-clean.png",
   "items": [
     {
-      "code": "AMUL-BTR",
+      "code": "SOOJI-1K",
+      "qty": 1
+    },
+    {
+      "code": "PEANUT-1K",
       "qty": 3
     },
     {
-      "code": "TATA-SLT",
+      "code": "RAJMA-RED",
       "qty": 1
     },
     {
-      "code": "COKE-750",
-      "qty": 1
-    },
-    {
-      "code": "SPRITE-750",
+      "code": "NAMKEEN-40",
       "qty": 4
+    },
+    {
+      "code": "MOONG-WHOLE",
+      "qty": 2
+    },
+    {
+      "code": "PICKLE-MIX-500",
+      "qty": 1
+    },
+    {
+      "code": "MISHRI-500",
+      "qty": 6
+    },
+    {
+      "code": "MASOOR-DAL",
+      "qty": 1
     }
   ],
   "hidden": [],

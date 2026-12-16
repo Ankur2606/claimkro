@@ -4,20 +4,20 @@
     "family": "clean",
     "items": [
       {
-        "code": "TATA-SLT",
-        "qty": 2
-      },
-      {
-        "code": "COLG-200",
+        "code": "OIL-MUST-1L",
         "qty": 5
       },
       {
-        "code": "SURF-1K",
+        "code": "KABULI-CHANA",
         "qty": 5
       },
       {
-        "code": "KURK-90",
-        "qty": 5
+        "code": "POHA-1K",
+        "qty": 6
+      },
+      {
+        "code": "SALT-1K",
+        "qty": 4
       }
     ]
   },
@@ -26,36 +26,36 @@
     "family": "clean",
     "items": [
       {
-        "code": "LIFE-125",
-        "qty": 3
-      },
-      {
-        "code": "REDLBL-500",
-        "qty": 1
-      },
-      {
-        "code": "SUGAR-1K",
+        "code": "BISCUIT-CREAM",
         "qty": 4
       },
       {
-        "code": "PEPSI-750",
+        "code": "MOONG-DAL",
         "qty": 1
       },
       {
-        "code": "PARLEG-80",
+        "code": "RICE-SELA",
         "qty": 6
       },
       {
-        "code": "AMUL-BTR",
+        "code": "OIL-SUN-1L",
         "qty": 4
       },
       {
-        "code": "BRIT-GD",
+        "code": "WHEAT-1K",
         "qty": 6
       },
       {
         "code": "TOOR-DAL",
         "qty": 3
+      },
+      {
+        "code": "RAJMA-RED",
+        "qty": 2
+      },
+      {
+        "code": "SALT-1K",
+        "qty": 4
       }
     ]
   },
@@ -64,32 +64,28 @@
     "family": "clean",
     "items": [
       {
-        "code": "SPRITE-750",
+        "code": "PICKLE-LEMON-500",
         "qty": 1
       },
       {
-        "code": "AASH-ATTA",
-        "qty": 5
+        "code": "SOAP-BATH",
+        "qty": 6
       },
       {
-        "code": "SURF-1K",
-        "qty": 5
-      },
-      {
-        "code": "FORT-OIL",
+        "code": "ATTA-5K",
         "qty": 3
       },
       {
-        "code": "LAYS-52",
-        "qty": 3
+        "code": "SOAP-WASH",
+        "qty": 1
       },
       {
-        "code": "LIFE-125",
-        "qty": 4
+        "code": "JAGGERY-1K",
+        "qty": 5
       },
       {
-        "code": "COKE-750",
-        "qty": 2
+        "code": "OIL-MUST-1L",
+        "qty": 5
       }
     ]
   },
@@ -98,36 +94,28 @@
     "family": "clean",
     "items": [
       {
-        "code": "AMUL-BTR",
+        "code": "COOKIE-CHOC",
         "qty": 5
       },
       {
-        "code": "PARLEG-80",
-        "qty": 5
+        "code": "MASOOR-DAL",
+        "qty": 3
       },
       {
-        "code": "AASH-ATTA",
-        "qty": 4
-      },
-      {
-        "code": "LIFE-125",
+        "code": "BISCUIT-CREAM",
         "qty": 1
       },
       {
-        "code": "SUGAR-1K",
-        "qty": 4
+        "code": "OIL-MUST-1L",
+        "qty": 6
       },
       {
-        "code": "THUMS-750",
-        "qty": 5
+        "code": "PICKLE-LEMON-500",
+        "qty": 3
       },
       {
-        "code": "BRIT-GD",
-        "qty": 5
-      },
-      {
-        "code": "REDLBL-500",
-        "qty": 4
+        "code": "BISCUIT-GLUCOSE",
+        "qty": 3
       }
     ]
   },
@@ -136,36 +124,32 @@
     "family": "clean",
     "items": [
       {
-        "code": "SPRITE-750",
-        "qty": 2
+        "code": "CHANA-DAL",
+        "qty": 4
+      },
+      {
+        "code": "ATTA-5K",
+        "qty": 5
+      },
+      {
+        "code": "BISCUIT-CREAM",
+        "qty": 5
+      },
+      {
+        "code": "PEANUT-1K",
+        "qty": 4
+      },
+      {
+        "code": "MISHRI-500",
+        "qty": 4
+      },
+      {
+        "code": "BESAN-1K",
+        "qty": 5
       },
       {
         "code": "TOOR-DAL",
-        "qty": 1
-      },
-      {
-        "code": "REDLBL-500",
-        "qty": 6
-      },
-      {
-        "code": "COLG-200",
-        "qty": 5
-      },
-      {
-        "code": "PARLEG-80",
-        "qty": 6
-      },
-      {
-        "code": "AMUL-BTR",
-        "qty": 1
-      },
-      {
-        "code": "KURK-90",
-        "qty": 6
-      },
-      {
-        "code": "FORT-OIL",
-        "qty": 5
+        "qty": 3
       }
     ]
   },
@@ -174,32 +158,32 @@
     "family": "clean",
     "items": [
       {
-        "code": "MAGGI-70",
+        "code": "NAMKEEN-40",
+        "qty": 2
+      },
+      {
+        "code": "JAGGERY-1K",
+        "qty": 1
+      },
+      {
+        "code": "TEA-LOOSE-250",
         "qty": 6
       },
       {
-        "code": "REDLBL-500",
+        "code": "SOAP-BATH",
         "qty": 5
       },
       {
-        "code": "PEPSI-750",
-        "qty": 3
-      },
-      {
-        "code": "KURK-90",
-        "qty": 5
-      },
-      {
-        "code": "SUGAR-1K",
-        "qty": 4
-      },
-      {
-        "code": "TATA-SLT",
+        "code": "RICE-SELA",
         "qty": 6
       },
       {
-        "code": "LIFE-125",
-        "qty": 3
+        "code": "PEANUT-1K",
+        "qty": 1
+      },
+      {
+        "code": "MOONG-DAL",
+        "qty": 6
       }
     ]
   },
@@ -208,35 +192,31 @@
     "family": "clean",
     "items": [
       {
-        "code": "REDLBL-500",
-        "qty": 1
-      },
-      {
-        "code": "FORT-OIL",
-        "qty": 2
-      },
-      {
-        "code": "TOOR-DAL",
+        "code": "NAMKEEN-40",
         "qty": 6
       },
       {
-        "code": "THUMS-750",
-        "qty": 5
-      },
-      {
-        "code": "AMUL-BTR",
+        "code": "MASOOR-DAL",
         "qty": 4
       },
       {
-        "code": "LIFE-125",
-        "qty": 5
+        "code": "BESAN-1K",
+        "qty": 6
       },
       {
-        "code": "MAGGI-70",
+        "code": "BISCUIT-CREAM",
         "qty": 4
       },
       {
-        "code": "PARLEG-80",
+        "code": "MOONG-DAL",
+        "qty": 6
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 5
+      },
+      {
+        "code": "OIL-MUST-1L",
         "qty": 3
       }
     ]
@@ -246,24 +226,32 @@
     "family": "clean",
     "items": [
       {
-        "code": "SPRITE-750",
+        "code": "OIL-SUN-1L",
         "qty": 4
       },
       {
-        "code": "REDLBL-500",
-        "qty": 5
+        "code": "MISHRI-500",
+        "qty": 4
       },
       {
-        "code": "SUGAR-1K",
-        "qty": 6
+        "code": "SOAP-BATH",
+        "qty": 2
       },
       {
-        "code": "COLG-200",
+        "code": "OIL-MUST-1L",
+        "qty": 3
+      },
+      {
+        "code": "JAGGERY-1K",
+        "qty": 3
+      },
+      {
+        "code": "PICKLE-LEMON-500",
         "qty": 1
       },
       {
-        "code": "SURF-1K",
-        "qty": 3
+        "code": "BESAN-1K",
+        "qty": 1
       }
     ]
   },
@@ -272,32 +260,36 @@
     "family": "clean",
     "items": [
       {
-        "code": "KURK-90",
+        "code": "COOKIE-CHOC",
+        "qty": 4
+      },
+      {
+        "code": "SOAP-BATH",
+        "qty": 4
+      },
+      {
+        "code": "JAGGERY-1K",
+        "qty": 5
+      },
+      {
+        "code": "BESAN-1K",
         "qty": 4
       },
       {
         "code": "SUGAR-1K",
-        "qty": 6
-      },
-      {
-        "code": "COLG-200",
         "qty": 4
       },
       {
-        "code": "SPRITE-750",
+        "code": "KABULI-CHANA",
+        "qty": 5
+      },
+      {
+        "code": "MOONG-WHOLE",
+        "qty": 6
+      },
+      {
+        "code": "PICKLE-LEMON-500",
         "qty": 1
-      },
-      {
-        "code": "SURF-1K",
-        "qty": 6
-      },
-      {
-        "code": "REDLBL-500",
-        "qty": 3
-      },
-      {
-        "code": "LAYS-52",
-        "qty": 4
       }
     ]
   },
@@ -306,20 +298,28 @@
     "family": "clean",
     "items": [
       {
-        "code": "THUMS-750",
-        "qty": 1
+        "code": "OIL-MUST-1L",
+        "qty": 6
+      },
+      {
+        "code": "POHA-1K",
+        "qty": 6
+      },
+      {
+        "code": "COOKIE-CHOC",
+        "qty": 5
+      },
+      {
+        "code": "SOAP-BATH",
+        "qty": 3
       },
       {
         "code": "TOOR-DAL",
-        "qty": 1
-      },
-      {
-        "code": "MAGGI-70",
-        "qty": 1
-      },
-      {
-        "code": "SUGAR-1K",
         "qty": 4
+      },
+      {
+        "code": "NAMKEEN-40",
+        "qty": 2
       }
     ]
   },
@@ -328,36 +328,32 @@
     "family": "clean",
     "items": [
       {
-        "code": "LAYS-52",
-        "qty": 6
-      },
-      {
-        "code": "THUMS-750",
-        "qty": 6
-      },
-      {
-        "code": "PEPSI-750",
-        "qty": 3
-      },
-      {
-        "code": "KURK-90",
+        "code": "MASOOR-DAL",
         "qty": 2
       },
       {
-        "code": "BRIT-GD",
-        "qty": 1
-      },
-      {
-        "code": "FORT-OIL",
-        "qty": 3
-      },
-      {
-        "code": "SPRITE-750",
+        "code": "OIL-MUST-1L",
         "qty": 6
       },
       {
-        "code": "MAGGI-70",
-        "qty": 5
+        "code": "MOONG-WHOLE",
+        "qty": 4
+      },
+      {
+        "code": "BISCUIT-CREAM",
+        "qty": 2
+      },
+      {
+        "code": "BESAN-1K",
+        "qty": 4
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 1
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 1
       }
     ]
   },
@@ -366,31 +362,31 @@
     "family": "clean",
     "items": [
       {
-        "code": "MAGGI-70",
-        "qty": 5
-      },
-      {
-        "code": "LIFE-125",
-        "qty": 3
-      },
-      {
-        "code": "PEPSI-750",
+        "code": "CHANA-DAL",
         "qty": 1
       },
       {
-        "code": "REDLBL-500",
-        "qty": 4
+        "code": "OIL-SUN-1L",
+        "qty": 5
       },
       {
-        "code": "VIM-BAR",
+        "code": "SOAP-BATH",
+        "qty": 3
+      },
+      {
+        "code": "KABULI-CHANA",
         "qty": 6
       },
       {
-        "code": "AMUL-BTR",
-        "qty": 2
+        "code": "MOONG-DAL",
+        "qty": 6
       },
       {
-        "code": "AASH-ATTA",
+        "code": "TOOR-DAL",
+        "qty": 3
+      },
+      {
+        "code": "NAMKEEN-40",
         "qty": 2
       }
     ]
@@ -400,36 +396,28 @@
     "family": "clean",
     "items": [
       {
-        "code": "AMUL-BTR",
+        "code": "TEA-LOOSE-250",
         "qty": 4
       },
       {
-        "code": "COLG-200",
-        "qty": 1
+        "code": "PICKLE-LEMON-500",
+        "qty": 5
       },
       {
-        "code": "TOOR-DAL",
-        "qty": 1
+        "code": "SOAP-WASH",
+        "qty": 2
       },
       {
-        "code": "FORT-OIL",
-        "qty": 4
+        "code": "MASOOR-DAL",
+        "qty": 5
       },
       {
-        "code": "MAGGI-70",
-        "qty": 1
-      },
-      {
-        "code": "SPRITE-750",
-        "qty": 1
-      },
-      {
-        "code": "SURF-1K",
-        "qty": 3
-      },
-      {
-        "code": "KURK-90",
+        "code": "MISHRI-500",
         "qty": 6
+      },
+      {
+        "code": "MOONG-DAL",
+        "qty": 5
       }
     ]
   },
@@ -438,20 +426,20 @@
     "family": "clean",
     "items": [
       {
-        "code": "PARLEG-80",
-        "qty": 6
+        "code": "SALT-1K",
+        "qty": 5
       },
       {
-        "code": "COLG-200",
-        "qty": 3
-      },
-      {
-        "code": "REDLBL-500",
+        "code": "RAJMA-CHITRA",
         "qty": 4
       },
       {
-        "code": "TATA-SLT",
-        "qty": 3
+        "code": "MOONG-WHOLE",
+        "qty": 4
+      },
+      {
+        "code": "OIL-SUN-1L",
+        "qty": 2
       }
     ]
   },
@@ -460,20 +448,24 @@
     "family": "clean",
     "items": [
       {
-        "code": "REDLBL-500",
-        "qty": 5
+        "code": "SOAP-DET",
+        "qty": 3
       },
       {
-        "code": "SUGAR-1K",
-        "qty": 5
+        "code": "RICE-SELA",
+        "qty": 6
       },
       {
-        "code": "COKE-750",
-        "qty": 2
+        "code": "KABULI-CHANA",
+        "qty": 3
       },
       {
-        "code": "MAGGI-70",
-        "qty": 4
+        "code": "MASOOR-DAL",
+        "qty": 1
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 1
       }
     ]
   },
@@ -482,28 +474,32 @@
     "family": "clean",
     "items": [
       {
-        "code": "SUGAR-1K",
-        "qty": 6
+        "code": "OIL-MUST-1L",
+        "qty": 4
       },
       {
-        "code": "PEPSI-750",
-        "qty": 2
-      },
-      {
-        "code": "LAYS-52",
-        "qty": 1
-      },
-      {
-        "code": "FORT-OIL",
-        "qty": 6
-      },
-      {
-        "code": "BRIT-GD",
+        "code": "PICKLE-MIX-500",
         "qty": 5
       },
       {
-        "code": "KURK-90",
-        "qty": 1
+        "code": "RAJMA-RED",
+        "qty": 5
+      },
+      {
+        "code": "POHA-1K",
+        "qty": 2
+      },
+      {
+        "code": "RAJMA-CHITRA",
+        "qty": 2
+      },
+      {
+        "code": "TOOR-DAL",
+        "qty": 5
+      },
+      {
+        "code": "BESAN-1K",
+        "qty": 5
       }
     ]
   },
@@ -512,24 +508,32 @@
     "family": "clean",
     "items": [
       {
-        "code": "REDLBL-500",
+        "code": "PICKLE-MIX-500",
         "qty": 5
       },
       {
-        "code": "PARLEG-80",
+        "code": "POHA-1K",
+        "qty": 4
+      },
+      {
+        "code": "OIL-SUN-1L",
+        "qty": 1
+      },
+      {
+        "code": "MOONG-DAL",
         "qty": 2
       },
       {
-        "code": "MAGGI-70",
-        "qty": 2
-      },
-      {
-        "code": "COLG-200",
+        "code": "TEA-LOOSE-250",
         "qty": 6
       },
       {
-        "code": "THUMS-750",
+        "code": "PICKLE-LEMON-500",
         "qty": 2
+      },
+      {
+        "code": "WHEAT-1K",
+        "qty": 1
       }
     ]
   },
@@ -539,27 +543,35 @@
     "items": [
       {
         "code": "TOOR-DAL",
+        "qty": 6
+      },
+      {
+        "code": "POHA-1K",
+        "qty": 1
+      },
+      {
+        "code": "BISCUIT-GLUCOSE",
         "qty": 2
       },
       {
-        "code": "LIFE-125",
-        "qty": 3
+        "code": "SOAP-DET",
+        "qty": 6
       },
       {
-        "code": "VIM-BAR",
+        "code": "OIL-MUST-1L",
+        "qty": 5
+      },
+      {
+        "code": "KABULI-CHANA",
         "qty": 2
       },
       {
-        "code": "LAYS-52",
-        "qty": 3
+        "code": "BESAN-1K",
+        "qty": 5
       },
       {
-        "code": "FORT-OIL",
-        "qty": 4
-      },
-      {
-        "code": "MAGGI-70",
-        "qty": 4
+        "code": "PICKLE-LEMON-500",
+        "qty": 2
       }
     ]
   },
@@ -568,32 +580,24 @@
     "family": "clean",
     "items": [
       {
-        "code": "AMUL-BTR",
-        "qty": 5
+        "code": "SOAP-DET",
+        "qty": 4
       },
       {
-        "code": "SUGAR-1K",
-        "qty": 5
-      },
-      {
-        "code": "COKE-750",
+        "code": "MISHRI-500",
         "qty": 3
       },
       {
-        "code": "TATA-SLT",
-        "qty": 1
-      },
-      {
-        "code": "REDLBL-500",
+        "code": "BISCUIT-GLUCOSE",
         "qty": 2
       },
       {
-        "code": "PEPSI-750",
-        "qty": 2
+        "code": "SALT-1K",
+        "qty": 3
       },
       {
-        "code": "BRIT-GD",
-        "qty": 1
+        "code": "CHANA-DAL",
+        "qty": 2
       }
     ]
   },
@@ -602,20 +606,32 @@
     "family": "clean",
     "items": [
       {
-        "code": "SUGAR-1K",
+        "code": "TEA-LOOSE-250",
+        "qty": 3
+      },
+      {
+        "code": "SOAP-DET",
+        "qty": 5
+      },
+      {
+        "code": "SALT-1K",
+        "qty": 4
+      },
+      {
+        "code": "SOOJI-1K",
+        "qty": 4
+      },
+      {
+        "code": "RAJMA-RED",
         "qty": 1
       },
       {
-        "code": "TATA-SLT",
-        "qty": 3
+        "code": "POHA-1K",
+        "qty": 5
       },
       {
-        "code": "TOOR-DAL",
-        "qty": 2
-      },
-      {
-        "code": "COKE-750",
-        "qty": 3
+        "code": "CHANA-DAL",
+        "qty": 5
       }
     ]
   },
@@ -624,36 +640,28 @@
     "family": "clean",
     "items": [
       {
-        "code": "LIFE-125",
-        "qty": 3
+        "code": "KABULI-CHANA",
+        "qty": 4
       },
       {
-        "code": "THUMS-750",
+        "code": "BISCUIT-GLUCOSE",
         "qty": 6
       },
       {
-        "code": "KURK-90",
-        "qty": 5
-      },
-      {
-        "code": "SPRITE-750",
-        "qty": 2
-      },
-      {
-        "code": "SURF-1K",
-        "qty": 1
-      },
-      {
-        "code": "AMUL-BTR",
+        "code": "TEA-LOOSE-250",
         "qty": 3
       },
       {
-        "code": "MAGGI-70",
-        "qty": 1
+        "code": "MOONG-DAL",
+        "qty": 4
       },
       {
-        "code": "SUGAR-1K",
-        "qty": 4
+        "code": "RICE-SELA",
+        "qty": 5
+      },
+      {
+        "code": "WHEAT-1K",
+        "qty": 6
       }
     ]
   },
@@ -662,19 +670,19 @@
     "family": "clean",
     "items": [
       {
-        "code": "BRIT-GD",
+        "code": "PICKLE-LEMON-500",
         "qty": 5
       },
       {
-        "code": "AASH-ATTA",
+        "code": "RAJMA-CHITRA",
+        "qty": 6
+      },
+      {
+        "code": "SOOJI-1K",
         "qty": 3
       },
       {
-        "code": "COKE-750",
-        "qty": 3
-      },
-      {
-        "code": "KURK-90",
+        "code": "MOONG-DAL",
         "qty": 5
       }
     ]
@@ -684,20 +692,36 @@
     "family": "clean",
     "items": [
       {
-        "code": "AMUL-BTR",
+        "code": "SOOJI-1K",
+        "qty": 1
+      },
+      {
+        "code": "PEANUT-1K",
         "qty": 3
       },
       {
-        "code": "TATA-SLT",
+        "code": "RAJMA-RED",
         "qty": 1
       },
       {
-        "code": "COKE-750",
-        "qty": 1
-      },
-      {
-        "code": "SPRITE-750",
+        "code": "NAMKEEN-40",
         "qty": 4
+      },
+      {
+        "code": "MOONG-WHOLE",
+        "qty": 2
+      },
+      {
+        "code": "PICKLE-MIX-500",
+        "qty": 1
+      },
+      {
+        "code": "MISHRI-500",
+        "qty": 6
+      },
+      {
+        "code": "MASOOR-DAL",
+        "qty": 1
       }
     ]
   },
@@ -706,28 +730,28 @@
     "family": "clean",
     "items": [
       {
+        "code": "SUGAR-1K",
+        "qty": 3
+      },
+      {
+        "code": "OIL-MUST-1L",
+        "qty": 5
+      },
+      {
+        "code": "NAMKEEN-40",
+        "qty": 1
+      },
+      {
         "code": "TOOR-DAL",
         "qty": 3
       },
       {
-        "code": "PARLEG-80",
-        "qty": 1
+        "code": "JAGGERY-1K",
+        "qty": 3
       },
       {
-        "code": "BRIT-GD",
-        "qty": 1
-      },
-      {
-        "code": "KURK-90",
-        "qty": 6
-      },
-      {
-        "code": "PEPSI-750",
-        "qty": 5
-      },
-      {
-        "code": "SURF-1K",
-        "qty": 5
+        "code": "RAJMA-CHITRA",
+        "qty": 2
       }
     ]
   },
@@ -736,28 +760,28 @@
     "family": "occluded",
     "items": [
       {
-        "code": "TATA-SLT",
+        "code": "MASOOR-DAL",
+        "qty": 4
+      },
+      {
+        "code": "RICE-SELA",
+        "qty": 1
+      },
+      {
+        "code": "BISCUIT-GLUCOSE",
+        "qty": 1
+      },
+      {
+        "code": "SOAP-DET",
         "qty": 2
       },
       {
-        "code": "SUGAR-1K",
-        "qty": 5
+        "code": "MOONG-WHOLE",
+        "qty": 1
       },
       {
-        "code": "BRIT-GD",
-        "qty": 4
-      },
-      {
-        "code": "FORT-OIL",
-        "qty": 4
-      },
-      {
-        "code": "VIM-BAR",
-        "qty": 6
-      },
-      {
-        "code": "AMUL-BTR",
-        "qty": 3
+        "code": "SOOJI-1K",
+        "qty": 1
       }
     ]
   },
@@ -766,36 +790,36 @@
     "family": "occluded",
     "items": [
       {
-        "code": "SPRITE-750",
+        "code": "PICKLE-LEMON-500",
+        "qty": 5
+      },
+      {
+        "code": "RAJMA-CHITRA",
         "qty": 1
       },
       {
-        "code": "FORT-OIL",
+        "code": "SOAP-DET",
+        "qty": 4
+      },
+      {
+        "code": "POHA-1K",
         "qty": 3
       },
       {
-        "code": "AMUL-BTR",
-        "qty": 6
+        "code": "OIL-SUN-1L",
+        "qty": 5
       },
       {
-        "code": "AASH-ATTA",
-        "qty": 3
+        "code": "OIL-MUST-1L",
+        "qty": 2
       },
       {
-        "code": "BRIT-GD",
-        "qty": 3
+        "code": "TEA-LOOSE-250",
+        "qty": 4
       },
       {
-        "code": "COLG-200",
-        "qty": 6
-      },
-      {
-        "code": "THUMS-750",
-        "qty": 3
-      },
-      {
-        "code": "SUGAR-1K",
-        "qty": 3
+        "code": "SALT-1K",
+        "qty": 1
       }
     ]
   },
@@ -804,20 +828,28 @@
     "family": "occluded",
     "items": [
       {
-        "code": "TATA-SLT",
+        "code": "JAGGERY-1K",
+        "qty": 6
+      },
+      {
+        "code": "ATTA-5K",
+        "qty": 6
+      },
+      {
+        "code": "SALT-1K",
         "qty": 1
       },
       {
-        "code": "THUMS-750",
-        "qty": 2
+        "code": "SUGAR-1K",
+        "qty": 3
       },
       {
-        "code": "BRIT-GD",
-        "qty": 5
+        "code": "RICE-BAS",
+        "qty": 6
       },
       {
-        "code": "LIFE-125",
-        "qty": 1
+        "code": "RAJMA-RED",
+        "qty": 3
       }
     ]
   },
@@ -826,32 +858,28 @@
     "family": "ambiguous",
     "items": [
       {
-        "code": "COLG-200",
+        "code": "OIL-SUN-1L",
         "qty": 5
       },
       {
-        "code": "AASH-ATTA",
+        "code": "SALT-1K",
+        "qty": 3
+      },
+      {
+        "code": "OIL-MUST-1L",
         "qty": 2
       },
       {
-        "code": "AMUL-BTR",
-        "qty": 3
-      },
-      {
-        "code": "PARLEG-80",
-        "qty": 4
+        "code": "RICE-BAS",
+        "qty": 5
       },
       {
         "code": "TOOR-DAL",
-        "qty": 4
+        "qty": 2
       },
       {
-        "code": "PEPSI-750",
+        "code": "CHANA-DAL",
         "qty": 3
-      },
-      {
-        "code": "SPRITE-750",
-        "qty": 5
       }
     ]
   },
@@ -860,32 +888,28 @@
     "family": "ambiguous",
     "items": [
       {
-        "code": "MAGGI-70",
+        "code": "MOONG-DAL",
+        "qty": 5
+      },
+      {
+        "code": "WHEAT-1K",
+        "qty": 6
+      },
+      {
+        "code": "MOONG-WHOLE",
+        "qty": 6
+      },
+      {
+        "code": "PICKLE-LEMON-500",
         "qty": 3
       },
       {
-        "code": "COKE-750",
-        "qty": 2
-      },
-      {
-        "code": "LIFE-125",
-        "qty": 2
-      },
-      {
-        "code": "PARLEG-80",
-        "qty": 1
-      },
-      {
-        "code": "FORT-OIL",
-        "qty": 1
-      },
-      {
-        "code": "PEPSI-750",
+        "code": "TOOR-DAL",
         "qty": 5
       },
       {
-        "code": "SPRITE-750",
-        "qty": 5
+        "code": "CHANA-DAL",
+        "qty": 3
       }
     ]
   },
@@ -894,36 +918,40 @@
     "family": "ambiguous",
     "items": [
       {
-        "code": "MAGGI-70",
-        "qty": 5
-      },
-      {
-        "code": "SURF-1K",
-        "qty": 3
-      },
-      {
-        "code": "LAYS-52",
-        "qty": 3
-      },
-      {
-        "code": "COKE-750",
-        "qty": 6
-      },
-      {
-        "code": "BRIT-GD",
-        "qty": 5
-      },
-      {
-        "code": "TATA-SLT",
-        "qty": 6
-      },
-      {
-        "code": "PEPSI-750",
+        "code": "SOAP-DET",
         "qty": 2
       },
       {
-        "code": "SPRITE-750",
+        "code": "ATTA-5K",
         "qty": 2
+      },
+      {
+        "code": "MOONG-DAL",
+        "qty": 5
+      },
+      {
+        "code": "TEA-LOOSE-250",
+        "qty": 1
+      },
+      {
+        "code": "SOOJI-1K",
+        "qty": 6
+      },
+      {
+        "code": "PICKLE-MIX-500",
+        "qty": 6
+      },
+      {
+        "code": "COOKIE-CHOC",
+        "qty": 5
+      },
+      {
+        "code": "RICE-SELA",
+        "qty": 5
+      },
+      {
+        "code": "SUGAR-1K",
+        "qty": 4
       }
     ]
   }

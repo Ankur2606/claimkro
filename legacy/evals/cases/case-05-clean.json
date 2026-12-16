@@ -1,37 +1,33 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-05-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-05-clean.png",
   "items": [
     {
-      "code": "SPRITE-750",
-      "qty": 2
+      "code": "CHANA-DAL",
+      "qty": 4
+    },
+    {
+      "code": "ATTA-5K",
+      "qty": 5
+    },
+    {
+      "code": "BISCUIT-CREAM",
+      "qty": 5
+    },
+    {
+      "code": "PEANUT-1K",
+      "qty": 4
+    },
+    {
+      "code": "MISHRI-500",
+      "qty": 4
+    },
+    {
+      "code": "BESAN-1K",
+      "qty": 5
     },
     {
       "code": "TOOR-DAL",
-      "qty": 1
-    },
-    {
-      "code": "REDLBL-500",
-      "qty": 6
-    },
-    {
-      "code": "COLG-200",
-      "qty": 5
-    },
-    {
-      "code": "PARLEG-80",
-      "qty": 6
-    },
-    {
-      "code": "AMUL-BTR",
-      "qty": 1
-    },
-    {
-      "code": "KURK-90",
-      "qty": 6
-    },
-    {
-      "code": "FORT-OIL",
-      "qty": 5
+      "qty": 3
     }
   ],
   "hidden": [],

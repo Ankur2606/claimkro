@@ -1,25 +1,33 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-27-occluded.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-27-occluded.png",
   "items": [
     {
-      "code": "TATA-SLT",
+      "code": "JAGGERY-1K",
+      "qty": 6
+    },
+    {
+      "code": "ATTA-5K",
+      "qty": 6
+    },
+    {
+      "code": "SALT-1K",
       "qty": 1
     },
     {
-      "code": "THUMS-750",
-      "qty": 2
+      "code": "SUGAR-1K",
+      "qty": 3
     },
     {
-      "code": "BRIT-GD",
-      "qty": 5
+      "code": "RICE-BAS",
+      "qty": 6
     },
     {
-      "code": "LIFE-125",
-      "qty": 1
+      "code": "RAJMA-RED",
+      "qty": 3
     }
   ],
   "hidden": [
-    "LIFE-125"
+    "RAJMA-RED"
   ],
   "occluded": [],
   "case_id": "case-27-occluded",

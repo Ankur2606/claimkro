@@ -1,21 +1,33 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-20-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-20-clean.png",
   "items": [
     {
-      "code": "SUGAR-1K",
+      "code": "TEA-LOOSE-250",
+      "qty": 3
+    },
+    {
+      "code": "SOAP-DET",
+      "qty": 5
+    },
+    {
+      "code": "SALT-1K",
+      "qty": 4
+    },
+    {
+      "code": "SOOJI-1K",
+      "qty": 4
+    },
+    {
+      "code": "RAJMA-RED",
       "qty": 1
     },
     {
-      "code": "TATA-SLT",
-      "qty": 3
+      "code": "POHA-1K",
+      "qty": 5
     },
     {
-      "code": "TOOR-DAL",
-      "qty": 2
-    },
-    {
-      "code": "COKE-750",
-      "qty": 3
+      "code": "CHANA-DAL",
+      "qty": 5
     }
   ],
   "hidden": [],

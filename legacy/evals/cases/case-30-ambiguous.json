@@ -1,37 +1,41 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-30-ambiguous.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-30-ambiguous.png",
   "items": [
     {
-      "code": "MAGGI-70",
-      "qty": 5
-    },
-    {
-      "code": "SURF-1K",
-      "qty": 3
-    },
-    {
-      "code": "LAYS-52",
-      "qty": 3
-    },
-    {
-      "code": "COKE-750",
-      "qty": 6
-    },
-    {
-      "code": "BRIT-GD",
-      "qty": 5
-    },
-    {
-      "code": "TATA-SLT",
-      "qty": 6
-    },
-    {
-      "code": "PEPSI-750",
+      "code": "SOAP-DET",
       "qty": 2
     },
     {
-      "code": "SPRITE-750",
+      "code": "ATTA-5K",
       "qty": 2
+    },
+    {
+      "code": "MOONG-DAL",
+      "qty": 5
+    },
+    {
+      "code": "TEA-LOOSE-250",
+      "qty": 1
+    },
+    {
+      "code": "SOOJI-1K",
+      "qty": 6
+    },
+    {
+      "code": "PICKLE-MIX-500",
+      "qty": 6
+    },
+    {
+      "code": "COOKIE-CHOC",
+      "qty": 5
+    },
+    {
+      "code": "RICE-SELA",
+      "qty": 5
+    },
+    {
+      "code": "SUGAR-1K",
+      "qty": 4
     }
   ],
   "hidden": [],

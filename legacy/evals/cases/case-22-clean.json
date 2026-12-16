@@ -1,20 +1,20 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-22-clean.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-22-clean.png",
   "items": [
     {
-      "code": "BRIT-GD",
+      "code": "PICKLE-LEMON-500",
       "qty": 5
     },
     {
-      "code": "AASH-ATTA",
+      "code": "RAJMA-CHITRA",
+      "qty": 6
+    },
+    {
+      "code": "SOOJI-1K",
       "qty": 3
     },
     {
-      "code": "COKE-750",
-      "qty": 3
-    },
-    {
-      "code": "KURK-90",
+      "code": "MOONG-DAL",
       "qty": 5
     }
   ],

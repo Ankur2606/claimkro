@@ -1,33 +1,29 @@
 {
-  "path": "/downloads/stock-register/evals/cases/case-29-ambiguous.png",
+  "path": "/downloads/stock-register/legacy/evals/cases/case-29-ambiguous.png",
   "items": [
     {
-      "code": "MAGGI-70",
+      "code": "MOONG-DAL",
+      "qty": 5
+    },
+    {
+      "code": "WHEAT-1K",
+      "qty": 6
+    },
+    {
+      "code": "MOONG-WHOLE",
+      "qty": 6
+    },
+    {
+      "code": "PICKLE-LEMON-500",
       "qty": 3
     },
     {
-      "code": "COKE-750",
-      "qty": 2
-    },
-    {
-      "code": "LIFE-125",
-      "qty": 2
-    },
-    {
-      "code": "PARLEG-80",
-      "qty": 1
-    },
-    {
-      "code": "FORT-OIL",
-      "qty": 1
-    },
-    {
-      "code": "PEPSI-750",
+      "code": "TOOR-DAL",
       "qty": 5
     },
     {
-      "code": "SPRITE-750",
-      "qty": 5
+      "code": "CHANA-DAL",
+      "qty": 3
     }
   ],
   "hidden": [],
