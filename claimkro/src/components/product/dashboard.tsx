@@ -57,6 +57,13 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  // only for `held`, which was false on every row, so Matched kept the whole list
  // and Needs review emptied it. The two chips now split the list between them.
  const needsReview=(item:StockItem)=>item.held||item.unitCost<=0;
+ // The catalogue name usually already ends with the pack size ("Tiger Biscuit
+ // 100g"), so printing the pack again read as "Tiger Biscuit 100g100g". The size
+ // is printed once, from the name when the name has it.
+ const packOf=(item:StockItem)=>{const flat=(t:string)=>t.replace(/\s+/g,'').toLowerCase();return flat(item.name).includes(flat(item.pack))?'':item.pack;};
+ // A row with no supplier cost is unpriced, not free: "Rs 0 per pack" reads as a
+ // price the shop paid when the truth is that no cost is on file for it.
+ const priced=(item:StockItem)=>item.unitCost>0;
  const shown=items.filter(item=>{
    if(filter==='Matched'&&needsReview(item))return false;
    if(filter==='Needs review'&&!needsReview(item))return false;
@@ -110,8 +117,8 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  <div className={s.filterChips} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.filterChip} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div>
  {items.length?<ul className={s.items}>{shown.map(item=><li key={item.id} className={s.item}>
   <span className={s.thumb} style={{background:item.colour,color:tileInk(item.colour)}} aria-hidden="true">{item.name.slice(0,1)}</span>
-  <span className={s.itemText}><b>{item.name}</b><small>{item.pack} · {rupees(item.unitCost)} per pack · {item.qty} counted</small></span>
-  <span className={s.itemEnd}><b>{rupees(item.qty*item.unitCost)}</b><StatusBadge state={needsReview(item)?'not_counted':'complete'}/></span>
+  <span className={s.itemText}><b>{item.name}</b><small>{[packOf(item),priced(item)?`${rupees(item.unitCost)} per pack`:'no supplier cost on file',`${item.qty} counted`].filter(Boolean).join(' · ')}</small></span>
+  <span className={s.itemEnd}><b>{priced(item)?rupees(item.qty*item.unitCost):'Unpriced'}</b><StatusBadge state={needsReview(item)?'not_counted':'complete'}/></span>
  </li>)}</ul>:<div className={s.emptyCard}><b>No stock counted yet</b><p>Scan a shelf and ClaimKro builds the register from the photo, then values it at what you paid.</p><Link href="/sweep?fresh=1" className={s.outline}>Scan the first shelf</Link></div>}
  {!!items.length&&!shown.length&&<p className={s.note}>Nothing matches that search.</p>}
  {trend.length>1&&<section className={s.card} style={{marginTop:16}}><h2>Register over time</h2><StockTrend rows={trend}/><details className={s.helper}><summary>View saved amounts</summary>{trend.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details></section>}

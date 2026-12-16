@@ -163,7 +163,10 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    stage='Match products';
    await event(db,id,stage,'active','Matching reader output to the supported stock catalogue.',frameId);
    const matches=priceLines(safe,frame.name);
-   await event(db,id,stage,'done',`${matches.filter(l=>l.skuCode).length} of ${matches.length} groups matched a catalogue item.`,frameId);
+   // Three counts sit near each other on this screen: packs the reader returned,
+   // stock lines after grouping, and the distinct products this stage matches. Each
+   // row names its own unit so a reader can tell which number is which.
+   await event(db,id,stage,'done',`${matches.length} distinct product${matches.length===1?'':'s'}, ${matches.filter(l=>l.skuCode).length} matched to the catalogue.`,frameId);
    stage='Read purchase costs';
    await event(db,id,stage,'active',sample?'Reading this workspace’s sample payments.':'Looking up recent supplier payments for this shop.',frameId);
    const costs=await purchaseCosts(db,shop.id,frame.sweep.createdAt);

@@ -20,6 +20,13 @@ export const GATE_AGE_MS=60_000;
 export const DEFAULT_RADIUS_M=150;
 export const MIN_RADIUS_M=100;
 export const LIMIT_LINE='Proves the phone was at the address. Does not prove who held it.';
+/**
+ * A row with no measurement describes the absence of evidence and never what
+ * evidence would prove. The limit line is for a row that did measure: on an
+ * unmeasured row "Proves the phone was at the address" contradicts the badge
+ * directly above it, so both location rows say this instead.
+ */
+export const NO_EVIDENCE_LINE="No location evidence was recorded. The phone's presence at the insured address cannot be established. This does not establish who held the phone.";
 
 const states:PermissionState[]=['granted','approximate','denied','unavailable'];
 const finite=(n:unknown):n is number=>typeof n==='number'&&Number.isFinite(n);
@@ -151,13 +158,13 @@ export function locationChecks(loc:ClaimLocation|null):ProductCheck[]{
  if(!loc)return [];
  const radius=loc.addressSnapshot?.radiusM??DEFAULT_RADIUS_M;
  const sweep:ProductCheck=loc.verdict==='not_measured'
-   ?{label:'Sweep at the insured address',outcome:'not-measured',detail:loc.statement,limit:LIMIT_LINE}
+   ?{label:'Sweep at the insured address',outcome:'not-measured',detail:NO_EVIDENCE_LINE}
    :{label:'Sweep at the insured address',outcome:loc.framesOutsideRadius?'review':'pass',detail:`${loc.statement} Worst fix accuracy ${loc.worstAccuracyM??0} m.`,limit:LIMIT_LINE};
  const loss=loc.lossPhoto;
  const lossRow:ProductCheck=!loss
-   ?{label:'Loss photographed on site',outcome:'not-measured',detail:'No loss photo was recorded, so the damage was not photographed on site.',limit:LIMIT_LINE}
+   ?{label:'Loss photographed on site',outcome:'not-measured',detail:NO_EVIDENCE_LINE}
    :!loss.measured
-   ?{label:'Loss photographed on site',outcome:'not-measured',detail:`No measured location for the loss photo: ${reasonLine(loss.reason,(loss.permissionState??'unavailable') as PermissionState).replace(/\.$/,'').toLowerCase()}.`,limit:LIMIT_LINE}
+   ?{label:'Loss photographed on site',outcome:'not-measured',detail:NO_EVIDENCE_LINE}
    :{label:'Loss photographed on site',outcome:(loss.distanceToShopM??0)>radius?'review':'pass',detail:`The loss photo was taken ${metres(loss.distanceToShopM)} from the insured address, with a fix accurate to ${loss.accuracyM??0} m.`,limit:LIMIT_LINE};
  return [sweep,lossRow];
 }
