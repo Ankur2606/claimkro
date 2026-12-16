@@ -37,7 +37,7 @@ const rupees = (paise: number) => `Rs ${(paise / 100).toLocaleString('en-IN')}`;
  * it produced. This is the thing a judge should press, because it is the only
  * view that cannot be pre-recorded.
  */
-export function LiveRunButton() {
+export function LiveRunButton({ enabled }: { enabled: boolean }) {
   const [state, setState] = useState<'idle' | 'running' | 'done' | 'error'>('idle');
   const [run, setRun] = useState<LiveRun | null>(null);
   const [message, setMessage] = useState('');
@@ -76,10 +76,18 @@ export function LiveRunButton() {
             About twenty seconds.
           </p>
         </div>
-        <button onClick={go} disabled={state === 'running'}>
+        <button onClick={go} disabled={!enabled || state === 'running'}>
           {state === 'running' ? 'running…' : 'Run the harness on the storeroom capture'}
         </button>
       </div>
+
+      {!enabled && (
+        <p className="live-error" style={{ color: '#5F5F5F' }}>
+          The live run needs a model key on this deployment, and a public endpoint holding one is a door anyone
+          can walk through, so the key is not here. The stored run above is the same graph on the same
+          photographs, read once and kept.
+        </p>
+      )}
 
       {state === 'error' && <p className="live-error">{message}</p>}
 
