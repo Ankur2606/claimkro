@@ -3,6 +3,8 @@ import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
 import { TopBar, TabBar } from '@/components/k/chrome';
 import { SignOut } from '@/components/k/sign-out';
+import { EditShop } from '@/components/k/edit-shop';
+import { GroupLabel, ICON, Rows } from '@/components/k/ui';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Profile · ClaimKro' };
@@ -60,20 +62,25 @@ export default async function Profile() {
         </li>
       </ul>
 
-      <div style={{ marginTop: 22 }}>
-        <Link className="k-rowlink" href="/policy">
-          <span>Your policy</span>
-          <span className="k-chev">Open</span>
-        </Link>
-        <Link className="k-rowlink" href="/transactions">
-          <span>Transactions</span>
-          <span className="k-chev">Open</span>
-        </Link>
-        <Link className="k-rowlink" href="/claims">
-          <span>Your claim</span>
-          <span className="k-chev">Open</span>
-        </Link>
-      </div>
+      <GroupLabel>Correct these two rows</GroupLabel>
+      <EditShop name={merchant?.name ?? 'The demo shop'} city={merchant?.city ?? 'Bhopal'} canEdit={Boolean(account)} />
+      {!account ? (
+        <p className="k-sec" style={{ marginTop: 10 }}>
+          The demo shop is read only. Sign in to hold a shop of your own.
+        </p>
+      ) : null}
+
+      <GroupLabel>Where to go</GroupLabel>
+      <Rows
+        label="Where to go"
+        items={[
+          { icon: ICON.shield, label: 'Policies', sub: 'Every policy held, and its renewal', href: '/policies' },
+          { icon: ICON.file, label: 'Documents', sub: 'The library, with what each file is', href: '/documents' },
+          { icon: ICON.clock, label: 'The policy read', sub: 'What the cover pays, and the clocks', href: '/policy' },
+          { icon: ICON.money, label: 'Transactions', sub: 'What went out, what came in', href: '/transactions' },
+          { icon: ICON.pack, label: 'Your claim', sub: 'The frames and the checks', href: '/claims' },
+        ]}
+      />
 
       <div className="k-block" style={{ marginTop: 22, paddingBottom: 18 }}>
         {account ? (

@@ -66,6 +66,8 @@ export default async function You() {
           { icon: ICON.you, label: 'Profile', sub: 'Who the shop is held for', href: '/profile' },
           { icon: ICON.money, label: 'Transactions', sub: 'What went out, what came in', href: '/transactions' },
           { icon: ICON.file, label: 'Your claim', sub: 'The frames and the checks', href: '/claims' },
+          { icon: ICON.shield, label: 'Policies', sub: 'Every policy held, and its renewal', href: '/policies' },
+          { icon: ICON.pack, label: 'Documents', sub: 'The library, with what each file is', href: '/documents' },
           { icon: ICON.clock, label: 'The policy read', sub: 'What the cover pays, and the clocks', href: '/policy' },
         ]}
       />
