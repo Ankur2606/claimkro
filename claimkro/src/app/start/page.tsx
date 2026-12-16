@@ -9,6 +9,7 @@ import { rupees } from '@/lib/money';
 import { DOCUMENT_PAGES } from '@/lib/document';
 import { TIMELINES } from '@/lib/domain/timelines';
 import { Onboarding } from '@/components/onboarding/onboarding';
+import { getAccount } from '@/lib/auth/account';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +23,8 @@ const CAPTURES = [
 }));
 
 /** The first run through the product: the demo shop first, the account second. */
-export default function StartPage() {
+export default async function StartPage({ searchParams }: { searchParams: { in?: string } }) {
+  const account = await getAccount();
   const run = buildDemoRun();
   const policy = demoDetail().policy as { insurer: string; policy_no: string; cover: string };
   const [coverFrom, coverTo] = policy.cover.split(' to ');
@@ -45,6 +47,8 @@ export default function StartPage() {
 
       <div className="shell">
         <Onboarding
+          startAt={searchParams.in === '1' ? 8 : 0}
+          knownEmail={account?.email ?? ''}
           facts={{
             carried: rupees(run.cover.carried_paise),
             cover: rupees(run.cover.stated_paise),

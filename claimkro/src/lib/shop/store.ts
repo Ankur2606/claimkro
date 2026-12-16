@@ -59,3 +59,26 @@ export async function deleteShop(db: PrismaClient, merchantId: string) {
     };
   });
 }
+
+export type ShopInput = { name: string; city: string; paytmMid: string | null };
+
+/**
+ * The shop the owner just described. One shop per owner in this build, so a
+ * second save updates the first rather than making a second one.
+ */
+export async function saveShop(db: PrismaClient, userId: string, input: ShopInput) {
+  const existing = await db.merchant.findFirst({
+    where: { ownerId: userId },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true },
+  });
+  if (existing) {
+    return db.merchant.update({
+      where: { id: existing.id },
+      data: { name: input.name, city: input.city, paytmMid: input.paytmMid },
+    });
+  }
+  return db.merchant.create({
+    data: { ownerId: userId, name: input.name, city: input.city, paytmMid: input.paytmMid },
+  });
+}

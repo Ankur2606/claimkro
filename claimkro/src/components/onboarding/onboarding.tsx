@@ -136,9 +136,17 @@ const STEPS: Step[] = [
   },
 ];
 
-export function Onboarding({ facts }: { facts: OnboardingFacts }) {
-  const [step, setStep] = useState(0);
-  const [email, setEmail] = useState('');
+export function Onboarding({
+  facts,
+  startAt = 0,
+  knownEmail = '',
+}: {
+  facts: OnboardingFacts;
+  startAt?: number;
+  knownEmail?: string;
+}) {
+  const [step, setStep] = useState(startAt);
+  const [email, setEmail] = useState(knownEmail);
   const [shopName, setShopName] = useState('');
   const [city, setCity] = useState('');
   const [mid, setMid] = useState('');
@@ -151,6 +159,8 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
   const [deleted, setDeleted] = useState(false);
   const [accountNote, setAccountNote] = useState('');
   const [fixtureNote, setFixtureNote] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [shopSaved, setShopSaved] = useState(false);
 
   const current = STEPS[step];
   const progress = useMemo(() => Math.round(((step + 1) / STEPS.length) * 100), [step]);
@@ -171,10 +181,11 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ email: email.trim() }),
       });
-      const body = (await response.json()) as { link?: string; error?: string; note?: string };
+      const body = (await response.json().catch(() => ({}))) as { link?: string; error?: string; note?: string };
       if (!response.ok) {
         if (response.status === 503) {
-          setFixtureNote(body.error ?? 'This deployment runs on the demo fixture, so there is no account to create.');
+          setFixtureNote('This deployment runs on the demo fixture, so there is no link to send. The rest of the screens are still walkable.');
+          go(7);
           return;
         }
         setError(body.error ?? 'The link could not be made.');
@@ -187,6 +198,35 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
       setError('The link could not be made. Check the connection and try again.');
     } finally {
       setSending(false);
+    }
+  }
+
+  async function saveShop() {
+    setError('');
+    setFixtureNote('');
+    setSaving(true);
+    try {
+      const response = await fetch('/api/shop', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: shopName.trim(), city: city.trim(), paytmMid: mid.trim() }),
+      });
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        if (response.status === 503 || response.status === 401) {
+          setFixtureNote('There is no database behind this demo, so the shop is not saved. The rest of the screens are still walkable.');
+          go(9);
+          return;
+        }
+        setError(body.error ?? 'The shop could not be saved.');
+        return;
+      }
+      setShopSaved(true);
+      go(9);
+    } catch {
+      setError('The shop could not be saved. Check the connection and try again.');
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -225,6 +265,8 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
         if (!city.trim()) return setError('The city the shop trades in.');
         if (!mid.trim()) return setError('The merchant id is on your Paytm statement.');
         if (!/^[A-Za-z0-9]{6,20}$/.test(mid.trim())) return setError('A merchant id is letters and digits, six to twenty of them.');
+        void saveShop();
+        return;
       }
     }
     go(step + 1);
@@ -274,6 +316,8 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
               <p className={styles.sentTo}>
                 {link ? (
                   <>This demo has no mail server, so the link is here instead of in an inbox.</>
+                ) : fixtureNote ? (
+                  <>There is no link in demo mode, because there is no database behind it. Continue and the screens show what the account asks for.</>
                 ) : (
                   <>Sent to <strong>{email || 'your email address'}</strong></>
                 )}
@@ -337,27 +381,34 @@ export function Onboarding({ facts }: { facts: OnboardingFacts }) {
           {step === 11 && (
             <div className={styles.consent}>
               <p className={styles.small}>
-                Your data is yours. Export takes a copy of the shop, the policy and the register as a JSON
-                file. Delete removes them from this account and ends the session with it.
+                {shopSaved
+                  ? 'The shop is saved to this account. Export takes a copy of it as a JSON file, and delete removes it and ends the session.'
+                  : 'Your data is yours. Export takes a copy of the shop, the policy and the register as a JSON file. Delete removes them from this account and ends the session with it.'}
               </p>
               <p style={{ display: 'flex', gap: 18, flexWrap: 'wrap', margin: '10px 0 0' }}>
                 <a className={styles.resend} href="/api/shop/export" download>
                   Export my data
                 </a>
-                <button type="button" className={styles.resend} onClick={deleteAccount} disabled={deleting || deleted}>
+                <button type="button" className={styles.resend} onClick={deleteAccount} disabled={deleting || deleted || !shopSaved}>
                   {deleted ? 'Account deleted' : deleting ? 'Deleting' : 'Delete my account'}
                 </button>
               </p>
+              {!shopSaved && (
+                <p className={styles.small}>
+                  There is no database behind this demo, so the shop is not saved and export and delete have
+                  nothing to act on. The rest of the screens are still walkable.
+                </p>
+              )}
               {accountNote && <p className={styles.small}>{accountNote}</p>}
             </div>
           )}
 
-          {fixtureNote && <p className={styles.small}>{fixtureNote}</p>}
+          {fixtureNote && step !== 7 && step !== 11 && <p className={styles.small}>{fixtureNote}</p>}
           {error && <p className={styles.error}>{error}</p>}
 
           <div className={styles.actions}>
-            <button type="button" className="btn btn-ink" onClick={advance}>
-              {current.action}
+            <button type="button" className="btn btn-ink" onClick={advance} disabled={saving}>
+              {saving ? 'Saving' : current.action}
             </button>
             {step > 0 && (
               <button type="button" className={styles.back} onClick={() => go(step - 1)}>
