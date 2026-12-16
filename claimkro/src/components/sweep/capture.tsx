@@ -411,6 +411,7 @@ export function SweepCapture() {
   const [busy, setBusy] = useState(false);
   const [perm, setPerm] = useState<'idle' | 'asking' | 'denied' | 'unsupported'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [pressed, setPressed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -490,7 +491,20 @@ export function SweepCapture() {
     void video.play().catch(() => undefined);
   }, [live]);
 
-  const openCameraApp = () => inputRef.current?.click();
+  /**
+   * The white button opens the phone's own camera app.
+   *
+   * A file input with capture="environment" needs no permission of ours and
+   * cannot be refused by the browser, so the shutter always does something: the
+   * camera app opens, the photo comes back, and the frame is hashed here. The
+   * pressed state and the line under it are what make that visible on a phone.
+   */
+  const openCameraApp = () => {
+    setError(null);
+    setPressed(true);
+    window.setTimeout(() => setPressed(false), 4000);
+    inputRef.current?.click();
+  };
 
   const shoot = async () => {
     const video = videoRef.current;
@@ -510,7 +524,7 @@ export function SweepCapture() {
         <p className={styles.shelf}>{slot.label}</p>
         <Link className={styles.close} href="/app">Close</Link>
       </div>
-      <p className={styles.count}>{Math.min(index + 1, SLOTS.length)} of {SLOTS.length}</p>
+      <p className={styles.count}>{Math.min(index + 1, SLOTS.length)} of {SLOTS.length} · {done} {done === 1 ? 'frame' : 'frames'} taken</p>
       <div className={styles.rail} aria-hidden="true">
         {SLOTS.map((s) => <b key={s.key} data-done={captures[s.key] ? 'yes' : 'no'} />)}
       </div>
@@ -545,24 +559,30 @@ export function SweepCapture() {
       ) : (
         <>
           <div className={styles.shutter}>
-            <button type="button" className={styles.dial} data-busy={busy ? 'yes' : 'no'} onClick={() => void openLive()} aria-label="Open the camera">
+            <button
+              type="button"
+              className={styles.dial}
+              data-busy={busy || pressed ? 'yes' : 'no'}
+              onClick={openCameraApp}
+              aria-label={`Take photo ${Math.min(done + 1, SLOTS.length)} of ${SLOTS.length}`}
+            >
               <span className={styles.dialMark} aria-hidden="true" />
             </button>
-            <p className={styles.meta}>
+            <p className={styles.meta} role="status">
               {busy
-                ? 'Hashing…'
+                ? 'Saving the frame…'
                 : live
-                  ? 'Camera on. Take the frame when the shelf fills it.'
-                  : perm === 'asking'
-                    ? 'Waiting for the camera permission…'
-                    : 'Tap to open the camera'}
+                  ? 'Camera on. Press Take the frame when the shelf fills it.'
+                  : pressed
+                    ? 'Camera opening. Take the photo and it lands here.'
+                    : `Tap the white button for photo ${Math.min(done + 1, SLOTS.length)} of ${SLOTS.length}`}
             </p>
           </div>
           <div className={styles.actions}>
             {live ? (
               <button type="button" className={styles.under} onClick={() => void shoot()} disabled={busy}>Take the frame</button>
             ) : (
-              <button type="button" className={styles.under} onClick={openCameraApp}>Open the camera app</button>
+              <button type="button" className={styles.under} onClick={() => void openLive()}>Live viewfinder instead</button>
             )}
             <button type="button" className={styles.under} onClick={() => videoInputRef.current?.click()}>Record a video instead</button>
           </div>

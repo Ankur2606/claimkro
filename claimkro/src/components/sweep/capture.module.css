@@ -134,3 +134,14 @@
   margin: 0 0 4px;
 }
 .refusalText { font-size: var(--t-13, 13px); line-height: var(--lh-13, 18px); color: #f2f2ef; margin: 0; }
+
+/* The shutter that works. Pressed state is visible on a phone, and the dial is
+   the same white circle it was: it opens the phone's own camera app now. */
+.dial{transition:transform .12s ease,box-shadow .18s ease,background .18s ease}
+.dial:active{transform:scale(.92);background:#D8D8D2}
+.dial[data-busy='yes']{box-shadow:0 0 0 2px #0D0D0D,0 0 0 3px #F2F2EF,0 0 22px rgba(242,242,239,.45)}
+.wrap{background:radial-gradient(60vw 40vw at 50% -10%,rgba(53,201,127,.16),transparent 70%),#0A0C0E}
+.frame{border-radius:18px;border-color:rgba(255,255,255,.16);box-shadow:0 26px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1)}
+.under{transition:color .18s,transform .16s}
+.under:active{transform:scale(.96)}
+.rail b[data-done='yes']{background:#63f2ab;box-shadow:0 0 12px rgba(53,201,127,.6)}

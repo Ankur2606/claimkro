@@ -22,7 +22,11 @@ export function ProductInstall({children}:{children:React.ReactNode}){
    setIos(iosPhone);check();mode.addEventListener('change',check);narrow.addEventListener('change',check);window.addEventListener('beforeinstallprompt',onPrompt);window.addEventListener('appinstalled',onInstalled);
    return()=>{mode.removeEventListener('change',check);narrow.removeEventListener('change',check);window.removeEventListener('beforeinstallprompt',onPrompt);window.removeEventListener('appinstalled',onInstalled);};
  },[]);
- const blocked=phone&&!installed&&protectedPages.has(path);
+ // A phone is offered the install, never stopped by it. The gate used to sit in
+ // front of /app, /sweep and every other screen, so a link opened on a phone
+ // ended on an install dialog instead of the app. The doors live on sign in now.
+ const [gateOpen]=useState(false);
+ const blocked=gateOpen&&phone&&!installed&&protectedPages.has(path);
  useEffect(()=>{
    if(main.current)main.current.inert=blocked;
    if(!blocked)return;
