@@ -28,6 +28,9 @@ function assert(condition: boolean, message: string) {
 
 async function main() {
 if (existsSync(FILE)) rmSync(FILE);
+// The Netlify build generates the client from the Postgres schema, which would
+// leave this check pointed at the wrong engine. Generate the SQLite one here.
+execFileSync('npx', ['prisma', 'generate', '--schema', 'prisma/schema.prisma'], { stdio: 'pipe' });
 execFileSync('npx', ['prisma', 'db', 'push', '--skip-generate'], {
   env: { ...process.env, DATABASE_URL: URL },
   stdio: 'pipe',
