@@ -88,7 +88,7 @@
   /* The scroll container clears the fixed bar and the phone's home indicator, so
      the last card on every screen ends above it instead of under it. */
   .workspace{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(132px + env(safe-area-inset-bottom))}
-  .workspaceNav{background:var(--ck-hero);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  .workspaceNav{background:var(--ck-surface);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
     border-top:1px solid var(--ck-border);border-radius:14px 14px 0 0;box-shadow:0 -14px 30px rgba(0,0,0,.45);
     padding:6px 8px calc(8px + env(safe-area-inset-bottom));z-index:40}
   .shell .workspaceNav a[aria-current=page]{background:var(--ck-accent-soft);border-radius:10px}
@@ -158,6 +158,7 @@
 
 .scanBtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;
   background:var(--ck-accent);color:var(--ck-on-accent);font-weight:700;font-size:16px;box-shadow:0 14px 30px -20px var(--ck-shadow)}
+.shell .scanBtn,.scanBtn:link,.scanBtn:visited{color:var(--ck-on-accent)}
 .scanBtn:active{transform:scale(.99)}
 .quickRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .quick{display:grid;gap:4px;min-height:88px;padding:12px;border-radius:14px;border:1px solid var(--ck-border);
