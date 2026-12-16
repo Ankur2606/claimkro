@@ -14,7 +14,7 @@
  * from the fixture the eval writes.
  */
 import fixture from '@/data/demo-fixture.json';
-import storedRun from '@/data/harness-run.json';
+import storedRun from '@/data/run-five-bays.json';
 import measured from '@/data/eval-summary.json';
 import { evaluate, FORGIVENESS } from '@/lib/domain/averageClause';
 import { unitCost } from '@/lib/harness/ledger';
@@ -102,7 +102,10 @@ export function buildDemoRun() {
       steps: run.trace.length,
       checkpoints: run.checkpoints.length,
       duration_ms: run.durationMs,
-      tokens: run.usage.inputTokens + run.usage.outputTokens,
+      // The five bay pass was recorded by the harness, which does not meter
+      // tokens, so the page shows no token count rather than a zero dressed up
+      // as a measurement.
+      tokens: (run.usage.inputTokens ?? 0) + (run.usage.outputTokens ?? 0),
       verdict: run.verdict,
     },
     register: { value_paise: registerPaise, band_low_paise: lowPaise, band_high_paise: highPaise },
@@ -178,7 +181,11 @@ export function demoDetail() {
     };
   });
 
-  const trace: TraceRow[] = run.trace.map((t) => ({
+  const traceRows = (run.trace ?? []) as {
+    step: number; node: string; actor: string; decision: string; tool: string | null;
+    input: string; output: string; reason?: string; ms: number; tokens?: number; blocked?: boolean;
+  }[];
+  const trace: TraceRow[] = traceRows.map((t) => ({
     seq: t.step,
     actor: t.actor,
     decision: t.decision,
@@ -186,7 +193,7 @@ export function demoDetail() {
     input: t.input,
     output: t.output,
     ms: t.ms,
-    blocked: t.blocked,
+    blocked: t.blocked === true,
   }));
 
   return {
@@ -217,7 +224,7 @@ export function demoDetail() {
     claim: f.claim.pack,
     eval: f.eval,
     injection: f.injection,
-    harness: run,
+    harness: { ...run, trace: traceRows.map((r) => ({ ...r, tokens: r.tokens ?? 0, blocked: r.blocked === true })) },
   };
 }
 

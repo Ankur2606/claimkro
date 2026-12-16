@@ -1,6 +1,6 @@
 {
-  "runId": "five-bays-20261216134209",
-  "startedAt": "2026-12-16T13:42:09.735Z",
+  "runId": "five-bays-20261216135401",
+  "startedAt": "2026-12-16T13:54:01.984Z",
   "durationMs": 0,
   "provider": "model:gemini-2.5-flash",
   "model": "gemini-2.5-flash",
@@ -2579,187 +2579,1169 @@
     {
       "lineId": "p1-l1",
       "shelf": "Bay 01",
-      "asked": "1 Red Label tea carton Tata Tea hai?"
+      "photoIndex": 0,
+      "kind": "choice",
+      "asked": "1 Red Label tea carton Tata Tea hai?",
+      "options": [
+        {
+          "code": "TATA-RED-500",
+          "name": "Red Label Tea 500g",
+          "pack": "500 g",
+          "priceRupees": 243
+        },
+        {
+          "code": "BROOKE-500",
+          "name": "Brooke Bond 500g",
+          "pack": "500 g",
+          "priceRupees": 238
+        }
+      ],
+      "proposed": {
+        "code": "TATA-RED-500",
+        "name": "Red Label Tea 500g",
+        "pack": "500 g",
+        "priceRupees": 243,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l1",
+        "box": null,
+        "of": "Red Label tea carton Tata Tea"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l3",
       "shelf": "Bay 01",
-      "asked": "3 Green Tea carton Lipton | loose green tea pouch | Tetley green tea box Tetley hai?"
+      "photoIndex": 0,
+      "kind": "choice",
+      "asked": "3 Green Tea carton Lipton | loose green tea pouch | Tetley green tea box Tetley hai?",
+      "options": [
+        {
+          "code": "LIPTON-GREEN",
+          "name": "Lipton Green Tea 25 bags",
+          "pack": "25 bags",
+          "priceRupees": 162
+        },
+        {
+          "code": "TETLEY-GREEN",
+          "name": "Tetley Green Tea 25 bags",
+          "pack": "25 bags",
+          "priceRupees": 153
+        }
+      ],
+      "proposed": {
+        "code": "LIPTON-GREEN",
+        "name": "Lipton Green Tea 25 bags",
+        "pack": "25 bags",
+        "priceRupees": 162,
+        "qty": 3
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l3",
+        "box": null,
+        "of": "Green Tea carton Lipton | loose green tea pouch | Tetley green tea box Tetley"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l8",
       "shelf": "Bay 01",
-      "asked": "2 Parle-G biscuit carton Parle-G hai?"
+      "photoIndex": 0,
+      "kind": "choice",
+      "asked": "2 Parle-G biscuit carton Parle-G hai?",
+      "options": [
+        {
+          "code": "PARLEG-100",
+          "name": "Parle-G 100g",
+          "pack": "100 g",
+          "priceRupees": 9
+        },
+        {
+          "code": "TIGER-100",
+          "name": "Tiger Biscuit 100g",
+          "pack": "100 g",
+          "priceRupees": 18
+        }
+      ],
+      "proposed": {
+        "code": "PARLEG-100",
+        "name": "Parle-G 100g",
+        "pack": "100 g",
+        "priceRupees": 9,
+        "qty": 2
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l8",
+        "box": null,
+        "of": "Parle-G biscuit carton Parle-G"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l12",
       "shelf": "Bay 01",
-      "asked": "12 Dove soap box Dove | Lux soap box Lux | Lifebuoy soap box Lifebuoy hai?"
+      "photoIndex": 0,
+      "kind": "choice",
+      "asked": "12 Dove soap box Dove | Lux soap box Lux | Lifebuoy soap box Lifebuoy hai?",
+      "options": [
+        {
+          "code": "DOVE-100",
+          "name": "Dove Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 59
+        },
+        {
+          "code": "LUX-100",
+          "name": "Lux Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 45
+        },
+        {
+          "code": "DETTOL-125",
+          "name": "Dettol Soap 125g",
+          "pack": "125 g",
+          "priceRupees": 50
+        },
+        {
+          "code": "CINTHOL-100",
+          "name": "Cinthol Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 45
+        },
+        {
+          "code": "PEARS-125",
+          "name": "Pears Soap 125g",
+          "pack": "125 g",
+          "priceRupees": 63
+        },
+        {
+          "code": "SOAP-WASH-250",
+          "name": "Washing Soap 250g",
+          "pack": "250 g",
+          "priceRupees": 25
+        },
+        {
+          "code": "SOAP-DET-250",
+          "name": "Detergent Bar 250g",
+          "pack": "250 g",
+          "priceRupees": 28
+        },
+        {
+          "code": "SOAP-BATH-100",
+          "name": "Bath Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 32
+        }
+      ],
+      "proposed": {
+        "code": "DOVE-100",
+        "name": "Dove Soap 100g",
+        "pack": "100 g",
+        "priceRupees": 59,
+        "qty": 12
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l12",
+        "box": null,
+        "of": "Dove soap box Dove | Lux soap box Lux | Lifebuoy soap box Lifebuoy"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l15",
       "shelf": "Bay 01",
-      "asked": "3 MDH Garam Masala box MDH | MDH Chana Masala box MDH | Catch Kitchen King masala box Catch hai?"
+      "photoIndex": 0,
+      "kind": "choice",
+      "asked": "3 MDH Garam Masala box MDH | MDH Chana Masala box MDH | Catch Kitchen King masala box Catch hai?",
+      "options": [
+        {
+          "code": "EVEREST-CHHOLE",
+          "name": "Everest Chhole Masala 100g",
+          "pack": "100 g",
+          "priceRupees": 72
+        },
+        {
+          "code": "MDH-MASALA",
+          "name": "MDH Masala 100g",
+          "pack": "100 g",
+          "priceRupees": 77
+        }
+      ],
+      "proposed": {
+        "code": "EVEREST-CHHOLE",
+        "name": "Everest Chhole Masala 100g",
+        "pack": "100 g",
+        "priceRupees": 72,
+        "qty": 3
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l15",
+        "box": null,
+        "of": "MDH Garam Masala box MDH | MDH Chana Masala box MDH | Catch Kitchen King masala box Catch"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l20",
       "shelf": "Bay 01",
-      "asked": "1 Tata Sampann toor dal bag Tata Sampann hai?"
+      "photoIndex": 0,
+      "kind": "choice",
+      "asked": "1 Tata Sampann toor dal bag Tata Sampann hai?",
+      "options": [
+        {
+          "code": "SAMPANN-TOOR-1K",
+          "name": "Tata Sampann Toor Dal 1kg",
+          "pack": "1 kg",
+          "priceRupees": 171
+        },
+        {
+          "code": "TOOR-LOOSE-1K",
+          "name": "Toor Dal loose 1kg",
+          "pack": "1 kg",
+          "priceRupees": 142
+        },
+        {
+          "code": "TOOR-SACK-30",
+          "name": "Toor dal sack 30kg",
+          "pack": "30 kg",
+          "priceRupees": 4590
+        }
+      ],
+      "proposed": {
+        "code": "SAMPANN-TOOR-1K",
+        "name": "Tata Sampann Toor Dal 1kg",
+        "pack": "1 kg",
+        "priceRupees": 171,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l20",
+        "box": null,
+        "of": "Tata Sampann toor dal bag Tata Sampann"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l24",
       "shelf": "Bay 01",
-      "asked": "2 loose yellow dal bag hai?"
+      "photoIndex": 0,
+      "kind": "confirm",
+      "asked": "2 loose yellow dal bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "CHANA-DAL-1K",
+        "name": "Chana Dal loose 1kg",
+        "pack": "1 kg",
+        "priceRupees": 88,
+        "qty": 2
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l24",
+        "box": null,
+        "of": "loose yellow dal bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l26",
       "shelf": "Bay 01",
-      "asked": "2 loose white grain bag hai?"
+      "photoIndex": 0,
+      "kind": "confirm",
+      "asked": "2 loose white grain bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "SUGAR-1K",
+        "name": "Sugar 1kg",
+        "pack": "1 kg",
+        "priceRupees": 43,
+        "qty": 2
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l26",
+        "box": null,
+        "of": "loose white grain bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l27",
       "shelf": "Bay 01",
-      "asked": "1 Maggi noodles pouch Maggi hai?"
+      "photoIndex": 0,
+      "kind": "choice",
+      "asked": "1 Maggi noodles pouch Maggi hai?",
+      "options": [
+        {
+          "code": "MAGGI-70",
+          "name": "Maggi 70g",
+          "pack": "70 g",
+          "priceRupees": 13
+        },
+        {
+          "code": "YIPPEE-70",
+          "name": "Yippee Noodles 70g",
+          "pack": "70 g",
+          "priceRupees": 13
+        }
+      ],
+      "proposed": {
+        "code": "MAGGI-70",
+        "name": "Maggi 70g",
+        "pack": "70 g",
+        "priceRupees": 13,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l27",
+        "box": null,
+        "of": "Maggi noodles pouch Maggi"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p1-l35",
       "shelf": "Bay 01",
-      "asked": "1 Pink liquid bottle hai?"
+      "photoIndex": 0,
+      "kind": "confirm",
+      "asked": "1 Pink liquid bottle hai?",
+      "options": [],
+      "proposed": {
+        "code": "KINLEY-1L",
+        "name": "Kinley Water 1L",
+        "pack": "1 L",
+        "priceRupees": 17,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 0,
+        "shelf": "Bay 01",
+        "lineId": "p1-l35",
+        "box": null,
+        "of": "Pink liquid bottle"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l2",
       "shelf": "Bay 02",
-      "asked": "1 small item carton hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "1 small item carton hai?",
+      "options": [],
+      "proposed": {
+        "code": "TAJ-500",
+        "name": "Taj Mahal Tea 500g",
+        "pack": "500 g",
+        "priceRupees": 297,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l2",
+        "box": null,
+        "of": "small item carton"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l3",
       "shelf": "Bay 02",
-      "asked": "1 small item carton hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "1 small item carton hai?",
+      "options": [],
+      "proposed": {
+        "code": "TETLEY-GREEN",
+        "name": "Tetley Green Tea 25 bags",
+        "pack": "25 bags",
+        "priceRupees": 153,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l3",
+        "box": null,
+        "of": "small item carton"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l10",
       "shelf": "Bay 02",
-      "asked": "6 soap bar Dove | soap carton hai?"
+      "photoIndex": 1,
+      "kind": "choice",
+      "asked": "6 soap bar Dove | soap carton hai?",
+      "options": [
+        {
+          "code": "DOVE-100",
+          "name": "Dove Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 59
+        },
+        {
+          "code": "LUX-100",
+          "name": "Lux Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 45
+        },
+        {
+          "code": "DETTOL-125",
+          "name": "Dettol Soap 125g",
+          "pack": "125 g",
+          "priceRupees": 50
+        },
+        {
+          "code": "CINTHOL-100",
+          "name": "Cinthol Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 45
+        },
+        {
+          "code": "PEARS-125",
+          "name": "Pears Soap 125g",
+          "pack": "125 g",
+          "priceRupees": 63
+        },
+        {
+          "code": "SOAP-WASH-250",
+          "name": "Washing Soap 250g",
+          "pack": "250 g",
+          "priceRupees": 25
+        },
+        {
+          "code": "SOAP-DET-250",
+          "name": "Detergent Bar 250g",
+          "pack": "250 g",
+          "priceRupees": 28
+        },
+        {
+          "code": "SOAP-BATH-100",
+          "name": "Bath Soap 100g",
+          "pack": "100 g",
+          "priceRupees": 32
+        }
+      ],
+      "proposed": {
+        "code": "DOVE-100",
+        "name": "Dove Soap 100g",
+        "pack": "100 g",
+        "priceRupees": 59,
+        "qty": 6
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l10",
+        "box": null,
+        "of": "soap bar Dove | soap carton"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l14",
       "shelf": "Bay 02",
-      "asked": "1 herb jar hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "1 herb jar hai?",
+      "options": [],
+      "proposed": {
+        "code": "BRU-500",
+        "name": "Bru Instant Coffee 500g",
+        "pack": "500 g",
+        "priceRupees": 432,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l14",
+        "box": null,
+        "of": "herb jar"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l15",
       "shelf": "Bay 02",
-      "asked": "1 herb jar hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "1 herb jar hai?",
+      "options": [],
+      "proposed": {
+        "code": "BRU-500",
+        "name": "Bru Instant Coffee 500g",
+        "pack": "500 g",
+        "priceRupees": 432,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l15",
+        "box": null,
+        "of": "herb jar"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l16",
       "shelf": "Bay 02",
-      "asked": "3 loose grain bag hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "3 loose grain bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "WHEAT-1K",
+        "name": "Gehu 1kg",
+        "pack": "1 kg",
+        "priceRupees": 32,
+        "qty": 3
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l16",
+        "box": null,
+        "of": "loose grain bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l17",
       "shelf": "Bay 02",
-      "asked": "2 loose grain bag hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "2 loose grain bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "WHEAT-1K",
+        "name": "Gehu 1kg",
+        "pack": "1 kg",
+        "priceRupees": 32,
+        "qty": 2
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l17",
+        "box": null,
+        "of": "loose grain bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l18",
       "shelf": "Bay 02",
-      "asked": "1 loose grain bag hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "1 loose grain bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "PEANUT-1K",
+        "name": "Moongphali 1kg",
+        "pack": "1 kg",
+        "priceRupees": 110,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l18",
+        "box": null,
+        "of": "loose grain bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p2-l19",
       "shelf": "Bay 02",
-      "asked": "1 open rice sack hai?"
+      "photoIndex": 1,
+      "kind": "confirm",
+      "asked": "1 open rice sack hai?",
+      "options": [],
+      "proposed": {
+        "code": "RICE-SACK-25",
+        "name": "Rice sack 25kg",
+        "pack": "25 kg",
+        "priceRupees": 2340,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 1,
+        "shelf": "Bay 02",
+        "lineId": "p2-l19",
+        "box": null,
+        "of": "open rice sack"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p3-l4",
       "shelf": "Bay 03",
-      "asked": "1 Tata Tea Agni tin Tata Tea hai?"
+      "photoIndex": 2,
+      "kind": "choice",
+      "asked": "1 Tata Tea Agni tin Tata Tea hai?",
+      "options": [
+        {
+          "code": "TATA-RED-500",
+          "name": "Red Label Tea 500g",
+          "pack": "500 g",
+          "priceRupees": 243
+        },
+        {
+          "code": "TATA-AGNI-500",
+          "name": "Tata Tea Agni 500g",
+          "pack": "500 g",
+          "priceRupees": 216
+        }
+      ],
+      "proposed": {
+        "code": "TATA-RED-500",
+        "name": "Red Label Tea 500g",
+        "pack": "500 g",
+        "priceRupees": 243,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 2,
+        "shelf": "Bay 03",
+        "lineId": "p3-l4",
+        "box": null,
+        "of": "Tata Tea Agni tin Tata Tea"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p3-l6",
       "shelf": "Bay 03",
-      "asked": "1 fried gram pouch hai?"
+      "photoIndex": 2,
+      "kind": "confirm",
+      "asked": "1 fried gram pouch hai?",
+      "options": [],
+      "proposed": {
+        "code": "SUNDROP-1L",
+        "name": "Sundrop Oil 1L",
+        "pack": "1 L",
+        "priceRupees": 148,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 2,
+        "shelf": "Bay 03",
+        "lineId": "p3-l6",
+        "box": null,
+        "of": "fried gram pouch"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p3-l10",
       "shelf": "Bay 03",
-      "asked": "1 Tata Sampann toor dal pouch Tata Sampann hai?"
+      "photoIndex": 2,
+      "kind": "choice",
+      "asked": "1 Tata Sampann toor dal pouch Tata Sampann hai?",
+      "options": [
+        {
+          "code": "SAMPANN-TOOR-1K",
+          "name": "Tata Sampann Toor Dal 1kg",
+          "pack": "1 kg",
+          "priceRupees": 171
+        },
+        {
+          "code": "TOOR-LOOSE-1K",
+          "name": "Toor Dal loose 1kg",
+          "pack": "1 kg",
+          "priceRupees": 142
+        },
+        {
+          "code": "TOOR-SACK-30",
+          "name": "Toor dal sack 30kg",
+          "pack": "30 kg",
+          "priceRupees": 4590
+        }
+      ],
+      "proposed": {
+        "code": "SAMPANN-TOOR-1K",
+        "name": "Tata Sampann Toor Dal 1kg",
+        "pack": "1 kg",
+        "priceRupees": 171,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 2,
+        "shelf": "Bay 03",
+        "lineId": "p3-l10",
+        "box": null,
+        "of": "Tata Sampann toor dal pouch Tata Sampann"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p3-l14",
       "shelf": "Bay 03",
-      "asked": "1 green masala pouch hai?"
+      "photoIndex": 2,
+      "kind": "choice",
+      "asked": "1 green masala pouch hai?",
+      "options": [
+        {
+          "code": "EVEREST-CHHOLE",
+          "name": "Everest Chhole Masala 100g",
+          "pack": "100 g",
+          "priceRupees": 72
+        },
+        {
+          "code": "MDH-MASALA",
+          "name": "MDH Masala 100g",
+          "pack": "100 g",
+          "priceRupees": 77
+        }
+      ],
+      "proposed": {
+        "code": "EVEREST-CHHOLE",
+        "name": "Everest Chhole Masala 100g",
+        "pack": "100 g",
+        "priceRupees": 72,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 2,
+        "shelf": "Bay 03",
+        "lineId": "p3-l14",
+        "box": null,
+        "of": "green masala pouch"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p3-l16",
       "shelf": "Bay 03",
-      "asked": "5 Maggi noodles packet Maggi hai?"
+      "photoIndex": 2,
+      "kind": "choice",
+      "asked": "5 Maggi noodles packet Maggi hai?",
+      "options": [
+        {
+          "code": "MAGGI-70",
+          "name": "Maggi 70g",
+          "pack": "70 g",
+          "priceRupees": 13
+        },
+        {
+          "code": "YIPPEE-70",
+          "name": "Yippee Noodles 70g",
+          "pack": "70 g",
+          "priceRupees": 13
+        }
+      ],
+      "proposed": {
+        "code": "MAGGI-70",
+        "name": "Maggi 70g",
+        "pack": "70 g",
+        "priceRupees": 13,
+        "qty": 5
+      },
+      "crop": {
+        "photoIndex": 2,
+        "shelf": "Bay 03",
+        "lineId": "p3-l16",
+        "box": null,
+        "of": "Maggi noodles packet Maggi"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p3-l17",
       "shelf": "Bay 03",
-      "asked": "1 white sweets glass jar hai?"
+      "photoIndex": 2,
+      "kind": "confirm",
+      "asked": "1 white sweets glass jar hai?",
+      "options": [],
+      "proposed": {
+        "code": "PICKLE-MIX-500",
+        "name": "Mixed Pickle 500g",
+        "pack": "500 g",
+        "priceRupees": 85,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 2,
+        "shelf": "Bay 03",
+        "lineId": "p3-l17",
+        "box": null,
+        "of": "white sweets glass jar"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p3-l18",
       "shelf": "Bay 03",
-      "asked": "1 grain glass jar hai?"
+      "photoIndex": 2,
+      "kind": "confirm",
+      "asked": "1 grain glass jar hai?",
+      "options": [],
+      "proposed": {
+        "code": "PICKLE-LEMON-500",
+        "name": "Lemon Pickle 500g",
+        "pack": "500 g",
+        "priceRupees": 82,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 2,
+        "shelf": "Bay 03",
+        "lineId": "p3-l18",
+        "box": null,
+        "of": "grain glass jar"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l1",
       "shelf": "Bay 04",
-      "asked": "2 hanging masala pouch strip hai?"
+      "photoIndex": 3,
+      "kind": "choice",
+      "asked": "2 hanging masala pouch strip hai?",
+      "options": [
+        {
+          "code": "EVEREST-CHHOLE",
+          "name": "Everest Chhole Masala 100g",
+          "pack": "100 g",
+          "priceRupees": 72
+        },
+        {
+          "code": "MDH-MASALA",
+          "name": "MDH Masala 100g",
+          "pack": "100 g",
+          "priceRupees": 77
+        }
+      ],
+      "proposed": {
+        "code": "EVEREST-CHHOLE",
+        "name": "Everest Chhole Masala 100g",
+        "pack": "100 g",
+        "priceRupees": 72,
+        "qty": 2
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l1",
+        "box": null,
+        "of": "hanging masala pouch strip"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l3",
       "shelf": "Bay 04",
-      "asked": "2 loose yellow dal bag | loose yellow split dal bag hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "2 loose yellow dal bag | loose yellow split dal bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "TOOR-LOOSE-1K",
+        "name": "Toor Dal loose 1kg",
+        "pack": "1 kg",
+        "priceRupees": 142,
+        "qty": 2
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l3",
+        "box": null,
+        "of": "loose yellow dal bag | loose yellow split dal bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l6",
       "shelf": "Bay 04",
-      "asked": "1 loose white beans bag hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "1 loose white beans bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "WHITE-PEAS-1K",
+        "name": "Safed Matar 1kg",
+        "pack": "1 kg",
+        "priceRupees": 98,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l6",
+        "box": null,
+        "of": "loose white beans bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l11",
       "shelf": "Bay 04",
-      "asked": "1 grocery jars hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "1 grocery jars hai?",
+      "options": [],
+      "proposed": {
+        "code": "PICKLE-LEMON-500",
+        "name": "Lemon Pickle 500g",
+        "pack": "500 g",
+        "priceRupees": 82,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l11",
+        "box": null,
+        "of": "grocery jars"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l12",
       "shelf": "Bay 04",
-      "asked": "1 loose grain bag hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "1 loose grain bag hai?",
+      "options": [],
+      "proposed": {
+        "code": "SATTU-1K",
+        "name": "Sattu 1kg",
+        "pack": "1 kg",
+        "priceRupees": 63,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l12",
+        "box": null,
+        "of": "loose grain bag"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l13",
       "shelf": "Bay 04",
-      "asked": "1 open rice sack with scoop hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "1 open rice sack with scoop hai?",
+      "options": [],
+      "proposed": {
+        "code": "RICE-SACK-25",
+        "name": "Rice sack 25kg",
+        "pack": "25 kg",
+        "priceRupees": 2340,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l13",
+        "box": null,
+        "of": "open rice sack with scoop"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l14",
       "shelf": "Bay 04",
-      "asked": "1 open grain sack hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "1 open grain sack hai?",
+      "options": [],
+      "proposed": {
+        "code": "WHITE-PEAS-1K",
+        "name": "Safed Matar 1kg",
+        "pack": "1 kg",
+        "priceRupees": 98,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l14",
+        "box": null,
+        "of": "open grain sack"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l15",
       "shelf": "Bay 04",
-      "asked": "1 open grain sack hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "1 open grain sack hai?",
+      "options": [],
+      "proposed": {
+        "code": "CHANA-WHOLE-1K",
+        "name": "Kabuli Chana 1kg",
+        "pack": "1 kg",
+        "priceRupees": 105,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l15",
+        "box": null,
+        "of": "open grain sack"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p4-l16",
       "shelf": "Bay 04",
-      "asked": "1 open grain sack hai?"
+      "photoIndex": 3,
+      "kind": "confirm",
+      "asked": "1 open grain sack hai?",
+      "options": [],
+      "proposed": {
+        "code": "POHA-1K",
+        "name": "Poha 1kg",
+        "pack": "1 kg",
+        "priceRupees": 55,
+        "qty": 1
+      },
+      "crop": {
+        "photoIndex": 3,
+        "shelf": "Bay 04",
+        "lineId": "p4-l16",
+        "box": null,
+        "of": "open grain sack"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p5-l3",
       "shelf": "Bay 05",
-      "asked": "7 Bourbon biscuit Bourbon hai?"
+      "photoIndex": 4,
+      "kind": "choice",
+      "asked": "7 Bourbon biscuit Bourbon hai?",
+      "options": [
+        {
+          "code": "BOURBON-150",
+          "name": "Bourbon 150g",
+          "pack": "150 g",
+          "priceRupees": 31
+        },
+        {
+          "code": "TIGER-100",
+          "name": "Tiger Biscuit 100g",
+          "pack": "100 g",
+          "priceRupees": 18
+        }
+      ],
+      "proposed": {
+        "code": "BOURBON-150",
+        "name": "Bourbon 150g",
+        "pack": "150 g",
+        "priceRupees": 31,
+        "qty": 7
+      },
+      "crop": {
+        "photoIndex": 4,
+        "shelf": "Bay 05",
+        "lineId": "p5-l3",
+        "box": null,
+        "of": "Bourbon biscuit Bourbon"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     },
     {
       "lineId": "p5-l5",
       "shelf": "Bay 05",
-      "asked": "9 Parle-G biscuit Parle-G hai?"
+      "photoIndex": 4,
+      "kind": "choice",
+      "asked": "9 Parle-G biscuit Parle-G hai?",
+      "options": [
+        {
+          "code": "PARLEG-100",
+          "name": "Parle-G 100g",
+          "pack": "100 g",
+          "priceRupees": 9
+        },
+        {
+          "code": "TIGER-100",
+          "name": "Tiger Biscuit 100g",
+          "pack": "100 g",
+          "priceRupees": 18
+        }
+      ],
+      "proposed": {
+        "code": "PARLEG-100",
+        "name": "Parle-G 100g",
+        "pack": "100 g",
+        "priceRupees": 9,
+        "qty": 9
+      },
+      "crop": {
+        "photoIndex": 4,
+        "shelf": "Bay 05",
+        "lineId": "p5-l5",
+        "box": null,
+        "of": "Parle-G biscuit Parle-G"
+      },
+      "canReject": true,
+      "rejectLabel": "Yeh shelf par nahi hai"
     }
   ],
   "reconciliation": {
@@ -3367,7 +4349,9 @@
   "declaredBasis": "the merchant declared the sum insured. It is a statement, not a measurement, and the register is what we counted.",
   "usage": {
     "bays": 5,
-    "accepted": 63
+    "accepted": 63,
+    "inputTokens": 0,
+    "outputTokens": 0
   },
   "questionSummary": {
     "total": 37,
@@ -3377,5 +4361,6 @@
   },
   "trace": [],
   "checkpoints": [],
-  "interrupts": []
+  "interrupts": [],
+  "traceNote": "this pass was recorded by the eval harness, which reads the photographs and prices them but does not keep the agent trace; the steps and tokens it would show are absent rather than zero"
 }
