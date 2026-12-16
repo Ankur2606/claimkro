@@ -19,89 +19,29 @@
 .rowSpark{display:block;flex:none;max-width:100%;width:70px;height:21px;color:#70cfab}.rowSpark[data-tone=out]{color:#e2ad90}.transactionRow>.transactionSignals,.metricRowEnd{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:none}.transactionSignals .statusBadge{padding-inline:7px}.transactionSignals b{flex:none}.chart{height:240px}.moneyChart{height:210px}.chartLegend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.chartLegend span:before{content:'';width:9px;height:9px;background:#35c97f;display:inline-block;margin-right:5px;border-radius:2px}.chartLegend span[data-key=cover]:before{background:#e3b870}
 @media(max-width:760px){.chart,.moneyChart{display:block;height:185px}.filterChips{gap:5px}.shell .filterChip{padding-inline:10px}.transactionRow{align-items:center}.transactionRow>.transactionSignals{display:grid;grid-template-columns:auto auto;justify-items:end;gap:3px 5px}.transactionSignals .rowSpark{width:43px;height:15px;grid-row:2;grid-column:1}.transactionSignals>b{grid-column:1/3}.transactionSignals .statusBadge{grid-row:2;grid-column:2}.transactionRow svg:not(.rowSpark){width:14px}.transactionRow>span:first-child{min-width:0}.transactionRow>span:first-child b{overflow-wrap:anywhere}.metricRowEnd{gap:6px}.metricRowEnd .rowSpark{width:52px}}
 
-/* ---- Glass pass ----------------------------------------------------------
-   One surface for every product screen: a translucent panel over a deep ground,
-   a real blur behind it, a lit top edge and a soft shadow under it, with motion
-   on the way in and a tab bar that sits like a tab bar. No route, figure or
-   query changes here: this block only paints what was already built. */
-.shell{position:relative;isolation:isolate;background:#070a0d;color:#eef4f2}
-.shell:before{content:'';position:fixed;inset:0;height:100vh;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(70vw 60vh at 4% 2%,rgba(53,201,127,.40),transparent 62%),
-    radial-gradient(64vw 56vh at 100% 22%,rgba(64,140,255,.34),transparent 60%),
-    radial-gradient(60vw 50vh at 14% 72%,rgba(40,180,190,.20),transparent 62%),
-    radial-gradient(72vw 60vh at 62% 104%,rgba(150,86,255,.26),transparent 66%);
-  filter:blur(8px)}
-.card,.metric,.option,.installOverlay .card{
-  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 46%,rgba(255,255,255,.08));
-  border:1px solid rgba(255,255,255,.16);border-radius:22px;
-  -webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);
-  box-shadow:0 26px 60px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.17)}
-.header{position:sticky;top:0;z-index:30;padding:0 14px;border-radius:0 0 18px 18px;
-  background:rgba(9,14,18,.55);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-  border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 14px 34px -26px rgba(0,0,0,.9)}
-.shell .primary{background:linear-gradient(180deg,#63f2ab,#2bc07b);color:#04150c;border:0;border-radius:14px;
-  box-shadow:0 14px 34px -14px rgba(53,201,127,.75),inset 0 1px 0 rgba(255,255,255,.5);
-  transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,filter .18s}
-.shell .primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
-.shell .primary:active{transform:scale(.97)}
-.outline,.shell .outline{border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .2s,transform .18s,border-color .2s}
-.outline:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.26)}
-.outline:active{transform:scale(.97)}
-.form input,.form select,.qty,.askInput,.saveInput{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);
-  border-radius:12px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .18s,box-shadow .18s}
-.form input:focus,.form select:focus,.qty:focus{outline:none;border-color:rgba(53,201,127,.75);box-shadow:0 0 0 3px rgba(53,201,127,.18)}
-.metric{border-radius:18px}
-.option[aria-pressed=true]{border-color:rgba(53,201,127,.7);box-shadow:0 0 0 1px rgba(53,201,127,.5),0 20px 44px -28px rgba(53,201,127,.7)}
-.shell .filterChip{border-radius:999px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background .18s,border-color .18s}
-.shell .filterChip[data-state=active]{background:rgba(53,201,127,.16);border-color:rgba(53,201,127,.5);color:#b9f6d5}
-.tabList{border-bottom:1px solid rgba(255,255,255,.1)}
-.tab{border-radius:12px 12px 0 0;transition:color .18s,background .18s}
-.tab[data-state=active]{background:rgba(255,255,255,.05);border-bottom-color:#4ee49b}
-.content{animation:ckRise .5s cubic-bezier(.22,.61,.36,1) both}
-.card{animation:ckRise .5s cubic-bezier(.22,.61,.36,1) both}
-@keyframes ckRise{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
-.installOverlay{background:rgba(7,10,13,.86);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%)}
-.desktopInstall{border-radius:999px;background:rgba(18,26,30,.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 40px -22px rgba(0,0,0,.9)}
-
-/* The two doors at the bottom of sign in: no email, and on the home screen. */
-.doors{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
-.shell .demoDoor{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px;box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:13px 16px;
-  border-radius:16px;border:1px solid rgba(53,201,127,.38);background:linear-gradient(150deg,rgba(53,201,127,.18),rgba(53,201,127,.06));
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#eafff4;transition:transform .18s,background .2s}
-.shell .demoDoor:hover{background:linear-gradient(150deg,rgba(53,201,127,.26),rgba(53,201,127,.1));transform:translateY(-1px)}
-.shell .demoDoor:active{transform:scale(.985)}
-.demoDoor span,.installDoor span{display:grid;gap:3px;min-width:0;max-width:100%;overflow-wrap:anywhere}
-.demoDoor b,.installDoor b{font-size:15px;letter-spacing:-.01em}
-.demoDoor small,.installDoor small{color:#a9b6b4;font-size:12.5px;line-height:1.4}
-.demoDoor svg{flex:none;color:#63f2ab}
-.installDoor{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-/* A normal wrapping paragraph. As a flex row every text run and every <b> became
-   its own column, which is what put one word per line on his phone. */
-.installDoor .note{margin:0;display:block;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
-.installDoor .note svg{display:inline-block;vertical-align:-2px;margin-right:5px;color:#8fd9b4}
-
 /* A camera input a phone will hand to the camera app: rendered, in layout, and
    never display:none. The visible control is the button that clicks it. */
 .hiddenInput{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1}
 
+/* The two doors at the bottom of sign in. No blur and no wash: the same panel,
+   the same border and the same accent the rest of the product already uses. */
+.doors{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.shell .demoDoor{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--accent);background:var(--panel);color:#edf2f0;transition:background .2s,transform .16s}
+.shell .demoDoor:hover{background:#16211c}
+.shell .demoDoor:active{transform:scale(.99)}
+.demoDoor span,.installDoor span{display:grid;gap:3px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.demoDoor b,.installDoor b{font-size:15px}
+.demoDoor small,.installDoor small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.demoDoor svg{flex:none;color:var(--accent)}
+.installDoor{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+/* A normal wrapping paragraph. As a flex row every word and every <b> became its
+   own column, which is what put one word per line on his phone. */
+.installDoor .note{margin:0;display:block;font-size:12.5px;line-height:1.5;overflow-wrap:anywhere;color:var(--muted)}
+.installDoor .note svg{display:inline-block;vertical-align:-2px;margin-right:5px;color:var(--accent)}
+
 @media(max-width:760px){
-  /* The tab bar is fixed to the bottom of the screen. A backdrop-filter on the
-     header makes the header a containing block for fixed children, which put the
-     bar on top of the brand instead of under the thumb, so the header goes plain
-     on a phone. */
-  .workspace .header{position:static;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-bottom:1px solid rgba(255,255,255,.09);padding-inline:2px}
-  .workspace{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-  .workspaceNav{background:rgba(10,16,20,.72);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
-    border-top:1px solid rgba(255,255,255,.12);border-radius:20px 20px 0 0;box-shadow:0 -20px 44px rgba(0,0,0,.55);
-    padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
-  .workspaceNav a{transition:transform .16s,color .16s}
-  .workspaceNav a:active{transform:scale(.9)}
-  .shell .workspaceNav a[aria-current=page]{background:rgba(53,201,127,.16);border-radius:13px;box-shadow:inset 0 0 0 1px rgba(53,201,127,.3)}
-  .workspaceNav a[aria-current=page] svg{color:#63f2ab;filter:drop-shadow(0 0 9px rgba(53,201,127,.6))}
-  .card{border-radius:18px}
-  .hero{letter-spacing:-.05em}
+  /* The bottom tab bar is fixed to the screen. A backdrop-filter on an ancestor
+     makes that ancestor a containing block for fixed children, which is what put
+     the bar over the ClaimKro mark, so the header stays plain at phone width. */
+  .workspace .header{position:static;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding-inline:2px}
 }
-@media(prefers-reduced-motion:reduce){.content,.card{animation:none}}
