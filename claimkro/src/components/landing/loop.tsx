@@ -27,7 +27,8 @@ export type Beat = {
   side: 'a' | 'b';
   media:
     | { kind: 'phone'; src: string; alt: string; cap: [string, string] }
-    | { kind: 'frame'; src: string; alt: string; cap: [string, string]; width: number; height: number };
+    | { kind: 'frame'; src: string; alt: string; cap: [string, string]; width: number; height: number }
+    | { kind: 'photo'; src: string; alt: string; cap: [string, string] };
 };
 
 export function Loop({ beats }: { beats: Beat[] }) {
@@ -81,6 +82,15 @@ export function Loop({ beats }: { beats: Beat[] }) {
                     <div className={styles.phone}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={b.media.src} alt={b.media.alt} width={780} height={1688} loading="lazy" decoding="async" />
+                    </div>
+                  ) : b.media.kind === 'photo' ? (
+                    <div className={styles.photo}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={b.media.src} alt={b.media.alt} width={1800} height={1200} loading="lazy" decoding="async" />
+                      <figcaption className={styles.frameCap}>
+                        <b>{b.media.cap[0]}</b>
+                        <span>{b.media.cap[1]}</span>
+                      </figcaption>
                     </div>
                   ) : (
                     <div className={styles.frame}>

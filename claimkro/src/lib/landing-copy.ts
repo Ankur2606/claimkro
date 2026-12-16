@@ -16,7 +16,8 @@ export const LANDING = {
       'ClaimKro counts it from three photographs a week, checks the count against the payments the shop already takes, and prices the part of the loss the cover does not reach.',
     cta: 'Open the register',
     note: 'No account. It opens on a stored run.',
-    photoCap: 'One shelf. Every packet on it is a line of stock.',
+    photoCap: 'The counter, and the phone he already owns.',
+    photoTag: 'Generated image',
   },
 
   band: {
@@ -49,14 +50,21 @@ export const LANDING = {
   strip: {
     folio: ['03', 'What a sweep sees'],
     items: [
-      { src: '/photos/shop-front-1200.webp', cap: 'A kirana counter, shutter up', tag: 'Photograph' },
-      { src: '/photos/shelves-wide-1600.webp', cap: 'A shelf, every packet a line', tag: 'Photograph' },
-      { src: '/photos/street-1200.webp', cap: 'The street the shop opens onto', tag: 'Photograph' },
+      {
+        src: '/photos/astra-storeroom-1600.webp',
+        cap: 'The storeroom behind the counter',
+        alt: 'Sacks of grain, cartons and a fan in a shop storeroom, shelves of stock on the right',
+        tag: 'Generated image',
+      },
+      {
+        src: '/photos/astra-portrait-1600.webp',
+        cap: 'The same counter, over his shoulder',
+        alt: 'A shopkeeper seen from behind, holding a phone with a blank screen, shelves of stock ahead',
+        tag: 'Generated image',
+      },
     ],
     note:
-      'Photographs, not renders. The product is about shops like these, so the page shows shops like these. None of them is a customer and none of them was paid.',
-    credit:
-      'Photographs by Sdkb, Renzilde and Naman Bhagat, from Wikimedia Commons, under CC BY 4.0 and CC BY SA 3.0 and CC BY SA 4.0.',
+      'These are images made for this page, not photographs of a real shop or a real customer. The product is about shops like these, so the page shows shops like these.',
   },
 
   wall: {

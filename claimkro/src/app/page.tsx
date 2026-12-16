@@ -17,9 +17,9 @@ export const dynamic = 'force-dynamic';
  * ruled strip. A shopkeeper's phone, then a judge's laptop.
  *
  * Everything below the headline is either a figure read from the stored run or a
- * screen captured from the build. The photographs are real photographs of real
- * shops, credited in the footer, because the alternative was a drawing and a
- * drawing is what makes a page look generated.
+ * screen captured from the build. The images were made for this page and are
+ * labelled as such, because a drawing would read as a drawing and a borrowed
+ * photograph would read as a claim about a customer.
  */
 export default function Landing() {
   const run = buildDemoRun();
@@ -35,12 +35,10 @@ export default function Landing() {
       side: 'a',
       figure: `${run.sweep.captures} captures, ${run.sweep.captures} hashes`,
       media: {
-        kind: 'frame',
-        src: '/shots/sources-1440-crop.webp',
-        alt: 'The sources screen: the three captures, the two money trails and the reconciliation',
-        cap: ['The sources', '90 days, two trails'],
-        width: 860,
-        height: 800,
+        kind: 'photo',
+        src: '/photos/astra-shelf-1800.webp',
+        alt: 'A phone held up at a shelf of oil, flour and packets, price tags clipped to the shelf edge',
+        cap: ['The sweep', 'Three captures a week'],
       },
     },
     {
@@ -110,20 +108,22 @@ export default function Landing() {
               </div>
             </div>
 
+            <div className={styles.heroShotWrap}>
             <figure className={styles.heroShot}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/photos/hero-shelf-1600.webp"
-                alt="A shop shelf packed with packets, photographed in a grocery store"
-                width={1753}
-                height={2200}
+                src="/photos/astra-counter-2000.webp"
+                alt="A shopkeeper behind his counter looking at a phone, shelves of stock behind him"
+                width={2000}
+                height={1333}
                 decoding="async"
               />
-              <figcaption className={styles.shotCap}>
-                <span>{LANDING.hero.photoCap}</span>
-                <span>Photograph</span>
-              </figcaption>
             </figure>
+            <p className={styles.shotCap}>
+              <span>{LANDING.hero.photoCap}</span>
+              <span>{LANDING.hero.photoTag}</span>
+            </p>
+            </div>
           </div>
         </div>
 
@@ -152,7 +152,7 @@ export default function Landing() {
             {LANDING.strip.items.map((item) => (
               <figure key={item.src} className={styles.stripItem}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.src} alt={item.cap} loading="lazy" decoding="async" />
+                <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
                 <figcaption className={styles.stripCap}>
                   <b>{item.cap}</b>
                   <span>{item.tag}</span>
@@ -195,7 +195,7 @@ export default function Landing() {
           <p className={styles.footFine}>
             {COPY.footer.note} {DISCLAIMER} Demo merchant, staged data, no account needed. Paytm assists the
             merchant under a written mandate and receives nothing from the insurer. Nothing here is submitted to
-            Paytm. {LANDING.strip.credit}
+            Paytm.
           </p>
         </div>
       </footer>
