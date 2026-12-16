@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 /** Attempts a frame gets before the job is called failed. */
-const MAX_ATTEMPTS = 4;
+const MAX_ATTEMPTS = 8;
 
 /**
  * One poll, one bounded attempt.
@@ -129,8 +129,17 @@ export async function GET(_request: Request, { params }: { params: { id: string 
     });
     return NextResponse.json(payload, { headers: { 'cache-control': 'no-store' } });
   } catch (error) {
-    const message = (error as Error).message.slice(0, 200);
+    const raw = (error as Error).message;
+    const busy = /503|high demand|overload|429/i.test(raw);
     const failed = attempts >= MAX_ATTEMPTS;
+    // A failure the merchant can read. Nothing was guessed, the frame is still on
+    // the server, and the next tap tries the same photograph rather than asking
+    // for a new one.
+    const message = failed
+      ? busy
+        ? 'The reader could not read this photograph because the model was busy, eight times in a row. Nothing was guessed and the photograph is still on the server, so tap read again in a moment.'
+        : `The reader could not read this photograph. Nothing was guessed and the photograph is still on the server, so tap read again. (${raw.slice(0, 120)})`
+      : raw.slice(0, 200);
     // A failed attempt says which stage it failed at rather than going quiet.
     const at = `failed at ${reached}`;
     await db.readJob.update({
