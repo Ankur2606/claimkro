@@ -413,7 +413,9 @@ export function buildHarness(opts: HarnessOptions) {
                 ms: Date.now() - t0,
               }),
             );
-            await new Promise((r) => setTimeout(r, 2500));
+            // High demand arrives in bursts, so the wait grows: a two second
+            // retry lands inside the same burst and fails again.
+            await new Promise((r) => setTimeout(r, attempt === 1 ? 4000 : 9000));
           }
         }
       }
