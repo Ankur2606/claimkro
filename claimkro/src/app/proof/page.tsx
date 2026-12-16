@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { demoDetail } from '@/lib/demo/run';
 import { LiveRunButton } from './live';
 import { RUN_TRUSTWORTHY } from '@/lib/demo/trust';
+import { redirect } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,6 +24,10 @@ const rupees = (paise: number) => `Rs ${(paise / 100).toLocaleString('en-IN')}`;
  * button above re-runs the same graph on a real photograph with the vision model.
  */
 export default function ProofPage() {
+  /* Every figure on this page is the stored run's. Until the rebuilt run lands
+     the page has nothing honest to print, so it sends the reader to the tour,
+     where the method is shown without the money. */
+  if (!RUN_TRUSTWORTHY) redirect('/tour?step=5');
   const d = demoDetail();
   const run = d.harness;
   const questions = run.questions as unknown as { lineId: string; question: string; answer: string | null }[];
