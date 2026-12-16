@@ -12,14 +12,14 @@
   --g-ink: #090d10;
   --g-slate: #121a1e;
   --g-graphite: #202a2f;
-  --g-accent: #42f58d;
-  --g-accent-18: rgba(66, 245, 141, 0.18);
-  --g-accent-90: rgba(66, 245, 141, 0.9);
+  --g-accent: #35c97f;
+  --g-accent-18: rgba(53, 201, 127, 0.18);
+  --g-accent-90: rgba(53, 201, 127, 0.9);
 
   --g-text: #f2f6f4;
   --g-text-2: #a9b6b4;
-  --g-text-3: #71807f;
-  --g-loss: #B5716A;
+  --g-text-3: #8b9691;
+  --g-loss: #c4756b;
 
   --g-glass: rgb(32 42 47 / 54%);
   --g-glass-blur: 24px;
