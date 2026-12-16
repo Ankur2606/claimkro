@@ -5,6 +5,7 @@ import { readAnySession } from '@/lib/auth/session';
 import { rupees, toPaise } from '@/lib/money';
 import { Dashboard, type DashboardView } from '@/components/app/dashboard';
 import { InstallHint } from '@/components/pwa/register';
+import { InstallGate } from '@/components/pwa/install-gate';
 import { EmptyShop } from '@/components/app/empty-shop';
 import { DEMO_EMAIL } from '@/lib/auth/demo';
 import { getAccount } from '@/lib/auth/account';
@@ -192,6 +193,7 @@ export default async function AppHome() {
 
   return (
     <div className="g">
+      <InstallGate />
       <Dashboard view={view} />
       <InstallHint />
     </div>

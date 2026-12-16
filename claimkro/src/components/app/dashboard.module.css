@@ -813,3 +813,12 @@
   font-size: 12px;
   line-height: 18px;
 }
+
+/* the ledger rows read as one line: the product first, the verdict after it */
+.rowSimple {
+  grid-template-areas: none;
+}
+
+.rowSimple .rowWho {
+  grid-area: auto;
+}
