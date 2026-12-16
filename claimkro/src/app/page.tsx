@@ -3,6 +3,7 @@ import { buildDemoRun } from '@/lib/demo/run';
 import { rupees } from '@/lib/money';
 import { COPY, DISCLAIMER } from '@/lib/copy';
 import { Poster } from '@/components/landing/poster';
+import { Scrub } from '@/components/landing/scrub';
 import s from '@/components/landing/plakat.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -95,6 +96,8 @@ export default function Landing() {
             <span>Generated image</span>
           </figcaption>
         </figure>
+
+        <Scrub posterSrc="/seq/seq-0096.webp" />
 
         <Poster
           registerPaise={register}

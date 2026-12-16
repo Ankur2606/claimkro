@@ -554,3 +554,60 @@
   height: 100%;
   background: var(--pl-red);
 }
+
+/* ---------------- the scrub ----------------
+   A defined scroll length, not an infinite one: three viewports of travel for
+   ninety six frames, so the page still has a bottom. */
+.scrubTrack {
+  height: 300vh;
+  border-top: var(--pl-rule) solid var(--pl-ink);
+  background: var(--pl-paper);
+}
+
+.scrubStage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--pl-16);
+  padding: var(--pl-16) 20px;
+  background: var(--pl-paper);
+}
+
+.scrubHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pl-16);
+}
+
+.scrubLine {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pl-steel);
+  text-align: right;
+}
+
+.scrubCanvas,
+.scrubPoster {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+  background: var(--pl-ink);
+}
+
+@media (min-width: 900px) {
+  .scrubStage {
+    padding: var(--pl-24) 48px;
+    gap: var(--pl-24);
+  }
+
+  .scrubLine {
+    font-size: 15px;
+  }
+}
