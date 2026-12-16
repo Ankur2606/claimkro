@@ -38,20 +38,24 @@ export default function Clause() {
 
       <ul className="k-rows" style={{ marginTop: 32 }}>
         <li className="k-row">
-          <span className="k-rl">On a total loss, he carries</span>
-          <span className="k-rv gap">{rupees(carried)}</span>
+          <span className="k-rl">Claim for the full register</span>
+          <span className="k-rv">{rupees(register, { paise: true })}</span>
         </li>
         <li className="k-row">
-          <span className="k-rl">On a claim at full register value, the average clause deducts</span>
-          <span className="k-rv">{rupees(deduction)}</span>
+          <span className="k-rl">Deducted by the clause</span>
+          <span className="k-rv">{rupees(deduction, { paise: true })}</span>
         </li>
         <li className="k-row">
-          <span className="k-rl">What the clause leaves</span>
-          <span className="k-rv">{rupees(register - deduction)}</span>
+          <span className="k-rl">Leaves</span>
+          <span className="k-rv">{rupees(register - deduction, { paise: true })}</span>
         </li>
         <li className="k-row">
           <span className="k-rl">Capped at the sum insured</span>
-          <span className="k-rv">{rupees(cover)}</span>
+          <span className="k-rv">{rupees(Math.max(0, register - deduction - cover), { paise: true })}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Paid</span>
+          <span className="k-rv">{rupees(cover, { paise: true })}</span>
         </li>
       </ul>
       <p className="k-sec" style={{ marginTop: 14 }}>
