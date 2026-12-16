@@ -1,0 +1,25 @@
+const p = require('/downloads/claimkro/claimkro/node_modules/puppeteer-core');
+const fs = require('fs');
+const BASE = 'http://localhost:3101';
+const ROUTES = ['/','/app','/sweep','/demo','/demo/pack','/demo/clause','/start','/start/setup','/start/merchant','/pay','/proof','/sources','/policy','/privacy','/terms','/about'];
+(async () => {
+  const b = await p.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const out = {};
+  for (const r of ROUTES) {
+    const pg = await b.newPage();
+    try {
+      const res = await pg.goto(BASE + r, { waitUntil: 'domcontentloaded', timeout: 25000 });
+      await new Promise(x => setTimeout(x, 250));
+      const links = await pg.evaluate(() => Array.from(document.querySelectorAll('a[href]')).map(a => ({
+        href: a.getAttribute('href'), text: (a.textContent || '').trim().slice(0, 40), chrome: !!a.closest('header,footer,nav'),
+      })));
+      const body = [...new Set(links.filter(l => !l.chrome && l.href.startsWith('/')).map(l => l.href.split('#')[0].replace(/\/$/, '') || '/'))].sort();
+      const chrome = [...new Set(links.filter(l => l.chrome && l.href.startsWith('/')).map(l => l.href.split('#')[0].replace(/\/$/, '') || '/'))].sort();
+      out[r] = { status: res && res.status(), body, chrome };
+    } catch (e) { out[r] = { error: e.message.slice(0, 60) }; }
+    await pg.close();
+  }
+  await b.close();
+  fs.writeFileSync('/downloads/arc/links-measured.json', JSON.stringify(out, null, 1));
+  for (const k in out) console.log(k, JSON.stringify(out[k]));
+})();
