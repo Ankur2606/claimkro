@@ -31,6 +31,21 @@ export type DashboardProps={
 const PILLS=['All','Matched','Needs review'] as const;
 type Pill=typeof PILLS[number];
 
+/**
+ * A stock row's tile carries the packet's own colour, and the pack colours run
+ * from a near black biscuit wrapper to a near white soap. One fixed ink for the
+ * letter disappears on half of them, so the letter is white or near black by the
+ * colour's own lightness.
+ */
+const tileInk=(colour:string)=>{
+ const hex=/^#([0-9a-f]{6})$/i.exec(colour.trim());
+ if(!hex)return 'var(--ck-text)';
+ const n=parseInt(hex[1],16);
+ const channel=(v:number)=>{const c=v/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4};
+ const luminance=.2126*channel(n>>16&255)+.7152*channel(n>>8&255)+.0722*channel(n&255);
+ return luminance>.45?'#141821':'#fff';
+};
+
 export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}:DashboardProps){
  // Two filters over the same list: the search box in the greeting and the pill row
  // under the tabs. Both are real, and both narrow the stock list.
@@ -86,9 +101,9 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
    {!sweep&&!claim&&<p className={s.note}>Nothing recorded yet. Scan a shelf to start.</p>}
   </section>
  </div>
- <div className={s.pills} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.pill} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div>
+ <div className={s.filterChips} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.filterChip} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div>
  {items.length?<ul className={s.items}>{shown.map(item=><li key={item.code} className={s.item}>
-  <span className={s.thumb} style={{background:item.colour}} aria-hidden="true">{item.name.slice(0,1)}</span>
+  <span className={s.thumb} style={{background:item.colour,color:tileInk(item.colour)}} aria-hidden="true">{item.name.slice(0,1)}</span>
   <span className={s.itemText}><b>{item.name}</b><small>{item.pack} · {rupees(item.unitCost)} per pack · {item.qty} counted</small></span>
   <span className={s.itemEnd}><b>{rupees(item.qty*item.unitCost)}</b><StatusBadge state={item.held?'review':'complete'}/></span>
  </li>)}</ul>:<div className={s.emptyCard}><b>No stock counted yet</b><p>Scan a shelf and ClaimKro builds the register from the photo, then values it at what you paid.</p><Link href="/sweep?fresh=1" className={s.outline}>Scan the first shelf</Link></div>}

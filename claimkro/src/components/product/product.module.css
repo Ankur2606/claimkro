@@ -200,6 +200,25 @@
 .partial p{margin:0;font-size:12.5px;line-height:1.45;color:var(--ck-hero-ink-2)}
 .stale{margin:10px 0 0;padding:9px 12px;border-radius:10px;border:1px solid var(--ck-warning-soft);background:var(--ck-warning-soft);color:var(--ck-text);font-size:12.5px;line-height:1.45}
 .stale b{color:var(--ck-warning)}
+/* The saved stock register list. dashboard.tsx asks for these four names and
+   they had never been written, so a row fell back to inline text: the tile had
+   no size and sat against the name, the name and the pack ran together as one
+   string, and the count ran into the value. One row per packet, the packet's
+   own colour on the tile, the value at the right. */
+.items{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:11px;min-width:0;
+  padding:10px 12px;border:1px solid var(--ck-border);border-radius:14px;background:var(--ck-elevated)}
+.thumb{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;
+  border-radius:11px;font-size:15px;font-weight:700;line-height:1;box-shadow:inset 0 0 0 1px rgba(128,128,128,.3)}
+.itemText{display:grid;gap:2px;min-width:0}
+.itemText b{font-size:14px;font-weight:600;line-height:1.25;color:var(--ck-text);overflow-wrap:anywhere}
+.itemText small{font-size:12px;line-height:1.4;color:var(--ck-text-2)}
+.itemEnd{display:grid;gap:5px;justify-items:end;flex:none}
+.itemEnd b{font-size:14px;line-height:1.2;color:var(--ck-text)}
+@media(max-width:400px){
+  .item{grid-template-columns:34px minmax(0,1fr) auto;gap:9px;padding:9px 10px}
+  .thumb{width:34px;height:34px;border-radius:10px;font-size:14px}
+}
 .itemEnd b,.actText small,.heroSub,.quick small{font-variant-numeric:tabular-nums}
 
 /* At 390 the one action that creates the value has to sit above the fold, so the
