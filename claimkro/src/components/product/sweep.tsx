@@ -34,6 +34,20 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  const [run,setRun]=useState<ProductRun|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[pending,setPending]=useState(''),[activeId,setActiveId]=useState<string|null>(null);
  const [loading,setLoading]=useState(Boolean(resumeId));
  const abort=useRef(false),locked=useRef(false),reduce=useReducedMotion();
+ const cameraRef=useRef<HTMLInputElement>(null);
+ const [cameraNote,setCameraNote]=useState('');
+ /**
+  * The camera opens the phone's own camera app.
+  *
+  * A file input with capture="environment" cannot be refused by the browser, so
+  * the button always does something. If nothing comes back in a few seconds the
+  * line under it says so in words rather than leaving a button that looks dead.
+  */
+ const openCamera=()=>{
+   setCameraNote('Opening the camera…');
+   window.setTimeout(()=>setCameraNote(note=>note==='Opening the camera…'?'Nothing came back from the camera. Allow the camera for this site, or use Upload photos.':note),8000);
+   cameraRef.current?.click();
+ };
  const refresh=async(id:string)=>{const state=await request<ProductRun>(`/api/product/sweeps/${id}`);if(!abort.current)setRun(state);return state;};
  useEffect(()=>{abort.current=false;if(resumeId)refresh(resumeId).catch(e=>setError(e.message)).finally(()=>setLoading(false));return()=>{abort.current=true;};},[resumeId]);
  useEffect(()=>{
@@ -95,7 +109,7 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/sweep"/>
  <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName}{sample?' · Sample workspace':''}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>Shelf sweep</h1><p className={s.lead}>Add a frame for each distinct shelf. We’ll read the photos and price only the stock with a matched supplier cost.</p>
  <div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card} aria-labelledby="frame-title"><h2 id="frame-title">{finished?'Saved frames':'Add frames'}</h2>
- {!finished&&<><div className={s.picker}><label className={s.outline}><Camera size={17}/> Camera<input type="file" accept="image/*" capture="environment" aria-label="Take a photo" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'camera');e.target.value='';}}/></label><label className={s.outline}><FileImage size={17}/> Upload photos<input type="file" multiple accept="image/*" aria-label="Upload photos" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label><label className={s.outline}><Film size={17}/> Use video still<input type="file" accept="video/*" aria-label="Upload a short clip" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'video');e.target.value='';}}/></label></div><p className={s.note}>Up to 5 non-overlapping frames. A clip contributes one still and is not a video authenticity check.</p></>}
+ {!finished&&<><div className={s.picker}><button type="button" className={s.outline} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={openCamera}><Camera size={17}/> Camera</button><label className={s.outline}><FileImage size={17}/> Upload photos<input type="file" multiple accept="image/*" aria-label="Upload photos" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label><label className={s.outline}><Film size={17}/> Use video still<input type="file" accept="video/*" aria-label="Upload a short clip" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'video');e.target.value='';}}/></label></div><input ref={cameraRef} type="file" accept="image/*" capture="environment" className={s.hiddenInput} aria-label="Take a photo" onChange={e=>{setCameraNote('');pick(e.target.files,'camera');e.target.value='';}}/>{cameraNote&&<p className={s.note} role="status">{cameraNote}</p>}<p className={s.note}>Up to 5 non-overlapping frames. A clip contributes one still and is not a video authenticity check.</p></>}
  {sample&&!finished&&<><p className={s.note}><FlaskConical size={14} aria-hidden="true"/> Sample photos run through the same reader. Use non-sensitive photos when testing.</p><div className={s.samples}>{samplePhotos.map(photo=><button className={s.outline} key={photo.src} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={()=>void add([{url:photo.src,name:photo.name,source:'sample'}],true)}>
  {/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo.src} alt=""/>{photo.name}</button>)}</div></>}
  {referencePhotos.length>0&&!finished&&!(run?.frames.length)&&<div className={s.sectionActions}><button type="button" className={s.outline} disabled={busy||loading} onClick={()=>void add(referencePhotos.map(photo=>({name:photo.name,url:photo.src,source:'sample'})))}><FileImage size={17}/> Load all five reference photos</button></div>}

@@ -1,6 +1,6 @@
 # Design handover, 16 Dec 2026, 18:32 IST
 
-Production is live at https://claimkro.netlify.app from master commit 1bfd750.
+Production is live at https://idyllic-lollipop-42a46e.netlify.app from master commit 1bfd750.
 What is on it: the ink design, the empty dashboard state (no figure until the
 rebuilt run lands), one ink manifest with the old white icons deleted, the PWA
 (worker, offline screen, install path), the account screens, and the prune where

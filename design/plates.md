@@ -27,7 +27,7 @@ The ink values were sampled from the plates themselves and became the palette:
 made by `claimkro/scripts/capture-screens.mjs` against a running build:
 
 ```
-BASE=https://claimkro.netlify.app node scripts/capture-screens.mjs
+BASE=https://idyllic-lollipop-42a46e.netlify.app node scripts/capture-screens.mjs
 ```
 
 Run it after any change to a screen and commit the WebP files. A screen on the

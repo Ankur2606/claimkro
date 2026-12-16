@@ -2,7 +2,7 @@
  * Capture the eight screens the landing's wall shows, at the two widths the page
  * is built for, and print where each file landed.
  *
- *   BASE=https://claimkro.netlify.app node scripts/capture-screens.mjs
+ *   BASE=https://idyllic-lollipop-42a46e.netlify.app node scripts/capture-screens.mjs
  *   BASE=http://127.0.0.1:3111 node scripts/capture-screens.mjs
  *
  * The wall is the one part of the landing a judge cannot fake, so it is captured
