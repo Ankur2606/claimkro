@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
-import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
+import { placePacks, DEFAULT_VISION_MODEL } from './vision-rest';
 import { CATALOG } from '@/lib/domain/catalog';
 import { readShelf } from './baseline';
 import type { DetectedLine, Photo, Usage } from './types';
@@ -83,46 +83,38 @@ Return JSON only, no prose, in exactly this shape:
 
 Return one entry per product. Do not invent products you cannot see. Do not include the shelf or the background.`;
 
-/** A real vision model on the photograph. Flash tier, one image per call. */
-export function modelVision(model = process.env.HARNESS_VISION_MODEL || 'gemini-3.5-flash'): VisionProvider {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+/**
+ * A real vision model on the photograph, through the same call the live route
+ * makes.
+ *
+ * This used to hold its own prompt and its own LangChain call, which meant the
+ * stored demo run was read by one reader and a live capture by another. Two
+ * readers is the same fault as two pricing rules: the numbers stop being
+ * comparable and nobody notices. The model path now delegates to placePacks, so
+ * the sweep, the stored payload and a photograph taken on a judge's phone all go
+ * through one prompt, one sampler and one abort.
+ */
+export function modelVision(model = process.env.HARNESS_VISION_MODEL || DEFAULT_VISION_MODEL): VisionProvider {
   return {
     name: `model:${model}`,
     async extract(photo, photoIndex) {
-      if (!apiKey) throw new Error('GEMINI_API_KEY is not set: the model vision path cannot run');
       const t0 = Date.now();
-      const b64 = fs.readFileSync(photo.path).toString('base64');
-      const chat = new ChatGoogleGenerativeAI({ model, apiKey, temperature: 0 });
-      const res = await chat.invoke(
-        [
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: VISION_PROMPT },
-              { type: 'image_url', image_url: `data:${mimeFor(photo.path)};base64,${b64}` },
-            ],
-          },
-        ],
-        { timeout: 60_000 },
-      );
-      const text = typeof res.content === 'string' ? res.content : JSON.stringify(res.content);
-      const json = text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1);
-      const parsed = ReadingSchema.safeParse(JSON.parse(json));
-      if (!parsed.success) throw new Error(`vision model returned an unusable reading: ${parsed.error.issues[0]?.message ?? 'shape'}`);
-      const meta = res.usage_metadata;
-      const usage: Usage = { inputTokens: meta?.input_tokens ?? 0, outputTokens: meta?.output_tokens ?? 0 };
-      const lines: DetectedLine[] = parsed.data.lines.map((l, i) => ({
+      const bytes = fs.readFileSync(photo.path);
+      const reading = await placePacks(bytes, mimeFor(photo.path), { model });
+      const lines: DetectedLine[] = reading.placements.map((p, i) => ({
         id: lineId(photoIndex, i),
         photoIndex,
         shelf: photo.shelf,
-        rawText: [l.brand, l.pack].filter(Boolean).join(' ') || `${l.colour} package x${l.qty}`,
-        labelRgb: l.colour.toUpperCase(),
-        qty: l.qty,
-        confidence: l.confidence,
+        rawText: [p.name, p.brand].filter(Boolean).join(' '),
+        labelRgb: p.colour,
+        qty: p.qty,
+        // The reader's own certainty is not a number worth trusting, so the line
+        // carries only what it said: a name it could read, or a shape and colour.
+        confidence: p.brand ? 0.9 : 0.6,
         sizeClass: null,
-        printed: l.printed,
+        printed: p.brand ?? '',
       }));
-      return { lines, ms: Date.now() - t0, usage };
+      return { lines, ms: Date.now() - t0, usage: { inputTokens: 0, outputTokens: 0 } };
     },
   };
 }

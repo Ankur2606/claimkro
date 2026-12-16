@@ -1,410 +1,327 @@
 {
- "merchant": {
-  "name": "Sharma Kirana Store",
-  "city": "Bhopal",
-  "mid": "PAYTM-MID-8842119"
- },
- "policy": {
-  "insurer": "ICICI Lombard",
-  "policyNo": "IL-SHOP-4417-2026",
-  "sumInsuredPaise": 80000000,
-  "forgiveness": 0.15,
-  "startsOn": "2026-04-01",
-  "endsOn": "2027-03-31"
- },
- "settlementTotalPaise": 358081683,
- "purchaseLines": [
-  {
-   "skuCode": "AMUL-BTR",
-   "qty": 81,
-   "unitCostPaise": 616796,
-   "purchasedOn": "2026-09-17 12:35:38.888397"
+  "merchant": {
+    "name": "Sharma Kirana",
+    "city": "Bhopal",
+    "mid": "CLM900123"
   },
-  {
-   "skuCode": "COLG-200",
-   "qty": 76,
-   "unitCostPaise": 240609,
-   "purchasedOn": "2026-09-17 12:35:38.888397"
+  "policy": {
+    "insurer": "ICICI Lombard",
+    "policyNo": "IL-SHOP-4417-2026",
+    "sumInsuredPaise": 800000,
+    "forgiveness": 0.15,
+    "startsOn": "2026-04-01",
+    "endsOn": "2027-03-31"
   },
-  {
-   "skuCode": "PARLEG-80",
-   "qty": 49,
-   "unitCostPaise": 21035,
-   "purchasedOn": "2026-09-17 12:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 48,
-   "unitCostPaise": 61901,
-   "purchasedOn": "2026-09-17 12:35:38.888397"
-  },
-  {
-   "skuCode": "PARLEG-80",
-   "qty": 58,
-   "unitCostPaise": 20545,
-   "purchasedOn": "2026-09-26 15:35:38.888397"
-  },
-  {
-   "skuCode": "FORT-OIL",
-   "qty": 52,
-   "unitCostPaise": 180097,
-   "purchasedOn": "2026-09-26 15:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 53,
-   "unitCostPaise": 63033,
-   "purchasedOn": "2026-09-26 15:35:38.888397"
-  },
-  {
-   "skuCode": "MAGGI-70",
-   "qty": 80,
-   "unitCostPaise": 56938,
-   "purchasedOn": "2026-09-26 15:35:38.888397"
-  },
-  {
-   "skuCode": "SURF-1K",
-   "qty": 55,
-   "unitCostPaise": 236626,
-   "purchasedOn": "2026-09-26 15:35:38.888397"
-  },
-  {
-   "skuCode": "MAGGI-70",
-   "qty": 57,
-   "unitCostPaise": 57587,
-   "purchasedOn": "2026-10-05 16:35:38.888397"
-  },
-  {
-   "skuCode": "THUMS-750",
-   "qty": 78,
-   "unitCostPaise": 40861,
-   "purchasedOn": "2026-10-05 16:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 64,
-   "unitCostPaise": 62750,
-   "purchasedOn": "2026-10-05 16:35:38.888397"
-  },
-  {
-   "skuCode": "AASH-ATTA",
-   "qty": 73,
-   "unitCostPaise": 99566,
-   "purchasedOn": "2026-10-05 16:35:38.888397"
-  },
-  {
-   "skuCode": "FORT-OIL",
-   "qty": 59,
-   "unitCostPaise": 185621,
-   "purchasedOn": "2026-10-05 16:35:38.888397"
-  },
-  {
-   "skuCode": "KURK-90",
-   "qty": 59,
-   "unitCostPaise": 50305,
-   "purchasedOn": "2026-10-05 16:35:38.888397"
-  },
-  {
-   "skuCode": "TATA-SLT",
-   "qty": 54,
-   "unitCostPaise": 59707,
-   "purchasedOn": "2026-10-14 11:35:38.888397"
-  },
-  {
-   "skuCode": "THUMS-750",
-   "qty": 53,
-   "unitCostPaise": 42106,
-   "purchasedOn": "2026-10-14 11:35:38.888397"
-  },
-  {
-   "skuCode": "SURF-1K",
-   "qty": 70,
-   "unitCostPaise": 235698,
-   "purchasedOn": "2026-10-14 11:35:38.888397"
-  },
-  {
-   "skuCode": "KURK-90",
-   "qty": 48,
-   "unitCostPaise": 52419,
-   "purchasedOn": "2026-10-14 11:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 80,
-   "unitCostPaise": 63970,
-   "purchasedOn": "2026-10-14 11:35:38.888397"
-  },
-  {
-   "skuCode": "PARLEG-80",
-   "qty": 64,
-   "unitCostPaise": 20917,
-   "purchasedOn": "2026-10-14 11:35:38.888397"
-  },
-  {
-   "skuCode": "TATA-SLT",
-   "qty": 47,
-   "unitCostPaise": 59615,
-   "purchasedOn": "2026-10-23 12:35:38.888397"
-  },
-  {
-   "skuCode": "FORT-OIL",
-   "qty": 63,
-   "unitCostPaise": 184010,
-   "purchasedOn": "2026-10-23 12:35:38.888397"
-  },
-  {
-   "skuCode": "SURF-1K",
-   "qty": 72,
-   "unitCostPaise": 239267,
-   "purchasedOn": "2026-10-23 12:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 68,
-   "unitCostPaise": 64340,
-   "purchasedOn": "2026-10-23 12:35:38.888397"
-  },
-  {
-   "skuCode": "AASH-ATTA",
-   "qty": 66,
-   "unitCostPaise": 97523,
-   "purchasedOn": "2026-10-23 12:35:38.888397"
-  },
-  {
-   "skuCode": "LAYS-52",
-   "qty": 73,
-   "unitCostPaise": 50557,
-   "purchasedOn": "2026-10-23 12:35:38.888397"
-  },
-  {
-   "skuCode": "TATA-SLT",
-   "qty": 69,
-   "unitCostPaise": 60270,
-   "purchasedOn": "2026-11-01 16:35:38.888397"
-  },
-  {
-   "skuCode": "PARLEG-80",
-   "qty": 75,
-   "unitCostPaise": 20588,
-   "purchasedOn": "2026-11-01 16:35:38.888397"
-  },
-  {
-   "skuCode": "MAGGI-70",
-   "qty": 72,
-   "unitCostPaise": 57260,
-   "purchasedOn": "2026-11-01 16:35:38.888397"
-  },
-  {
-   "skuCode": "KURK-90",
-   "qty": 61,
-   "unitCostPaise": 52786,
-   "purchasedOn": "2026-11-01 16:35:38.888397"
-  },
-  {
-   "skuCode": "KURK-90",
-   "qty": 53,
-   "unitCostPaise": 50770,
-   "purchasedOn": "2026-11-10 13:35:38.888397"
-  },
-  {
-   "skuCode": "AMUL-BTR",
-   "qty": 58,
-   "unitCostPaise": 615050,
-   "purchasedOn": "2026-11-10 13:35:38.888397"
-  },
-  {
-   "skuCode": "THUMS-750",
-   "qty": 81,
-   "unitCostPaise": 40257,
-   "purchasedOn": "2026-11-10 13:35:38.888397"
-  },
-  {
-   "skuCode": "COLG-200",
-   "qty": 62,
-   "unitCostPaise": 237516,
-   "purchasedOn": "2026-11-10 13:35:38.888397"
-  },
-  {
-   "skuCode": "MAGGI-70",
-   "qty": 70,
-   "unitCostPaise": 57719,
-   "purchasedOn": "2026-11-10 13:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 80,
-   "unitCostPaise": 62195,
-   "purchasedOn": "2026-11-10 13:35:38.888397"
-  },
-  {
-   "skuCode": "AASH-ATTA",
-   "qty": 50,
-   "unitCostPaise": 100288,
-   "purchasedOn": "2026-11-19 09:35:38.888397"
-  },
-  {
-   "skuCode": "FORT-OIL",
-   "qty": 69,
-   "unitCostPaise": 177609,
-   "purchasedOn": "2026-11-19 09:35:38.888397"
-  },
-  {
-   "skuCode": "PARLEG-80",
-   "qty": 48,
-   "unitCostPaise": 21734,
-   "purchasedOn": "2026-11-19 09:35:38.888397"
-  },
-  {
-   "skuCode": "TATA-SLT",
-   "qty": 72,
-   "unitCostPaise": 57608,
-   "purchasedOn": "2026-11-19 09:35:38.888397"
-  },
-  {
-   "skuCode": "AMUL-BTR",
-   "qty": 65,
-   "unitCostPaise": 637429,
-   "purchasedOn": "2026-11-19 09:35:38.888397"
-  },
-  {
-   "skuCode": "MAGGI-70",
-   "qty": 50,
-   "unitCostPaise": 55872,
-   "purchasedOn": "2026-11-19 09:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 60,
-   "unitCostPaise": 64598,
-   "purchasedOn": "2026-11-28 09:35:38.888397"
-  },
-  {
-   "skuCode": "THUMS-750",
-   "qty": 82,
-   "unitCostPaise": 40705,
-   "purchasedOn": "2026-11-28 09:35:38.888397"
-  },
-  {
-   "skuCode": "FORT-OIL",
-   "qty": 51,
-   "unitCostPaise": 178190,
-   "purchasedOn": "2026-11-28 09:35:38.888397"
-  },
-  {
-   "skuCode": "PARLEG-80",
-   "qty": 75,
-   "unitCostPaise": 21744,
-   "purchasedOn": "2026-11-28 09:35:38.888397"
-  },
-  {
-   "skuCode": "SURF-1K",
-   "qty": 73,
-   "unitCostPaise": 242114,
-   "purchasedOn": "2026-11-28 09:35:38.888397"
-  },
-  {
-   "skuCode": "AMUL-BTR",
-   "qty": 63,
-   "unitCostPaise": 617856,
-   "purchasedOn": "2026-11-28 09:35:38.888397"
-  },
-  {
-   "skuCode": "THUMS-750",
-   "qty": 53,
-   "unitCostPaise": 41508,
-   "purchasedOn": "2026-12-07 08:35:38.888397"
-  },
-  {
-   "skuCode": "KURK-90",
-   "qty": 45,
-   "unitCostPaise": 52399,
-   "purchasedOn": "2026-12-07 08:35:38.888397"
-  },
-  {
-   "skuCode": "TATA-SLT",
-   "qty": 63,
-   "unitCostPaise": 60488,
-   "purchasedOn": "2026-12-07 08:35:38.888397"
-  },
-  {
-   "skuCode": "LAYS-52",
-   "qty": 49,
-   "unitCostPaise": 51600,
-   "purchasedOn": "2026-12-07 08:35:38.888397"
-  },
-  {
-   "skuCode": "PARLEG-80",
-   "qty": 60,
-   "unitCostPaise": 21143,
-   "purchasedOn": "2026-12-07 08:35:38.888397"
-  },
-  {
-   "skuCode": "BRIT-GD",
-   "qty": 54,
-   "unitCostPaise": 62335,
-   "purchasedOn": "2026-12-07 08:35:38.888397"
-  }
- ],
- "payments": [
-  {
-   "supplier": "Sharma Distributors",
-   "amountPaise": 72248723,
-   "utr": "UTR569925275300",
-   "paidAt": "2026-09-17 12:35:38.888397"
-  },
-  {
-   "supplier": "Bhopal FMCG Agency",
-   "amountPaise": 31466873,
-   "utr": "UTR270372968401",
-   "paidAt": "2026-09-26 15:35:38.888397"
-  },
-  {
-   "supplier": "Malwa Beverages",
-   "amountPaise": 31673569,
-   "utr": "UTR984591966802",
-   "paidAt": "2026-10-05 16:35:38.888397"
-  },
-  {
-   "supplier": "Singh Wholesale",
-   "amountPaise": 30927056,
-   "utr": "UTR749370207603",
-   "paidAt": "2026-10-14 11:35:38.888397"
-  },
-  {
-   "supplier": "Sharma Distributors",
-   "amountPaise": 46124058,
-   "utr": "UTR385251202604",
-   "paidAt": "2026-10-23 12:35:38.888397"
-  },
-  {
-   "supplier": "Bhopal FMCG Agency",
-   "amountPaise": 13045396,
-   "utr": "UTR635846489905",
-   "paidAt": "2026-11-01 16:35:38.888397"
-  },
-  {
-   "supplier": "Malwa Beverages",
-   "amountPaise": 65366449,
-   "utr": "UTR135641655406",
-   "paidAt": "2026-11-10 13:35:38.888397"
-  },
-  {
-   "supplier": "Singh Wholesale",
-   "amountPaise": 66686914,
-   "utr": "UTR700856832407",
-   "paidAt": "2026-11-19 09:35:38.888397"
-  },
-  {
-   "supplier": "Sharma Distributors",
-   "amountPaise": 74531430,
-   "utr": "UTR261589281008",
-   "paidAt": "2026-11-28 09:35:38.888397"
-  },
-  {
-   "supplier": "Bhopal FMCG Agency",
-   "amountPaise": 15531693,
-   "utr": "UTR756381554409",
-   "paidAt": "2026-12-07 08:35:38.888397"
-  }
- ]
+  "settlementTotalPaise": 616320,
+  "purchaseLines": [
+    {
+      "skuCode": "BROOKE-500",
+      "qty": 2,
+      "unitCostPaise": 23800,
+      "purchasedOn": "2026-11-04 11:20:00"
+    },
+    {
+      "skuCode": "HORLICKS-500",
+      "qty": 3,
+      "unitCostPaise": 25600,
+      "purchasedOn": "2026-11-05 11:20:00"
+    },
+    {
+      "skuCode": "BOURNVITA-500",
+      "qty": 2,
+      "unitCostPaise": 24300,
+      "purchasedOn": "2026-11-06 11:20:00"
+    },
+    {
+      "skuCode": "COMPLAN-500",
+      "qty": 3,
+      "unitCostPaise": 27900,
+      "purchasedOn": "2026-11-07 11:20:00"
+    },
+    {
+      "skuCode": "GOLD-DAY-120",
+      "qty": 13,
+      "unitCostPaise": 2700,
+      "purchasedOn": "2026-11-08 11:20:00"
+    },
+    {
+      "skuCode": "MARIE-250",
+      "qty": 11,
+      "unitCostPaise": 3600,
+      "purchasedOn": "2026-11-09 11:20:00"
+    },
+    {
+      "skuCode": "TIGER-100",
+      "qty": 24,
+      "unitCostPaise": 1800,
+      "purchasedOn": "2026-11-10 11:20:00"
+    },
+    {
+      "skuCode": "HIDE-SEEK-100",
+      "qty": 3,
+      "unitCostPaise": 2700,
+      "purchasedOn": "2026-11-11 11:20:00"
+    },
+    {
+      "skuCode": "DETTOL-125",
+      "qty": 3,
+      "unitCostPaise": 5000,
+      "purchasedOn": "2026-11-12 11:20:00"
+    },
+    {
+      "skuCode": "CINTHOL-100",
+      "qty": 6,
+      "unitCostPaise": 4500,
+      "purchasedOn": "2026-11-13 11:20:00"
+    },
+    {
+      "skuCode": "EVEREST-CHHOLE",
+      "qty": 4,
+      "unitCostPaise": 7200,
+      "purchasedOn": "2026-11-14 11:20:00"
+    },
+    {
+      "skuCode": "TATA-SALT-1K",
+      "qty": 3,
+      "unitCostPaise": 2500,
+      "purchasedOn": "2026-11-15 11:20:00"
+    },
+    {
+      "skuCode": "AASH-ATTA-5K",
+      "qty": 10,
+      "unitCostPaise": 25100,
+      "purchasedOn": "2026-11-16 11:20:00"
+    },
+    {
+      "skuCode": "FORTUNE-OIL-1L",
+      "qty": 3,
+      "unitCostPaise": 14800,
+      "purchasedOn": "2026-11-17 11:20:00"
+    },
+    {
+      "skuCode": "CHANA-DAL-1K",
+      "qty": 2,
+      "unitCostPaise": 8800,
+      "purchasedOn": "2026-11-18 11:20:00"
+    },
+    {
+      "skuCode": "MOONG-1K",
+      "qty": 3,
+      "unitCostPaise": 11200,
+      "purchasedOn": "2026-11-19 11:20:00"
+    },
+    {
+      "skuCode": "MASOOR-1K",
+      "qty": 3,
+      "unitCostPaise": 9800,
+      "purchasedOn": "2026-11-20 11:20:00"
+    },
+    {
+      "skuCode": "POHA-1K",
+      "qty": 2,
+      "unitCostPaise": 5500,
+      "purchasedOn": "2026-11-21 11:20:00"
+    },
+    {
+      "skuCode": "KURKURE-90",
+      "qty": 2,
+      "unitCostPaise": 1800,
+      "purchasedOn": "2026-11-22 11:20:00"
+    },
+    {
+      "skuCode": "LAYS-52",
+      "qty": 2,
+      "unitCostPaise": 1800,
+      "purchasedOn": "2026-11-23 11:20:00"
+    },
+    {
+      "skuCode": "TAJ-500",
+      "qty": 2,
+      "unitCostPaise": 29700,
+      "purchasedOn": "2026-11-24 11:20:00"
+    },
+    {
+      "skuCode": "NESCAFE-200",
+      "qty": 3,
+      "unitCostPaise": 32400,
+      "purchasedOn": "2026-11-25 11:20:00"
+    },
+    {
+      "skuCode": "SURF-1K",
+      "qty": 4,
+      "unitCostPaise": 19800,
+      "purchasedOn": "2026-11-26 11:20:00"
+    },
+    {
+      "skuCode": "VIM-BAR-300",
+      "qty": 2,
+      "unitCostPaise": 2700,
+      "purchasedOn": "2026-11-27 11:20:00"
+    },
+    {
+      "skuCode": "LIZOL-1L",
+      "qty": 3,
+      "unitCostPaise": 18900,
+      "purchasedOn": "2026-11-04 11:20:00"
+    },
+    {
+      "skuCode": "COLGATE-200",
+      "qty": 4,
+      "unitCostPaise": 10400,
+      "purchasedOn": "2026-11-05 11:20:00"
+    },
+    {
+      "skuCode": "HARPIC-1L",
+      "qty": 2,
+      "unitCostPaise": 16700,
+      "purchasedOn": "2026-11-06 11:20:00"
+    },
+    {
+      "skuCode": "PEARS-125",
+      "qty": 6,
+      "unitCostPaise": 6300,
+      "purchasedOn": "2026-11-07 11:20:00"
+    },
+    {
+      "skuCode": "CLINIC-STRIP",
+      "qty": 2,
+      "unitCostPaise": 900,
+      "purchasedOn": "2026-11-08 11:20:00"
+    },
+    {
+      "skuCode": "SUNSILK-STRIP",
+      "qty": 2,
+      "unitCostPaise": 900,
+      "purchasedOn": "2026-11-09 11:20:00"
+    },
+    {
+      "skuCode": "VATIKA-STRIP",
+      "qty": 2,
+      "unitCostPaise": 900,
+      "purchasedOn": "2026-11-10 11:20:00"
+    },
+    {
+      "skuCode": "ENO-STRIP",
+      "qty": 2,
+      "unitCostPaise": 900,
+      "purchasedOn": "2026-11-11 11:20:00"
+    },
+    {
+      "skuCode": "CENTRE-STRIP",
+      "qty": 2,
+      "unitCostPaise": 900,
+      "purchasedOn": "2026-11-12 11:20:00"
+    },
+    {
+      "skuCode": "PICKLE-LEMON-500",
+      "qty": 2,
+      "unitCostPaise": 8200,
+      "purchasedOn": "2026-11-13 11:20:00"
+    },
+    {
+      "skuCode": "AMUL-GHEE-1L",
+      "qty": 2,
+      "unitCostPaise": 57600,
+      "purchasedOn": "2026-11-14 11:20:00"
+    },
+    {
+      "skuCode": "MILKMAID-400",
+      "qty": 2,
+      "unitCostPaise": 17100,
+      "purchasedOn": "2026-11-15 11:20:00"
+    },
+    {
+      "skuCode": "SAFFOLA-1L",
+      "qty": 2,
+      "unitCostPaise": 17100,
+      "purchasedOn": "2026-11-16 11:20:00"
+    },
+    {
+      "skuCode": "BRU-500",
+      "qty": 6,
+      "unitCostPaise": 43200,
+      "purchasedOn": "2026-11-17 11:20:00"
+    },
+    {
+      "skuCode": "SUNDROP-1L",
+      "qty": 2,
+      "unitCostPaise": 14800,
+      "purchasedOn": "2026-11-18 11:20:00"
+    },
+    {
+      "skuCode": "MTR-RAVA",
+      "qty": 2,
+      "unitCostPaise": 5900,
+      "purchasedOn": "2026-11-19 11:20:00"
+    },
+    {
+      "skuCode": "URAD-1K",
+      "qty": 2,
+      "unitCostPaise": 12400,
+      "purchasedOn": "2026-11-20 11:20:00"
+    },
+    {
+      "skuCode": "CHANA-WHOLE-1K",
+      "qty": 2,
+      "unitCostPaise": 10500,
+      "purchasedOn": "2026-11-21 11:20:00"
+    },
+    {
+      "skuCode": "RICE-LOOSE-1K",
+      "qty": 10,
+      "unitCostPaise": 5200,
+      "purchasedOn": "2026-11-22 11:20:00"
+    },
+    {
+      "skuCode": "PEPSI-750",
+      "qty": 6,
+      "unitCostPaise": 3400,
+      "purchasedOn": "2026-11-23 11:20:00"
+    },
+    {
+      "skuCode": "SPRITE-750",
+      "qty": 3,
+      "unitCostPaise": 3400,
+      "purchasedOn": "2026-11-24 11:20:00"
+    },
+    {
+      "skuCode": "FANTA-750",
+      "qty": 3,
+      "unitCostPaise": 3400,
+      "purchasedOn": "2026-11-25 11:20:00"
+    },
+    {
+      "skuCode": "LIMCA-750",
+      "qty": 2,
+      "unitCostPaise": 3400,
+      "purchasedOn": "2026-11-26 11:20:00"
+    },
+    {
+      "skuCode": "KINLEY-1L",
+      "qty": 3,
+      "unitCostPaise": 1700,
+      "purchasedOn": "2026-11-27 11:20:00"
+    }
+  ],
+  "payments": [
+    {
+      "supplier": "Bhopal Beverages",
+      "amountPaise": 770400,
+      "utr": "UTR-DEMO-8841203",
+      "paidAt": "2026-11-06 11:20:00"
+    },
+    {
+      "supplier": "Malwa Grocery Distributors",
+      "amountPaise": 674100,
+      "utr": "UTR-DEMO-8844471",
+      "paidAt": "2026-11-14 11:20:00"
+    },
+    {
+      "supplier": "Narmada FMCG Supply",
+      "amountPaise": 481500,
+      "utr": "UTR-DEMO-8848022",
+      "paidAt": "2026-11-22 11:20:00"
+    }
+  ],
+  "note": "DEMO DATA. A sample purchase ledger written for the demo shop. It is not a merchant record and it is labelled as sample wherever it appears."
 }

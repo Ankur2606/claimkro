@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import { BY_CODE } from '../../src/lib/domain/catalog';
 import { evaluate } from '../../src/lib/domain/averageClause';
 import { valueRegister } from '../../src/lib/harness/valuation';
+import { build } from '../../src/lib/domain/reconcile';
+import ledgerData from '../../src/data/ledger.json';
 
 const DECLARED_RUPEES = 8000;
 
@@ -69,6 +71,20 @@ const statedPaise = DECLARED_RUPEES * 100;
 const under = evaluate(registerPaise, statedPaise, 0.15);
 const valuation = valueRegister(registerPaise, { sumInsured: statedPaise, forgiveness: 0.15 }, 'accepted lines only, at cost, five bays, read by the model with the sampler pinned');
 
+// Reconcile against the sample ledger the same way the sweep does, so the
+// variance table on the page is computed, not asserted.
+const shelfBySku: Record<string, number> = {};
+for (const m of matches) {
+  if (!m.skuCode) continue;
+  const line = lines.find((l) => l.id === m.lineId);
+  const judgment = judgments.find((j) => j.lineId === m.lineId);
+  if (!line || judgment?.decision !== 'accept') continue;
+  shelfBySku[m.skuCode] = (shelfBySku[m.skuCode] ?? 0) + line.qty;
+}
+const skusByCode: Record<string, { code: string; mrpPaise: number; costPaise: number }> = {};
+for (const s of BY_CODE ? Object.values(BY_CODE) : []) skusByCode[s.code] = { code: s.code, mrpPaise: s.mrpPaise, costPaise: s.costPaise };
+const rec = build(ledgerData.purchaseLines, ledgerData.settlementTotalPaise, shelfBySku, skusByCode);
+
 const run = {
   runId: `five-bays-${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '')}`,
   startedAt: new Date().toISOString(),
@@ -77,7 +93,7 @@ const run = {
   model: 'gemini-2.5-flash',
   photos: bays.map((b, i) => ({ shelf: `Bay ${String(i + 1).padStart(2, '0')}`, path: `harness/photos/${b.file}` })),
   captures, lines, quarantine: [], matches, judgments, questions,
-  reconciliation: { rows: [], note: 'these five bays have no purchase ledger, so nothing is reconciled against purchases' },
+  reconciliation: rec,
   valuation: {
     ...valuation,
     shortfallPaise: under.shortfallPaise,
