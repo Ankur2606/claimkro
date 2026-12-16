@@ -145,8 +145,8 @@
 .heroLabel{margin:0;font-size:13px;color:var(--ck-hero-ink-2)}
 .heroValue{color:var(--ck-hero-ink);margin:4px 0 14px;font-size:44px;line-height:1.02;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .splitBar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:var(--ck-hero-line)}
-.splitCovered{background:var(--ck-success);display:block}
-.splitAbove{background:var(--ck-warning);display:block}
+.splitCovered{background:var(--ck-bar-covered);display:block}
+.splitAbove{background:var(--ck-bar-above);display:block}
 .splitLegend{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums}
 .splitLegend [data-tone=covered]{color:var(--ck-success)}
 .splitLegend [data-tone=above]{color:var(--ck-warning-ink);text-align:right}

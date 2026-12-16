@@ -176,6 +176,8 @@
   --ck-hero-ink-2:#5a6a7b;
   --ck-hero-line:rgba(11,27,48,.12);
   --ck-shadow:rgba(0,0,0,.9);
+  --ck-bar-covered:#2f9e6b;      /* the coverage bar's two fills stay vivid in both themes */
+  --ck-bar-above:#e0a83a;
 }
 
 /* The light answer, when it comes: the same nine names, different values. */
@@ -202,4 +204,6 @@
   --ck-hero-ink-2:#5a6a7b;
   --ck-hero-line:rgba(11,27,48,.12);
   --ck-shadow:rgba(11,27,48,.16);
+  --ck-bar-covered:#1f8a5c;
+  --ck-bar-above:#d08a1e;
 }
