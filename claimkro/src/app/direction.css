@@ -1,39 +1,46 @@
-@import '/fonts/direction-fonts.css';
+/* The product screens: register, pack, clause, proof, account, setup, and the
+   reference pages. One flat ink ground, glass surfaces with an edge, Archivo for
+   everything at reading size, Instrument Serif italic for the one phrase a screen
+   sets apart.
 
-/* One direction: white paper, one ink, one red. The red marks the uncovered
-   rupees and nothing else. Separation is space and a hairline, never a box. */
+   The accent is a signal and it has three jobs on these screens: the one action,
+   the live indicator, and the covered part of the register bar. Nothing else is
+   green. The uncovered rupees are the one other colour, the loss tone. */
 :root{
-  --paper:#FFFFFF;
-  --sunk:#F4F4F1;
-  --ink:#121212;
-  --ink2:#5F5F5F;
-  --ink3:#66665F;
-  --line:#E5E5E1;
-  --signal:#A62B1F;
+  --paper:#090D10;
+  --sunk:rgb(32 42 47 / 54%);
+  --ink:#F2F6F4;
+  --ink2:#A9B6B4;
+  --ink3:#71807F;
+  --line:rgb(255 255 255 / 10%);
+  --line-strong:rgb(255 255 255 / 18%);
+  --signal:#A05C55;
+  --accent:#42F58D;
   --serif:'Instrument Serif',Georgia,serif;
-  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
   --deva:'Mukta',var(--sans);
   --gutter:20px;
 }
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:22px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:22px;-webkit-font-smoothing:antialiased;font-feature-settings:'tnum' 1}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 
 .k-page{max-width:620px;margin:0 auto;padding:0 var(--gutter) 40px}
 .k-page.has-tabs{padding-bottom:92px}
 
-.k-bar{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0 18px}
-.k-word{font-family:var(--serif);font-size:22px;line-height:24px;letter-spacing:-0.01em}
-.k-bar a.k-link{font-size:14px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:2px}
+.k-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 16px;border-bottom:1px solid var(--line)}
+.k-word{font-size:19px;line-height:24px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.k-bar a.k-link{font-size:14px;color:var(--ink2);padding-bottom:2px}
 .k-bar a.k-link:hover{color:var(--ink)}
 
-.k-hero{font-family:var(--serif);font-size:40px;line-height:42px;font-weight:400;letter-spacing:-0.005em;margin:0}
-.k-d1{font-family:var(--serif);font-size:44px;line-height:46px;font-weight:400;letter-spacing:-0.005em;margin:0}
-.k-d2{font-family:var(--serif);font-size:34px;line-height:38px;font-weight:400;letter-spacing:-0.005em;margin:0}
-.k-body{font-size:15px;line-height:22px;margin:0}
+.k-hero{font-size:32px;line-height:34px;font-weight:600;letter-spacing:-0.03em;margin:0}
+.k-d1{font-size:44px;line-height:46px;font-weight:600;letter-spacing:-0.035em;margin:0;font-variant-numeric:tabular-nums}
+.k-d2{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-0.03em;margin:0}
+.k-body{font-size:15px;line-height:22px;margin:0;color:var(--ink2)}
 .k-sec{font-size:13px;line-height:20px;color:var(--ink2);margin:0}
 .k-label{font-size:11px;line-height:14px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:0}
 .k-deva{font-family:var(--deva)}
@@ -41,45 +48,52 @@ button{font:inherit;color:inherit}
 .k-rows{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .k-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-height:52px;padding:15px 0;border-bottom:1px solid var(--line)}
 .k-row .k-rl{font-size:15px;line-height:20px;color:var(--ink2)}
-.k-row .k-rv{font-size:15px;line-height:20px;font-weight:500;text-align:right;white-space:nowrap}
+.k-row .k-rv{font-size:15px;line-height:20px;font-weight:500;text-align:right;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
 .k-row .k-rv.gap{color:var(--signal)}
 .k-row.small .k-rl,.k-row.small .k-rv{font-size:13px;line-height:18px}
 details.k-open{border-bottom:1px solid var(--line)}
+details.k-open:last-of-type{border-bottom:0}
 details.k-open>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:15px 0;cursor:pointer;list-style:none;font-size:15px;line-height:20px;color:var(--ink2)}
 details.k-open>summary::-webkit-details-marker{display:none}
-details.k-open>summary .chev{color:var(--ink3)}
+details.k-open[open]>summary{color:var(--ink)}
+details.k-open>summary .chev{color:var(--ink3);font-size:13px}
 details.k-open .k-inside{padding:2px 0 18px;font-size:13px;line-height:20px;color:var(--ink2)}
+details.k-open .k-inside .k-rows{border-top:1px solid var(--line)}
 
-.k-bar2{display:grid;grid-template-columns:73.29% 1fr;height:14px;margin:0}
-.k-bar2 .covered{background:var(--ink)}
+/* the register bar: the covered rupees in the accent, the gap in the loss tone */
+.k-bar2{display:grid;grid-template-columns:73.29% 1fr;height:12px;margin:0;border-radius:999px;overflow:hidden;background:rgb(255 255 255 / 10%)}
+.k-bar2 .covered{background:var(--accent)}
 .k-bar2 .uncovered{background:var(--signal)}
 
-.k-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;border:0;cursor:pointer;padding:0 18px;text-align:center}
-.k-btn:hover{background:#000}
-.k-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.k-btn.ghost:hover{border-color:var(--ink);background:transparent}
+.k-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;background:var(--accent);color:var(--paper);font-size:16px;font-weight:700;letter-spacing:-0.01em;border:0;cursor:pointer;padding:0 18px;text-align:center;box-shadow:inset 0 1px 0 rgb(255 255 255 / 34%),inset 0 -2px 0 rgb(0 0 0 / 18%),0 3px 0 rgb(0 0 0 / 45%);transition:transform 140ms cubic-bezier(0.22,0.61,0.36,1)}
+.k-btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgb(255 255 255 / 20%)}
+.k-btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong);box-shadow:none}
+.k-btn.ghost:hover{border-color:rgb(255 255 255 / 34%)}
 
 .k-rule{height:1px;background:var(--line);border:0;margin:32px 0}
-.k-block{margin-top:32px}
 
-.k-tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding:8px 0 10px;z-index:20}
+/* a block of rows is one glass surface, so a screen carries its state in the
+   surface rather than in a caption that explains it */
+.k-block{margin-top:28px;background:var(--sunk);border:1px solid var(--line);border-radius:24px;padding:0 18px;overflow:hidden}
+
+.k-tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#090D10;border-top:1px solid var(--line);padding:8px 0 10px;z-index:20}
 .k-tabs a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:14px;color:var(--ink3)}
 .k-tabs a[aria-current='page']{color:var(--ink)}
 .k-tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
 
-.k-foot{margin-top:56px;border-top:1px solid var(--ink);padding-top:22px}
-.k-foot .k-word{font-size:26px;line-height:30px}
+.k-foot{margin-top:56px;border-top:1px solid var(--line);padding-top:22px}
+.k-foot .k-word{font-size:22px;line-height:26px}
 .k-foot p{margin:8px 0 0}
-.k-foot a.mail{display:inline-block;margin-top:14px;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.k-foot a.mail{display:inline-block;margin-top:14px;font-size:15px;border-bottom:1px solid var(--line-strong);padding-bottom:2px}
 .k-foot .k-fine{margin-top:18px;font-size:11px;line-height:16px;color:var(--ink3)}
 .k-foot .k-meta{margin-top:10px;font-size:11px;line-height:16px;color:var(--ink3)}
 
 @media(min-width:900px){
   :root{--gutter:32px}
-  .k-page{max-width:560px;padding-bottom:64px}
-  .k-hero{font-size:52px;line-height:54px}
+  .k-page{max-width:600px;padding-bottom:64px}
+  .k-hero{font-size:40px;line-height:42px}
   .k-d1{font-size:64px;line-height:66px}
-  .k-d2{font-size:40px;line-height:44px}
+  .k-d2{font-size:34px;line-height:38px}
   .k-body{font-size:17px;line-height:26px}
   .k-tabs{position:static;grid-template-columns:repeat(4,auto);justify-content:start;gap:28px;border-top:1px solid var(--line);background:transparent;padding:18px 0 0;margin-top:40px}
   .k-tabs a{flex-direction:row;gap:8px;font-size:13px}
@@ -87,16 +101,16 @@ details.k-open .k-inside{padding:2px 0 18px;font-size:13px;line-height:20px;colo
 }
 
 /* ---- the mechanism, one loop of 6400ms in four beats of 1600 ---- */
-.k-diagram{background:var(--sunk);padding:20px;position:relative;overflow:hidden}
+.k-diagram{background:var(--sunk);border:1px solid var(--line);border-radius:24px;padding:20px;position:relative;overflow:hidden}
 .k-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.k-grid i{display:block;height:26px;border:1px solid #D8D8D2;background:transparent}
+.k-grid i{display:block;height:26px;border:1px solid rgb(255 255 255 / 14%);background:transparent;border-radius:4px}
 .k-grid i.p1,.k-grid i.p2,.k-grid i.p3{animation:kfill 6.4s linear infinite}
 .k-grid i.p2{animation-delay:.16s}
 .k-grid i.p3{animation-delay:.32s}
 .k-frame{position:relative;padding:7px}
-.k-cam{position:absolute;left:0;top:0;right:0;bottom:0;border:1px solid var(--ink);opacity:0;animation:kcam 6.4s linear infinite;pointer-events:none}
-.k-track{position:relative;height:10px;background:#E9E9E4;margin:18px 0 0;overflow:hidden}
-.k-track .cov{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0;animation:kcov 6.4s linear infinite}
+.k-cam{position:absolute;left:0;top:0;right:0;bottom:0;border:1px solid var(--ink);border-radius:6px;opacity:0;animation:kcam 6.4s linear infinite;pointer-events:none}
+.k-track{position:relative;height:10px;background:rgb(255 255 255 / 10%);border-radius:999px;margin:18px 0 0;overflow:hidden}
+.k-track .cov{position:absolute;left:0;top:0;bottom:0;background:var(--accent);width:0;animation:kcov 6.4s linear infinite}
 .k-track .gapbar{position:absolute;left:73.29%;top:0;bottom:0;background:var(--signal);width:0;animation:kgap 6.4s linear infinite}
 .k-cap{position:relative;height:40px;margin:14px 0 0}
 .k-cap span{position:absolute;left:0;top:0;font-size:13px;line-height:20px;color:var(--ink2);opacity:0}
@@ -134,34 +148,35 @@ details.k-open .k-inside{padding:2px 0 18px;font-size:13px;line-height:20px;colo
 
 /* a row that goes somewhere, drawn like a row that opens */
 .k-rowlink{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:20px;color:var(--ink2)}
+.k-rowlink:hover{color:var(--ink)}
 .k-rowlink .k-chev{color:var(--ink3)}
 .k-rowlink .k-side{font-size:13px;line-height:20px;color:var(--ink3)}
 .k-range{font-size:13px;line-height:20px;color:var(--ink2);padding:14px 0;border-bottom:1px solid var(--line)}
-.k-range b{color:var(--ink);font-weight:500}
-.k-btn[disabled]{background:var(--line);color:var(--ink3);cursor:not-allowed}
+.k-range b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.k-btn[disabled]{background:var(--line);color:var(--ink3);cursor:not-allowed;box-shadow:none}
 .k-btn[disabled]:hover{background:var(--line)}
 
-/* ---- the document pages, on the same paper as the product ---- */
-div.cine.k-legal{background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;--serif:'Instrument Serif',Georgia,serif;--sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--mono:'Instrument Sans',sans-serif;--figure:'Instrument Serif',Georgia,serif;--voice:'Instrument Sans',sans-serif}
+/* ---- the document pages, on the same ink as the product ---- */
+div.cine.k-legal{background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;--serif:'Instrument Serif',Georgia,serif;--sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--mono:'Archivo',sans-serif;--figure:'Archivo',sans-serif;--voice:'Archivo',sans-serif}
 .k-legal .shell{max-width:620px;margin:0 auto;padding:0 var(--gutter)}
-.k-legal .nav{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0 18px;border:0}
-.k-legal .wordmark{font-family:var(--serif);font-size:22px;letter-spacing:-0.01em;color:var(--ink)}
+.k-legal .nav{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 16px;border:0;border-bottom:1px solid var(--line);height:auto;gap:16px}
+.k-legal .wordmark{font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
 .k-legal .links{display:none}
-.k-legal .nav-link{font-size:14px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:2px}
+.k-legal .nav-link{font-size:14px;color:var(--ink2);padding-bottom:2px}
 .k-legal .demo-head{padding:0}
 .k-legal .eyebrow{font-size:11px;line-height:14px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:32px 0 0}
-div.cine.k-legal h1{font-family:var(--serif);font-size:34px;line-height:38px;font-weight:400;letter-spacing:-0.005em;margin:12px 0 0;max-width:none}
-div.cine.k-legal h2{font-family:var(--serif);font-size:24px;line-height:28px;font-weight:400;margin:36px 0 0;color:var(--ink)}
-div.cine.k-legal h3{font-family:var(--sans);font-size:15px;line-height:20px;font-weight:500;margin:24px 0 0;color:var(--ink)}
-div.cine.k-legal p{font-size:15px;line-height:22px;color:var(--ink2);margin:12px 0 0}
-.k-legal .demo-lede{font-size:15px;line-height:22px;color:var(--ink2);margin-top:12px}
-div.cine.k-legal li{font-size:15px;line-height:22px;color:var(--ink2)}
+div.cine.k-legal h1{font-family:var(--sans);font-size:32px;line-height:34px;font-weight:600;letter-spacing:-0.03em;margin:12px 0 0;max-width:none}
+div.cine.k-legal h2{font-family:var(--sans);font-size:22px;line-height:26px;font-weight:600;letter-spacing:-0.02em;margin:36px 0 0;color:var(--ink)}
+div.cine.k-legal h3{font-family:var(--sans);font-size:15px;line-height:20px;font-weight:600;margin:24px 0 0;color:var(--ink)}
+div.cine.k-legal p{font-size:15px;line-height:23px;color:var(--ink2);margin:12px 0 0}
+.k-legal .demo-lede{font-size:15px;line-height:23px;color:var(--ink2);margin-top:12px}
+div.cine.k-legal li{font-size:15px;line-height:23px;color:var(--ink2)}
 div.cine.k-legal ul,div.cine.k-legal ol{padding-left:18px;margin:12px 0 0}
-div.cine.k-legal a{color:var(--ink);border-bottom:1px solid var(--line)}
+div.cine.k-legal a{color:var(--ink);border-bottom:1px solid var(--line-strong)}
 .k-legal .demo-figures{display:block;margin:28px 0 0;border-top:1px solid var(--line)}
 .k-legal .demo-figures > div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
 .k-legal .demo-figures dt{font-size:15px;line-height:20px;color:var(--ink2)}
-.k-legal .demo-figures dd{font-size:15px;line-height:20px;font-weight:500;margin:0;text-align:right}
+.k-legal .demo-figures dd{font-size:15px;line-height:20px;font-weight:500;margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .k-legal .demo-block{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
 .k-legal .demo-checks > div{border-bottom:1px solid var(--line);padding:14px 0}
 .k-legal .demo-check-name{font-size:15px;color:var(--ink);margin:0}
@@ -176,13 +191,13 @@ div.cine.k-legal a{color:var(--ink);border-bottom:1px solid var(--line)}
 div.cine.k-legal table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}
 div.cine.k-legal th{text-align:left;font-size:11px;line-height:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);padding:10px 0;border-bottom:1px solid var(--line);font-weight:500}
 div.cine.k-legal td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:20px}
-.k-legal .foot, .k-legal footer{margin-top:56px;border-top:1px solid var(--ink);padding-top:22px}
+.k-legal .foot, .k-legal footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px}
 .k-legal .foot-banner,.k-legal .foot-cols{display:block}
 .k-legal .foot-tag,.k-legal .disclaimer{font-size:13px;line-height:20px;color:var(--ink2)}
 .k-legal .foot-cols h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:20px 0 6px}
 .k-legal .foot-cols a{display:block;font-size:13px;line-height:20px;color:var(--ink2);border:0;margin-top:6px}
 .k-legal .legal{max-width:620px;margin:0 auto;padding:0 var(--gutter)}
 @media(min-width:900px){
-  div.cine.k-legal h1{font-size:40px;line-height:44px}
-  div.cine.k-legal h2{font-size:26px;line-height:30px}
+  div.cine.k-legal h1{font-size:40px;line-height:42px}
+  div.cine.k-legal h2{font-size:24px;line-height:28px}
 }

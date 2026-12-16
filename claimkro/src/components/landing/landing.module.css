@@ -74,7 +74,9 @@
 .stepListSmall li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 22px; color: var(--g-text-3); opacity: 0.45; transform: translateY(4px); transition: opacity 300ms var(--g-ease), transform 300ms var(--g-ease), color 300ms var(--g-ease); }
 .on { opacity: 1; transform: none; color: var(--g-text); }
 .tick { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--g-text-3); transition: background 300ms var(--g-ease); }
-.on .tick { background: var(--g-accent); }
+.tick { border: 1px solid rgb(255 255 255 / 26%); border-radius: 50%; }
+.on .tick { background: var(--g-text-3); border-color: transparent; }
+.now .tick { background: var(--g-accent); border-color: transparent; }
 .track { display: flex; height: 12px; margin: 22px 0 0; border-radius: var(--g-r-pill); overflow: hidden; background: rgb(255 255 255 / 10%); }
 .covered { background: var(--g-accent); }
 .uncovered { background: var(--g-loss); }

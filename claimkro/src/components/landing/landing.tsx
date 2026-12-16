@@ -257,7 +257,7 @@ export function Landing(p: Props) {
                 <>
                   <ol className={s.stepListSmall} ref={claimRef}>
                     {claimSteps.map((say, i) => (
-                      <li key={say} className={claim > i ? s.on : undefined}>
+                      <li key={say} className={`${claim > i ? s.on : ''} ${claim === i + 1 ? s.now : ''}`}>
                         <span className={s.tick} aria-hidden="true" />
                         {say}
                       </li>
