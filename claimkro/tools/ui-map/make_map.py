@@ -42,6 +42,8 @@ routes = [r for r, v in data.items() if not r.startswith('_') and 'error' not in
 dead = data.get('_dead', [])
 body = {r: [t for t in data[r]['body'] if t in routes] for r in routes}
 chrome = {r: [t for t in data[r]['chrome'] if t in routes and t != r] for r in routes}
+head = {r: [t for t in data[r].get('head', []) if t in routes and t != r] for r in routes}
+foot = {r: [t for t in data[r].get('foot', []) if t in routes and t != r] for r in routes}
 
 # inbound, counted separately for the two kinds of link
 in_body = {r: [] for r in routes}
@@ -72,9 +74,18 @@ for d in lanes:
     lanes[d].sort()
 
 unreached = sorted(r for r in routes if r not in dist)
+in_head = {r: [] for r in routes}
+in_foot = {r: [] for r in routes}
+for r in routes:
+    for t in head[r]:
+        in_head[t].append(r)
+    for t in foot[r]:
+        in_foot[t].append(r)
+
 findings = {
     'no inbound link at all': sorted(r for r in routes if not in_body[r] and not in_chrome[r]),
-    'only chrome links in': sorted(r for r in routes if not in_body[r] and in_chrome[r]),
+    'only from the footer': sorted(r for r in routes if not in_body[r] and not in_head[r] and in_foot[r]),
+    'only from a screen header': sorted(r for r in routes if not in_body[r] and not in_foot[r] and in_head[r]),
     'not reachable from the landing': unreached,
     'links into nothing': [d['href'] for d in dead],
 }
@@ -124,7 +135,7 @@ for r, (x, y) in pos.items():
         f'<text class="t" x="{x+14}" y="{y+28}">{r}</text>'
         f'<text class="s" x="{x+14}" y="{y+46}">{SUB.get(r, "")}</text>'
     )
-    parts.append(f'<text class="v" x="{x+14}" y="{y+64}">{len(in_body[r])} link in, {len(in_chrome[r])} from the footer</text>')
+    parts.append(f'<text class="v" x="{x+14}" y="{y+64}">{len(in_body[r])} in the page, {len(in_chrome[r])} from a bar</text>')
     also = [t for t in body[r] if dist.get(t, 99) != dist.get(r, 99) + 1]
     if also and not dead:
         label = 'also opens ' + also[0]
@@ -172,7 +183,7 @@ for r in routes:
 
 parts.append(f'<text class="k" x="{PADX}" y="{band_y}">WHAT THE MEASUREMENT FOUND</text>')
 note_y = band_y + 26
-parts.append(f'<text class="e" x="{PADX}" y="{note_y}">Pages with no way in, and pages only the footer reaches.</text>')
+parts.append(f'<text class="e" x="{PADX}" y="{note_y}">Every page, and where a person can reach it from.</text>')
 lines = []
 for label, rs in findings.items():
     if rs:

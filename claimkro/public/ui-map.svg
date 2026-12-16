@@ -10,59 +10,59 @@
 <text class="k" x="40" y="628">3 STEPS FURTHER</text>
 <text class="k" x="40" y="798">4 STEPS FURTHER</text>
 <g><rect x="40" y="132" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="160">/</text><text class="s" x="54" y="178">the landing</text>
-<text class="v" x="54" y="196">5 link in, 11 from the footer</text>
+<text class="v" x="54" y="196">5 in the page, 11 from a bar</text>
 </g>
 <g><rect x="40" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="330">/about</text><text class="s" x="54" y="348">about</text>
-<text class="v" x="54" y="366">0 link in, 1 from the footer</text>
+<text class="v" x="54" y="366">0 in the page, 1 from a bar</text>
 <text class="v" x="54" y="380">also opens /</text>
 </g>
 <g><rect x="230" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="244" y="330">/app</text><text class="s" x="244" y="348">the dashboard</text>
-<text class="v" x="244" y="366">2 link in, 2 from the footer</text>
+<text class="v" x="244" y="366">2 in the page, 2 from a bar</text>
 </g>
 <g><rect x="420" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="434" y="330">/policy</text><text class="s" x="434" y="348">the policy read</text>
-<text class="v" x="434" y="366">0 link in, 5 from the footer</text>
+<text class="v" x="434" y="366">0 in the page, 5 from a bar</text>
 </g>
 <g><rect x="610" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="624" y="330">/privacy</text><text class="s" x="624" y="348">privacy</text>
-<text class="v" x="624" y="366">0 link in, 4 from the footer</text>
+<text class="v" x="624" y="366">0 in the page, 4 from a bar</text>
 </g>
 <g><rect x="800" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="814" y="330">/proof</text><text class="s" x="814" y="348">what was measured</text>
-<text class="v" x="814" y="366">1 link in, 2 from the footer</text>
+<text class="v" x="814" y="366">1 in the page, 2 from a bar</text>
 </g>
 <g><rect x="990" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="1004" y="330">/sources</text><text class="s" x="1004" y="348">where it comes from</text>
-<text class="v" x="1004" y="366">0 link in, 4 from the footer</text>
+<text class="v" x="1004" y="366">0 in the page, 4 from a bar</text>
 </g>
 <g><rect x="1180" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="1194" y="330">/start/merchant</text><text class="s" x="1194" y="348">onboarding</text>
-<text class="v" x="1194" y="366">1 link in, 0 from the footer</text>
+<text class="v" x="1194" y="366">1 in the page, 0 from a bar</text>
 <text class="v" x="1194" y="380">also opens /app</text>
 </g>
 <g><rect x="1370" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="1384" y="330">/terms</text><text class="s" x="1384" y="348">terms</text>
-<text class="v" x="1384" y="366">0 link in, 4 from the footer</text>
+<text class="v" x="1384" y="366">0 in the page, 4 from a bar</text>
 </g>
 <g><rect x="40" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="500">/demo</text><text class="s" x="54" y="518">the register</text>
-<text class="v" x="54" y="536">6 link in, 9 from the footer</text>
+<text class="v" x="54" y="536">6 in the page, 9 from a bar</text>
 <text class="v" x="54" y="550">also opens / and 2 more</text>
 </g>
 <g><rect x="230" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="244" y="500">/demo/clause</text><text class="s" x="244" y="518">the clause</text>
-<text class="v" x="244" y="536">1 link in, 1 from the footer</text>
+<text class="v" x="244" y="536">1 in the page, 1 from a bar</text>
 <text class="v" x="244" y="550">also opens / and 1 more</text>
 </g>
 <g><rect x="420" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="434" y="500">/demo/pack</text><text class="s" x="434" y="518">the evidence pack</text>
-<text class="v" x="434" y="536">1 link in, 9 from the footer</text>
+<text class="v" x="434" y="536">1 in the page, 9 from a bar</text>
 <text class="v" x="434" y="550">also opens / and 1 more</text>
 </g>
 <g><rect x="610" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="624" y="500">/pay</text><text class="s" x="624" y="518">the premium sheet</text>
-<text class="v" x="624" y="536">2 link in, 0 from the footer</text>
+<text class="v" x="624" y="536">2 in the page, 0 from a bar</text>
 </g>
 <g><rect x="800" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="814" y="500">/sweep</text><text class="s" x="814" y="518">the camera</text>
-<text class="v" x="814" y="536">0 link in, 1 from the footer</text>
+<text class="v" x="814" y="536">0 in the page, 1 from a bar</text>
 <text class="v" x="814" y="550">also opens /demo</text>
 </g>
 <g><rect x="40" y="642" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="670">/start</text><text class="s" x="54" y="688">the account</text>
-<text class="v" x="54" y="706">1 link in, 3 from the footer</text>
+<text class="v" x="54" y="706">1 in the page, 3 from a bar</text>
 <text class="v" x="54" y="720">also opens / and 1 more</text>
 </g>
 <g><rect x="40" y="812" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="840">/start/setup</text><text class="s" x="54" y="858">install and policy</text>
-<text class="v" x="54" y="876">1 link in, 0 from the footer</text>
+<text class="v" x="54" y="876">1 in the page, 0 from a bar</text>
 </g>
 <path d="M 124.0 228 L 124.0 257.0 Q 124.0 265.0, 132.0 265.0 L 306.0 265.0 Q 314.0 265.0, 314.0 273.0 L 314.0 302" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M 124.0 228 L 124.0 257.0 Q 124.0 265.0, 132.0 265.0 L 876.0 265.0 Q 884.0 265.0, 884.0 273.0 L 884.0 302" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
@@ -74,6 +74,7 @@
 <path d="M 504.0 398 L 504.0 427.0 Q 504.0 435.0, 512.0 435.0 L 686.0 435.0 Q 694.0 435.0, 694.0 443.0 L 694.0 472" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M 124.0 398 L 124.0 472" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
 <text class="k" x="40" y="988">WHAT THE MEASUREMENT FOUND</text>
-<text class="e" x="40" y="1014">Pages with no way in, and pages only the footer reaches.</text>
-<text class="s" x="510" y="1008">only chrome links in: /about, /policy, /privacy, /sources, /sweep, /terms</text>
+<text class="e" x="40" y="1014">Every page, and where a person can reach it from.</text>
+<text class="s" x="510" y="1008">only from the footer: /about, /policy, /privacy, /sources, /terms</text>
+<text class="s" x="510" y="1026">only from a screen header: /sweep</text>
 </svg>

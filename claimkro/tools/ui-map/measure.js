@@ -11,11 +11,14 @@ const ROUTES = ['/','/app','/sweep','/demo','/demo/pack','/demo/clause','/start'
       const res = await pg.goto(BASE + r, { waitUntil: 'domcontentloaded', timeout: 25000 });
       await new Promise(x => setTimeout(x, 250));
       const links = await pg.evaluate(() => Array.from(document.querySelectorAll('a[href]')).map(a => ({
-        href: a.getAttribute('href'), text: (a.textContent || '').trim().slice(0, 40), chrome: !!a.closest('header,footer,nav'),
+        href: a.getAttribute('href'), text: (a.textContent || '').trim().slice(0, 40),
+        where: a.closest('footer') ? 'foot' : a.closest('header,nav') ? 'head' : 'body',
       })));
-      const body = [...new Set(links.filter(l => !l.chrome && l.href.startsWith('/')).map(l => l.href.split('#')[0].replace(/\/$/, '') || '/'))].sort();
-      const chrome = [...new Set(links.filter(l => l.chrome && l.href.startsWith('/')).map(l => l.href.split('#')[0].replace(/\/$/, '') || '/'))].sort();
-      out[r] = { status: res && res.status(), body, chrome };
+      const norm = (l) => l.href.split('#')[0].replace(/\/$/, '') || '/';
+      const of = (w) => [...new Set(links.filter(l => l.where === w && l.href.startsWith('/')).map(norm))].sort();
+      const body = of('body'), head = of('head'), foot = of('foot');
+      const chrome = [...new Set([...head, ...foot])].sort();
+      out[r] = { status: res && res.status(), body, head, foot, chrome };
     } catch (e) { out[r] = { error: e.message.slice(0, 60) }; }
     await pg.close();
   }
