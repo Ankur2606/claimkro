@@ -197,6 +197,7 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
         const body = (await poll.json()) as RunResult & {
           state?: string;
           attempts?: number;
+          stage?: string;
           error?: string;
           refused?: boolean;
           reason?: string;
@@ -218,7 +219,8 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
           setNote(body.error ?? 'The reader could not finish this frame.');
           return;
         }
-        setNote(`The reader is working on the frame. Pass ${body.attempts ?? pass + 1} of 4.`);
+        const at = body.stage;
+        setNote(at ? `Reading the shelf: ${at}.` : `The reader is working on the frame. Pass ${body.attempts ?? pass + 1} of 4.`);
       }
       setNote('The read is taking longer than the queue allows. The frame is on the server, so try again.');
     } catch {

@@ -200,6 +200,10 @@ model ReadJob {
   sample    String?
   image     String
   state     String   @default("queued")
+  // The stage the read has actually reached, written before that stage's work
+  // starts so a screen showing it is showing now rather than the past.
+  stage     String?
+  stageAt   DateTime?
   attempts  Int      @default(0)
   reader    String?
   note      String?

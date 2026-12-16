@@ -35,10 +35,18 @@ export async function GET(_request: Request, { params }: { params: { id: string 
   }
 
   const attempts = job.attempts + 1;
+  // The stage is written before the work it names begins, so a screen that reads
+  // it is showing what is happening now and not what has already finished.
+  const stage = async (name: string) =>
+    db.readJob.update({ where: { id: job.id }, data: { stage: name, stageAt: new Date() } });
+
   await db.readJob.update({ where: { id: job.id }, data: { attempts, state: 'reading' } });
+  await stage('model reading');
 
   try {
     const read = await readPhoto(Buffer.from(job.image, 'base64'), job.shelf);
+    await stage('packs placed');
+    if (read.groups.length > 0) await stage('priced and matched');
     const policy = await currentPolicy();
     const register = buildRegister({ groups: read.groups, shelf: job.shelf, reader: read.reader, policy, readMs: read.ms });
 
@@ -58,6 +66,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
       : {
           state: 'done',
           attempts,
+          stage: 'register ready',
           provider: read.reader,
           judge: read.reader === 'model' ? 'model' : 'rules',
           readerNote: read.note,
@@ -76,6 +85,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
           frame: { bytes: Buffer.byteLength(job.image, 'base64') },
         };
 
+    await stage('register ready');
     await db.readJob.update({
       where: { id: job.id },
       data: { state: 'done', reader: read.reader, note: read.note, result: JSON.stringify(payload), error: null },
@@ -84,7 +94,12 @@ export async function GET(_request: Request, { params }: { params: { id: string 
   } catch (error) {
     const message = (error as Error).message.slice(0, 200);
     const failed = attempts >= MAX_ATTEMPTS;
-    await db.readJob.update({ where: { id: job.id }, data: { state: failed ? 'failed' : 'queued', error: message } });
+    // A failed attempt says which stage it failed at rather than going quiet.
+    const at = job.stage ? `failed at ${job.stage}` : 'failed';
+    await db.readJob.update({
+      where: { id: job.id },
+      data: { state: failed ? 'failed' : 'queued', stage: at, stageAt: new Date(), error: message },
+    });
     return NextResponse.json(
       { state: failed ? 'failed' : 'queued', attempts, error: message },
       { headers: { 'cache-control': 'no-store' } },

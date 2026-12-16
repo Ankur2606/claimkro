@@ -45,7 +45,7 @@ export async function POST(request: Request) {
 
   const shelf = SHELF_NAME[(body.shelf ?? 'storeroom').toLowerCase()] ?? 'Storeroom';
   const job = await db.readJob.create({
-    data: { shelf, sample: typeof body.sample === 'string' ? body.sample : null, image: base64, state: 'queued' },
+    data: { shelf, sample: typeof body.sample === 'string' ? body.sample : null, image: base64, state: 'queued', stage: 'frame stored' },
     select: { id: true, state: true },
   });
 
