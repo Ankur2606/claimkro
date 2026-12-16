@@ -106,10 +106,6 @@ export function Dashboard({
           <div className={s.band} aria-hidden="true">
             <div className={s.bandTrack}>
               <span className={s.bandCover} style={{ width: `${band.coverPct}%` }} />
-              <span
-                className={s.bandZone}
-                style={{ left: `${band.lowPct}%`, width: `${band.registerPct - band.lowPct}%` }}
-              />
               <span className={s.bandMark} style={{ left: `${band.registerPct}%` }} />
             </div>
             <div className={s.bandKeys}>
@@ -185,7 +181,7 @@ export function Dashboard({
           <div className={s.ledgerTop}>
             <p className={s.panelK}>What the ledger says</p>
             <p className={s.ledgerSum}>
-              {ledgerAgree} of {ledgerTotal} agree
+              {ledger.length} of {ledgerTotal} products
             </p>
           </div>
           <ul className={s.rows}>

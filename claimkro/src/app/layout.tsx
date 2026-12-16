@@ -10,11 +10,19 @@ export const metadata: Metadata = {
     'ClaimKro turns a merchant\u2019s Paytm supplier payments, settlements and a weekly three-photo sweep into a stock register, prices the under-insurance in rupees, and builds the claim evidence pack.',
   manifest: '/manifest.webmanifest',
   applicationName: 'ClaimKro',
-  appleWebApp: { capable: true, statusBarStyle: 'default', title: 'ClaimKro' },
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'ClaimKro' },
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon-180.png', sizes: '180x180' }],
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF',
+  themeColor: '#090D10',
   width: 'device-width',
   initialScale: 1,
 };
