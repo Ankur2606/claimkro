@@ -7,6 +7,7 @@
  */
 import type { PrismaClient } from '@prisma/client';
 import { DEMO_EMAIL } from '@/lib/auth/demo';
+import { isSampleWorkspace } from '@/lib/shop/workspace';
 import { CATALOG } from '@/lib/domain/catalog';
 
 export type DashboardSweep = {
@@ -113,7 +114,7 @@ export async function loadDashboard(db: PrismaClient, userId: string, merchantId
   const scan = merchant?.scans[0] ?? null;
 
   // The demo shop's ledger is seeded, so every row of it is labelled on screen.
-  const seeded = user?.email === DEMO_EMAIL;
+  const seeded = user?.email === DEMO_EMAIL || isSampleWorkspace(merchant?.paytmMid);
   const names = new Map(CATALOG.map((s) => [s.code, s.name]));
   const perCarton = new Map(CATALOG.map((s) => [s.code, s.unitsPerCarton]));
   const ordered = [

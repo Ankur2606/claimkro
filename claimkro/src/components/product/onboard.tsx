@@ -1,0 +1,36 @@
+'use client';
+import Link from 'next/link';
+import { ArrowRight, Camera, Database, FlaskConical, ShieldCheck, Store } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useState } from 'react';
+import { PurchaseImport } from './purchases';
+import s from './product.module.css';
+
+type Step='choose'|'policy'|'payments'|'photos';
+export function Onboard({initial,sample}:{initial:Step;sample:boolean}){
+ const [step,setStep]=useState<Step>(initial),[mode,setMode]=useState<'sample'|'own'>(sample?'sample':'own');
+ const [busy,setBusy]=useState(false),[error,setError]=useState('');
+ const reduce=useReducedMotion();
+ async function submit(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault();setError('');setBusy(true);
+  const fields=Object.fromEntries(new FormData(e.currentTarget));
+  try{
+   const res=await fetch(step==='choose'?'/api/shop/onboarding':'/api/policy',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(step==='choose'?{...fields,mode}:fields)});
+   const body=await res.json();if(!res.ok)throw new Error(body.error??'That could not be saved.');
+   if(step==='choose'){setMode(body.sample?'sample':'own');setStep(body.sample?'photos':'policy');}else setStep('payments');
+  }catch(e){setError(e instanceof Error?e.message:'That could not be saved.');}finally{setBusy(false);}
+ }
+ const number=step==='choose'?1:step==='policy'?2:step==='payments'?3:4;
+ return <div className={s.shell}><header className={s.header}><Link href="/" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/app" className={s.outline}>Dashboard <ArrowRight size={16}/></Link></header>
+ <main className={s.content} style={{maxWidth:760,marginTop:42}}><p className={s.eyebrow}>Setup · {number} of 4 {mode==='sample'&&step!=='choose'?'· Sample workspace':''}</p>
+ <AnimatePresence mode="wait" initial={false}><motion.section key={step} className={s.card} style={{marginTop:15}} initial={reduce?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={reduce?undefined:{opacity:0}} transition={{duration:reduce?0:.17}}>
+ {step==='choose'&&<><h2>How do you want to start?</h2><p className={s.lead}>Try a sample shop, or build a register using your own stock and costs.</p>
+ <form onSubmit={submit} className={s.form}><div className={s.options} aria-label="Data source"><button type="button" aria-pressed={mode==='own'} className={s.option} onClick={()=>setMode('own')}><Store size={20}/>Use my shop<small>Enter shop details, bring your supplier payments and photograph your shelves.</small></button><button type="button" aria-pressed={mode==='sample'} className={s.option} onClick={()=>setMode('sample')}><FlaskConical size={20}/>Try sample data<small>Open a private sample workspace with a sample policy and ledger. Process a sample photo or upload one for testing.</small></button></div>
+ {mode==='own'&&<><label>Shop name<input name="name" autoComplete="organization" maxLength={80} required/></label><label>City<input name="city" autoComplete="address-level2" maxLength={60} required/></label></>}
+ <button className={s.primary} disabled={busy}>{busy?'Saving…':'Continue'} <ArrowRight size={17}/></button></form></>}
+ {step==='policy'&&<><h2>Add your stock cover</h2><p className={s.lead}>Use the details on your policy schedule. You can do this later, but a claim estimate needs cover on file.</p><form onSubmit={submit} className={s.form}><label>Insurer<input name="insurer" maxLength={80} required/></label><label>Policy number<input name="policyNo" maxLength={60} required/></label><label>Sum insured (₹)<input name="sumInsuredRupees" inputMode="decimal" type="number" min="0.01" max="20000000" step="0.01" required/></label><div className={s.options}><label>Cover starts<input type="date" name="startsOn" required/></label><label>Cover ends<input type="date" name="endsOn" required/></label></div><div className={s.actions}><button className={s.primary} disabled={busy}>{busy?'Saving…':'Save cover'}</button><button type="button" disabled={busy} className={s.outline} onClick={()=>{setError('');setStep('payments');}}>Do this later</button></div></form></>}
+ {step==='payments'&&<><h2>Add supplier payments</h2><p className={s.lead}>Prices come from your imported purchase lines. A photo on its own cannot tell us what you paid.</p><PurchaseImport onImported={()=>setStep('photos')}/><button type="button" className={s.outline} style={{marginTop:17}} onClick={()=>setStep('photos')}>Do this later</button></>}
+ {step==='photos'&&<><h2>{mode==='sample'?'Your sample workspace is ready':'Add your first shelf photo'}</h2><p className={s.lead}>{mode==='sample'?'Start with a provided photo, or bring your own test photo. Either goes through the live reader and sample ledger. Figures here are for testing only.':'Photograph a shelf or upload photos from your device. We’ll ask you about any lines the reader is unsure of.'}</p><div className={s.actions}><Link className={s.primary} href="/sweep"><Camera size={17}/> {mode==='sample'?'Run a sample sweep':'Start a sweep'}</Link><Link className={s.outline} href="/app"><Database size={17}/> Open dashboard</Link></div></>}
+ {error&&<p className={s.notice} role="alert" style={{marginTop:12}}>{error}</p>}
+ </motion.section></AnimatePresence></main></div>;
+}

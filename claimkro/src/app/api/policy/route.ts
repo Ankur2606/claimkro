@@ -31,9 +31,9 @@ export async function POST(request: Request) {
   const startsOn = typeof body.startsOn === 'string' ? body.startsOn : '';
   const endsOn = typeof body.endsOn === 'string' ? body.endsOn : '';
 
-  if (!insurer) return Response.json({ error: 'the insurer is on the schedule' }, { status: 400 });
-  if (!policyNo) return Response.json({ error: 'the policy number is on the schedule' }, { status: 400 });
-  if (!Number.isFinite(sumInsured) || sumInsured <= 0) {
+  if (!insurer || insurer.length > 80) return Response.json({ error: 'the insurer is on the schedule' }, { status: 400 });
+  if (!policyNo || policyNo.length > 60) return Response.json({ error: 'the policy number is on the schedule' }, { status: 400 });
+  if (!Number.isFinite(sumInsured) || sumInsured <= 0 || sumInsured > 20_000_000) {
     return Response.json({ error: 'the sum insured is a positive figure in rupees' }, { status: 400 });
   }
   if (!DATE.test(startsOn) || !DATE.test(endsOn)) {
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   }
   const start = new Date(`${startsOn}T00:00:00.000Z`);
   const end = new Date(`${endsOn}T00:00:00.000Z`);
-  if (!(start.getTime() < end.getTime())) {
+  if (!(start.getTime() < end.getTime()) || start.toISOString().slice(0,10) !== startsOn || end.toISOString().slice(0,10) !== endsOn) {
     return Response.json({ error: 'the term has to end after it starts' }, { status: 400 });
   }
 
