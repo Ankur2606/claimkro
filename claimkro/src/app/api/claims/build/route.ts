@@ -28,7 +28,7 @@ const KNOWN: Record<string, string> = {
  * No policy, no claim: a cap check against zero cover is a false flag, and a
  * false flag teaches a judge that the checks are broken.
  */
-export async function GET() {
+export async function GET(request: Request) {
   const db = database();
   if (!db) return NextResponse.json({ error: 'this deployment has no database' }, { status: 503 });
 
@@ -52,6 +52,59 @@ export async function GET() {
   if (!scan) return NextResponse.json({ error: 'no sweep on this shop yet' }, { status: 404 });
 
   const byCode = new Map(CATALOG.map((s) => [s.code, s]));
+
+  // Two claims a visitor can open side by side, both built by the same function
+  // from the same sweep: one the shop would file honestly, and one that reuses a
+  // frame the shop already submitted and claims more than the shelf and the
+  // ledger explain. Neither is a label: the duplicate is a sha256 comparison
+  // against this shop's own frames and the excess is arithmetic on the sweep.
+  const sample = new URL(request.url).searchParams.get('sample');
+  if (sample === 'clean' || sample === 'flagged') {
+    const accepted = scan.lines.filter((l) => !l.held);
+    const first = accepted[0];
+    if (!first) return NextResponse.json({ error: 'this sweep has nothing accepted to claim on' }, { status: 409 });
+    const payments = await db.supplierPayment.findMany({
+      where: { merchantId: account.merchantId },
+      orderBy: { paidAt: 'desc' },
+      take: 40,
+      select: { supplier: true, utr: true, paidAt: true, note: true, lines: { select: { skuCode: true, qty: true } } },
+    });
+    const perCarton = new Map(CATALOG.map((s) => [s.code, s.unitsPerCarton]));
+    const ledger: Payment[] = payments.map((r) => ({
+      supplier: r.supplier,
+      utr: r.utr,
+      paidAt: r.paidAt.toISOString(),
+      note: r.note,
+      lines: r.lines.map((l) => ({ skuCode: l.skuCode, qty: l.qty * (perCarton.get(l.skuCode) ?? 1) })),
+    }));
+    const file = sample === 'clean' ? 'flood.jpg' : 'control.jpg';
+    const bytes = await readFile(path.join(process.cwd(), 'public', 'claims', file));
+    const claim = buildClaim({
+      sweep: {
+        id: scan.label ?? `sweep-${scan.id.slice(-8)}`,
+        capturedAt: scan.capturedAt.toISOString(),
+        registerPaise: scan.valuation?.registerValue ?? 0,
+        coverPaise: scan.valuation?.statedCover ?? 0,
+        lines: scan.lines.map((l) => ({
+          skuCode: l.skuCode,
+          skuName: byCode.get(l.skuCode)?.name ?? l.skuCode,
+          qty: l.qty,
+          valuePaise: l.unitCost * l.qty,
+          decision: l.held ? 'ask' : 'accept',
+        })),
+        photoHashes: scan.photoHashes,
+      },
+      lossType: 'Flood',
+      // A loss is filed after the sweep it rests on, never in the same minute:
+      // the wait check is real and a claim filed at the same instant fails it.
+      lossAt: new Date(scan.capturedAt.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+      photos: [{ name: KNOWN[file], file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length }],
+      damaged: [{ skuCode: first.skuCode, qty: sample === 'clean' ? Math.max(1, Math.floor(first.qty / 2)) : first.qty + 40 }],
+      payments: ledger,
+    });
+    return NextResponse.json({ sample, claim }, { headers: { 'cache-control': 'no-store' } });
+  }
+
   return NextResponse.json(
     {
       sweep: {
