@@ -51,10 +51,64 @@ export function ShopWindow() {
           </div>
         </section>
 
+        {/* 2. the problem, in one paragraph, with one image */}
+        <section className={s.problem} aria-label="The problem">
+          <div className={s.problemCopy}>
+            <h2 className={s.h2}>The sum insured is a guess.</h2>
+            <p className={s.body}>
+              A shopkeeper renews cover at whatever the last policy said, because nobody knows what the stock is
+              worth on any given Tuesday. When the shelf burns the insurer compares the cover with what was actually
+              there, and pays the difference out of the shop&rsquo;s own pocket.
+            </p>
+          </div>
+          <div className={s.problemShot}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/astra/phone.jpg" alt="A phone at the shop counter" width={1122} height={1402} loading="lazy" decoding="async" />
+          </div>
+        </section>
+
         {/* the harness, in the engineer's language: six stages, no percentage on
             the reading step, and no register line until the rebuilt run lands */}
         <section style={{ paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
           <HarnessFlow lines={run.sweep.lines} hash={hashShort(packHash(run))} />
+        </section>
+
+        {/* 4. there is a product behind this page */}
+        <section className={s.screens} aria-label="The app">
+          <h2 className={s.h2}>Four screens, and the file at the end of them.</h2>
+          <div className={s.screenGrid}>
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/landing/dashboard.png" alt="The dashboard, before the first sweep" width={780} height={1688} loading="lazy" />
+              <figcaption>The dashboard, before the first sweep</figcaption>
+            </figure>
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/landing/scan.png" alt="The scan screen, camera open" width={780} height={1688} loading="lazy" />
+              <figcaption>The scan, hashing on the phone</figcaption>
+            </figure>
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/landing/lines.png" alt="The tour, showing the lines it could not place" width={780} height={1688} loading="lazy" />
+              <figcaption>The lines it would not guess at</figcaption>
+            </figure>
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/landing/money.png" alt="The money trail, before any rows" width={780} height={1688} loading="lazy" />
+              <figcaption>The money trail, from the shop&rsquo;s own records</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* 5. for the person who has already decided to care */}
+        <section className={s.evals} aria-label="How it is measured">
+          <h2 className={s.h2}>How it is measured.</h2>
+          <p className={s.body}>
+            The reader is scored on thirty shelf cases where the true count is known, and every line it cannot place
+            is held for the owner rather than guessed. The register arithmetic is code, not a model, so the same
+            inputs give the same register every time. The accuracy figures appear here when the rebuilt run lands,
+            because the ones we have were measured on a run we no longer trust.
+          </p>
         </section>
 
         <footer className={s.foot}>
