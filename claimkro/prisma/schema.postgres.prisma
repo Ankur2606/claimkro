@@ -46,6 +46,10 @@ model Merchant {
   city      String
   paytmMid  String?
   createdAt DateTime @default(now())
+  // The owner's selfie check: when it passed, and the fingerprint of the frame
+  // it passed on. Null means not checked yet, which is not the same as failed.
+  selfieVerifiedAt DateTime?
+  selfieHash       String?
 
   policies Policy[]
   scans    Scan[]

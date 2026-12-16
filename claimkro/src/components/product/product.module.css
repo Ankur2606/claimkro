@@ -215,3 +215,22 @@
  .heroNote{margin-top:10px;font-size:11.5px}
  .scanBtn{margin-top:12px}
 }
+
+/* The owner's avatar: the still taken from his own clip, cropped square at its
+   own resolution rather than stretched. */
+.ownerRow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ownerAvatar{width:64px;height:64px;border-radius:999px;object-fit:cover;border:1px solid var(--ck-border);background:var(--ck-elevated)}
+
+/* The identity step: one frame, one check, and the date kept on the account. */
+.selfieRow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}
+.selfieFrame{aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--ck-border);background:var(--ck-elevated);display:grid;place-items:center}
+.selfieFrame img{width:100%;height:100%;object-fit:cover;display:block}
+.selfieEmpty{display:grid;gap:6px;justify-items:center;color:var(--ck-text-2);font-size:12px}
+.selfieSide{display:grid;gap:9px;justify-items:start}
+.selfieSide .primary,.selfieSide .outline{width:100%;justify-content:center}
+.verifiedPanel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--ck-border);background:var(--ck-elevated);border-radius:16px;padding:16px;margin-top:14px}
+.verifiedPanel b{color:var(--ck-text)}
+.verifiedPanel p{margin:4px 0 0;color:var(--ck-text-2);font-size:13px;line-height:1.5}
+.verifiedPanel .primary{grid-column:1/-1;justify-content:center}
+.verifiedMark{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:var(--ck-success-soft);color:var(--ck-success)}
+@media(max-width:760px){.selfieRow{grid-template-columns:1fr}.selfieFrame{max-width:220px}}
