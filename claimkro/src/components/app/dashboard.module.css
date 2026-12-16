@@ -92,7 +92,10 @@
   .ledger { display: block; height: 100%; }
   .ledger .rows { flex: 1; align-content: start; }
   .card { grid-area: stock; }
-  .seq { grid-area: seq; }
+  /* the sequence fills the same height as the ledger beside it, so the two
+     columns end together and the closing line sits at the foot of the panel */
+  .seq { grid-area: seq; align-self: stretch; display: flex; flex-direction: column; }
+  .seq .closing { margin-top: auto; }
   .claimPanel { grid-area: claim; }
   .ledger { grid-area: ledger; }
   .inner { grid-area: nav; grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -91,6 +91,18 @@ export function Dashboard({
               <span className={`${s.pairV} ${s.loss}`}>{gap}</span>
             </div>
           </div>
+        </section>
+
+        <section className={`${s.panel} ${s.seq}`} aria-label="How the number was made">
+          <p className={s.panelK}>How we got the number</p>
+          <ol className={s.steps}>
+            {txn.map((say, i) => (
+              <li key={say} className={`${s.step} ${beat > i ? s.stepOn : ''}`}>
+                <span className={s.tick} aria-hidden="true" />
+                {say}
+              </li>
+            ))}
+          </ol>
           <div className={s.band} aria-hidden="true">
             <div className={s.bandTrack}>
               <span className={s.bandCover} style={{ width: `${band.coverPct}%` }} />
@@ -105,18 +117,6 @@ export function Dashboard({
               <span>Stock is worth this</span>
             </div>
           </div>
-        </section>
-
-        <section className={`${s.panel} ${s.seq}`} aria-label="How the number was made">
-          <p className={s.panelK}>How we got the number</p>
-          <ol className={s.steps}>
-            {txn.map((say, i) => (
-              <li key={say} className={`${s.step} ${beat > i ? s.stepOn : ''}`}>
-                <span className={s.tick} aria-hidden="true" />
-                {say}
-              </li>
-            ))}
-          </ol>
           <p className={s.closing} aria-live="polite">
             {beat > txn.length ? (
               <>
