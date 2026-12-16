@@ -31,6 +31,12 @@ export type Sku = {
   matchKeys: string[];
   /** How the cost was arrived at, so an estimate can say it is one. */
   costSource: string;
+  /**
+   * A sack, a bora or a tin: one bulk unit of grain or oil, not a retail pack.
+   * Bulk is never matched on shape and colour, because shape and colour are
+   * exactly what let a one kilo bag pass as a twenty five kilo sack.
+   */
+  bulk: boolean;
 };
 
 type Row = {
@@ -47,6 +53,7 @@ type Row = {
   mrp_paise: number;
   cost_source: string;
   units_per_carton: number;
+  bulk?: boolean;
 };
 
 const CATEGORY: Record<PackForm, string> = {
@@ -77,6 +84,7 @@ export const CATALOG: Sku[] = (raw as Row[]).map((r) => ({
   form: r.form,
   matchKeys: r.match_keys.map((k) => k.toLowerCase()),
   costSource: r.cost_source,
+  bulk: r.bulk === true,
 }));
 
 export const BY_CODE: Record<string, Sku> = Object.fromEntries(CATALOG.map((s) => [s.code, s]));

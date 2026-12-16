@@ -18,6 +18,8 @@ export const PLACE_PROMPT = `You are looking at one photograph of a kirana shop 
 
 Say what you see. Name each group of identical packs as plainly as you can, in the words a shopkeeper would use: "Parle-G biscuit", "loose toor dal", "clinic plus sachet strip". Read a brand off the pack only if you can actually read it; if you cannot, name the thing by what it is, "loose yellow dal", and leave the brand empty. A guess at a brand is worse than no brand. A price is never your job.
 
+A sack counts. Kirana stock is mostly bulk grain, and a bay can be a wall of sacks with almost nothing branded in it. An open sack of rice or atta with a scoop in it is one pack, named for what is in it, "open rice sack", with pack "bag". A stack of five identical closed atta sacks is one entry with qty 5. A heap of loose grain lying on the shelf is one pack, "loose rice heap", pack "bag". Count the container, never the weight. Do not skip a sack because it carries no printed label and no brand. Do not describe a whole bay as empty or as a wall: every sack standing on that bay is a pack, and the bays here hold far more sacks than boxes.
+
 Return JSON only, in exactly this shape:
 {"packs":[{"name":"loose toor dal","brand":"","pack":"bag","colour":"#RRGGBB","row":1,"pos":1,"qty":1}]}
 
@@ -67,7 +69,7 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
     {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 22_000),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 30_000),
       body: JSON.stringify({
         contents: [{ parts: [{ text: PLACE_PROMPT }, { inline_data: { mime_type: mime, data: bytes.toString('base64') } }] }],
         generationConfig: { temperature: 0, topK: 1, topP: 1, seed: 42, candidateCount: 1, responseMimeType: 'application/json' },

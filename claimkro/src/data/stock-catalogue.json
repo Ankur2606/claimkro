@@ -1,1432 +1,1650 @@
 [
- {
-  "code": "TATA-RED-500",
-  "name": "Red Label Tea 500g",
-  "brand": "Tata Tea",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#C8102E",
-  "colour_family": "red",
-  "match_keys": [
-   "red label",
-   "tata tea",
-   "tea"
-  ],
-  "cost_paise": 24300,
-  "mrp_paise": 27000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "TATA-AGNI-500",
-  "name": "Tata Tea Agni 500g",
-  "brand": "Tata Tea",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#8C1B1B",
-  "colour_family": "deep red",
-  "match_keys": [
-   "agni",
-   "tata tea"
-  ],
-  "cost_paise": 21600,
-  "mrp_paise": 24000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "BRU-500",
-  "name": "Bru Instant Coffee 500g",
-  "brand": "Bru",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "jar",
-  "colour": "#5A3A22",
-  "colour_family": "brown",
-  "match_keys": [
-   "bru",
-   "instant coffee"
-  ],
-  "cost_paise": 43200,
-  "mrp_paise": 48000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "NESCAFE-200",
-  "name": "Nescafe Classic 200g",
-  "brand": "Nescafe",
-  "pack": "200 g",
-  "unit": "pcs",
-  "form": "jar",
-  "colour": "#3B2A20",
-  "colour_family": "near black",
-  "match_keys": [
-   "nescafe",
-   "coffee"
-  ],
-  "cost_paise": 32400,
-  "mrp_paise": 36000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "LIPTON-GREEN",
-  "name": "Lipton Green Tea 25 bags",
-  "brand": "Lipton",
-  "pack": "25 bags",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#3E8E41",
-  "colour_family": "green",
-  "match_keys": [
-   "lipton",
-   "green tea"
-  ],
-  "cost_paise": 16200,
-  "mrp_paise": 18000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "BROOKE-500",
-  "name": "Brooke Bond 500g",
-  "brand": "Brooke Bond",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#B71C1C",
-  "colour_family": "red",
-  "match_keys": [
-   "brooke bond",
-   "red label"
-  ],
-  "cost_paise": 23800,
-  "mrp_paise": 26500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "TAJ-500",
-  "name": "Taj Mahal Tea 500g",
-  "brand": "Taj Mahal",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#1B3A6B",
-  "colour_family": "blue",
-  "match_keys": [
-   "taj mahal",
-   "tea"
-  ],
-  "cost_paise": 29700,
-  "mrp_paise": 33000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "TETLEY-GREEN",
-  "name": "Tetley Green Tea 25 bags",
-  "brand": "Tetley",
-  "pack": "25 bags",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#2E7D32",
-  "colour_family": "green",
-  "match_keys": [
-   "tetley",
-   "green tea"
-  ],
-  "cost_paise": 15300,
-  "mrp_paise": 17000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "HORLICKS-500",
-  "name": "Horlicks 500g",
-  "brand": "Horlicks",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "jar",
-  "colour": "#1B5FA8",
-  "colour_family": "blue",
-  "match_keys": [
-   "horlicks",
-   "malt"
-  ],
-  "cost_paise": 25600,
-  "mrp_paise": 28500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "BOURNVITA-500",
-  "name": "Bournvita 500g",
-  "brand": "Bournvita",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "jar",
-  "colour": "#8B2C1F",
-  "colour_family": "brown red",
-  "match_keys": [
-   "bournvita",
-   "malt"
-  ],
-  "cost_paise": 24300,
-  "mrp_paise": 27000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "COMPLAN-500",
-  "name": "Complan 500g",
-  "brand": "Complan",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#E3B23C",
-  "colour_family": "yellow",
-  "match_keys": [
-   "complan",
-   "malt"
-  ],
-  "cost_paise": 27900,
-  "mrp_paise": 31000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "MILKMAID-400",
-  "name": "Milkmaid 400g",
-  "brand": "Nestle",
-  "pack": "400 g",
-  "unit": "pcs",
-  "form": "tin",
-  "colour": "#2C6BB0",
-  "colour_family": "blue",
-  "match_keys": [
-   "milkmaid",
-   "condensed milk"
-  ],
-  "cost_paise": 17100,
-  "mrp_paise": 19000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "AMUL-GHEE-1L",
-  "name": "Amul Pure Ghee 1L",
-  "brand": "Amul",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "tin",
-  "colour": "#8C1F1F",
-  "colour_family": "deep red",
-  "match_keys": [
-   "amul ghee",
-   "ghee"
-  ],
-  "cost_paise": 57600,
-  "mrp_paise": 64000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "SAFFOLA-1L",
-  "name": "Saffola Gold Oil 1L",
-  "brand": "Saffola",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "tin",
-  "colour": "#C9A227",
-  "colour_family": "gold",
-  "match_keys": [
-   "saffola",
-   "saffola gold"
-  ],
-  "cost_paise": 17100,
-  "mrp_paise": 19000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "SUNDROP-1L",
-  "name": "Sundrop Oil 1L",
-  "brand": "Sundrop",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#E8A33D",
-  "colour_family": "orange",
-  "match_keys": [
-   "sundrop",
-   "oil pouch"
-  ],
-  "cost_paise": 14800,
-  "mrp_paise": 16500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "FORTUNE-OIL-1L",
-  "name": "Fortune Oil 1L",
-  "brand": "Fortune",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#E8C33D",
-  "colour_family": "yellow",
-  "match_keys": [
-   "fortune",
-   "oil"
-  ],
-  "cost_paise": 14800,
-  "mrp_paise": 16500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "GOLD-DAY-120",
-  "name": "Good Day Cashew 120g",
-  "brand": "Britannia",
-  "pack": "120 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#F2C230",
-  "colour_family": "yellow",
-  "match_keys": [
-   "good day",
-   "britannia"
-  ],
-  "cost_paise": 2700,
-  "mrp_paise": 3000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "PARLEG-100",
-  "name": "Parle-G 100g",
-  "brand": "Parle",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#F5D33D",
-  "colour_family": "yellow",
-  "match_keys": [
-   "parle-g",
-   "parle g",
-   "glucose biscuit"
-  ],
-  "cost_paise": 900,
-  "mrp_paise": 1000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "MARIE-250",
-  "name": "Marie Gold 250g",
-  "brand": "Britannia",
-  "pack": "250 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#E8D06A",
-  "colour_family": "pale yellow",
-  "match_keys": [
-   "marie",
-   "marie gold"
-  ],
-  "cost_paise": 3600,
-  "mrp_paise": 4000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "BOURBON-150",
-  "name": "Bourbon 150g",
-  "brand": "Britannia",
-  "pack": "150 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#7A3B22",
-  "colour_family": "brown",
-  "match_keys": [
-   "bourbon"
-  ],
-  "cost_paise": 3100,
-  "mrp_paise": 3500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "OREO-120",
-  "name": "Oreo 120g",
-  "brand": "Oreo",
-  "pack": "120 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#1B4FA8",
-  "colour_family": "blue",
-  "match_keys": [
-   "oreo"
-  ],
-  "cost_paise": 3600,
-  "mrp_paise": 4000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "TIGER-100",
-  "name": "Tiger Biscuit 100g",
-  "brand": "Britannia",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#B71C1C",
-  "colour_family": "red",
-  "match_keys": [
-   "tiger",
-   "biscuit"
-  ],
-  "cost_paise": 1800,
-  "mrp_paise": 2000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "HIDE-SEEK-100",
-  "name": "Hide and Seek 100g",
-  "brand": "Parle",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#2C3E8C",
-  "colour_family": "blue",
-  "match_keys": [
-   "hide and seek",
-   "hide & seek"
-  ],
-  "cost_paise": 2700,
-  "mrp_paise": 3000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "TREAT-80",
-  "name": "Treat 80g",
-  "brand": "Britannia",
-  "pack": "80 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#B0306B",
-  "colour_family": "pink",
-  "match_keys": [
-   "treat"
-  ],
-  "cost_paise": 1800,
-  "mrp_paise": 2000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "BIKANO-TASTY",
-  "name": "Bikano Tasty 200g",
-  "brand": "Bikano",
-  "pack": "200 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#B03030",
-  "colour_family": "red",
-  "match_keys": [
-   "bikano",
-   "namkeen"
-  ],
-  "cost_paise": 4000,
-  "mrp_paise": 4500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "MAGGI-70",
-  "name": "Maggi 70g",
-  "brand": "Nestle",
-  "pack": "70 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#E8C33D",
-  "colour_family": "yellow",
-  "match_keys": [
-   "maggi",
-   "noodles"
-  ],
-  "cost_paise": 1300,
-  "mrp_paise": 1400,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "YIPPEE-70",
-  "name": "Yippee Noodles 70g",
-  "brand": "Sunfeast",
-  "pack": "70 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#D94A2B",
-  "colour_family": "orange red",
-  "match_keys": [
-   "yippee",
-   "noodles"
-  ],
-  "cost_paise": 1300,
-  "mrp_paise": 1400,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "KURKURE-90",
-  "name": "Kurkure 90g",
-  "brand": "Kurkure",
-  "pack": "90 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#E8791F",
-  "colour_family": "orange",
-  "match_keys": [
-   "kurkure"
-  ],
-  "cost_paise": 1800,
-  "mrp_paise": 2000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 30
- },
- {
-  "code": "LAYS-52",
-  "name": "Lay's 52g",
-  "brand": "Lay's",
-  "pack": "52 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#3E8E41",
-  "colour_family": "green",
-  "match_keys": [
-   "lay's",
-   "lays",
-   "chips"
-  ],
-  "cost_paise": 1800,
-  "mrp_paise": 2000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 30
- },
- {
-  "code": "SURF-1K",
-  "name": "Surf Excel 1kg",
-  "brand": "Surf Excel",
-  "pack": "1 kg",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#1B4FA8",
-  "colour_family": "blue",
-  "match_keys": [
-   "surf excel",
-   "detergent"
-  ],
-  "cost_paise": 19800,
-  "mrp_paise": 22000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "VIM-BAR-300",
-  "name": "Vim Bar 300g",
-  "brand": "Vim",
-  "pack": "300 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#3E8E41",
-  "colour_family": "green",
-  "match_keys": [
-   "vim bar",
-   "dishwash"
-  ],
-  "cost_paise": 2700,
-  "mrp_paise": 3000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 30
- },
- {
-  "code": "COLGATE-200",
-  "name": "Colgate Strong 200g",
-  "brand": "Colgate",
-  "pack": "200 g",
-  "unit": "pcs",
-  "form": "carton",
-  "colour": "#C8102E",
-  "colour_family": "red",
-  "match_keys": [
-   "colgate",
-   "toothpaste"
-  ],
-  "cost_paise": 10400,
-  "mrp_paise": 11500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "DOVE-100",
-  "name": "Dove Soap 100g",
-  "brand": "Dove",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#F5F1E8",
-  "colour_family": "off white",
-  "match_keys": [
-   "dove",
-   "soap"
-  ],
-  "cost_paise": 5900,
-  "mrp_paise": 6500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "LUX-100",
-  "name": "Lux Soap 100g",
-  "brand": "Lux",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#F2E3C9",
-  "colour_family": "cream",
-  "match_keys": [
-   "lux",
-   "soap"
-  ],
-  "cost_paise": 4500,
-  "mrp_paise": 5000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "DETTOL-125",
-  "name": "Dettol Soap 125g",
-  "brand": "Dettol",
-  "pack": "125 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#E8EDE3",
-  "colour_family": "pale green",
-  "match_keys": [
-   "dettol",
-   "soap"
-  ],
-  "cost_paise": 5000,
-  "mrp_paise": 5500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "CINTHOL-100",
-  "name": "Cinthol Soap 100g",
-  "brand": "Cinthol",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#E8C33D",
-  "colour_family": "yellow",
-  "match_keys": [
-   "cinthol",
-   "soap"
-  ],
-  "cost_paise": 4500,
-  "mrp_paise": 5000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "PEARS-125",
-  "name": "Pears Soap 125g",
-  "brand": "Pears",
-  "pack": "125 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#E8B85A",
-  "colour_family": "amber",
-  "match_keys": [
-   "pears",
-   "soap"
-  ],
-  "cost_paise": 6300,
-  "mrp_paise": 7000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "CLINIC-STRIP",
-  "name": "Clinic Plus sachets",
-  "brand": "Clinic Plus",
-  "pack": "10 sachets",
-  "unit": "strip",
-  "form": "strip",
-  "colour": "#1B4FA8",
-  "colour_family": "blue",
-  "match_keys": [
-   "clinic plus",
-   "shampoo"
-  ],
-  "cost_paise": 900,
-  "mrp_paise": 1000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 60
- },
- {
-  "code": "SUNSILK-STRIP",
-  "name": "Sunsilk sachets",
-  "brand": "Sunsilk",
-  "pack": "10 sachets",
-  "unit": "strip",
-  "form": "strip",
-  "colour": "#8E2C6B",
-  "colour_family": "purple",
-  "match_keys": [
-   "sunsilk",
-   "shampoo"
-  ],
-  "cost_paise": 900,
-  "mrp_paise": 1000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 60
- },
- {
-  "code": "VATIKA-STRIP",
-  "name": "Vatika sachets",
-  "brand": "Vatika",
-  "pack": "10 sachets",
-  "unit": "strip",
-  "form": "strip",
-  "colour": "#2E7D32",
-  "colour_family": "green",
-  "match_keys": [
-   "vatika",
-   "shampoo"
-  ],
-  "cost_paise": 900,
-  "mrp_paise": 1000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 60
- },
- {
-  "code": "ENO-STRIP",
-  "name": "Eno sachets",
-  "brand": "Eno",
-  "pack": "10 sachets",
-  "unit": "strip",
-  "form": "strip",
-  "colour": "#3E8E41",
-  "colour_family": "green",
-  "match_keys": [
-   "eno"
-  ],
-  "cost_paise": 900,
-  "mrp_paise": 1000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 60
- },
- {
-  "code": "CENTRE-STRIP",
-  "name": "Center Fresh strips",
-  "brand": "Center Fresh",
-  "pack": "10 strips",
-  "unit": "strip",
-  "form": "strip",
-  "colour": "#1B7FC4",
-  "colour_family": "sky blue",
-  "match_keys": [
-   "center fresh",
-   "centre fresh"
-  ],
-  "cost_paise": 900,
-  "mrp_paise": 1000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 60
- },
- {
-  "code": "HARPIC-1L",
-  "name": "Harpic 1L",
-  "brand": "Harpic",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#1B4FA8",
-  "colour_family": "blue",
-  "match_keys": [
-   "harpic",
-   "toilet cleaner"
-  ],
-  "cost_paise": 16700,
-  "mrp_paise": 18500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "LIZOL-1L",
-  "name": "Lizol 1L",
-  "brand": "Lizol",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#2C6BB0",
-  "colour_family": "blue",
-  "match_keys": [
-   "lizol",
-   "floor cleaner"
-  ],
-  "cost_paise": 18900,
-  "mrp_paise": 21000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "PEPSI-750",
-  "name": "Pepsi 750ml",
-  "brand": "Pepsi",
-  "pack": "750 ml",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#1B3A6B",
-  "colour_family": "dark blue",
-  "match_keys": [
-   "pepsi"
-  ],
-  "cost_paise": 3400,
-  "mrp_paise": 4000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "SPRITE-750",
-  "name": "Sprite 750ml",
-  "brand": "Sprite",
-  "pack": "750 ml",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#2E7D32",
-  "colour_family": "green",
-  "match_keys": [
-   "sprite"
-  ],
-  "cost_paise": 3400,
-  "mrp_paise": 4000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "FANTA-750",
-  "name": "Fanta 750ml",
-  "brand": "Fanta",
-  "pack": "750 ml",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#E8791F",
-  "colour_family": "orange",
-  "match_keys": [
-   "fanta"
-  ],
-  "cost_paise": 3400,
-  "mrp_paise": 4000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "LIMCA-750",
-  "name": "Limca 750ml",
-  "brand": "Limca",
-  "pack": "750 ml",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#3E8E41",
-  "colour_family": "green",
-  "match_keys": [
-   "limca"
-  ],
-  "cost_paise": 3400,
-  "mrp_paise": 4000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "STING-250",
-  "name": "Sting 250ml",
-  "brand": "Sting",
-  "pack": "250 ml",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#B71C1C",
-  "colour_family": "red",
-  "match_keys": [
-   "sting"
-  ],
-  "cost_paise": 1700,
-  "mrp_paise": 2000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "KINLEY-1L",
-  "name": "Kinley Water 1L",
-  "brand": "Kinley",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#CFE3F0",
-  "colour_family": "pale blue",
-  "match_keys": [
-   "kinley",
-   "water"
-  ],
-  "cost_paise": 1700,
-  "mrp_paise": 2000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "AASH-ATTA-5K",
-  "name": "Aashirvaad Atta 5kg",
-  "brand": "Aashirvaad",
-  "pack": "5 kg",
-  "unit": "bag",
-  "form": "bag",
-  "colour": "#C8102E",
-  "colour_family": "red",
-  "match_keys": [
-   "aashirvaad",
-   "atta"
-  ],
-  "cost_paise": 25100,
-  "mrp_paise": 27500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 4
- },
- {
-  "code": "TATA-SALT-1K",
-  "name": "Tata Salt 1kg",
-  "brand": "Tata",
-  "pack": "1 kg",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#EDEDED",
-  "colour_family": "off white",
-  "match_keys": [
-   "tata salt",
-   "salt"
-  ],
-  "cost_paise": 2500,
-  "mrp_paise": 2800,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "SAMPANN-TOOR-1K",
-  "name": "Tata Sampann Toor Dal 1kg",
-  "brand": "Tata Sampann",
-  "pack": "1 kg",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#2E7D32",
-  "colour_family": "green",
-  "match_keys": [
-   "sampann",
-   "toor dal"
-  ],
-  "cost_paise": 17100,
-  "mrp_paise": 19000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "FORTUNE-BESAN-500",
-  "name": "Fortune Besan 500g",
-  "brand": "Fortune",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#E8C33D",
-  "colour_family": "yellow",
-  "match_keys": [
-   "besan",
-   "gram flour"
-  ],
-  "cost_paise": 5400,
-  "mrp_paise": 6000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "MTR-RAVA",
-  "name": "MTR Rava Idli 200g",
-  "brand": "MTR",
-  "pack": "200 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#C8102E",
-  "colour_family": "red",
-  "match_keys": [
-   "mtr",
-   "rava idli"
-  ],
-  "cost_paise": 5900,
-  "mrp_paise": 6500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "EVEREST-CHHOLE",
-  "name": "Everest Chhole Masala 100g",
-  "brand": "Everest",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#7A2E1F",
-  "colour_family": "brown red",
-  "match_keys": [
-   "everest",
-   "chhole masala",
-   "masala"
-  ],
-  "cost_paise": 7200,
-  "mrp_paise": 8000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "MDH-MASALA",
-  "name": "MDH Masala 100g",
-  "brand": "MDH",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "pouch",
-  "colour": "#C8102E",
-  "colour_family": "red",
-  "match_keys": [
-   "mdh",
-   "masala"
-  ],
-  "cost_paise": 7700,
-  "mrp_paise": 8500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "RICE-LOOSE-1K",
-  "name": "Rice loose 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#F2F0E4",
-  "colour_family": "off white",
-  "match_keys": [
-   "rice",
-   "chawal"
-  ],
-  "cost_paise": 5200,
-  "mrp_paise": 5600,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "POHA-1K",
-  "name": "Poha 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#EFE7D2",
-  "colour_family": "pale cream",
-  "match_keys": [
-   "poha",
-   "puffed rice"
-  ],
-  "cost_paise": 5500,
-  "mrp_paise": 6000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "TOOR-LOOSE-1K",
-  "name": "Toor Dal loose 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#D9A93A",
-  "colour_family": "yellow",
-  "match_keys": [
-   "toor dal",
-   "arhar"
-  ],
-  "cost_paise": 14200,
-  "mrp_paise": 16000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "CHANA-DAL-1K",
-  "name": "Chana Dal loose 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#E0B84A",
-  "colour_family": "yellow",
-  "match_keys": [
-   "chana dal"
-  ],
-  "cost_paise": 8800,
-  "mrp_paise": 10000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "CHANA-WHOLE-1K",
-  "name": "Kabuli Chana 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#E3D6B4",
-  "colour_family": "cream",
-  "match_keys": [
-   "kabuli chana",
-   "chole"
-  ],
-  "cost_paise": 10500,
-  "mrp_paise": 12000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "MASOOR-1K",
-  "name": "Masoor Dal 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#D05C2E",
-  "colour_family": "orange",
-  "match_keys": [
-   "masoor",
-   "masoor dal"
-  ],
-  "cost_paise": 9800,
-  "mrp_paise": 11000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "MOONG-1K",
-  "name": "Sabut Moong 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#B0AB56",
-  "colour_family": "yellow green",
-  "match_keys": [
-   "moong",
-   "sabut moong"
-  ],
-  "cost_paise": 11200,
-  "mrp_paise": 12600,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "MOONG-DAL-1K",
-  "name": "Moong Dal 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#D6D890",
-  "colour_family": "pale yellow green",
-  "match_keys": [
-   "moong dal"
-  ],
-  "cost_paise": 11800,
-  "mrp_paise": 13200,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "URAD-1K",
-  "name": "Urad Dal 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#4A4038",
-  "colour_family": "near black",
-  "match_keys": [
-   "urad",
-   "urad dal"
-  ],
-  "cost_paise": 12400,
-  "mrp_paise": 14000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "WHITE-PEAS-1K",
-  "name": "Safed Matar 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#E8E2CE",
-  "colour_family": "off white",
-  "match_keys": [
-   "white peas",
-   "safed matar"
-  ],
-  "cost_paise": 9800,
-  "mrp_paise": 11000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "WHEAT-1K",
-  "name": "Gehu 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#C9A96A",
-  "colour_family": "tan",
-  "match_keys": [
-   "wheat",
-   "gehu"
-  ],
-  "cost_paise": 3200,
-  "mrp_paise": 3600,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "SUGAR-1K",
-  "name": "Sugar 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#F5F3EC",
-  "colour_family": "off white",
-  "match_keys": [
-   "sugar",
-   "cheeni"
-  ],
-  "cost_paise": 4300,
-  "mrp_paise": 4800,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "JAGGERY-1K",
-  "name": "Gud 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#8A5A2B",
-  "colour_family": "brown",
-  "match_keys": [
-   "jaggery",
-   "gud"
-  ],
-  "cost_paise": 5800,
-  "mrp_paise": 6600,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "MISHRI-500",
-  "name": "Mishri 500g",
-  "brand": "Local",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "bag",
-  "colour": "#C6B77C",
-  "colour_family": "tan",
-  "match_keys": [
-   "mishri"
-  ],
-  "cost_paise": 4500,
-  "mrp_paise": 5200,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 24
- },
- {
-  "code": "PEANUT-1K",
-  "name": "Moongphali 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#B47A52",
-  "colour_family": "brown",
-  "match_keys": [
-   "peanut",
-   "moongphali"
-  ],
-  "cost_paise": 11000,
-  "mrp_paise": 12200,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- },
- {
-  "code": "OIL-MUST-1L",
-  "name": "Mustard Oil 1L loose",
-  "brand": "Local",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#D9A32B",
-  "colour_family": "amber",
-  "match_keys": [
-   "mustard oil",
-   "sarson"
-  ],
-  "cost_paise": 16800,
-  "mrp_paise": 18200,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "OIL-SUN-1L",
-  "name": "Sunflower Oil 1L loose",
-  "brand": "Local",
-  "pack": "1 L",
-  "unit": "pcs",
-  "form": "bottle",
-  "colour": "#E6D26A",
-  "colour_family": "yellow",
-  "match_keys": [
-   "sunflower oil",
-   "oil"
-  ],
-  "cost_paise": 15200,
-  "mrp_paise": 16500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "PICKLE-MIX-500",
-  "name": "Mixed Pickle 500g",
-  "brand": "Local",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "jar",
-  "colour": "#A6402A",
-  "colour_family": "deep red",
-  "match_keys": [
-   "pickle",
-   "achaar"
-  ],
-  "cost_paise": 8500,
-  "mrp_paise": 9500,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "PICKLE-LEMON-500",
-  "name": "Lemon Pickle 500g",
-  "brand": "Local",
-  "pack": "500 g",
-  "unit": "pcs",
-  "form": "jar",
-  "colour": "#D8A93A",
-  "colour_family": "yellow",
-  "match_keys": [
-   "lemon pickle",
-   "nimbu achaar"
-  ],
-  "cost_paise": 8200,
-  "mrp_paise": 9200,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 12
- },
- {
-  "code": "SOAP-WASH-250",
-  "name": "Washing Soap 250g",
-  "brand": "Local",
-  "pack": "250 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#ECEBE9",
-  "colour_family": "off white",
-  "match_keys": [
-   "washing soap",
-   "soap"
-  ],
-  "cost_paise": 2500,
-  "mrp_paise": 3000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "SOAP-DET-250",
-  "name": "Detergent Bar 250g",
-  "brand": "Local",
-  "pack": "250 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#C56D61",
-  "colour_family": "red",
-  "match_keys": [
-   "detergent bar",
-   "soap"
-  ],
-  "cost_paise": 2800,
-  "mrp_paise": 3400,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "SOAP-BATH-100",
-  "name": "Bath Soap 100g",
-  "brand": "Local",
-  "pack": "100 g",
-  "unit": "pcs",
-  "form": "bar",
-  "colour": "#DFBC5B",
-  "colour_family": "yellow",
-  "match_keys": [
-   "bath soap",
-   "soap"
-  ],
-  "cost_paise": 3200,
-  "mrp_paise": 3800,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 48
- },
- {
-  "code": "SATTU-1K",
-  "name": "Sattu 1kg",
-  "brand": "Local",
-  "pack": "1 kg",
-  "unit": "kg",
-  "form": "bag",
-  "colour": "#C9AE86",
-  "colour_family": "tan",
-  "match_keys": [
-   "sattu"
-  ],
-  "cost_paise": 6300,
-  "mrp_paise": 7000,
-  "cost_source": "mrp_derived",
-  "units_per_carton": 20
- }
+  {
+    "code": "TATA-RED-500",
+    "name": "Red Label Tea 500g",
+    "brand": "Tata Tea",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#C8102E",
+    "colour_family": "red",
+    "match_keys": [
+      "red label",
+      "tata tea",
+      "tea"
+    ],
+    "cost_paise": 24300,
+    "mrp_paise": 27000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "TATA-AGNI-500",
+    "name": "Tata Tea Agni 500g",
+    "brand": "Tata Tea",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#8C1B1B",
+    "colour_family": "deep red",
+    "match_keys": [
+      "agni",
+      "tata tea"
+    ],
+    "cost_paise": 21600,
+    "mrp_paise": 24000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "BRU-500",
+    "name": "Bru Instant Coffee 500g",
+    "brand": "Bru",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "jar",
+    "colour": "#5A3A22",
+    "colour_family": "brown",
+    "match_keys": [
+      "bru",
+      "instant coffee"
+    ],
+    "cost_paise": 43200,
+    "mrp_paise": 48000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "NESCAFE-200",
+    "name": "Nescafe Classic 200g",
+    "brand": "Nescafe",
+    "pack": "200 g",
+    "unit": "pcs",
+    "form": "jar",
+    "colour": "#3B2A20",
+    "colour_family": "near black",
+    "match_keys": [
+      "nescafe",
+      "coffee"
+    ],
+    "cost_paise": 32400,
+    "mrp_paise": 36000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "LIPTON-GREEN",
+    "name": "Lipton Green Tea 25 bags",
+    "brand": "Lipton",
+    "pack": "25 bags",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#3E8E41",
+    "colour_family": "green",
+    "match_keys": [
+      "lipton",
+      "green tea"
+    ],
+    "cost_paise": 16200,
+    "mrp_paise": 18000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "BROOKE-500",
+    "name": "Brooke Bond 500g",
+    "brand": "Brooke Bond",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#B71C1C",
+    "colour_family": "red",
+    "match_keys": [
+      "brooke bond",
+      "red label"
+    ],
+    "cost_paise": 23800,
+    "mrp_paise": 26500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "TAJ-500",
+    "name": "Taj Mahal Tea 500g",
+    "brand": "Taj Mahal",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#1B3A6B",
+    "colour_family": "blue",
+    "match_keys": [
+      "taj mahal",
+      "tea"
+    ],
+    "cost_paise": 29700,
+    "mrp_paise": 33000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "TETLEY-GREEN",
+    "name": "Tetley Green Tea 25 bags",
+    "brand": "Tetley",
+    "pack": "25 bags",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#2E7D32",
+    "colour_family": "green",
+    "match_keys": [
+      "tetley",
+      "green tea"
+    ],
+    "cost_paise": 15300,
+    "mrp_paise": 17000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "HORLICKS-500",
+    "name": "Horlicks 500g",
+    "brand": "Horlicks",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "jar",
+    "colour": "#1B5FA8",
+    "colour_family": "blue",
+    "match_keys": [
+      "horlicks",
+      "malt"
+    ],
+    "cost_paise": 25600,
+    "mrp_paise": 28500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "BOURNVITA-500",
+    "name": "Bournvita 500g",
+    "brand": "Bournvita",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "jar",
+    "colour": "#8B2C1F",
+    "colour_family": "brown red",
+    "match_keys": [
+      "bournvita",
+      "malt"
+    ],
+    "cost_paise": 24300,
+    "mrp_paise": 27000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "COMPLAN-500",
+    "name": "Complan 500g",
+    "brand": "Complan",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#E3B23C",
+    "colour_family": "yellow",
+    "match_keys": [
+      "complan",
+      "malt"
+    ],
+    "cost_paise": 27900,
+    "mrp_paise": 31000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "MILKMAID-400",
+    "name": "Milkmaid 400g",
+    "brand": "Nestle",
+    "pack": "400 g",
+    "unit": "pcs",
+    "form": "tin",
+    "colour": "#2C6BB0",
+    "colour_family": "blue",
+    "match_keys": [
+      "milkmaid",
+      "condensed milk"
+    ],
+    "cost_paise": 17100,
+    "mrp_paise": 19000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "AMUL-GHEE-1L",
+    "name": "Amul Pure Ghee 1L",
+    "brand": "Amul",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "tin",
+    "colour": "#8C1F1F",
+    "colour_family": "deep red",
+    "match_keys": [
+      "amul ghee",
+      "ghee"
+    ],
+    "cost_paise": 57600,
+    "mrp_paise": 64000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "SAFFOLA-1L",
+    "name": "Saffola Gold Oil 1L",
+    "brand": "Saffola",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "tin",
+    "colour": "#C9A227",
+    "colour_family": "gold",
+    "match_keys": [
+      "saffola",
+      "saffola gold"
+    ],
+    "cost_paise": 17100,
+    "mrp_paise": 19000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "SUNDROP-1L",
+    "name": "Sundrop Oil 1L",
+    "brand": "Sundrop",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#E8A33D",
+    "colour_family": "orange",
+    "match_keys": [
+      "sundrop",
+      "oil pouch"
+    ],
+    "cost_paise": 14800,
+    "mrp_paise": 16500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "FORTUNE-OIL-1L",
+    "name": "Fortune Oil 1L",
+    "brand": "Fortune",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#E8C33D",
+    "colour_family": "yellow",
+    "match_keys": [
+      "fortune",
+      "oil"
+    ],
+    "cost_paise": 14800,
+    "mrp_paise": 16500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "GOLD-DAY-120",
+    "name": "Good Day Cashew 120g",
+    "brand": "Britannia",
+    "pack": "120 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#F2C230",
+    "colour_family": "yellow",
+    "match_keys": [
+      "good day",
+      "britannia"
+    ],
+    "cost_paise": 2700,
+    "mrp_paise": 3000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "PARLEG-100",
+    "name": "Parle-G 100g",
+    "brand": "Parle",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#F5D33D",
+    "colour_family": "yellow",
+    "match_keys": [
+      "parle-g",
+      "parle g",
+      "glucose biscuit"
+    ],
+    "cost_paise": 900,
+    "mrp_paise": 1000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "MARIE-250",
+    "name": "Marie Gold 250g",
+    "brand": "Britannia",
+    "pack": "250 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#E8D06A",
+    "colour_family": "pale yellow",
+    "match_keys": [
+      "marie",
+      "marie gold"
+    ],
+    "cost_paise": 3600,
+    "mrp_paise": 4000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "BOURBON-150",
+    "name": "Bourbon 150g",
+    "brand": "Britannia",
+    "pack": "150 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#7A3B22",
+    "colour_family": "brown",
+    "match_keys": [
+      "bourbon"
+    ],
+    "cost_paise": 3100,
+    "mrp_paise": 3500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "OREO-120",
+    "name": "Oreo 120g",
+    "brand": "Oreo",
+    "pack": "120 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#1B4FA8",
+    "colour_family": "blue",
+    "match_keys": [
+      "oreo"
+    ],
+    "cost_paise": 3600,
+    "mrp_paise": 4000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "TIGER-100",
+    "name": "Tiger Biscuit 100g",
+    "brand": "Britannia",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#B71C1C",
+    "colour_family": "red",
+    "match_keys": [
+      "tiger",
+      "biscuit"
+    ],
+    "cost_paise": 1800,
+    "mrp_paise": 2000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "HIDE-SEEK-100",
+    "name": "Hide and Seek 100g",
+    "brand": "Parle",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#2C3E8C",
+    "colour_family": "blue",
+    "match_keys": [
+      "hide and seek",
+      "hide & seek"
+    ],
+    "cost_paise": 2700,
+    "mrp_paise": 3000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "TREAT-80",
+    "name": "Treat 80g",
+    "brand": "Britannia",
+    "pack": "80 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#B0306B",
+    "colour_family": "pink",
+    "match_keys": [
+      "treat"
+    ],
+    "cost_paise": 1800,
+    "mrp_paise": 2000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "BIKANO-TASTY",
+    "name": "Bikano Tasty 200g",
+    "brand": "Bikano",
+    "pack": "200 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#B03030",
+    "colour_family": "red",
+    "match_keys": [
+      "bikano",
+      "namkeen"
+    ],
+    "cost_paise": 4000,
+    "mrp_paise": 4500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "MAGGI-70",
+    "name": "Maggi 70g",
+    "brand": "Nestle",
+    "pack": "70 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#E8C33D",
+    "colour_family": "yellow",
+    "match_keys": [
+      "maggi",
+      "noodles"
+    ],
+    "cost_paise": 1300,
+    "mrp_paise": 1400,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "YIPPEE-70",
+    "name": "Yippee Noodles 70g",
+    "brand": "Sunfeast",
+    "pack": "70 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#D94A2B",
+    "colour_family": "orange red",
+    "match_keys": [
+      "yippee",
+      "noodles"
+    ],
+    "cost_paise": 1300,
+    "mrp_paise": 1400,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "KURKURE-90",
+    "name": "Kurkure 90g",
+    "brand": "Kurkure",
+    "pack": "90 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#E8791F",
+    "colour_family": "orange",
+    "match_keys": [
+      "kurkure"
+    ],
+    "cost_paise": 1800,
+    "mrp_paise": 2000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 30
+  },
+  {
+    "code": "LAYS-52",
+    "name": "Lay's 52g",
+    "brand": "Lay's",
+    "pack": "52 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#3E8E41",
+    "colour_family": "green",
+    "match_keys": [
+      "lay's",
+      "lays",
+      "chips"
+    ],
+    "cost_paise": 1800,
+    "mrp_paise": 2000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 30
+  },
+  {
+    "code": "SURF-1K",
+    "name": "Surf Excel 1kg",
+    "brand": "Surf Excel",
+    "pack": "1 kg",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#1B4FA8",
+    "colour_family": "blue",
+    "match_keys": [
+      "surf excel",
+      "detergent"
+    ],
+    "cost_paise": 19800,
+    "mrp_paise": 22000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "VIM-BAR-300",
+    "name": "Vim Bar 300g",
+    "brand": "Vim",
+    "pack": "300 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#3E8E41",
+    "colour_family": "green",
+    "match_keys": [
+      "vim bar",
+      "dishwash"
+    ],
+    "cost_paise": 2700,
+    "mrp_paise": 3000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 30
+  },
+  {
+    "code": "COLGATE-200",
+    "name": "Colgate Strong 200g",
+    "brand": "Colgate",
+    "pack": "200 g",
+    "unit": "pcs",
+    "form": "carton",
+    "colour": "#C8102E",
+    "colour_family": "red",
+    "match_keys": [
+      "colgate",
+      "toothpaste"
+    ],
+    "cost_paise": 10400,
+    "mrp_paise": 11500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "DOVE-100",
+    "name": "Dove Soap 100g",
+    "brand": "Dove",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#F5F1E8",
+    "colour_family": "off white",
+    "match_keys": [
+      "dove",
+      "soap"
+    ],
+    "cost_paise": 5900,
+    "mrp_paise": 6500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "LUX-100",
+    "name": "Lux Soap 100g",
+    "brand": "Lux",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#F2E3C9",
+    "colour_family": "cream",
+    "match_keys": [
+      "lux",
+      "soap"
+    ],
+    "cost_paise": 4500,
+    "mrp_paise": 5000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "DETTOL-125",
+    "name": "Dettol Soap 125g",
+    "brand": "Dettol",
+    "pack": "125 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#E8EDE3",
+    "colour_family": "pale green",
+    "match_keys": [
+      "dettol",
+      "soap"
+    ],
+    "cost_paise": 5000,
+    "mrp_paise": 5500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "CINTHOL-100",
+    "name": "Cinthol Soap 100g",
+    "brand": "Cinthol",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#E8C33D",
+    "colour_family": "yellow",
+    "match_keys": [
+      "cinthol",
+      "soap"
+    ],
+    "cost_paise": 4500,
+    "mrp_paise": 5000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "PEARS-125",
+    "name": "Pears Soap 125g",
+    "brand": "Pears",
+    "pack": "125 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#E8B85A",
+    "colour_family": "amber",
+    "match_keys": [
+      "pears",
+      "soap"
+    ],
+    "cost_paise": 6300,
+    "mrp_paise": 7000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "CLINIC-STRIP",
+    "name": "Clinic Plus sachets",
+    "brand": "Clinic Plus",
+    "pack": "10 sachets",
+    "unit": "strip",
+    "form": "strip",
+    "colour": "#1B4FA8",
+    "colour_family": "blue",
+    "match_keys": [
+      "clinic plus",
+      "shampoo"
+    ],
+    "cost_paise": 900,
+    "mrp_paise": 1000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 60
+  },
+  {
+    "code": "SUNSILK-STRIP",
+    "name": "Sunsilk sachets",
+    "brand": "Sunsilk",
+    "pack": "10 sachets",
+    "unit": "strip",
+    "form": "strip",
+    "colour": "#8E2C6B",
+    "colour_family": "purple",
+    "match_keys": [
+      "sunsilk",
+      "shampoo"
+    ],
+    "cost_paise": 900,
+    "mrp_paise": 1000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 60
+  },
+  {
+    "code": "VATIKA-STRIP",
+    "name": "Vatika sachets",
+    "brand": "Vatika",
+    "pack": "10 sachets",
+    "unit": "strip",
+    "form": "strip",
+    "colour": "#2E7D32",
+    "colour_family": "green",
+    "match_keys": [
+      "vatika",
+      "shampoo"
+    ],
+    "cost_paise": 900,
+    "mrp_paise": 1000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 60
+  },
+  {
+    "code": "ENO-STRIP",
+    "name": "Eno sachets",
+    "brand": "Eno",
+    "pack": "10 sachets",
+    "unit": "strip",
+    "form": "strip",
+    "colour": "#3E8E41",
+    "colour_family": "green",
+    "match_keys": [
+      "eno"
+    ],
+    "cost_paise": 900,
+    "mrp_paise": 1000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 60
+  },
+  {
+    "code": "CENTRE-STRIP",
+    "name": "Center Fresh strips",
+    "brand": "Center Fresh",
+    "pack": "10 strips",
+    "unit": "strip",
+    "form": "strip",
+    "colour": "#1B7FC4",
+    "colour_family": "sky blue",
+    "match_keys": [
+      "center fresh",
+      "centre fresh"
+    ],
+    "cost_paise": 900,
+    "mrp_paise": 1000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 60
+  },
+  {
+    "code": "HARPIC-1L",
+    "name": "Harpic 1L",
+    "brand": "Harpic",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#1B4FA8",
+    "colour_family": "blue",
+    "match_keys": [
+      "harpic",
+      "toilet cleaner"
+    ],
+    "cost_paise": 16700,
+    "mrp_paise": 18500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "LIZOL-1L",
+    "name": "Lizol 1L",
+    "brand": "Lizol",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#2C6BB0",
+    "colour_family": "blue",
+    "match_keys": [
+      "lizol",
+      "floor cleaner"
+    ],
+    "cost_paise": 18900,
+    "mrp_paise": 21000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "PEPSI-750",
+    "name": "Pepsi 750ml",
+    "brand": "Pepsi",
+    "pack": "750 ml",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#1B3A6B",
+    "colour_family": "dark blue",
+    "match_keys": [
+      "pepsi"
+    ],
+    "cost_paise": 3400,
+    "mrp_paise": 4000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "SPRITE-750",
+    "name": "Sprite 750ml",
+    "brand": "Sprite",
+    "pack": "750 ml",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#2E7D32",
+    "colour_family": "green",
+    "match_keys": [
+      "sprite"
+    ],
+    "cost_paise": 3400,
+    "mrp_paise": 4000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "FANTA-750",
+    "name": "Fanta 750ml",
+    "brand": "Fanta",
+    "pack": "750 ml",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#E8791F",
+    "colour_family": "orange",
+    "match_keys": [
+      "fanta"
+    ],
+    "cost_paise": 3400,
+    "mrp_paise": 4000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "LIMCA-750",
+    "name": "Limca 750ml",
+    "brand": "Limca",
+    "pack": "750 ml",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#3E8E41",
+    "colour_family": "green",
+    "match_keys": [
+      "limca"
+    ],
+    "cost_paise": 3400,
+    "mrp_paise": 4000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "STING-250",
+    "name": "Sting 250ml",
+    "brand": "Sting",
+    "pack": "250 ml",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#B71C1C",
+    "colour_family": "red",
+    "match_keys": [
+      "sting"
+    ],
+    "cost_paise": 1700,
+    "mrp_paise": 2000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "KINLEY-1L",
+    "name": "Kinley Water 1L",
+    "brand": "Kinley",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#CFE3F0",
+    "colour_family": "pale blue",
+    "match_keys": [
+      "kinley",
+      "water"
+    ],
+    "cost_paise": 1700,
+    "mrp_paise": 2000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "AASH-ATTA-5K",
+    "name": "Aashirvaad Atta 5kg",
+    "brand": "Aashirvaad",
+    "pack": "5 kg",
+    "unit": "bag",
+    "form": "bag",
+    "colour": "#C8102E",
+    "colour_family": "red",
+    "match_keys": [
+      "aashirvaad",
+      "atta"
+    ],
+    "cost_paise": 25100,
+    "mrp_paise": 27500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 4
+  },
+  {
+    "code": "TATA-SALT-1K",
+    "name": "Tata Salt 1kg",
+    "brand": "Tata",
+    "pack": "1 kg",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#EDEDED",
+    "colour_family": "off white",
+    "match_keys": [
+      "tata salt",
+      "salt"
+    ],
+    "cost_paise": 2500,
+    "mrp_paise": 2800,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "SAMPANN-TOOR-1K",
+    "name": "Tata Sampann Toor Dal 1kg",
+    "brand": "Tata Sampann",
+    "pack": "1 kg",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#2E7D32",
+    "colour_family": "green",
+    "match_keys": [
+      "sampann",
+      "toor dal"
+    ],
+    "cost_paise": 17100,
+    "mrp_paise": 19000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "FORTUNE-BESAN-500",
+    "name": "Fortune Besan 500g",
+    "brand": "Fortune",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#E8C33D",
+    "colour_family": "yellow",
+    "match_keys": [
+      "besan",
+      "gram flour"
+    ],
+    "cost_paise": 5400,
+    "mrp_paise": 6000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "MTR-RAVA",
+    "name": "MTR Rava Idli 200g",
+    "brand": "MTR",
+    "pack": "200 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#C8102E",
+    "colour_family": "red",
+    "match_keys": [
+      "mtr",
+      "rava idli"
+    ],
+    "cost_paise": 5900,
+    "mrp_paise": 6500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "EVEREST-CHHOLE",
+    "name": "Everest Chhole Masala 100g",
+    "brand": "Everest",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#7A2E1F",
+    "colour_family": "brown red",
+    "match_keys": [
+      "everest",
+      "chhole masala",
+      "masala"
+    ],
+    "cost_paise": 7200,
+    "mrp_paise": 8000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "MDH-MASALA",
+    "name": "MDH Masala 100g",
+    "brand": "MDH",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "pouch",
+    "colour": "#C8102E",
+    "colour_family": "red",
+    "match_keys": [
+      "mdh",
+      "masala"
+    ],
+    "cost_paise": 7700,
+    "mrp_paise": 8500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "RICE-LOOSE-1K",
+    "name": "Rice loose 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#F2F0E4",
+    "colour_family": "off white",
+    "match_keys": [
+      "rice",
+      "chawal"
+    ],
+    "cost_paise": 5200,
+    "mrp_paise": 5600,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "POHA-1K",
+    "name": "Poha 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#EFE7D2",
+    "colour_family": "pale cream",
+    "match_keys": [
+      "poha",
+      "puffed rice"
+    ],
+    "cost_paise": 5500,
+    "mrp_paise": 6000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "TOOR-LOOSE-1K",
+    "name": "Toor Dal loose 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#D9A93A",
+    "colour_family": "yellow",
+    "match_keys": [
+      "toor dal",
+      "arhar"
+    ],
+    "cost_paise": 14200,
+    "mrp_paise": 16000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "CHANA-DAL-1K",
+    "name": "Chana Dal loose 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#E0B84A",
+    "colour_family": "yellow",
+    "match_keys": [
+      "chana dal"
+    ],
+    "cost_paise": 8800,
+    "mrp_paise": 10000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "CHANA-WHOLE-1K",
+    "name": "Kabuli Chana 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#E3D6B4",
+    "colour_family": "cream",
+    "match_keys": [
+      "kabuli chana",
+      "chole"
+    ],
+    "cost_paise": 10500,
+    "mrp_paise": 12000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "MASOOR-1K",
+    "name": "Masoor Dal 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#D05C2E",
+    "colour_family": "orange",
+    "match_keys": [
+      "masoor",
+      "masoor dal"
+    ],
+    "cost_paise": 9800,
+    "mrp_paise": 11000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "MOONG-1K",
+    "name": "Sabut Moong 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#B0AB56",
+    "colour_family": "yellow green",
+    "match_keys": [
+      "moong",
+      "sabut moong"
+    ],
+    "cost_paise": 11200,
+    "mrp_paise": 12600,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "MOONG-DAL-1K",
+    "name": "Moong Dal 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#D6D890",
+    "colour_family": "pale yellow green",
+    "match_keys": [
+      "moong dal"
+    ],
+    "cost_paise": 11800,
+    "mrp_paise": 13200,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "URAD-1K",
+    "name": "Urad Dal 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#4A4038",
+    "colour_family": "near black",
+    "match_keys": [
+      "urad",
+      "urad dal"
+    ],
+    "cost_paise": 12400,
+    "mrp_paise": 14000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "WHITE-PEAS-1K",
+    "name": "Safed Matar 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#E8E2CE",
+    "colour_family": "off white",
+    "match_keys": [
+      "white peas",
+      "safed matar"
+    ],
+    "cost_paise": 9800,
+    "mrp_paise": 11000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "WHEAT-1K",
+    "name": "Gehu 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#C9A96A",
+    "colour_family": "tan",
+    "match_keys": [
+      "wheat",
+      "gehu"
+    ],
+    "cost_paise": 3200,
+    "mrp_paise": 3600,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "SUGAR-1K",
+    "name": "Sugar 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#F5F3EC",
+    "colour_family": "off white",
+    "match_keys": [
+      "sugar",
+      "cheeni"
+    ],
+    "cost_paise": 4300,
+    "mrp_paise": 4800,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "JAGGERY-1K",
+    "name": "Gud 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#8A5A2B",
+    "colour_family": "brown",
+    "match_keys": [
+      "jaggery",
+      "gud"
+    ],
+    "cost_paise": 5800,
+    "mrp_paise": 6600,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "MISHRI-500",
+    "name": "Mishri 500g",
+    "brand": "Local",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "bag",
+    "colour": "#C6B77C",
+    "colour_family": "tan",
+    "match_keys": [
+      "mishri"
+    ],
+    "cost_paise": 4500,
+    "mrp_paise": 5200,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 24
+  },
+  {
+    "code": "PEANUT-1K",
+    "name": "Moongphali 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#B47A52",
+    "colour_family": "brown",
+    "match_keys": [
+      "peanut",
+      "moongphali"
+    ],
+    "cost_paise": 11000,
+    "mrp_paise": 12200,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "OIL-MUST-1L",
+    "name": "Mustard Oil 1L loose",
+    "brand": "Local",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#D9A32B",
+    "colour_family": "amber",
+    "match_keys": [
+      "mustard oil",
+      "sarson"
+    ],
+    "cost_paise": 16800,
+    "mrp_paise": 18200,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "OIL-SUN-1L",
+    "name": "Sunflower Oil 1L loose",
+    "brand": "Local",
+    "pack": "1 L",
+    "unit": "pcs",
+    "form": "bottle",
+    "colour": "#E6D26A",
+    "colour_family": "yellow",
+    "match_keys": [
+      "sunflower oil",
+      "oil"
+    ],
+    "cost_paise": 15200,
+    "mrp_paise": 16500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "PICKLE-MIX-500",
+    "name": "Mixed Pickle 500g",
+    "brand": "Local",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "jar",
+    "colour": "#A6402A",
+    "colour_family": "deep red",
+    "match_keys": [
+      "pickle",
+      "achaar"
+    ],
+    "cost_paise": 8500,
+    "mrp_paise": 9500,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "PICKLE-LEMON-500",
+    "name": "Lemon Pickle 500g",
+    "brand": "Local",
+    "pack": "500 g",
+    "unit": "pcs",
+    "form": "jar",
+    "colour": "#D8A93A",
+    "colour_family": "yellow",
+    "match_keys": [
+      "lemon pickle",
+      "nimbu achaar"
+    ],
+    "cost_paise": 8200,
+    "mrp_paise": 9200,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 12
+  },
+  {
+    "code": "SOAP-WASH-250",
+    "name": "Washing Soap 250g",
+    "brand": "Local",
+    "pack": "250 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#ECEBE9",
+    "colour_family": "off white",
+    "match_keys": [
+      "washing soap",
+      "soap"
+    ],
+    "cost_paise": 2500,
+    "mrp_paise": 3000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "SOAP-DET-250",
+    "name": "Detergent Bar 250g",
+    "brand": "Local",
+    "pack": "250 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#C56D61",
+    "colour_family": "red",
+    "match_keys": [
+      "detergent bar",
+      "soap"
+    ],
+    "cost_paise": 2800,
+    "mrp_paise": 3400,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "SOAP-BATH-100",
+    "name": "Bath Soap 100g",
+    "brand": "Local",
+    "pack": "100 g",
+    "unit": "pcs",
+    "form": "bar",
+    "colour": "#DFBC5B",
+    "colour_family": "yellow",
+    "match_keys": [
+      "bath soap",
+      "soap"
+    ],
+    "cost_paise": 3200,
+    "mrp_paise": 3800,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 48
+  },
+  {
+    "code": "SATTU-1K",
+    "name": "Sattu 1kg",
+    "brand": "Local",
+    "pack": "1 kg",
+    "unit": "kg",
+    "form": "bag",
+    "colour": "#C9AE86",
+    "colour_family": "tan",
+    "match_keys": [
+      "sattu"
+    ],
+    "cost_paise": 6300,
+    "mrp_paise": 7000,
+    "cost_source": "mrp_derived",
+    "units_per_carton": 20
+  },
+  {
+    "code": "RICE-SACK-25",
+    "name": "Rice sack 25kg",
+    "brand": "Local",
+    "pack": "25 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#F2F0E4",
+    "colour_family": "off white",
+    "match_keys": [
+      "rice sack",
+      "rice bag",
+      "open rice",
+      "rice"
+    ],
+    "cost_paise": 234000,
+    "mrp_paise": 260000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "ATTA-SACK-25",
+    "name": "Atta sack 25kg",
+    "brand": "Local",
+    "pack": "25 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#DEDACE",
+    "colour_family": "cream",
+    "match_keys": [
+      "atta sack",
+      "atta bag",
+      "flour sack",
+      "atta"
+    ],
+    "cost_paise": 189000,
+    "mrp_paise": 210000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "SUGAR-SACK-50",
+    "name": "Sugar sack 50kg",
+    "brand": "Local",
+    "pack": "50 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#F5F3EC",
+    "colour_family": "off white",
+    "match_keys": [
+      "sugar sack",
+      "sugar bag",
+      "sugar"
+    ],
+    "cost_paise": 234000,
+    "mrp_paise": 260000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "WHEAT-SACK-50",
+    "name": "Wheat sack 50kg",
+    "brand": "Local",
+    "pack": "50 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#C9A96A",
+    "colour_family": "tan",
+    "match_keys": [
+      "wheat sack",
+      "gehu sack",
+      "wheat"
+    ],
+    "cost_paise": 162000,
+    "mrp_paise": 180000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "TOOR-SACK-30",
+    "name": "Toor dal sack 30kg",
+    "brand": "Local",
+    "pack": "30 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#D9A93A",
+    "colour_family": "yellow",
+    "match_keys": [
+      "toor sack",
+      "dal sack",
+      "toor dal"
+    ],
+    "cost_paise": 459000,
+    "mrp_paise": 510000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "MASOOR-SACK-30",
+    "name": "Masoor dal sack 30kg",
+    "brand": "Local",
+    "pack": "30 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#D05C2E",
+    "colour_family": "orange",
+    "match_keys": [
+      "masoor sack",
+      "masoor dal"
+    ],
+    "cost_paise": 324000,
+    "mrp_paise": 360000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "CHANA-SACK-30",
+    "name": "Chana dal sack 30kg",
+    "brand": "Local",
+    "pack": "30 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#E0B84A",
+    "colour_family": "yellow",
+    "match_keys": [
+      "chana sack",
+      "chana dal"
+    ],
+    "cost_paise": 297000,
+    "mrp_paise": 330000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "MOONG-SACK-30",
+    "name": "Moong sack 30kg",
+    "brand": "Local",
+    "pack": "30 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#B0AB56",
+    "colour_family": "yellow green",
+    "match_keys": [
+      "moong sack",
+      "moong"
+    ],
+    "cost_paise": 351000,
+    "mrp_paise": 390000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "PADDY-SACK-50",
+    "name": "Puffed rice sack 50kg",
+    "brand": "Local",
+    "pack": "50 kg",
+    "unit": "sack",
+    "form": "bag",
+    "colour": "#EFE7D2",
+    "colour_family": "pale cream",
+    "match_keys": [
+      "puffed rice sack",
+      "poha sack",
+      "murmura"
+    ],
+    "cost_paise": 216000,
+    "mrp_paise": 240000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "OIL-TIN-15",
+    "name": "Oil tin 15L",
+    "brand": "Local",
+    "pack": "15 L",
+    "unit": "pcs",
+    "form": "tin",
+    "colour": "#E6D26A",
+    "colour_family": "yellow",
+    "match_keys": [
+      "oil tin",
+      "15 litre",
+      "oil drum"
+    ],
+    "cost_paise": 216000,
+    "mrp_paise": 240000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  },
+  {
+    "code": "GHEE-TIN-15",
+    "name": "Ghee tin 15L",
+    "brand": "Amul",
+    "pack": "15 L",
+    "unit": "pcs",
+    "form": "tin",
+    "colour": "#8C1F1F",
+    "colour_family": "deep red",
+    "match_keys": [
+      "ghee tin",
+      "ghee drum"
+    ],
+    "cost_paise": 864000,
+    "mrp_paise": 960000,
+    "cost_source": "estimate",
+    "units_per_carton": 1,
+    "bulk": true
+  }
 ]

@@ -111,6 +111,30 @@ export const AMBIGUITY_RGB = 14;
 export const ACCEPT_RGB = 70;
 export const ASK_RGB = 150;
 
+
+/**
+ * The words that mean the reader is looking at bulk rather than a retail pack.
+ *
+ * A sack of rice and a one kilo bag of rice are the same colour and the same
+ * shape, so colour and shape can never tell them apart. Only the reader's own
+ * words can, which is why a bulk line is considered when those words say sack,
+ * bora, gunny, tin or drum, and is left out of the catalogue entirely when they
+ * do not. Six rice bags then become six questions instead of one accepted line
+ * at forty five times the price.
+ */
+const BULK_WORDS = ['sack', 'bora', 'bori', 'gunny', 'bore', 'tin', 'drum', 'katta'];
+
+export function saysBulk(said: string): boolean {
+  const words = said.toLowerCase();
+  return BULK_WORDS.some((w) => words.includes(w));
+}
+
+/** The catalogue a group may be priced against: bulk only when the words asked for it. */
+export function eligible(said: string, catalog: Sku[] = CATALOG): Sku[] {
+  const bulk = saysBulk(said);
+  return bulk ? catalog : catalog.filter((sku) => !sku.bulk);
+}
+
 export type Band = 'accept' | 'ask' | 'reject';
 
 export type PlacementMatch = {
@@ -121,6 +145,8 @@ export type PlacementMatch = {
   distance: number;
   score: number;
   reason: string;
+  /** True when the reader's own words placed the line, false when shape and colour did. */
+  named?: boolean;
 };
 
 /**
@@ -130,7 +156,8 @@ export type PlacementMatch = {
  * fits just as well the line is ambiguous on purpose, and the caller asks.
  */
 export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG): PlacementMatch {
-  const sameShape = group.pack === 'unknown' ? catalog : catalog.filter((sku) => packOf(sku) === group.pack);
+  const allowed = eligible(`${group.name} ${group.brand}`, catalog);
+  const sameShape = group.pack === 'unknown' ? allowed : allowed.filter((sku) => packOf(sku) === group.pack);
   if (!sameShape.length) {
     return {
       sku: null,
@@ -201,7 +228,7 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
 export function priceGroup(group: PlacementGroup, catalog: Sku[] = CATALOG): PlacementMatch & { named: boolean } {
   const said = `${group.name} ${group.brand}`.toLowerCase().trim();
   if (said.length > 2) {
-    const hits = catalog
+    const hits = eligible(said, catalog)
       .map((sku) => ({ sku, key: sku.matchKeys.reduce((best, k) => (said.includes(k) && k.length > best ? k.length : best), 0) }))
       .filter((h) => h.key > 0)
       .sort((a, b) => b.key - a.key);
