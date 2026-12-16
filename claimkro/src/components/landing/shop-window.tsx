@@ -16,7 +16,7 @@ import s from './landing.module.css';
 export function ShopWindow() {
   const run = buildDemoRun();
   return (
-    <div className={`g ${s.page}`}>
+    <div className={`g ${s.page} ${s.deck}`}>
       <header className={s.bar}>
         <Link href="/" className={s.mark} aria-label="ClaimKro">
           <Wordmark size={26} />
@@ -29,19 +29,20 @@ export function ShopWindow() {
       <main>
         <section className={s.hero}>
           <div className={s.heroCopy}>
-            <h1 className={s.h1}>
-              Your shop, <em className={s.em}>counted</em> and covered.
-            </h1>
+            <h1 className={s.h1}>Your shop, counted and covered.</h1>
             <p className={s.lede}>
               Photograph the shelf and ClaimKro prices the stock, shows what the cover pays and builds the file a
               surveyor reads.
             </p>
             <div className={s.actions}>
-              <Link href="/tour" className={s.outline}>
-                Try a tour
-              </Link>
-              <Link href="/portal" className={s.clay}>
+              <Link href="/api/auth/demo?next=/app" className={s.clay}>
                 Try it
+              </Link>
+              <Link href="/signin" className={s.outline}>
+                Set up my shop
+              </Link>
+              <Link href="/tour" className={s.quiet}>
+                Try a tour
               </Link>
             </div>
           </div>
@@ -67,6 +68,29 @@ export function ShopWindow() {
             the reading step, and no register line until the rebuilt run lands */}
         <section style={{ paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
           <HarnessFlow lines={run.sweep.lines} hash={hashShort(packHash(run))} />
+        </section>
+
+        {/* the system, in the three drawings the deck carries: what runs where,
+            the node graph behind a run, and the gates a line passes */}
+        <section className={s.diagrams} aria-label="The system">
+          <h2 className={s.h2}>The system, in three drawings.</h2>
+          <div className={s.diagramGrid}>
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/diagrams/system.png" alt="System architecture, browser to database" width={1440} height={810} loading="lazy" />
+              <figcaption>What runs where, browser to database.</figcaption>
+            </figure>
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/diagrams/graph.png" alt="The harness node graph, every node and edge" width={1440} height={810} loading="lazy" />
+              <figcaption>Every node and edge of a run, including the retry and the way out.</figcaption>
+            </figure>
+            <figure>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/diagrams/gates.png" alt="The harness with its policy checks as gates" width={1440} height={810} loading="lazy" />
+              <figcaption>The policy checks as gates a line has to pass.</figcaption>
+            </figure>
+          </div>
         </section>
 
         {/* 4. there is a product behind this page */}
