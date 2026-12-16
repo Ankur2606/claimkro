@@ -5,9 +5,7 @@
  */
 import { COPY } from '@/lib/copy';
 import { rupees } from '@/lib/money';
-import { Band } from './band';
 import { BandSmall } from './band-small';
-import { Stamp } from './stamp';
 import styles from './register-sheet.module.css';
 
 type Props = {
@@ -53,17 +51,11 @@ export function RegisterSheet(p: Props) {
         </div>
       </header>
 
-      <div className={styles.stampWrap}><Stamp /></div>
-
       <div className={styles.shop}>
         <h3 className={styles.shopName}>{p.merchant.name}, {p.merchant.city}</h3>
         <p className={styles.policyLine}>
           Policy {p.policyNo} · Cover {rupees(p.statedPaise)} · {p.coverFrom} to {p.coverTo}
         </p>
-      </div>
-
-      <div className={styles.bandBox}>
-        <Band tone="paper" compact valuePaise={p.valuePaise} lowPaise={p.lowPaise} highPaise={p.highPaise} statedPaise={p.statedPaise} />
       </div>
 
       <BandSmall

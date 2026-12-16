@@ -17,11 +17,9 @@
 .docTitle{font-family:var(--serif);font-size:19px;line-height:24px;margin:2px 0 0;color:var(--ink-1)}
 .headRight{text-align:right;font-family:var(--mono);font-size:10px;line-height:16px;color:var(--ink-2);padding-right:76px}
 .headRight p{margin:0}
-.stampWrap{position:absolute;right:34px;top:30px}
 .shop{margin-top:26px;position:relative}
 .shopName{font-family:var(--serif);font-weight:500;font-size:26px;line-height:30px;letter-spacing:-.01em;margin:0;color:var(--ink-0)}
 .policyLine{font-family:var(--mono);font-size:10px;line-height:16px;letter-spacing:.02em;color:var(--ink-2);margin:6px 0 0}
-.bandBox{margin-top:6px;position:relative}
 .rows{margin:10px 0 0;padding:0;border-top:1px solid var(--rule-strong);position:relative}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule);padding:7px 0}
 .row dt{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0}
@@ -41,14 +39,6 @@
   .watermark{font-size:96px}
   .shopName{font-size:20px;line-height:24px}
   .headRight{padding-right:64px;font-size:9px}
-  .stampWrap{right:18px;top:18px}
   .signs{grid-template-columns:1fr;gap:22px;margin-top:26px}
   .foot{flex-direction:column;gap:4px}
-}
-
-/* below 600 the sheet shows the pixel band and its own stamp, so the SVG band
-   and the corner stamp step aside rather than shrinking into a smear */
-@media(max-width:600px){
-  .bandBox{display:none}
-  .stampWrap{display:none}
 }

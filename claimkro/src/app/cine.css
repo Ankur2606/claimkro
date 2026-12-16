@@ -204,30 +204,43 @@
   .cine .legal-two{grid-template-columns:1fr}
 }
 
-/* the pixel band exists only below 600; above it the drawn band is the one */
-.cine .bandwrap{display:none}
+/* ---- the band, one implementation at every width -------------------------
+   It used to be an SVG 1000 wide in a 276 box with preserveAspectRatio none,
+   so it scaled 0.276 across and 0.909 down and drew an 11px label about 3px
+   wide. No width setting fixes a squashed viewBox. Every size below is a real
+   pixel, and the only computed number is the fill, cover divided by register. */
+.cine .bandwrap{display:block;padding:16px 0 0}
+.cine .bv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cine .bv-b{text-align:right}
+.cine .bv-lab{display:block;font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:.04em;color:var(--ink-2)}
+.cine .bv-val{display:block;font-family:var(--mono);font-size:16px;line-height:22px;margin-top:2px;font-variant-numeric:tabular-nums slashed-zero;color:var(--ink-0)}
+.cine .bv-a .bv-lab,.cine .bv-a .bv-val{color:var(--ink-0)}
+.cine .bv-stamp{display:inline-block;border:1.5px solid var(--gap);color:var(--gap);font-family:var(--mono);font-size:11px;line-height:13px;letter-spacing:.06em;padding:3px 6px;border-radius:1px;transform:rotate(-2deg);margin-bottom:8px;text-transform:uppercase}
+.cine .bv-bar{display:grid;height:28px;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;background:var(--gap-tint)}
+.cine .bv-fill{background:var(--cover)}
+.cine .bv-gap{border-left:2px solid var(--paper-0);background:repeating-linear-gradient(45deg,rgba(158,43,32,.55) 0 1px,transparent 1px 8px),var(--gap-tint)}
+.cine .bv-foot{display:flex;justify-content:flex-end;margin-top:8px}
+.cine .bv-gapval{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--gap);letter-spacing:.02em}
+.cine .bv-range{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--ink-2);margin-top:2px}
+.cine .bandline{font-family:var(--voice);font-size:14px;line-height:22px;color:var(--ink-1);margin:12px 0 0}
+/* a rupee figure and its digits never split across a line */
+.cine .nw{white-space:nowrap}
 
-/* ---- below 600: the band is HTML, and a row is two lines ------------------
-   The SVG band was 1000 wide in a 276 box with preserveAspectRatio none, so it
-   scaled 0.276 across and 0.909 down and drew an 11px label about 3px wide. No
-   width setting fixes a squashed viewBox. Every size below is a real pixel, and
-   the only computed number is the fill, cover divided by register. */
+/* the same band on the ink ground, where the paper palette would disappear */
+.cine .bandwrap.ink .bv-lab{color:var(--ink-label)}
+.cine .bandwrap.ink .bv-val,.cine .bandwrap.ink .bv-a .bv-lab,.cine .bandwrap.ink .bv-a .bv-val{color:var(--ink-text)}
+.cine .bandwrap.ink .bv-stamp{border-color:var(--deficit);color:var(--deficit)}
+.cine .bandwrap.ink .bv-bar{border-color:var(--ink-rule-strong);background:rgba(224,104,90,.12)}
+.cine .bandwrap.ink .bv-fill{background:var(--ink-text)}
+.cine .bandwrap.ink .bv-gap{border-left:2px solid var(--ink-ground);background:repeating-linear-gradient(45deg,rgba(224,104,90,.55) 0 1px,transparent 1px 8px),rgba(224,104,90,.12)}
+.cine .bandwrap.ink .bv-gapval{color:var(--deficit)}
+.cine .bandwrap.ink .bv-range{color:var(--ink-label)}
+.cine .bandwrap.ink .bandline{color:var(--ink-text-2)}
+
+/* below 600 the reconciliation table becomes two lines a row, because six
+   columns on a phone is what makes the sheet feel cramped */
+.cine .recon-rows{display:none}
 @media (max-width: 600px) {
-  .cine .bandwrap{display:block;padding:16px 0 0}
-  .cine .bv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .cine .bv-b{text-align:right}
-  .cine .bv-lab{display:block;font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:.04em;color:var(--ink-2)}
-  .cine .bv-val{display:block;font-family:var(--mono);font-size:16px;line-height:22px;margin-top:2px;font-variant-numeric:tabular-nums slashed-zero;color:var(--ink-0)}
-  .cine .bv-a .bv-lab,.cine .bv-a .bv-val{color:var(--ink-0)}
-  .cine .bv-stamp{display:inline-block;border:1.5px solid var(--gap);color:var(--gap);font-family:var(--mono);font-size:11px;line-height:13px;letter-spacing:.06em;padding:3px 6px;border-radius:1px;transform:rotate(-2deg);margin-bottom:8px;text-transform:uppercase}
-  .cine .bv-bar{display:grid;height:28px;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;background:var(--gap-tint)}
-  .cine .bv-fill{background:var(--cover)}
-  .cine .bv-gap{border-left:2px solid var(--paper-0);background:repeating-linear-gradient(45deg,rgba(158,43,32,.55) 0 1px,transparent 1px 8px),var(--gap-tint)}
-  .cine .bv-foot{display:flex;justify-content:flex-end;margin-top:8px}
-  .cine .bv-gapval{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--gap);letter-spacing:.02em}
-  .cine .bv-range{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--ink-2);margin-top:2px}
-  .cine .bandline{font-family:var(--voice);font-size:14px;line-height:22px;color:var(--ink-1);margin:12px 0 0}
-
   .cine .rv{padding:12px 0;border-bottom:1px solid var(--rule)}
   .cine .rv:last-child{border-bottom:0}
   .cine .rv-l1{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -237,11 +250,6 @@
   .cine .rv-money{font-family:var(--mono);font-size:13px;line-height:18px;color:var(--ink-0);font-variant-numeric:tabular-nums slashed-zero;white-space:nowrap}
   .cine .rv-money.neg{color:var(--gap)}
   .cine .rv-val-phrase{font-family:var(--mono);font-size:13px;line-height:18px;color:var(--ink-1);overflow-wrap:anywhere}
-}
-
-/* the desktop forms step aside at that width, and the phone forms above it */
-.cine .recon-rows{display:none}
-@media (max-width: 600px) {
   .cine .recon-table{display:none}
   .cine .recon-rows{display:block}
 }

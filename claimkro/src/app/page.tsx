@@ -6,7 +6,8 @@ import { FORGIVENESS } from '@/lib/domain/averageClause';
 import { COPY } from '@/lib/copy';
 import { rupees } from '@/lib/money';
 import { Hero } from '@/components/landing/hero';
-import { Band, bandScale } from '@/components/landing/band';
+import { bandScale } from '@/components/landing/band';
+import { BandSmall } from '@/components/landing/band-small';
 import { RegisterSheet } from '@/components/landing/register-sheet';
 import { DarkZone, PaperZone, Fold } from '@/components/landing/zones';
 import { Sources, Clause, Measured, Refusals, Close, Footer } from '@/components/landing/sections';
@@ -75,11 +76,15 @@ export default function LandingPage() {
           statedPaise={run.cover.stated_paise}
           valuePaise={run.register.value_paise}
           band={
-            <Band
+            <BandSmall
+              tone="ink"
+              line={false}
               valuePaise={run.register.value_paise}
               lowPaise={run.register.band_low_paise}
               highPaise={run.register.band_high_paise}
               statedPaise={run.cover.stated_paise}
+              carriedPaise={run.cover.carried_paise}
+              deductionPaise={run.cover.average_clause_deduction_paise}
             />
           }
         />
