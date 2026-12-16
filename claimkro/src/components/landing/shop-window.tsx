@@ -47,7 +47,7 @@ export function ShopWindow() {
           </div>
           <div className={s.heroShot}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/astra/shelf.jpg" alt="A shop shelf and counter" width={1672} height={940} loading="eager" decoding="async" />
+            <img src="/photos/hero-shelf-1600.webp" alt="A kirana aisle, every packet a line of stock" width={1753} height={2200} loading="eager" decoding="async" />
           </div>
         </section>
 
@@ -60,10 +60,6 @@ export function ShopWindow() {
               worth on any given Tuesday. When the shelf burns the insurer compares the cover with what was actually
               there, and pays the difference out of the shop&rsquo;s own pocket.
             </p>
-          </div>
-          <div className={s.problemShot}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/astra/phone.jpg" alt="A phone at the shop counter" width={1122} height={1402} loading="lazy" decoding="async" />
           </div>
         </section>
 
