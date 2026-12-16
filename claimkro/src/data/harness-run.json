@@ -1130,7 +1130,7 @@
    "decision": "sweep of 3 captures against a cover of Rs 8,00,000",
    "tool": null,
    "input": "Storeroom, Counter, Back shelf",
-   "output": "policy IL-SHOP-4417-2026, 55 purchase lines over 90 days",
+   "output": "policy IL-SHOP-4417-2026, read against the week of the sweep",
    "reason": "a sweep is read as one set: the register is the sum of the captures",
    "ms": 0,
    "tokens": 0,
