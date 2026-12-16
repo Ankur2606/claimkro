@@ -45,7 +45,7 @@ export async function GET() {
       label: true,
       capturedAt: true,
       photoHashes: true,
-      lines: { select: { skuCode: true, qty: true, unitCost: true, decision: true } },
+      lines: { select: { skuCode: true, qty: true, unitCost: true, held: true } },
       valuation: { select: { registerValue: true, statedCover: true } },
     },
   });
@@ -66,7 +66,7 @@ export async function GET() {
           skuName: byCode.get(l.skuCode)?.name ?? l.skuCode,
           qty: l.qty,
           valuePaise: l.unitCost * l.qty,
-          decision: l.decision,
+          decision: l.held ? 'ask' : 'accept',
         })),
       },
       needs: scan.valuation && scan.valuation.statedCover > 0 ? null : 'policy',
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
       label: true,
       capturedAt: true,
       photoHashes: true,
-      lines: { select: { skuCode: true, qty: true, unitCost: true, decision: true } },
+      lines: { select: { skuCode: true, qty: true, unitCost: true, held: true } },
       valuation: { select: { registerValue: true, statedCover: true } },
     },
   });
@@ -179,7 +179,7 @@ export async function POST(request: Request) {
       skuName: byCode.get(l.skuCode)?.name ?? l.skuCode,
       qty: l.qty,
       valuePaise: l.unitCost * l.qty,
-      decision: l.decision,
+      decision: l.held ? 'ask' : 'accept',
     })),
     photoHashes: scan.photoHashes,
   };
