@@ -31,7 +31,7 @@ export function Dashboard({
   const txn = [
     `${captures} photos saved on the phone.`,
     `${packets} packets read on the shelf.`,
-    'Checked against 90 days of payments.',
+    'Checked against the policy on file.',
     `Stock is worth ${register}.`,
   ];
 
