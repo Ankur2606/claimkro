@@ -1,8 +1,10 @@
 /**
  * The figure: the register drawn to scale, the cover laid over it, and the
  * rupees that fall outside both. It is the whole argument of the product in one
- * bar, so it is drawn from the run's own paise and the gap is hatched rather
- * than filled, because a hatch is what a printer uses for what is missing.
+ * bar, so it is drawn from the run's own paise. Two colours only: covered stock
+ * is ink, because covered is the normal state and needs no colour of its own,
+ * and the gap is the page's one accent, because that is the only number the
+ * product exists to name.
  *
  * The bar is drawn at its real width from the first paint. It sits under the
  * hero, so it is already on screen when the page opens: a bar that fills as you
@@ -27,8 +29,8 @@ export function Band({ registerPaise, coverPaise, gapPaise, sharePct, runId }: P
   return (
     <div className={styles.band}>
       <div className={styles.bandHead}>
-        <span>{LANDING.band.head}</span>
-        <span>{runId}</span>
+        <span className={styles.bandLabel}>{LANDING.band.head}</span>
+        <span className={styles.runId}>{runId}</span>
       </div>
 
       <div
