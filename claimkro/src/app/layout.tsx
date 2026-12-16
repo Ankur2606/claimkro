@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body data-claimkro-product="true">
         <ProductInstall>{children}</ProductInstall>
         <ServiceWorker />
       </body>

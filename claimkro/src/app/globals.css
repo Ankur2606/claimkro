@@ -80,3 +80,6 @@ footer{border-top:1px solid var(--rule);padding:32px 0 64px;font-family:var(--mo
    content: at 1440 a short page showed 452px of the old paper underneath it */
 html{background:#090D10;color-scheme:dark}
 body{min-height:100%}
+
+/* The host-injected iframe can cover controls in the standalone workspace. */
+body[data-claimkro-product="true"] iframe#nl-badge-frame{display:none!important}
