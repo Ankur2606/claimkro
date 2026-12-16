@@ -113,3 +113,9 @@
   border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e9f2fb;font:inherit;
   font-size:13px;font-weight:600;cursor:pointer}
 .form input[type=file]::file-selector-button:hover{background:rgba(255,255,255,.11)}
+
+/* A step that is still running says so, and moves while it says it. */
+.spinner{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.22);border-top-color:#2f8dff;animation:ckSpin .8s linear infinite}
+@keyframes ckSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}}

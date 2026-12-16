@@ -36,6 +36,15 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  const abort=useRef(false),locked=useRef(false),reduce=useReducedMotion();
  const cameraRef=useRef<HTMLInputElement>(null);
  const [cameraNote,setCameraNote]=useState('');
+ const [waited,setWaited]=useState(0);
+ // A slow upload or a cold function used to look like a dead screen. The line
+ // under the tiles now counts the seconds it has been waiting.
+ useEffect(()=>{
+   if(!pending){setWaited(0);return;}
+   const started=Date.now();
+   const tick=setInterval(()=>setWaited(Math.round((Date.now()-started)/1000)),1000);
+   return()=>clearInterval(tick);
+ },[pending]);
  /**
   * The camera opens the phone's own camera app.
   *
@@ -115,7 +124,7 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  {referencePhotos.length>0&&!finished&&!(run?.frames.length)&&<div className={s.sectionActions}><button type="button" className={s.outline} disabled={busy||loading} onClick={()=>void add(referencePhotos.map(photo=>({name:photo.name,url:photo.src,source:'sample'})))}><FileImage size={17}/> Load all five reference photos</button></div>}
  <div className={s.frames}>{run?.frames.map(f=><article className={s.frame} key={f.id}><div className={s.frameMeta}>{/* eslint-disable-next-line @next/next/no-img-element */}{f.imageUrl?<img src={f.imageUrl} alt={f.name}/>:<span className={s.frameLoading} role="status" aria-label="Loading the frame"/>}<div><b>{f.name}</b><small>{frameLabel[f.source]} · {f.status==='done'?'Read':f.status==='reading'?'Reading':f.status==='failed'?'Needs retry':'Ready to read'}</small></div></div>{!finished&&<div className={s.actions}>{(f.status==='failed'||(f.status==='reading'&&!f.retryAfter))&&f.attempts<3&&<button className={s.outline} disabled={busy} onClick={()=>void act(()=>process(run.id,f.id))}>Retry</button>}{f.status!=='reading'&&<button title="Remove frame" aria-label={`Remove ${f.name}`} className={s.outline} disabled={busy} onClick={()=>void action({action:'remove',frameId:f.id})}><Trash2 size={16}/></button>}</div>}</article>)}</div>
  {pendingFrames.length>0&&<button className={s.primary} style={{marginTop:12}} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length===1?'photo':'photos'}</button>}
- {loading&&<p role="status" className={s.note}>Loading your saved sweep…</p>}{pending&&<p role="status" className={s.note}>{pending}…</p>}{error&&<p role="alert" className={s.notice} style={{marginTop:10}}>{error}</p>}
+ {loading&&<p role="status" className={s.note}>Loading your saved sweep…</p>}{pending&&<p role="status" className={s.note}><span className={s.spinner} aria-hidden="true"/>{pending}… {waited>2?`${waited}s`:null}</p>}{error&&<p role="alert" className={s.notice} style={{marginTop:10}}>{error}</p>}
  </section>
  {run?.frames.some(f=>f.lines.length>0)&&<section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Confirmed items</p><h2>{run.questions?`${run.questions} ${run.questions===1?'line needs':'lines need'} your answer`:'Review the counted stock'}</h2>
  {run.frames.filter(f=>f.lines.length).map(f=><div className={s.frameResult} key={f.id}><b>{f.name}</b>{f.lines.filter(l=>l.decision==='ask').map(l=><Question key={l.id} line={l} frame={f.id} busy={busy} answer={(frameId,lineId,val)=>void action({action:'answer',frameId,lineId,...val})}/>)}
