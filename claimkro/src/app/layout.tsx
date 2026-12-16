@@ -30,12 +30,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        {/* The stored choice is applied before the first paint, so a light device
-            does not flash dark. No stored choice means dark. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('ck-theme')==='light'){document.documentElement.dataset.theme='light';document.documentElement.style.colorScheme='light'}}catch(e){}" }} />
-      </head>
       <body data-claimkro-product="true">
+        {/* First thing in the body, so the stored choice is on the root before
+            anything paints: a light device never flashes dark, and no stored
+            choice means dark. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('ck-theme')==='light'){document.documentElement.dataset.theme='light';document.documentElement.style.colorScheme='light'}}catch(e){}" }} />
         <ProductInstall>{children}</ProductInstall>
         <ServiceWorker />
       </body>

@@ -143,7 +143,7 @@
 .heroCard{background:var(--ck-hero);color:var(--ck-bg);border-radius:20px;padding:18px 18px 16px;
   box-shadow:0 18px 40px -30px var(--ck-shadow)}
 .heroLabel{margin:0;font-size:13px;color:var(--ck-hero-ink-2)}
-.heroValue{margin:4px 0 14px;font-size:44px;line-height:1.02;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.heroValue{color:var(--ck-hero-ink);margin:4px 0 14px;font-size:44px;line-height:1.02;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .splitBar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:var(--ck-hero-line)}
 .splitCovered{background:var(--ck-success);display:block}
 .splitAbove{background:var(--ck-warning);display:block}
@@ -152,7 +152,7 @@
 .splitLegend [data-tone=above]{color:var(--ck-warning-ink);text-align:right}
 .heroFigures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ck-hero-line)}
 .heroFigLabel{margin:0;font-size:12px;color:var(--ck-hero-ink-2)}
-.heroFig{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.heroFig{color:var(--ck-hero-ink);margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .heroFig[data-tone=above]{color:var(--ck-warning-ink)}
 .heroNote{margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--ck-hero-ink-2)}
 
