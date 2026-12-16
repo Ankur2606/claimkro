@@ -29,6 +29,28 @@ The demo runs on one staged merchant with no account. Every screen that would ne
 says so rather than pretending, and the export on the demo hands back the staged run as a file
 marked as the staged run.
 
+## Architecture
+
+Three diagrams, drawn from the code in this build. A node or a check that is not in the code is not in the diagram.
+
+### The system
+
+![System architecture, browser to database](docs/diagrams/diagram-1-system.png)
+
+The browser routes, the route handlers, Postgres, the vision model and the payment ledger, in the order a sweep and a claim take.
+
+### The LangGraph harness, every node and edge
+
+![LangGraph nodes and edges](docs/diagrams/diagram-2-graph.png)
+
+Ten nodes as compiled in claimkro/src/lib/harness/graph.ts: intake, extract, guardrail, judge, judge_tools, owner, value, clause, seal, abstain. Retries sit on extract only. Abstention can fire from extract, guardrail or judge, and every other edge is unconditional, so a run ends at seal or at abstain and never in a half priced state.
+
+### The policy checks as gates
+
+![Policy checks as gates](docs/diagrams/diagram-3-gates.png)
+
+Eight stages from frame stored to total, and the seven gates a line passes before it carries a rupee figure: guardrail, bulk gate, outlier demotion, price sanity, cover cap, claim checks and surveyor route. The ten checks behind them are in claimkro/src/lib/domain/checks.ts.
+
 ## Running it
 
 ```
