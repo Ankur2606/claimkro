@@ -1,0 +1,138 @@
+'use client';
+
+/**
+ * The dashboard at /app. What the stock is worth, what the cover pays, what is
+ * not covered. The transaction plays on load because it is what makes the stock
+ * figure true; the claim waits for a tap because filing is the thing they came
+ * to do. Each ends on one plain sentence saying what changed.
+ */
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import s from './dashboard.module.css';
+
+export function Dashboard({
+  register,
+  cover,
+  gap,
+  sharePct,
+  packets,
+  captures,
+}: {
+  register: string;
+  cover: string;
+  gap: string;
+  sharePct: number;
+  packets: number;
+  captures: number;
+}) {
+  const [beat, setBeat] = useState(0);
+  const [claim, setClaim] = useState<number | null>(null);
+
+  const txn = [
+    `${captures} photos saved on the phone.`,
+    `${packets} packets read on the shelf.`,
+    'Checked against 90 days of payments.',
+    `Stock is worth ${register}.`,
+  ];
+
+  const claimSteps = [
+    `Pack built from the ${captures} photos.`,
+    'Surveyor has it, with every photo.',
+    'Insurer decides. You do nothing.',
+  ];
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setBeat((b) => (b < txn.length ? b + 1 : b)), 900);
+    return () => window.clearTimeout(t);
+  }, [beat, txn.length]);
+
+  return (
+    <div className={s.wrap}>
+      <header className={s.bar}>
+        <Link href="/" className={s.mark}>
+          Claim<span>Kro</span>
+        </Link>
+        <Link href="/sweep" className={s.ghost}>
+          Add photos
+        </Link>
+      </header>
+
+      <main className={s.main}>
+        <section className={s.card} aria-label="Stock and cover">
+          <div className={s.cardTop}>
+            <span className={s.kicker}>Stock in the shop</span>
+            <span className={s.live}>
+              <i className={s.dot} aria-hidden="true" />
+              Live
+            </span>
+          </div>
+          <p className={s.figure}>{register}</p>
+          <div className={s.track} role="img" aria-label={`${cover} covered, ${gap} not covered`}>
+            <span className={s.covered} style={{ width: `${sharePct}%` }} />
+            <span className={s.gap} style={{ width: `${100 - sharePct}%` }} />
+          </div>
+          <div className={s.pair}>
+            <div>
+              <span className={s.pairK}>Cover pays</span>
+              <span className={s.pairV}>{cover}</span>
+            </div>
+            <div>
+              <span className={s.pairK}>You pay</span>
+              <span className={`${s.pairV} ${s.loss}`}>{gap}</span>
+            </div>
+          </div>
+        </section>
+
+        <section className={s.panel} aria-label="How the number was made">
+          <p className={s.panelK}>How we got the number</p>
+          <ol className={s.steps}>
+            {txn.map((say, i) => (
+              <li key={say} className={`${s.step} ${beat > i ? s.stepOn : ''}`}>
+                <span className={s.tick} aria-hidden="true" />
+                {say}
+              </li>
+            ))}
+          </ol>
+          <p className={s.closing} aria-live="polite">
+            {beat >= txn.length ? 'That is the whole number. No one typed it in.' : 'Working it out from the photos.'}
+          </p>
+        </section>
+
+        <section className={s.panel} aria-label="Claim">
+          <p className={s.panelK}>Claim</p>
+          {claim === null ? (
+            <button type="button" className={s.clay} onClick={() => setClaim(0)}>
+              File a claim
+            </button>
+          ) : (
+            <>
+              <ol className={s.steps}>
+                {claimSteps.map((say, i) => (
+                  <li key={say} className={`${s.step} ${claim > i ? s.stepOn : ''}`}>
+                    <span className={s.tick} aria-hidden="true" />
+                    {say}
+                  </li>
+                ))}
+              </ol>
+              <p className={s.closing} aria-live="polite">
+                {claim >= claimSteps.length ? 'Filed. We tell you when the insurer answers.' : 'Sending it now.'}
+              </p>
+              {claim < claimSteps.length ? (
+                <button type="button" className={s.ghostBtn} onClick={() => setClaim((c) => (c ?? 0) + 1)}>
+                  Next
+                </button>
+              ) : null}
+            </>
+          )}
+        </section>
+
+        <nav className={s.inner} aria-label="Inside the app">
+          <Link href="/demo">The register</Link>
+          <Link href="/demo/clause">The clause</Link>
+          <Link href="/demo/pack">The pack</Link>
+          <Link href="/proof">Proof</Link>
+        </nav>
+      </main>
+    </div>
+  );
+}
