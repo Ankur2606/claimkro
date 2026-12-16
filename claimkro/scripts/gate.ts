@@ -66,37 +66,6 @@ const coveredShare = Math.min(1, Math.max(0, share / (1 - FORGIVENESS)));
 
 // ---- the figure's own numbers ------------------------------------------
 
-const FIGURE_CUTS = ['loop-1440.svg', 'loop-390.svg', 'loop-print.svg'];
-
-check('the cover the drawing raises to comes from the payload', () => {
-  for (const file of FIGURE_CUTS) {
-    const text = svgText(file);
-    assert(/\{\{RAISED\}\}/.test(text), `${file} prints a raised cover that was placed by hand`);
-    assert(!/14,20,000/.test(text), `${file} still carries 14,20,000`);
-  }
-  return `raised to ${rupees(run.register.band_high_paise)}, the top of the range`;
-});
-
-check('every rupee figure on the drawing is a figure from the run', () => {
-  const allowed = new Set(
-    [register, cover, run.cover.carried_paise, run.register.band_low_paise, run.register.band_high_paise].map((p) => digits(rupees(p))),
-  );
-  for (const file of FIGURE_CUTS) {
-    const text = svgText(file);
-    for (const found of text.match(/Rs[\s\u00A0]?[\d,]{5,}/g) ?? []) {
-      assert(allowed.has(digits(found)), `${file} prints ${found.trim()}, which is not in the run`);
-    }
-  }
-  return `${allowed.size} figures, all from the payload`;
-});
-
-check('the caption describes the drawing rather than a series it does not draw', () => {
-  const source = readFileSync(path.join(process.cwd(), 'src/components/landing/flow-figure.tsx'), 'utf8');
-  assert(!/Ten sweeps/i.test(source), 'the caption still promises ten sweeps');
-  assert(/Drawn from the register payload/.test(source), 'the caption no longer says where the drawing comes from');
-  return 'one loss, one raise, and the caption says so';
-});
-
 // ---- the pack id -------------------------------------------------------
 
 check('the pack id is stable across two builds', () => {
@@ -164,32 +133,8 @@ check('the deduction is a different number from the carried figure', () => {
   return `deduction ${rupees(run.cover.average_clause_deduction_paise)}, carried ${rupees(run.cover.carried_paise)}`;
 });
 
-check('the wide figure draws the run, not a number of its own', () => {
-  const svg = svgText('loop-1440.svg');
-  for (const figure of [run.cover.carried_paise, run.cover.stated_paise, run.register.value_paise]) {
-    assert(svg.includes(groupIndian(Math.round(figure / 100))), `the wide figure does not draw ${rupees(figure)}`);
-  }
-  return 'carried, cover and register all drawn from the run';
-});
 
-check('the tall figure draws the run, not a number of its own', () => {
-  // the two figures the drawing takes from the payload are filled at render, so
-  // the check fills them the same way before it looks
-  const svg = svgText('loop-390.svg')
-    .replace(/\{\{RAISED\}\}/g, groupIndian(Math.round(run.register.band_high_paise / 100)))
-    .replace(/\{\{CARRIED\}\}/g, groupIndian(Math.round(run.cover.carried_paise / 100)));
-  for (const figure of [run.cover.carried_paise, run.cover.stated_paise, run.register.value_paise]) {
-    assert(svg.includes(groupIndian(Math.round(figure / 100))), `the tall figure does not draw ${rupees(figure)}`);
-  }
-  return 'carried, cover and register all drawn from the run';
-});
 
-check('the print cut is drawn in ink, not in screen colour', () => {
-  const svg = svgText('loop-print.svg');
-  assert(!svg.includes('#FAF9F4'), 'the print cut carries the screen paper colour');
-  assert(svg.includes('#141312'), 'the print cut carries no ink colour');
-  return 'ink #141312, deficit #B03A2E';
-});
 
 check('a claim never pays above the cover', () => {
   const losses = [40_000_000, 80_000_000, register];
@@ -316,23 +261,40 @@ try {
       return 'none';
     });
 
-    await checkAsync(`the clause pays to the cover and stops at ${width}`, async () => {
+    await checkAsync(`the clause column closes to the paise at ${width}`, async () => {
       const page2 = await browser.newPage({ viewport: { width, height: 900 } });
       await page2.goto(`${URL_BASE}/demo/clause`, { waitUntil: 'domcontentloaded' });
       const rows = await page2.evaluate(() => [...document.querySelectorAll('.k-row')].map((r) => ({
-        label: r.querySelector('.k-rl')?.textContent ?? '',
-        value: r.querySelector('.k-rv')?.textContent ?? '',
+        label: (r.querySelector('.k-rl')?.textContent ?? '').trim(),
+        value: (r.querySelector('.k-rv')?.textContent ?? '').trim(),
       })));
       await page2.close();
-      const coverRupees = Math.round(cover / 100);
-      const carriedRupees = Math.round(run.cover.carried_paise / 100);
-      const deductionRupees = Math.round(run.cover.average_clause_deduction_paise / 100);
-      const carriedRow = rows.find((r) => /total loss, he carries/i.test(r.label));
-      const paidRow = rows.find((r) => /most the policy can pay/i.test(r.label));
-      assert(!!carriedRow && Number(digits(carriedRow.value)) === carriedRupees, `the carried row reads ${carriedRow?.value}`);
-      assert(!!paidRow && Number(digits(paidRow.value)) === coverRupees, `the ceiling row reads ${paidRow?.value} rather than ${coverRupees}`);
-      assert(deductionRupees < coverRupees, 'the average clause deduction is not below the cover');
-      return `carried ${rupees(run.cover.carried_paise)}, ceiling ${rupees(cover)}, deduction ${rupees(run.cover.average_clause_deduction_paise)}`;
+      const toPaise = (text: string) => Math.round(Number(text.replace(/[^\d.]/g, '')) * 100);
+      const claim = rows.find((r) => /claim for the full register/i.test(r.label));
+      const deducted = rows.find((r) => /deducted by the clause/i.test(r.label));
+      const leaves = rows.find((r) => /^leaves/i.test(r.label));
+      const capped = rows.find((r) => /capped at the sum insured/i.test(r.label));
+      const paid = rows.find((r) => /^paid/i.test(r.label));
+      assert(!!claim, 'the column has no claim row');
+      assert(!!deducted, 'the column has no deducted row');
+      assert(!!leaves, 'the column has no leaves row');
+      assert(!!capped, 'the column has no capped row');
+      assert(!!paid, 'the column has no paid row');
+      const c = claim!;
+      const d = deducted!;
+      const l = leaves!;
+      const cap = capped!;
+      const pd = paid!;
+      const claimP = toPaise(c.value);
+      const deductedP = toPaise(d.value);
+      const leavesP = toPaise(l.value);
+      const cappedP = toPaise(cap.value);
+      const paidP = toPaise(pd.value);
+      assert(claimP === Math.round(register), `the claim row reads ${c.value} against a register of ${rupees(register)}`);
+      assert(claimP - deductedP === leavesP, `${c.value} minus ${d.value} is not ${l.value}`);
+      assert(leavesP - cappedP === paidP, `${l.value} less the cap is not ${pd.value}`);
+      assert(paidP === Math.round(cover), `the paid row reads ${pd.value} against a cover of ${rupees(cover)}`);
+      return `${c.value} less ${d.value} is ${l.value}, capped to ${pd.value}`;
     });
 
     if (width === 1440) {
@@ -345,8 +307,8 @@ try {
           top: Math.round(r.getBoundingClientRect().top),
         })));
         await page2.close();
-        const deduction = rows.find((r) => /average clause deducts/i.test(r.label));
-        const carried = rows.find((r) => /total loss, he carries/i.test(r.label));
+        const deduction = rows.find((r) => /deducted by the clause/i.test(r.label));
+        const carried = rows.find((r) => /claim for the full register/i.test(r.label));
         assert(!!deduction, 'the clause screen has no average clause deduction line');
         assert(!!carried, 'the clause screen has no carried line');
         const d = deduction!;

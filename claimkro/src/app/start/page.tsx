@@ -5,6 +5,7 @@ import { packHash, hashShort } from '@/lib/pack/hash';
 import { getAccount } from '@/lib/auth/account';
 import { TopBar, TabBar } from '@/components/k/chrome';
 import { AccountActions } from '@/components/k/account-actions';
+import { InstallHint } from '@/components/pwa/register';
 
 export const dynamic = 'force-dynamic';
 
@@ -58,6 +59,8 @@ export default async function You() {
       <div className="k-block" style={{ marginTop: 24 }}>
         <AccountActions signedIn={Boolean(account)} />
       </div>
+
+      <InstallHint />
 
       {!account && (
         <p className="k-sec" style={{ marginTop: 22 }}>

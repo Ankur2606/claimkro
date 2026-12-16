@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { ServiceWorker } from '@/components/k/install';
 import './globals.css';
+import './tokens.css';
 import './direction.css';
 
 export const metadata: Metadata = {

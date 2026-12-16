@@ -31,7 +31,7 @@ export default function Register() {
       <p className="k-label" style={{ marginTop: 24 }}>The register</p>
       <p className="k-d1" style={{ marginTop: 12 }}>{rupees(register)}</p>
 
-      <div className="k-bar2" style={{ marginTop: 26 }} aria-hidden="true">
+      <div className="k-bar2" style={{ marginTop: 26, gridTemplateColumns: `${share}% 1fr` }} aria-hidden="true">
         <span className="covered" />
         <span className="uncovered" />
       </div>

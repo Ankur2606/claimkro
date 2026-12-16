@@ -1,0 +1,102 @@
+/* ClaimKro design tokens. One file, one source of truth.
+   Everything in src/ reads these custom properties; no component invents a
+   colour, a size or a duration of its own. See design/README.md for the rules
+   and the contrast measurements behind each value. */
+
+:root {
+  /* ---- grounds ---- */
+  --paper-0: #FBFAF7;   /* the page, daylight */
+  --paper-1: #F3F0E8;   /* a tinted band inside the page */
+  --card:    #FFFFFF;   /* a sheet laid on the paper */
+  --ink-ground: #0C120E; /* the night ground, landing and hero only */
+  --ink-panel:  #131713;
+
+  /* ---- ink ---- */
+  --ink-0: #17160F;     /* body on paper, 16.4:1 */
+  --ink-1: #46443A;     /* secondary on paper, 9.1:1 */
+  --ink-2: #6F6C5E;     /* labels on paper, 5.6:1 */
+  --ink-text:   #FBFAF7; /* body on the night ground, 18.2:1 */
+  --ink-text-2: #B9B5A6; /* secondary on the night ground, 9.4:1 */
+  --ink-label:  #A9A495; /* labels on the night ground, 7.6:1 */
+
+  /* ---- rules ---- */
+  --rule: #E4DFD2;
+  --rule-strong: #C9C2B0;
+  --ink-rule: #252A25;
+  --ink-rule-strong: #3A413B;
+
+  /* ---- the one colour ----
+     Red is only ever the uncovered rupees: the gap, the shortfall, the
+     shortfall's hatch, the deduction. It is never a brand accent, never a
+     button, never an error state for a form. Tuned per ground so it never
+     falls below 5.7:1. */
+  --deficit: #E0685A;        /* on the night ground, 5.78:1 */
+  --deficit-paper: #A8402F;  /* on paper, 5.71:1 */
+
+  /* ---- cover ----
+     The one green, for money that is covered or a primary action on paper. */
+  --cover: #0F4C3A;
+  --cover-tint: #E4EEE8;
+
+  /* ---- attention ----
+     Amber is a question we are asking the merchant, never a warning about him. */
+  --ask: #A96A00;
+  --ask-text: #8C5800;
+  --ask-tint: #FBF0D9;
+
+  /* ---- type ----
+     Four faces, four jobs. --figure is the one display face and it carries the
+     numbers; --voice speaks the page; --merchant speaks for the shop; --mono is
+     for anything a machine wrote (a hash, a time, a SKU). */
+  --voice: "Anek Latin", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --merchant: "Anek Devanagari", "Anek Latin", sans-serif;
+  --figure: "Archivo", "Anek Latin", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: var(--voice);
+
+  /* type scale, 390 first: 11 / 13 / 15 / 18 / 22 / 28 / 34 / 44 / 62 */
+  --t-11: 11px;  --lh-11: 16px;
+  --t-13: 13px;  --lh-13: 20px;
+  --t-15: 15px;  --lh-15: 24px;
+  --t-18: 18px;  --lh-18: 28px;
+  --t-22: 22px;  --lh-22: 30px;
+  --t-28: 28px;  --lh-28: 34px;
+  --t-34: 34px;  --lh-34: 38px;
+  --t-44: 44px;  --lh-44: 46px;
+  --t-62: 62px;  --lh-62: 60px;
+
+  /* ---- space ----
+     A 4px base, used in these steps only. */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --s-9: 96px; --s-10: 128px;
+
+  /* ---- shape ---- */
+  --r-1: 2px;  /* the default: sheets and buttons are squared */
+  --r-2: 3px;
+  --r-pill: 999px;
+
+  /* ---- motion ----
+     One easing, three durations. Anything that moves uses these or does not
+     move. The workflow strip snaps at --d-snap and its beats cross-fade at
+     --d-beat. */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-snap: cubic-bezier(.2, .8, .2, 1);
+  --d-fast: 120ms;
+  --d-base: 220ms;
+  --d-beat: 520ms;
+  --d-snap: 640ms;
+
+  /* ---- measure ---- */
+  --measure: 1240px;
+  --gutter: 48px;
+  --gutter-sm: 20px;
+}
+
+@media (max-width: 1024px) {
+  :root { --gutter: 24px; }
+}
+@media (max-width: 640px) {
+  :root { --gutter: var(--gutter-sm); }
+}
