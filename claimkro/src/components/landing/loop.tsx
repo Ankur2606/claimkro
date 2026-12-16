@@ -1,18 +1,18 @@
 'use client';
 
 /**
- * The loop, shown moving. Four beats, one sticky stage, and the scroll position
+ * The loop, shown moving. Three beats, one sticky stage, and the scroll position
  * decides which beat is on screen: the reader sets the pace, the page never
  * plays on its own.
  *
  * The state is a beat index, not a scrub. A scrub would tie the copy to the
  * wheel and make a fast scroll unreadable, so the scroll only picks the beat and
- * the transition between beats is a cross fade at --d-beat. Under reduced motion
- * there is no sticky stage at all: the four beats stack and every one of them is
- * already in its finished state.
+ * the transition between beats is a cross fade at --d-beat. The composition
+ * changes side every beat, so the section reads as three different spreads
+ * rather than three copies of one row.
  *
- * Each beat holds its own words and its own picture, so on a phone the stack
- * reads in order: a beat, its screen, the next beat.
+ * Under reduced motion there is no sticky stage at all: the beats stack and
+ * every one of them is already in its finished state.
  */
 import { useRef, useState } from 'react';
 import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
@@ -23,6 +23,8 @@ export type Beat = {
   title: string;
   line: string;
   figure: string;
+  /** a is copy on the left, b is copy on the right */
+  side: 'a' | 'b';
   media:
     | { kind: 'phone'; src: string; alt: string; cap: [string, string] }
     | { kind: 'frame'; src: string; alt: string; cap: [string, string]; width: number; height: number };
@@ -45,7 +47,10 @@ export function Loop({ beats }: { beats: Beat[] }) {
         <div className={styles.stage}>
           <div className={styles.shell}>
             <div className={styles.stageHead}>
-              <p className={styles.kicker}>{LANDING.loop.kicker}</p>
+              <p className={styles.folio} style={{ margin: 0, borderTop: 0, paddingTop: 0 }}>
+                <b>{LANDING.loop.folio[0]}</b>
+                {LANDING.loop.folio[1]}
+              </p>
               <div className={styles.rail} aria-hidden="true">
                 {beats.map((b, i) => (
                   <b key={b.title} className={i === active ? styles.railOn : undefined} />
@@ -53,12 +58,15 @@ export function Loop({ beats }: { beats: Beat[] }) {
               </div>
             </div>
 
+            <div className={styles.beats}>
             {beats.map((b, i) => (
               <div
                 key={b.title}
-                className={`${styles.beat} ${i === active ? styles.beatOn : ''}`}
+                className={`${styles.beat} ${b.side === 'b' ? styles.beatB : styles.beatA} ${
+                  i === active ? styles.beatOn : ''
+                } ${i === 0 ? styles.beatFirst : ''}`}
               >
-                <div>
+                <div className={styles.beatCopy}>
                   <p className={styles.beatIndex}>
                     <i aria-hidden="true" />
                     {String(i + 1).padStart(2, '0')} of {String(beats.length).padStart(2, '0')}
@@ -95,6 +103,7 @@ export function Loop({ beats }: { beats: Beat[] }) {
                 </figure>
               </div>
             ))}
+            </div>
           </div>
         </div>
       </div>

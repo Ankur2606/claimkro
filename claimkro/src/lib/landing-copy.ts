@@ -10,12 +10,13 @@ export const LANDING = {
   nav: { cta: 'Open the register' },
 
   hero: {
-    kicker: 'Stock cover for shops',
+    folio: ['01', 'The register'],
     h1: 'Nobody counted the stock before the policy was signed.',
     lede:
       'ClaimKro counts it from three photographs a week, checks the count against the payments the shop already takes, and prices the part of the loss the cover does not reach.',
     cta: 'Open the register',
-    plateCap: 'The demo merchant: a kirana counter in Bhopal, priced from its own ledger.',
+    note: 'No account. It opens on a stored run.',
+    photoCap: 'One shelf. Every packet on it is a line of stock.',
   },
 
   band: {
@@ -27,15 +28,12 @@ export const LANDING = {
   },
 
   loop: {
+    folio: ['02', 'The loop'],
     kicker: 'The loop',
     beats: [
       {
         title: 'Three photographs a week',
-        line: 'The camera in the phone he already owns. Each capture is hashed, so a claim can name the photo it priced.',
-      },
-      {
-        title: 'The payments he already takes',
-        line: 'Ninety days of supplier payments and settlements, out of the Paytm account the shop already holds.',
+        line: 'The camera in the phone he already owns, read against ninety days of the payments the shop already takes. Each capture is hashed, so a claim can name the photo it priced.',
       },
       {
         title: 'One register, at cost',
@@ -48,7 +46,21 @@ export const LANDING = {
     ],
   },
 
+  strip: {
+    folio: ['03', 'What a sweep sees'],
+    items: [
+      { src: '/photos/shop-front-1200.webp', cap: 'A kirana counter, shutter up', tag: 'Photograph' },
+      { src: '/photos/shelves-wide-1600.webp', cap: 'A shelf, every packet a line', tag: 'Photograph' },
+      { src: '/photos/street-1200.webp', cap: 'The street the shop opens onto', tag: 'Photograph' },
+    ],
+    note:
+      'Photographs, not renders. The product is about shops like these, so the page shows shops like these. None of them is a customer and none of them was paid.',
+    credit:
+      'Photographs by Sdkb, Renzilde and Naman Bhagat, from Wikimedia Commons, under CC BY 4.0 and CC BY SA 3.0 and CC BY SA 4.0.',
+  },
+
   wall: {
+    folio: ['04', 'Eight screens'],
     kicker: 'Eight screens',
     h: 'Every screen on this wall is the shipped app.',
     note: 'There are no client logos on this page because there are no clients yet. These are the eight screens that exist, captured from the build you can open.',
@@ -65,6 +77,7 @@ export const LANDING = {
   },
 
   proof: {
+    folio: ['05', 'Measured'],
     kicker: 'Measured',
     h: 'Thirty test shelves, read end to end.',
     note: 'The eval runs the loop as it ships: the detector reads the shelf, the judge resolves each line to a SKU, and the valuation is code. A line the detector will not price is held for the owner rather than guessed.',

@@ -1,660 +1,1129 @@
-/* The landing. One page, six blocks, one motion system.
-   Everything reads tokens from tokens.css: no colour, size or duration is
-   written here that is not on the scale. The two grounds are the only places a
-   background is set, so no element can end up on a colour nobody chose. */
+/* The landing, set as a printed sheet rather than a page of cards.
+
+   Three rules hold this file together. One: every block starts on the same
+   twelve column grid and only the photograph is allowed to leave it, bleeding
+   to the edge of the window. Two: rules are drawn in ink, not in a tint, so the
+   page has visible structure instead of soft edges. Three: the only saturated
+   colour on the page is the red of the rupees that are not covered, so anything
+   that is not money is ink on paper.
+
+   Vertical rhythm is deliberately uneven. The hero is tall, the photographic
+   strip is short, the wall is tall again, so the eye is not walked down a
+   ladder of equal sections. */
 
 .page {
-  --pad: 48px;
-  background: var(--ink-ground);
-  color: var(--ink-text);
-}
-@media (max-width: 1024px) {
-  .page { --pad: 24px; }
-}
-@media (max-width: 640px) {
-  .page { --pad: 20px; }
+  background: var(--paper-0);
+  color: var(--ink-0);
+  overflow-x: clip;
 }
 
+/* the one container. 1360 is wide enough for a two up wall and narrow enough
+   that a 76px headline still breaks into three lines. */
 .shell {
   width: 100%;
-  max-width: var(--measure);
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 var(--pad);
+  padding: 0 var(--gutter);
 }
 
-/* ---------- the bar ---------- */
+/* ---------------- the bar ---------------- */
+
 .bar {
-  border-bottom: 1px solid var(--ink-rule);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--paper-0);
+  border-bottom: 1px solid var(--ink-0);
 }
+
 .barInner {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  height: 68px;
+  gap: var(--s-5);
+  height: 62px;
 }
+
 .mark {
   font-family: var(--display);
-  font-size: 24px;
+  font-weight: 650;
+  font-size: 19px;
   line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--ink-0);
+  text-decoration: none;
   font-variation-settings: "opsz" 40, "SOFT" 0, "WONK" 1;
-  color: var(--ink-text);
-  text-decoration: none;
 }
-.mark span { color: inherit; }
-.go {
-  font-size: 13px;
-  letter-spacing: .02em;
-  color: var(--ink-text-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--ink-rule-strong);
-  padding-bottom: 3px;
-  transition: color var(--d-fast) var(--ease), border-color var(--d-fast) var(--ease);
-}
-.go:hover { color: var(--ink-text); border-color: var(--ink-text); }
 
-/* ---------- hero ---------- */
-.hero { padding: 48px 0 0; }
+/* the second half of the wordmark is lighter, not coloured: red belongs to the
+   rupees that are missing and to nothing else on this page */
+.mark span {
+  font-weight: 300;
+}
+
+.barMeta {
+  justify-self: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.go {
+  font-family: var(--text);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-0);
+  border: 1px solid var(--ink-0);
+  padding: 10px 14px;
+  background: transparent;
+  transition: background var(--d-fast) var(--ease), color var(--d-fast) var(--ease);
+}
+
+.go:hover {
+  background: var(--ink-0);
+  color: var(--paper-0);
+}
+
+/* ---------------- the folio ----------------
+   The numbered label that opens every section, ruled to the full width. This is
+   the move that stops the page reading as a stack of centred blocks: the reader
+   always knows which of five parts they are in. */
+
+.folio {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-6);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--ink-0);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.folio b {
+  color: var(--ink-0);
+  font-weight: 400;
+}
+
+.folio em {
+  margin-left: auto;
+  font-style: normal;
+}
+
+/* ---------------- hero ---------------- */
+
+.hero {
+  padding-top: var(--s-6);
+}
+
 .heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 80px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
   align-items: start;
 }
-.kicker {
-  font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: var(--lh-11);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-label);
-  margin: 0;
+
+.heroCopy {
+  grid-column: 1 / span 7;
+  padding-top: var(--s-4);
 }
+
 .h1 {
+  margin: 0;
   font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(42px, 5.2vw, 70px);
-  line-height: .97;
-  letter-spacing: -.015em;
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
-  margin: 24px 0 0;
-  max-width: 16ch;
+  font-weight: 620;
+  font-size: clamp(38px, 5.1vw, 74px);
+  line-height: 0.97;
+  letter-spacing: -0.028em;
+  max-width: 15ch;
   text-wrap: balance;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
 }
+
 .lede {
-  font-size: var(--t-18);
-  line-height: var(--lh-18);
-  color: var(--ink-text-2);
-  margin: 32px 0 0;
+  margin: var(--s-5) 0 0;
   max-width: 46ch;
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--ink-1);
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+  flex-wrap: wrap;
+}
+
 .cta {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 40px;
-  padding: 17px 26px;
-  background: var(--ink-text);
-  color: var(--ink-ground);
-  font-size: var(--t-15);
-  font-weight: 500;
-  letter-spacing: -.005em;
+  gap: var(--s-3);
+  padding: 16px 22px;
+  background: var(--ink-0);
+  color: var(--paper-0);
+  font-family: var(--text);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   text-decoration: none;
-  border-radius: var(--r-1);
-  transition: transform var(--d-base) var(--ease), background var(--d-fast) var(--ease);
+  transition: background var(--d-fast) var(--ease);
 }
-.cta:hover { transform: translateY(-2px); background: #FFFFFF; }
-.ctaArrow { font-family: var(--text); }
 
-.plate { margin: 0; }
-.plateImg {
+.cta:hover {
+  background: var(--cover);
+}
+
+.ctaArrow {
+  font-family: var(--text);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ctaNote {
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  max-width: 22ch;
+}
+
+/* the photograph leaves the grid and runs to the edge of the window, which is
+   the only thing on the page allowed to do that */
+.heroShot {
+  grid-column: 8 / -1;
+  margin: 0 calc(50% - 50vw) 0 0;
+  position: relative;
+  border-left: 1px solid var(--ink-0);
+}
+
+.heroShot img {
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: var(--r-1);
-}
-.plateCap {
-  font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: var(--lh-11);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-label);
-  margin: 14px 0 0;
+  height: clamp(400px, 66vh, 640px);
+  object-fit: cover;
+  object-position: 50% 42%;
 }
 
-/* ---------- the band: the register against the cover ---------- */
-.band {
-  margin-top: 56px;
-  border-top: 1px solid var(--ink-rule);
-  padding: 22px 0 56px;
-}
-.bandHead {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: var(--lh-11);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-label);
-}
-.track {
-  position: relative;
-  height: 64px;
-  margin: 20px 0 0;
-  overflow: hidden;
-}
-.covered {
-  position: absolute;
-  inset: 0 auto 0 0;
-  transform-origin: left center;
-  background: var(--ink-text);
-}
-.gap {
-  position: absolute;
-  inset: 0 0 0 auto;
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--signal-night) 0 2px,
-    transparent 2px 8px
-  );
-  border-left: 1px solid var(--signal-night);
-}
-.bandFoot {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin-top: 18px;
-}
-.bandFoot div {
+.shotCap {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  border-top: 1px solid var(--ink-rule);
-  padding-top: 12px;
-}
-.bandFoot dt {
+  gap: var(--s-4);
+  border-top: 1px solid var(--ink-0);
+  padding: 10px 0 0;
+  margin: 0 var(--gutter) 0 var(--s-4);
   font-family: var(--mono);
-  font-size: var(--t-11);
-  letter-spacing: .1em;
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-label);
-  margin: 0;
+  color: var(--ink-2);
 }
-.bandFoot dd {
-  font-family: var(--display);
-  font-size: var(--t-22);
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
-  font-variation-settings: "opsz" 40, "SOFT" 0, "WONK" 0;
-  margin: 0;
+
+.shotCap span:last-child {
   white-space: nowrap;
 }
-.gapValue { color: var(--signal-night); }
 
-/* ---------- the loop ---------- */
-.loop {
-  background: var(--paper-0);
+/* ---------------- the band ----------------
+   The register against the cover, drawn to scale in one bar. It sits on its own
+   ruled strip under the hero because it is the argument of the whole page and
+   nothing else should share its width. */
+
+.bandWrap {
+  margin-top: var(--s-8);
+  border-top: 1px solid var(--ink-0);
+  border-bottom: 1px solid var(--ink-0);
+  padding: var(--s-5) 0 var(--s-6);
+}
+
+.bandHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: var(--s-4);
+}
+
+.track {
+  display: flex;
+  height: 40px;
+  border: 1px solid var(--ink-0);
+  background: var(--paper-1);
+  overflow: hidden;
+}
+
+.covered {
+  height: 100%;
+  background: var(--ink-0);
+  transform-origin: left center;
+}
+
+.gap {
+  height: 100%;
+  background-color: var(--gap-tint);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--signal) 0 2px,
+    transparent 2px 7px
+  );
+}
+
+.bandFoot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+  margin: var(--s-4) 0 0;
+}
+
+.bandFoot div {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--s-2);
+}
+
+.bandFoot dt {
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.bandFoot dd {
+  margin: var(--s-2) 0 0;
+  font-family: var(--mono);
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: -0.01em;
   color: var(--ink-0);
 }
-.loopTrack { position: relative; }
+
+.gapValue {
+  color: var(--signal-text);
+}
+
+/* ---------------- the loop ----------------
+   One sticky stage, four beats, the scroll picks the beat. The composition
+   changes side every beat so the section does not read as four identical rows. */
+
+.loop {
+  border-bottom: 1px solid var(--ink-0);
+}
+
+.loopTrack {
+  position: relative;
+}
+
 .stage {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: 62px;
+  height: calc(100svh - 62px);
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
+
 .stageHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 14px;
+  gap: var(--s-5);
+  margin-bottom: var(--s-6);
 }
-.beat {
-  display: none;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
-  padding-top: 36px;
-}
-.beatOn { display: grid; }
-.beatFig { margin: 0; }
-.beatIndex {
+
+.kicker {
+  margin: 0;
   font-family: var(--mono);
-  font-size: var(--t-11);
-  letter-spacing: .14em;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--ink-2);
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
-.beatIndex i {
-  display: block;
-  width: 34px;
-  height: 1px;
-  background: var(--ink-0);
-}
-.beatTitle {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(28px, 2.8vw, 40px);
-  line-height: 1.04;
-  letter-spacing: -.01em;
-  font-variation-settings: "opsz" 90, "SOFT" 0, "WONK" 1;
-  margin: 18px 0 0;
-}
-.beatLine {
-  font-size: var(--t-15);
-  line-height: var(--lh-15);
-  color: var(--ink-1);
-  margin: 18px 0 0;
-  max-width: 34ch;
-}
-.beatFigure {
-  font-family: var(--mono);
-  font-size: var(--t-13);
-  line-height: var(--lh-13);
-  color: var(--ink-0);
-  margin: 24px 0 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
-  display: inline-block;
-}
+
 .rail {
   display: flex;
   gap: 6px;
+  align-items: center;
 }
+
 .rail b {
   display: block;
-  width: 26px;
+  width: 34px;
   height: 2px;
   background: var(--rule-strong);
   transition: background var(--d-base) var(--ease);
 }
-.railOn { background: var(--ink-0); }
 
-.frame {
-  position: relative;
-  margin: 0;
-  border: 1px solid var(--rule-strong);
-  background: var(--card);
-  border-radius: var(--r-1);
-  overflow: hidden;
+.railOn {
+  background: var(--ink-0) !important;
 }
+
+.beat {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-6);
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--d-beat) var(--ease), visibility 0s linear var(--d-beat);
+}
+
+/* the first beat is in flow so the stage always has a height */
+.beatFirst {
+  position: relative;
+}
+
+.beatOn {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--d-beat) var(--ease), visibility 0s;
+}
+
+.beatA .beatCopy {
+  grid-column: 1 / span 5;
+}
+
+.beatA .beatFig {
+  grid-column: 7 / -1;
+}
+
+.beatB .beatCopy {
+  grid-column: 8 / -1;
+}
+
+.beatB .beatFig {
+  grid-column: 1 / span 6;
+}
+
+.beatCopy {
+  padding-block: var(--s-4);
+}
+
+.beatIndex {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-4);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.beatIndex i {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--ink-0);
+}
+
+.beatTitle {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(28px, 3.1vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 16ch;
+  font-variation-settings: "opsz" 90, "SOFT" 0, "WONK" 1;
+}
+
+.beatLine {
+  margin: var(--s-4) 0 0;
+  max-width: 40ch;
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--ink-1);
+}
+
+.beatFigure {
+  margin: var(--s-5) 0 0;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--ink-0);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--ink-0);
+}
+
+.beatFig {
+  margin: 0;
+  position: relative;
+}
+
+/* a screen, not a phone mockup: a hairline and a mat, the way a print is
+   mounted. The screenshots are of the shipped build at 1440. */
+.frame {
+  border: 1px solid var(--ink-0);
+  background: var(--card);
+}
+
 .frameImg {
   display: block;
   width: 100%;
   height: auto;
 }
+
 .frameCap {
   display: flex;
-  justify-content: space-between;
-  gap: 20px;
   align-items: baseline;
-  border-top: 1px solid var(--rule);
-  padding: 12px 16px;
+  justify-content: space-between;
+  gap: var(--s-4);
+  border-top: 1px solid var(--ink-0);
+  padding: 9px var(--s-3);
   font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: var(--lh-11);
-  letter-spacing: .06em;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.frameCap b { color: var(--ink-0); font-weight: 400; }
 
-/* a phone, drawn as one: the sweep screen is the only portrait in the loop */
+.frameCap b {
+  font-weight: 400;
+  color: var(--ink-0);
+}
+
 .phone {
-  width: min(260px, 100%);
+  width: min(300px, 100%);
   margin: 0 auto;
   border: 1px solid var(--ink-0);
-  border-radius: 26px;
-  padding: 8px;
-  background: var(--ink-ground);
+  background: var(--card);
+  padding: 6px;
 }
+
 .phone img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 18px;
 }
 
-/* ---------- the wall of eight screens ---------- */
-.wall {
-  background: var(--paper-1);
-  color: var(--ink-0);
-  padding: 96px 0 104px;
-  border-top: 1px solid var(--rule);
-}
-.wallHead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 72px;
-  align-items: end;
-  margin-bottom: 48px;
-}
-.wallH {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(30px, 3.1vw, 44px);
-  line-height: 1.04;
-  letter-spacing: -.01em;
-  font-variation-settings: "opsz" 90, "SOFT" 0, "WONK" 1;
-  margin: 0;
-  max-width: 20ch;
-}
-.wallNote {
-  font-size: var(--t-15);
-  line-height: var(--lh-15);
-  color: var(--ink-1);
-  margin: 0;
-  max-width: 44ch;
-  justify-self: end;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 32px;
-}
-.cell { margin: 0; }
-.cellShot {
-  display: block;
-  border: 1px solid var(--rule-strong);
-  background: var(--card);
-  border-radius: var(--r-1);
-  overflow: hidden;
-}
-.cellShot img { display: block; width: 100%; height: auto; }
-.cellCap {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-  font-size: var(--t-13);
-  line-height: var(--lh-13);
-  color: var(--ink-1);
-}
-.cellCap b {
-  font-family: var(--mono);
-  font-size: var(--t-11);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  font-weight: 400;
+/* a real photograph inside the loop, mounted the same way as a screen */
+.photo {
+  border: 1px solid var(--ink-0);
 }
 
-/* ---------- the proof ---------- */
-.proof {
-  background: var(--ink-ground);
-  color: var(--ink-text);
-  padding: 96px 0 104px;
-}
-.proofGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  gap: 80px;
-  align-items: center;
-}
-.triptych {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.shot { margin: 0; }
-.shot img {
+.photo img {
   display: block;
   width: 100%;
+  height: clamp(280px, 44vh, 460px);
+  object-fit: cover;
+}
+
+/* reduced motion: no stage, no stickiness, every beat in its finished state */
+.reduce .stage {
+  position: static;
   height: auto;
-  border-radius: var(--r-1);
-  filter: grayscale(1) contrast(1.06) brightness(1.02);
+  display: block;
+  padding-block: var(--s-7);
 }
-.shotCap {
-  margin: 10px 0 0;
-  font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: var(--lh-11);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ink-label);
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+
+.reduce .beat {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  margin-bottom: var(--s-8);
 }
-.measures { margin: 0; }
-.measureH {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(28px, 2.6vw, 38px);
-  line-height: 1.06;
-  letter-spacing: -.01em;
-  font-variation-settings: "opsz" 90, "SOFT" 0, "WONK" 1;
-  margin: 20px 0 0;
+
+.reduce .loopTrack {
+  height: auto !important;
 }
-.measureList {
-  margin: 28px 0 0;
-  border-top: 1px solid var(--ink-rule);
+
+/* ---------------- the strip ----------------
+   Three photographs, one caption each. This is the section that says the
+   product is about real shelves and real streets, so it is photographs and
+   nothing else. */
+
+.strip {
+  padding: var(--s-8) 0 var(--s-7);
+  border-bottom: 1px solid var(--ink-0);
 }
-.measureList div {
+
+.stripGrid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: var(--s-5);
+  align-items: end;
+}
+
+.stripItem {
+  margin: 0;
+}
+
+.stripItem img {
+  display: block;
+  width: 100%;
+  height: clamp(200px, 30vh, 340px);
+  object-fit: cover;
+  border: 1px solid var(--ink-0);
+}
+
+.stripItem:first-child img {
+  height: clamp(240px, 38vh, 420px);
+}
+
+.stripCap {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 20px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--ink-rule);
-}
-.measureList dt {
-  font-size: var(--t-13);
-  line-height: var(--lh-13);
-  color: var(--ink-text-2);
-  margin: 0;
-}
-.measureList dd {
-  font-family: var(--display);
-  font-size: var(--t-28);
-  line-height: 1;
-  font-variant-numeric: lining-nums tabular-nums;
-  font-variation-settings: "opsz" 40, "SOFT" 0, "WONK" 0;
-  margin: 0;
-  white-space: nowrap;
-}
-.runLine {
+  gap: var(--s-3);
+  margin-top: 9px;
   font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: 18px;
-  letter-spacing: .04em;
-  color: var(--ink-label);
-  margin: 22px 0 0;
-}
-
-/* ---------- footer ---------- */
-.foot {
-  background: var(--ink-ground);
-  border-top: 1px solid var(--ink-rule);
-  padding: 56px 0 72px;
-}
-.footGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 48px;
-  align-items: start;
-}
-.footWord {
-  font-family: var(--display);
-  font-size: 28px;
-  line-height: 1;
-  font-variation-settings: "opsz" 60, "SOFT" 0, "WONK" 1;
-  margin: 0;
-}
-.footLine {
-  font-size: var(--t-13);
-  line-height: var(--lh-13);
-  color: var(--ink-text-2);
-  margin: 12px 0 0;
-}
-.footLinks {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-  font-size: var(--t-13);
-  line-height: var(--lh-13);
-}
-.footLinks a {
-  color: var(--ink-text-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--ink-rule-strong);
-  padding-bottom: 2px;
-}
-.footLinks a:hover { color: var(--ink-text); border-color: var(--ink-text); }
-.footFine {
-  font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: 18px;
-  letter-spacing: .03em;
-  color: var(--ink-label);
-  margin: 40px 0 0;
-  max-width: 92ch;
-}
-
-/* ---------- phone ---------- */
-@media (max-width: 900px) {
-  .hero { padding: 40px 0 0; }
-  .heroGrid { grid-template-columns: 1fr; gap: 40px; }
-  .h1 { font-size: clamp(38px, 9vw, 56px); max-width: 20ch; }
-  .lede { font-size: var(--t-15); line-height: var(--lh-15); margin-top: 22px; }
-  .cta { margin-top: 28px; width: 100%; justify-content: space-between; padding: 18px 20px; }
-  .plate { max-width: 420px; }
-  .band { margin-top: 48px; padding-bottom: 40px; }
-  .bandHead { flex-direction: column; gap: 6px; }
-  .track { height: 44px; }
-  .bandFoot { grid-template-columns: 1fr; gap: 0; }
-  .bandFoot div { padding: 12px 0; }
-  .bandFoot dd { font-size: var(--t-18); }
-
-  .loopTrack { height: auto !important; }
-  .stage { position: static; height: auto; padding: 64px 0 8px; display: block; }
-  .beat, .beatOn { display: block; margin-bottom: 56px; padding-top: 0; }
-  .beatFig { margin-top: 26px; }
-  .beatTitle { font-size: var(--t-28); }
-  .beatLine { font-size: var(--t-15); }
-  .rail { display: none; }
-  .frame { margin-top: 24px; }
-  .frameCap { font-size: 10px; }
-
-  .wall { padding: 64px 0 72px; }
-  .wallHead { grid-template-columns: 1fr; gap: 18px; margin-bottom: 32px; }
-  .wallH { font-size: var(--t-28); }
-  .wallNote { justify-self: start; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .cellCap { flex-direction: column; gap: 2px; }
-
-  .proof { padding: 64px 0 72px; }
-  .proofGrid { grid-template-columns: 1fr; gap: 40px; }
-  .triptych { gap: 8px; }
-  .shotCap { flex-direction: column; gap: 2px; font-size: 10px; }
-  .measureH { font-size: var(--t-28); }
-
-  .foot { padding: 44px 0 56px; }
-  .footGrid { grid-template-columns: 1fr; gap: 32px; }
-  .footLinks { gap: 18px; }
-}
-
-/* reduced motion: no sticky stage, no beat switching, the whole loop in order */
-.reduce .loopTrack { height: auto !important; }
-.reduce .stage { position: static; height: auto; display: block; padding: 80px 0 8px; }
-.reduce .beat { display: block; margin-bottom: 64px; padding-top: 36px; }
-.reduce .beatFig { margin-top: 26px; }
-.reduce .rail { display: none; }
-
-/* the plate band: one image at full bleed between the loop and the wall */
-.plateBand {
-  background: var(--paper-2);
-  padding: 0 0 22px;
-  border-top: 1px solid var(--rule);
-}
-.plateBandImg {
-  display: block;
-  width: 100%;
-  height: clamp(220px, 30vw, 420px);
-  object-fit: cover;
-  object-position: center 40%;
-}
-.plateBandCap {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  font-family: var(--mono);
-  font-size: var(--t-11);
-  line-height: var(--lh-11);
-  letter-spacing: .06em;
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-2);
-  padding: 16px var(--pad) 0;
-  max-width: var(--measure);
-  margin: 0 auto;
-}
-@media (max-width: 900px) {
-  .plateBandImg { height: 200px; }
-  .plateBandCap { flex-direction: column; gap: 6px; }
 }
 
-/* a screen that lives on a phone is shown as one, on the same mat */
-.cellMat {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--paper-2);
-  padding: 22px 0;
-  aspect-ratio: 16 / 10;
+.stripCap b {
+  font-weight: 400;
+  color: var(--ink-0);
 }
-.wallPhone {
+
+.stripNote {
+  margin: var(--s-6) 0 0;
+  max-width: 62ch;
+  font-family: var(--text);
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--ink-1);
+}
+
+/* ---------------- the wall ---------------- */
+
+.wall {
+  padding: var(--s-8) 0;
+  border-bottom: 1px solid var(--ink-0);
+}
+
+.wallHead {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-5);
+  align-items: end;
+  margin-bottom: var(--s-6);
+}
+
+.wallHead > div:first-child {
+  grid-column: 1 / span 7;
+}
+
+.wallH {
+  margin: var(--s-4) 0 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 20ch;
+  font-variation-settings: "opsz" 90, "SOFT" 0, "WONK" 1;
+}
+
+.wallNote {
+  grid-column: 9 / -1;
+  margin: 0;
+  font-family: var(--text);
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--ink-1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-5);
+}
+
+.cell {
+  margin: 0;
+}
+
+/* the first screen is the register, and it gets the whole width: one screen at
+   a size you can read beats eight at a size you cannot */
+.cell:first-child {
+  grid-column: 1 / -1;
+}
+
+.cellShot {
   display: block;
-  width: min(190px, 62%);
   border: 1px solid var(--ink-0);
-  border-radius: 18px;
-  padding: 5px;
-  background: var(--ink-ground);
+  background: var(--card);
   overflow: hidden;
 }
+
+.cellShot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--d-snap) var(--ease);
+}
+
+.cell:first-child .cellShot img {
+  max-height: 560px;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.cellShot:hover img {
+  transform: scale(1.012);
+}
+
+/* the two screens that live on a phone sit on the mat as phones */
+.cellMat {
+  display: flex;
+  justify-content: center;
+  padding: var(--s-6) 0;
+  background: var(--paper-2);
+}
+
+.wallPhone {
+  display: block;
+  width: min(260px, 72%);
+  border: 1px solid var(--ink-0);
+  background: var(--card);
+  padding: 5px;
+}
+
 .wallPhone img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 13px;
 }
+
+.cellCap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.cellCap b {
+  font-weight: 400;
+  color: var(--ink-0);
+}
+
+/* ---------------- the proof ---------------- */
+
+.proof {
+  padding: var(--s-8) 0;
+  border-bottom: 1px solid var(--ink-0);
+}
+
+.proofGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-6);
+  align-items: start;
+}
+
+.proofLeft {
+  grid-column: 1 / span 6;
+}
+
+.proofRight {
+  grid-column: 8 / -1;
+}
+
+.triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.shot {
+  margin: 0;
+  border: 1px solid var(--ink-0);
+  background: var(--card);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shotCap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+  border-top: 1px solid var(--ink-0);
+  padding: 7px 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.runLine {
+  margin: var(--s-4) 0 0;
+  max-width: 58ch;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 19px;
+  color: var(--ink-2);
+}
+
+.measureH {
+  margin: var(--s-4) 0 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 60, "SOFT" 0, "WONK" 1;
+}
+
+.measureList {
+  margin: var(--s-5) 0 0;
+  border-top: 1px solid var(--ink-0);
+}
+
+.measureList div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+}
+
+.measureList dt {
+  font-family: var(--text);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-1);
+}
+
+.measureList dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink-0);
+}
+
+/* ---------------- the foot ---------------- */
+
+.foot {
+  padding: var(--s-7) 0 var(--s-8);
+}
+
+.footGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-6);
+  align-items: start;
+}
+
+.footGrid > div {
+  grid-column: 1 / span 6;
+}
+
+.footWord {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 40, "SOFT" 0, "WONK" 1;
+}
+
+.footLine {
+  margin: var(--s-3) 0 0;
+  max-width: 40ch;
+  font-family: var(--text);
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--ink-1);
+}
+
+.footLinks {
+  grid-column: 8 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footLinks a {
+  color: var(--ink-0);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+}
+
+.footLinks a:hover {
+  border-bottom-color: var(--ink-0);
+}
+
+.footFine {
+  margin: var(--s-7) 0 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink-0);
+  max-width: 96ch;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 17px;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+
+/* ---------------- a phone ----------------
+   One hand, daylight, a mid range Android. The photograph goes first because
+   it is the only thing on the page a shopkeeper recognises. */
+
 @media (max-width: 900px) {
-  .cellMat { padding: 14px 0; }
-  .wallPhone { width: min(150px, 70%); }
+  .heroGrid,
+  .wallHead,
+  .proofGrid,
+  .footGrid {
+    display: block;
+  }
+
+  .heroCopy {
+    padding-top: 0;
+  }
+
+  .heroShot {
+    margin: var(--s-6) calc(50% - 50vw) 0;
+    border-left: 0;
+    border-top: 1px solid var(--ink-0);
+    border-bottom: 1px solid var(--ink-0);
+  }
+
+  .heroShot img {
+    height: clamp(260px, 42vh, 360px);
+  }
+
+  .shotCap {
+    margin: 0 var(--gutter);
+  }
+
+  .h1 {
+    font-size: clamp(32px, 8.4vw, 44px);
+    max-width: 18ch;
+  }
+
+  .lede {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .actions {
+    gap: var(--s-4);
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: space-between;
+    padding: 17px 18px;
+  }
+
+  .ctaNote {
+    max-width: none;
+  }
+
+  .bandWrap {
+    margin-top: var(--s-6);
+  }
+
+  .barMeta {
+    display: none;
+  }
+
+  .go {
+    white-space: nowrap;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 9px 11px;
+  }
+
+  .track {
+    height: 30px;
+  }
+
+  .bandFoot {
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+  }
+
+  .bandFoot div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    padding-top: 9px;
+  }
+
+  .bandFoot dd {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .stageHead {
+    margin-bottom: var(--s-5);
+  }
+
+  .rail b {
+    width: 22px;
+  }
+
+  .beatA .beatCopy,
+  .beatB .beatCopy,
+  .beatA .beatFig,
+  .beatB .beatFig {
+    grid-column: 1 / -1;
+  }
+
+  .beatCopy {
+    order: 1;
+  }
+
+  .beatFig {
+    order: 2;
+    margin-top: var(--s-5);
+  }
+
+  .beatTitle {
+    font-size: 30px;
+    max-width: 20ch;
+  }
+
+  .stripGrid {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+
+  .stripItem img,
+  .stripItem:first-child img {
+    height: clamp(200px, 34vh, 280px);
+  }
+
+  .wallHead > div:first-child,
+  .wallNote {
+    display: block;
+  }
+
+  .wallNote {
+    margin-top: var(--s-4);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+
+  .cell:first-child .cellShot img {
+    max-height: 380px;
+  }
+
+  .triptych {
+    gap: var(--s-2);
+  }
+
+  .proofRight {
+    margin-top: var(--s-6);
+  }
+
+  .footLinks {
+    margin-top: var(--s-6);
+  }
 }
 
-/* Reduced motion is enforced in CSS, not only in the component, so it holds even
-   before hydration and even if the media query never changes under a running
-   page: the band is drawn, the loop stacks, and nothing is hidden behind a
-   sticky stage. */
+/* reduced motion, enforced here as well as in the component so it holds before
+   the first paint */
 @media (prefers-reduced-motion: reduce) {
-  .loopTrack { height: auto !important; }
-  .stage { position: static; height: auto; display: block; padding: 80px 0 8px; }
-  .beat, .beatOn { display: block !important; margin-bottom: 64px; padding-top: 36px; }
-  .beatFig { margin-top: 26px; }
-  .rail { display: none; }
-  .track [data-band="covered"] { transform: none !important; }
-  .track [data-band="gap"] { opacity: 1 !important; }
-  .cta:hover { transform: none; }
+  .cellShot img {
+    transition: none;
+  }
+
+  .cellShot:hover img {
+    transform: none;
+  }
 }
 
-/* on a wide screen, reduced motion keeps the two column beat rather than
-   stacking it, because there is room for both and no reason to make the page
-   longer than it has to be */
-@media (prefers-reduced-motion: reduce) and (min-width: 901px) {
-  .beat, .beatOn {
-    display: grid !important;
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 56px;
-    align-items: center;
-    margin-bottom: 56px;
+/* the beats share one stage, so they are stacked in the same box and the
+   scroll picks which one is visible */
+.beats {
+  position: relative;
+}
+
+/* on a phone the stage is not sticky at all: three sticky beats inside a tall
+   track is a lot of scrolling for a small screen, and the reader loses the
+   thread. The beats simply stack, in order, each already finished. */
+@media (max-width: 900px) {
+  .stage {
+    position: static;
+    height: auto;
+    display: block;
+    padding-block: var(--s-7) var(--s-8);
+  }
+
+  .loopTrack {
+    height: auto !important;
+  }
+
+  .beat {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    margin-bottom: var(--s-8);
+  }
+
+  .beat:last-child {
+    margin-bottom: 0;
+  }
+
+  .beatFig {
+    margin-top: var(--s-5);
   }
 }

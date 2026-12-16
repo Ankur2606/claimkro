@@ -12,13 +12,14 @@ import styles from '@/components/landing/landing.module.css';
 export const dynamic = 'force-dynamic';
 
 /**
- * The front door. A shopkeeper's phone, then a judge's laptop: one line that
- * states the problem, one sentence that states the mechanism, one way in, and
- * then the product itself, moving, in the reader's own hands.
+ * The front door, set as a printed sheet: a numbered folio on every section, one
+ * photograph that leaves the grid, and the register drawn to scale on its own
+ * ruled strip. A shopkeeper's phone, then a judge's laptop.
  *
  * Everything below the headline is either a figure read from the stored run or a
- * screen captured from the build, which is why there is no illustration of a
- * dashboard anywhere on this page.
+ * screen captured from the build. The photographs are real photographs of real
+ * shops, credited in the footer, because the alternative was a drawing and a
+ * drawing is what makes a page look generated.
  */
 export default function Landing() {
   const run = buildDemoRun();
@@ -31,20 +32,11 @@ export default function Landing() {
   const beats: Beat[] = [
     {
       ...LANDING.loop.beats[0],
+      side: 'a',
       figure: `${run.sweep.captures} captures, ${run.sweep.captures} hashes`,
       media: {
-        kind: 'phone',
-        src: '/shots/sweep-390.webp',
-        alt: 'The sweep screen on a phone: the camera dial and the three shelves to capture',
-        cap: ['The sweep', 'on a phone'],
-      },
-    },
-    {
-      ...LANDING.loop.beats[1],
-      figure: '90 days, two trails',
-      media: {
         kind: 'frame',
-        src: '/shots/sources-crop.webp',
+        src: '/shots/sources-1440-crop.webp',
         alt: 'The sources screen: the three captures, the two money trails and the reconciliation',
         cap: ['The sources', '90 days, two trails'],
         width: 860,
@@ -52,11 +44,12 @@ export default function Landing() {
       },
     },
     {
-      ...LANDING.loop.beats[2],
+      ...LANDING.loop.beats[1],
+      side: 'b',
       figure: rupees(register),
       media: {
         kind: 'frame',
-        src: '/shots/register-crop.webp',
+        src: '/shots/register-1440-crop.webp',
         alt: 'The register screen: the figure at display size with the cover bar under it',
         cap: ['The register', rupees(register)],
         width: 860,
@@ -64,11 +57,12 @@ export default function Landing() {
       },
     },
     {
-      ...LANDING.loop.beats[3],
+      ...LANDING.loop.beats[2],
+      side: 'a',
       figure: rupees(gap),
       media: {
         kind: 'frame',
-        src: '/shots/clause-crop.webp',
+        src: '/shots/clause-1440-crop.webp',
         alt: 'The average clause screen: the deduction worked row by row',
         cap: ['The clause', rupees(deduction)],
         width: 860,
@@ -85,6 +79,7 @@ export default function Landing() {
             <Link href="/" className={styles.mark}>
               Claim<span>Kro</span>
             </Link>
+            <p className={styles.barMeta}>Stock cover for shops</p>
             <Link href="/demo" className={styles.go}>
               {LANDING.nav.cta}
             </Link>
@@ -92,62 +87,81 @@ export default function Landing() {
         </div>
       </header>
 
-      <section className={styles.hero}>
+      <section className={styles.hero} id="register" aria-labelledby="hero-h">
         <div className={styles.shell}>
           <div className={styles.heroGrid}>
-            <div>
-              <p className={styles.kicker}>{LANDING.hero.kicker}</p>
-              <h1 className={styles.h1}>{LANDING.hero.h1}</h1>
+            <div className={styles.heroCopy}>
+              <p className={styles.folio}>
+                <b>{LANDING.hero.folio[0]}</b>
+                {LANDING.hero.folio[1]}
+              </p>
+              <h1 id="hero-h" className={styles.h1}>
+                {LANDING.hero.h1}
+              </h1>
               <p className={styles.lede}>{LANDING.hero.lede}</p>
-              <Link href="/demo" className={styles.cta}>
-                {LANDING.hero.cta}
-                <span className={styles.ctaArrow} aria-hidden="true">
-                  &#8594;
-                </span>
-              </Link>
+              <div className={styles.actions}>
+                <Link href="/demo" className={styles.cta}>
+                  {LANDING.hero.cta}
+                  <span className={styles.ctaArrow} aria-hidden="true">
+                    &#8594;
+                  </span>
+                </Link>
+                <span className={styles.ctaNote}>{LANDING.hero.note}</span>
+              </div>
             </div>
 
-            <figure className={styles.plate}>
+            <figure className={styles.heroShot}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                className={styles.plateImg}
-                src="/plates/plate-shop.webp"
-                alt="A two ink risograph print of a kirana shop counter at dusk"
-                width={900}
-                height={1125}
+                src="/photos/hero-shelf-1600.webp"
+                alt="A shop shelf packed with packets, photographed in a grocery store"
+                width={1753}
+                height={2200}
                 decoding="async"
               />
-              <figcaption className={styles.plateCap}>{LANDING.hero.plateCap}</figcaption>
+              <figcaption className={styles.shotCap}>
+                <span>{LANDING.hero.photoCap}</span>
+                <span>Photograph</span>
+              </figcaption>
             </figure>
           </div>
+        </div>
 
-          <Band
-            registerPaise={register}
-            coverPaise={cover}
-            gapPaise={gap}
-            sharePct={sharePct}
-            runId={run.harness.run_id}
-          />
+        <div className={styles.bandWrap}>
+          <div className={styles.shell}>
+            <Band
+              registerPaise={register}
+              coverPaise={cover}
+              gapPaise={gap}
+              sharePct={sharePct}
+              runId={run.harness.run_id}
+            />
+          </div>
         </div>
       </section>
 
       <Loop beats={beats} />
 
-      <section className={styles.plateBand} aria-label="What a sweep sees">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className={styles.plateBandImg}
-          src="/plates/plate-shelf-band.webp"
-          alt="A two ink print of a shop shelf, every packet a line of stock"
-          width={1400}
-          height={538}
-          loading="lazy"
-          decoding="async"
-        />
-        <p className={styles.plateBandCap}>
-          <span>What a sweep sees: one shelf, every packet a line</span>
-          <span>{`${run.sweep.lines} lines priced, ${run.sweep.held} held for the owner`}</span>
-        </p>
+      <section className={styles.strip} aria-label={LANDING.strip.folio[1]}>
+        <div className={styles.shell}>
+          <p className={styles.folio}>
+            <b>{LANDING.strip.folio[0]}</b>
+            {LANDING.strip.folio[1]}
+          </p>
+          <div className={styles.stripGrid}>
+            {LANDING.strip.items.map((item) => (
+              <figure key={item.src} className={styles.stripItem}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.src} alt={item.cap} loading="lazy" decoding="async" />
+                <figcaption className={styles.stripCap}>
+                  <b>{item.cap}</b>
+                  <span>{item.tag}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className={styles.stripNote}>{LANDING.strip.note}</p>
+        </div>
       </section>
 
       <Wall />
@@ -181,7 +195,7 @@ export default function Landing() {
           <p className={styles.footFine}>
             {COPY.footer.note} {DISCLAIMER} Demo merchant, staged data, no account needed. Paytm assists the
             merchant under a written mandate and receives nothing from the insurer. Nothing here is submitted to
-            Paytm.
+            Paytm. {LANDING.strip.credit}
           </p>
         </div>
       </footer>

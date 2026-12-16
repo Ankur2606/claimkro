@@ -38,8 +38,12 @@ export function Proof({ recallPct, variancePct, cases, steps, checkpoints, runId
   return (
     <section className={styles.proof} id="proof">
       <div className={styles.shell}>
+        <p className={styles.folio}>
+          <b>{LANDING.proof.folio[0]}</b>
+          {LANDING.proof.folio[1]}
+        </p>
         <div className={styles.proofGrid}>
-          <div>
+          <div className={styles.proofLeft}>
             <div className={styles.triptych}>
               {CAPTURES.map((c) => (
                 <figure key={c.src} className={styles.shot}>
@@ -57,7 +61,7 @@ export function Proof({ recallPct, variancePct, cases, steps, checkpoints, runId
             </p>
           </div>
 
-          <div>
+          <div className={styles.proofRight}>
             <p className={styles.kicker}>{LANDING.proof.kicker}</p>
             <h2 className={styles.measureH}>{LANDING.proof.h}</h2>
             <dl className={styles.measureList}>

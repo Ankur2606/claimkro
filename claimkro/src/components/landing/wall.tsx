@@ -19,6 +19,10 @@ export function Wall() {
       <div className={styles.shell}>
         <div className={styles.wallHead}>
           <div>
+            <p className={styles.folio}>
+              <b>{LANDING.wall.folio[0]}</b>
+              {LANDING.wall.folio[1]}
+            </p>
             <p className={styles.kicker}>{LANDING.wall.kicker}</p>
             <h2 className={styles.wallH} style={{ marginTop: 18 }}>
               {LANDING.wall.h}
