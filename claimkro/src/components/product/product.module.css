@@ -234,3 +234,8 @@
 .verifiedPanel .primary{grid-column:1/-1;justify-content:center}
 .verifiedMark{display:grid;place-items:center;width:38px;height:38px;border-radius:999px;background:var(--ck-success-soft);color:var(--ck-success)}
 @media(max-width:760px){.selfieRow{grid-template-columns:1fr}.selfieFrame{max-width:220px}}
+
+/* The identity row on the account screen: readable as a state, tappable when
+   there is something to do about it. */
+.identityBlock{display:grid;gap:4px}
+.identityCta{border:1px solid var(--ck-accent-line);background:var(--ck-accent-soft);color:var(--ck-text);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}

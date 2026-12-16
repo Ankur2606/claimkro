@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Camera, Check, ShieldCheck } from 'lucide-react';
 import s from './product.module.css';
 
@@ -85,5 +86,27 @@ export function SelfieStep({ sample, onDone }: { sample: boolean; onDone: () => 
       <p className={s.note}>Face and shoulders, in the light. The fingerprint of this photo is checked on arrival, and the date is kept on your shop record.</p>
       {error && <p className={s.notice}>{error}</p>}
     </div>
+  </div>;
+}
+
+
+/**
+ * The same capture, reachable from the account screen. A merchant who skipped
+ * the step during setup has to have a way back into it; without this the only
+ * door is the one they already walked past.
+ */
+export function IdentityRow({ verifiedAt, sample }: { verifiedAt: string | null; sample: boolean }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const when = verifiedAt ? new Date(verifiedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null;
+  if (when && !open) {
+    return <div className={s.row}><span>Identity</span><b>Verified on {when}</b></div>;
+  }
+  return <div className={s.identityBlock}>
+    <div className={s.row} style={{ borderBottom: 0 }}>
+      <span>Identity</span>
+      {open ? <b>Checking a photo</b> : <button type="button" className={s.identityCta} onClick={() => setOpen(true)}>Not checked · Take the selfie</button>}
+    </div>
+    {open && <SelfieStep sample={sample} onDone={() => { setOpen(false); router.refresh(); }} />}
   </div>;
 }
