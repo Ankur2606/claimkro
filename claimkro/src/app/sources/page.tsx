@@ -50,11 +50,6 @@ export default function SourcesPage() {
       kind: 'Policy',
     },
     {
-      what: `Cover proposed, ${rupees(run.cover.proposed_paise)}`,
-      where: 'The register plus thirty percent for price moves, rounded up to the next ten thousand rupees.',
-      kind: 'Arithmetic',
-    },
-    {
       what: `Purchases, ${rupees(paidPaise)} over ninety days`,
       where: 'Supplier payments out of the Paytm merchant account the shop already holds, each with its invoice reference.',
       kind: 'Ledger',

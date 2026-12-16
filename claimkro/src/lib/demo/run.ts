@@ -5,11 +5,12 @@
  * and the merchant's own ledger, produced by the same Python service that runs
  * live at stock-register-q6t9.onrender.com. Everything downstream of detection
  * is recomputed here in TypeScript on every request, so no figure on the page
- * is typed into markup: the register value, its band, the average clause, the
- * proposed cover and the check counts are all derived.
+ * is typed into markup: the register value, its band, the average clause and
+ * the check counts are all derived. There is no second proposed cover: the
+ * raise a merchant can ask for is the top of the band the register emits.
  */
 import fixture from '@/data/demo-fixture.json';
-import { evaluate, proposeSumInsured, FORGIVENESS } from '@/lib/domain/averageClause';
+import { evaluate, FORGIVENESS } from '@/lib/domain/averageClause';
 
 export type SweepLine = {
   raw: string;
@@ -101,7 +102,6 @@ export function buildDemoRun() {
   const lowPaise = lowPaiseSum;
   const highPaise = highPaiseSum;
   const ac = evaluate(registerPaise, statedPaise, FORGIVENESS);
-  const proposedPaise = proposeSumInsured(registerPaise);
 
   const checks = f.claim.pack.checks;
   const flagged = checks.filter((c) => c.result === 'FLAG').length;
@@ -120,7 +120,6 @@ export function buildDemoRun() {
       // such wherever it is shown.
       carried_paise: Math.max(0, registerPaise - statedPaise),
       average_clause_deduction_paise: ac.totalLossBornePaise,
-      proposed_paise: proposedPaise,
     },
     sweep: { captures: s.scan.photos, shelves: ['Storeroom', 'Counter', 'Back shelf'], lines: lines.length, priced, held },
     checks: { total: checks.length, flagged, sampled },
@@ -152,7 +151,9 @@ export function demoDetail() {
     trace: s.trace,
     questions: s.questions,
     security: s.security,
-    valuation: s.valuation,
+    // The raise comes from the band the register already emits (band_rupees[1])
+    // and nowhere else, so no second proposed figure leaves the server.
+    valuation: (({ proposed_rupees, ...rest }) => rest)(s.valuation),
     cover: s.cover,
     cost: s.cost,
     claim: f.claim.pack,
