@@ -1,10 +1,13 @@
 /** Money is paise, integers, everywhere. Formatting is Indian lakh grouping. */
 export function rupees(paise: number, opts: { paise?: boolean } = {}): string {
   const abs = Math.abs(paise);
-  const whole = Math.round(abs / 100);
-  const frac = abs % 100;
+  const frac = Math.round(abs % 100);
+  // paise show when the figure has them, and never when it does not, so a page
+  // cannot look precise about one figure and rounded about the one beside it
+  const showPaise = opts.paise ?? frac !== 0;
+  const whole = showPaise ? Math.floor(abs / 100) : Math.round(abs / 100);
   const s = groupIndian(whole);
-  const body = opts.paise ? `${s}.${String(frac).padStart(2, '0')}` : s;
+  const body = showPaise ? `${s}.${String(frac).padStart(2, '0')}` : s;
   // the sign sits after the Rs, and a value that rounds to nothing carries no
   // sign at all, so a zero variance never prints as minus zero
   const sign = paise < 0 && (whole !== 0 || frac !== 0) ? '-' : '';
