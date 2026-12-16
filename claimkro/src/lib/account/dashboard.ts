@@ -34,6 +34,8 @@ export type DashboardSweep = {
 export type DashboardTxn = {
   id: string;
   kind: 'payment' | 'settlement';
+  /** Which way the money went, in the merchant's terms. */
+  direction: 'out' | 'in';
   at: string;
   amountPaise: number;
   reference: string;
@@ -57,6 +59,7 @@ export type Dashboard = {
   sweep: DashboardSweep | null;
   sweeps: number;
   transactions: DashboardTxn[];
+  totals: { paidOutPaise: number; settledInPaise: number; netPaise: number; payments: number; settlements: number; closingBalancePaise: number };
 };
 
 export async function loadDashboard(db: PrismaClient, userId: string, merchantId: string): Promise<Dashboard> {
@@ -135,6 +138,7 @@ export async function loadDashboard(db: PrismaClient, userId: string, merchantId
     return {
       id: t.id,
       kind: t.kind,
+      direction: t.amountPaise < 0 ? ('out' as const) : ('in' as const),
       at: t.at.toISOString(),
       amountPaise: Math.abs(t.amountPaise),
       reference: t.reference,
@@ -144,6 +148,18 @@ export async function loadDashboard(db: PrismaClient, userId: string, merchantId
       explains: t.explains,
     };
   });
+  const paidOut = payments.reduce((sum, p) => sum + p.amount, 0);
+  const settledIn = settlements.reduce((sum, s) => sum + s.amount, 0);
+  const totals = {
+    paidOutPaise: paidOut,
+    settledInPaise: settledIn,
+    netPaise: settledIn - paidOut,
+    payments: payments.length,
+    settlements: settlements.length,
+    /** What the running balance ends on, which is the reconciliation. */
+    closingBalancePaise: balance,
+  };
+
   transactions.reverse();
 
   return {
@@ -181,5 +197,6 @@ export async function loadDashboard(db: PrismaClient, userId: string, merchantId
       : null,
     sweeps,
     transactions,
+    totals,
   };
 }
