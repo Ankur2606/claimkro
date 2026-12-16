@@ -107,7 +107,6 @@ export const COPY = {
       { label: 'Sources', href: '/sources' },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
-      { label: 'GitHub', href: 'https://github.com/Ankur2606/stock-register' },
     ],
     note: 'Faces are blurred on capture. The weekly sweep is optional. Consent is separate from the policy.',
   },
