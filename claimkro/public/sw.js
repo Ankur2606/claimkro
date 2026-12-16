@@ -20,7 +20,7 @@ const PRECACHE = [
   '/offline.html',
   '/manifest.webmanifest',
   '/fonts/fonts.css',
-  '/fonts/archivo-latin.woff2',
+  '/fonts/archivo-var-latin.woff2',
   '/fonts/geist-04ce1a61.woff2',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
