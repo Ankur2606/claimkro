@@ -271,34 +271,32 @@
   margin-bottom: var(--s-4);
 }
 
+/* the bar is the second loudest thing on the page, after the numbers, and only
+   just: two flat colours, no border, no hatch. A hatch is decoration, and the
+   gap it used to hatch is now a figure you can read at 36px. */
 .track {
   display: flex;
-  height: 40px;
-  border: 1px solid var(--ink-0);
+  height: 16px;
+  border-radius: 2px;
   background: var(--paper-1);
   overflow: hidden;
 }
 
 .covered {
   height: 100%;
-  background: var(--ink-0);
+  background: #244c3b;
   transform-origin: left center;
 }
 
 .gap {
   height: 100%;
-  background-color: var(--gap-tint);
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--signal) 0 2px,
-    transparent 2px 7px
-  );
+  background: #b63d2b;
 }
 
 .bandFoot {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-5);
+  gap: 32px;
   margin: var(--s-4) 0 0;
 }
 
@@ -317,16 +315,21 @@
 }
 
 .bandFoot dd {
-  margin: var(--s-2) 0 0;
-  font-family: var(--mono);
-  font-size: 17px;
+  margin: var(--s-3) 0 0;
+  font-family: var(--text);
+  font-size: 30px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-0);
 }
 
+/* the uncovered amount is the figure the product exists to name, so it is the
+   largest number in the band and the only one in colour */
 .gapValue {
-  color: var(--signal-text);
+  font-size: 36px;
+  color: #b63d2b;
 }
 
 /* ---------------- the loop ----------------
@@ -1044,6 +1047,18 @@
   .beatTitle {
     font-size: 30px;
     max-width: 20ch;
+  }
+
+  .bandFoot {
+    gap: var(--s-4);
+  }
+
+  .bandFoot dd {
+    font-size: 20px;
+  }
+
+  .gapValue {
+    font-size: 24px;
   }
 
   .stripGrid {
