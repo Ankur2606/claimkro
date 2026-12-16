@@ -1,9 +1,8 @@
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
-import { stockByCategory } from '@/lib/demo/breakdown';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { readAnySession } from '@/lib/auth/session';
-import { rupees } from '@/lib/money';
+import { rupees, toPaise } from '@/lib/money';
 import { Dashboard, type DashboardView } from '@/components/app/dashboard';
 import { InstallHint } from '@/components/pwa/register';
 import { EmptyShop } from '@/components/app/empty-shop';
@@ -79,10 +78,24 @@ export default async function AppHome() {
   const gap = run.cover.carried_paise;
   const sharePct = Number(((cover / register) * 100).toFixed(2));
 
-  // The ledger is the proof that the stock figure reconciles against what the
-  // shop actually bought and sold, so the bar is drawn from its own rows.
+  // The ledger panel is the proof that the stock figure reconciles against what
+  // the shop actually bought and sold. The five largest variances, so the rows
+  // that need explaining are the rows shown.
   const rows = demoDetail().reconciliation;
-  const agreed = rows.filter((r) => r.verdict === 'match').length;
+  const ledger = [...rows]
+    .sort((a, b) => Math.abs(b.variance_rupees) - Math.abs(a.variance_rupees))
+    .slice(0, 6)
+    .map((r) => ({
+      sku: r.sku,
+      amount: rupees(toPaise(Math.abs(r.variance_rupees))),
+      state:
+        r.verdict === 'match'
+          ? 'agrees'
+          : r.verdict === 'timing'
+            ? 'not scanned yet'
+            : 'short',
+    }));
+  const agrees = rows.filter((r) => r.verdict === 'match').length;
 
   // The coverage band is drawn from the run's own band, so a merchant can see
   // where their cover stops and the stock carries on without a number to read.
@@ -142,8 +155,9 @@ export default async function AppHome() {
     packets: run.sweep.lines,
     captures: run.sweep.captures,
     band,
-    byCategory: stockByCategory(),
-    ledgerSplit: { agreed, unexplained: rows.length - agreed, total: rows.length },
+    ledger,
+    ledgerTotal: rows.length,
+    ledgerAgree: agrees,
     trend:
       history.length >= 2
         ? {

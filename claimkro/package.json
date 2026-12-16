@@ -20,14 +20,12 @@
     "@langchain/langgraph": "^1.8.1",
     "@prisma/client": "5.22.0",
     "framer-motion": "^11.18.2",
-    "lucide-react": "^1.93.0",
     "next": "^14.2.35",
     "next-auth": "4.24.10",
     "nodemailer": "^6.10.1",
     "pngjs": "^7.0.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "recharts": "^3.11.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {
