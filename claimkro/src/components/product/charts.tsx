@@ -11,17 +11,17 @@ const compact=(paise:number)=>{
 export function StockTrend({rows}:{rows:{date:string;register:number;cover:number|null}[]}){
  if(rows.length<2)return <p className={s.note}>A trend will appear when you have two saved registers.</p>;
  return <div><div className={s.chartLegend}><span data-key="stock">Stock at cost</span><span data-key="cover">Sum insured</span></div><div className={s.chart} aria-label="Saved stock value and Sum Insured over time"><ResponsiveContainer width="100%" height="100%" minWidth={1}><AreaChart data={rows} margin={{top:12,right:10,left:0,bottom:0}}>
-  <CartesianGrid vertical={false} stroke="#2b3a32" strokeDasharray="4 4"/>
-  <XAxis dataKey="date" stroke="#a2b0aa" tickLine={false} axisLine={false} fontSize={10} minTickGap={24} interval="preserveStartEnd"/><YAxis stroke="#a2b0aa" tickLine={false} axisLine={false} fontSize={11} tickFormatter={compact} width={45}/>
-  <Tooltip contentStyle={{background:'#111916',borderColor:'#35413b',borderRadius:8}} labelStyle={{color:'#edf2f0'}} formatter={(value)=>rupees(Number(value))}/>
-  <Area type="linear" dataKey="register" name="Stock at cost" stroke="#35c97f" fill="#173b2b" strokeWidth={2.5} isAnimationActive={false} dot={{r:3,fill:'#35c97f'}}/>
-  <Area type="linear" dataKey="cover" name="Sum insured" stroke="#e3b870" fill="none" strokeWidth={2} strokeDasharray="5 5" isAnimationActive={false} dot={{r:3,fill:'#e3b870'}}/>
+  <CartesianGrid vertical={false} stroke="var(--ck-border)" strokeDasharray="4 4"/>
+  <XAxis dataKey="date" stroke="var(--ck-text-2)" tickLine={false} axisLine={false} fontSize={10} minTickGap={24} interval="preserveStartEnd"/><YAxis stroke="var(--ck-text-2)" tickLine={false} axisLine={false} fontSize={11} tickFormatter={compact} width={45}/>
+  <Tooltip contentStyle={{background:'var(--ck-surface)',borderColor:'var(--ck-border)',borderRadius:8}} labelStyle={{color:'var(--ck-text)'}} formatter={(value)=>rupees(Number(value))}/>
+  <Area type="linear" dataKey="register" name="Stock at cost" stroke="var(--ck-success)" fill="var(--ck-success-soft)" strokeWidth={2.5} isAnimationActive={false} dot={{r:3,fill:'var(--ck-success)'}}/>
+  <Area type="linear" dataKey="cover" name="Sum insured" stroke="var(--ck-warning)" fill="none" strokeWidth={2} strokeDasharray="5 5" isAnimationActive={false} dot={{r:3,fill:'var(--ck-warning)'}}/>
  </AreaChart></ResponsiveContainer></div></div>;
 }
 export function MoneyChart({rows}:{rows:{date:string;balance:number}[]}){
  if(rows.length<2)return <p className={s.note}>Add another money movement to show the balance chart.</p>;
  return <div className={`${s.chart} ${s.moneyChart}`} aria-label="Net total across the listed payments and settlements"><ResponsiveContainer width="100%" height="100%" minWidth={1}><AreaChart data={rows} margin={{top:12,right:10,left:0,bottom:0}}>
- <CartesianGrid vertical={false} stroke="#2b3a32" strokeDasharray="4 4"/><XAxis dataKey="date" stroke="#a2b0aa" tickLine={false} axisLine={false} fontSize={10} minTickGap={24} interval="preserveStartEnd"/><YAxis stroke="#a2b0aa" tickLine={false} axisLine={false} fontSize={11} tickFormatter={compact} width={45}/>
- <Tooltip contentStyle={{background:'#111916',borderColor:'#35413b',borderRadius:8}} labelStyle={{color:'#edf2f0'}} formatter={v=>rupees(Number(v))}/><Area type="linear" dataKey="balance" name="Net of shown rows" stroke="#75a6e8" fill="#16273e" strokeWidth={2.5} isAnimationActive={false} dot={{r:3,fill:'#75a6e8'}}/>
+ <CartesianGrid vertical={false} stroke="var(--ck-border)" strokeDasharray="4 4"/><XAxis dataKey="date" stroke="var(--ck-text-2)" tickLine={false} axisLine={false} fontSize={10} minTickGap={24} interval="preserveStartEnd"/><YAxis stroke="var(--ck-text-2)" tickLine={false} axisLine={false} fontSize={11} tickFormatter={compact} width={45}/>
+ <Tooltip contentStyle={{background:'var(--ck-surface)',borderColor:'var(--ck-border)',borderRadius:8}} labelStyle={{color:'var(--ck-text)'}} formatter={v=>rupees(Number(v))}/><Area type="linear" dataKey="balance" name="Net of shown rows" stroke="var(--ck-accent)" fill="var(--ck-elevated)" strokeWidth={2.5} isAnimationActive={false} dot={{r:3,fill:'var(--ck-accent)'}}/>
  </AreaChart></ResponsiveContainer></div>;
 }

@@ -144,3 +144,62 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --d-fast: 1ms; --d-base: 1ms; --d-beat: 1ms; --d-snap: 1ms; }
 }
+
+/* ---- the product app's surfaces ----
+   These nine are the whole vocabulary the app screens are allowed to use:
+   background, surface, elevated, text primary, text secondary, accent,
+   success, warning, border. Nothing in src/components/product or src/app/app
+   names a colour itself; the block below is the only place a value is written,
+   so a light answer is this block changed and no component touched. */
+:root{
+  --ck-bg:#0b1b30;
+  --ck-surface:#12233a;
+  --ck-elevated:#16273e;
+  --ck-text:#f2f6f4;
+  --ck-text-2:#8ea4bb;
+  --ck-accent:#2f8dff;
+  --ck-success:#2f9e6b;
+  --ck-warning:#e0a83a;
+  --ck-border:rgba(255,255,255,.12);
+
+  /* derived from the nine; nothing new is decided here */
+  --ck-on-accent:#04101f;
+  --ck-accent-soft:rgba(47,141,255,.16);
+  --ck-accent-line:rgba(47,141,255,.5);
+  --ck-success-soft:rgba(47,158,107,.18);
+  --ck-warning-soft:rgba(224,168,58,.2);
+  --ck-warning-ink:#8a5a09;      /* amber read on the cream card */
+  --ck-danger:#e59484;
+  --ck-danger-soft:rgba(196,117,107,.18);
+  --ck-hero:#f3eee4;             /* the cream card: stock purchase value lives here */
+  --ck-hero-ink:#0b1b30;
+  --ck-hero-ink-2:#5a6a7b;
+  --ck-hero-line:rgba(11,27,48,.12);
+  --ck-shadow:rgba(0,0,0,.9);
+}
+
+/* The light answer, when it comes: the same nine names, different values. */
+:root[data-theme="light"]{
+  --ck-bg:#f4f1ea;
+  --ck-surface:#ffffff;
+  --ck-elevated:#f7f5ef;
+  --ck-text:#0b1b30;
+  --ck-text-2:#5a6a7b;
+  --ck-accent:#1f6fe0;
+  --ck-success:#1d6a48;
+  --ck-warning:#8a5a09;
+  --ck-border:rgba(11,27,48,.14);
+  --ck-on-accent:#ffffff;
+  --ck-accent-soft:rgba(31,111,224,.12);
+  --ck-accent-line:rgba(31,111,224,.5);
+  --ck-success-soft:rgba(29,106,72,.12);
+  --ck-warning-soft:rgba(138,90,9,.12);
+  --ck-warning-ink:#6f4707;
+  --ck-danger:#a8322a;
+  --ck-danger-soft:rgba(168,50,42,.12);
+  --ck-hero:#fffdf7;
+  --ck-hero-ink:#0b1b30;
+  --ck-hero-ink-2:#5a6a7b;
+  --ck-hero-line:rgba(11,27,48,.12);
+  --ck-shadow:rgba(11,27,48,.16);
+}
