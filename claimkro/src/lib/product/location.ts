@@ -190,5 +190,8 @@ export async function reverseGeocode(lat:number,lon:number):Promise<{label:strin
 /** The attribution line the screen prints beside a resolved address. */
 export function attribution(source:string|null|undefined){
  if(!source)return '';
- return source.includes('OpenStreetMap')?'© OpenStreetMap contributors':'Google Maps';
+ // Only ever name the provider that actually answered. A sample or typed label
+ // carries no third-party attribution at all.
+ if(source.includes('OpenStreetMap'))return '© OpenStreetMap contributors';
+ return source==='Google Maps'?'Google Maps':'';
 }
