@@ -12,7 +12,9 @@ import type { Candidate, ProductAnswer, ProductFrameView, ProductLine, ProductRu
 
 const MAX_FRAMES=5;
 const MAX_ATTEMPTS=3;
-const LEASE_MS=65_000;
+// A frame that is still marked reading after this is offered a Retry, so the
+// screen never sits on a spinner with no way forward.
+const LEASE_MS=50_000;
 const MAX_REGISTER=2_000_000_000;
 const sourceOptions=['camera','upload','sample','video'];
 const serial={isolationLevel:Prisma.TransactionIsolationLevel.Serializable,timeout:15_000};
@@ -136,7 +138,9 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    // a timeout) must not stand in for an answer next time, or one bad minute would
    // stop the critic from ever running again on that frame.
    const cached=await db.productTrace.findFirst({where:{stage:'Critic pass',AND:[{detail:{startsWith:`sha:${frame.sha256}`}},{detail:{contains:'Critic checked'}}]},select:{detail:true}});
-   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,budgetMs:20_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite',skipCritic:!!cached});
+   // The whole read has to finish inside one serverless call: a read, a critic and a
+   // re-read that overran it left frames marked reading when the function was killed.
+   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:16_000,budgetMs:14_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite',skipCritic:!!cached});
    // Three numbers appear on this screen and they are different things: packs the
    // reader returned, stock lines after identical packs are grouped, and items the
    // critic looked at. Each row names its own count so they cannot contradict.

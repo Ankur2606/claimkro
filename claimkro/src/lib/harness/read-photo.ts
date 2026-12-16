@@ -132,6 +132,8 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
     const uncertain = opts.skipCritic || left() < 8_000 ? [] : uncertainIndexes(placements);
     if (placements.length && opts.skipCritic) {
       rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'This frame was already criticised under its fingerprint, so the cached answer stands and no second pass was paid for.' });
+    } else if (placements.length && !uncertain.length) {
+      rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: `No time was left in this call for the critic after the read took ${((Date.now() - started) / 1000).toFixed(1)}s, so this frame stands as round one read it. The frame is finished, not stuck.` });
     } else if (placements.length && uncertain.length) {
       try {
         const c = await critique(bytes, 'image/png', placements, { timeoutMs: Math.min(11_000, Math.max(4_000, left() - 6_000)) });
@@ -139,14 +141,17 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
         rounds.push({ round: 2, step: 'critic', provider: c.provider, model: c.model, ms: c.ms, detail: `Critic checked ${uncertain.length} uncertain of ${placements.length} items (a full pass on every item would add a second model round trip to every frame, and this app already pays about four and a half seconds per database round trip). ${c.disagreements.length ? `Disagreed: ${named}` : 'Agreed with every item it checked.'}` });
 
         // Each disagreement is read once more with the criticism in the prompt.
-        const rereads = c.disagreements.slice(0, left() > 12_000 ? 2 : left() > 8_000 ? 1 : 0);
+        // One re-read at most. Two re-reads plus a critic plus the first read ran
+        // past the function's own limit, and a killed function leaves the frame
+        // looking stuck rather than finished.
+        const rereads = c.disagreements.slice(0, left() > 9_000 ? 1 : 0);
         for (const d of rereads) {
           const item = placements[d.index - 1];
           if (!item) continue;
           const t0 = Date.now();
           try {
             const again = await placePacks(bytes, 'image/png', {
-              timeoutMs: Math.min(9_000, Math.max(4_000, left() - 2_000)),
+              timeoutMs: Math.min(7_000, Math.max(3_000, left() - 2_000)),
               model: readerModel,
               prompt: `${PLACE_PROMPT}\n\nA second reader looked at this same photograph and disagreed about one item. Its objection: ${d.reason}\nThe item it objected to was: ${item.brand ? item.brand + ' ' : ''}${item.name} · ${item.pack} · qty ${item.qty}.\nRead that one item again from the photograph and return the corrected full list. If the objection is wrong, return the list unchanged.`,
             });
