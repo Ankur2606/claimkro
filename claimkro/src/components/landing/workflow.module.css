@@ -120,3 +120,16 @@
 .bracket path{stroke:#121212;stroke-opacity:.85}
 .link path{stroke:#121212;stroke-opacity:.55}
 .shutter{stroke:#121212;stroke-opacity:.6}
+
+/* The playhead is the only thing that says there are four beats and where you
+   are among them, so the track is a hairline and the fill is ink at full
+   strength, tied to the strip's own scroll position. */
+.playhead{height:1px;background:var(--line,#E5E5E1)}
+.playheadBar{background:#121212;opacity:1}
+
+/* The tokens this component was written against were the night ground's:
+   --ink-text was near white and --ink-rule was near black. On paper both
+   invert, so the names are re-pointed here and nowhere else. */
+.wrap{--ink-text:#121212;--ink-text-2:#5F5F5F;--ink-label:#66665F;--ink-rule:#E5E5E1;--voice:var(--sans);--figure:var(--serif);--mono:var(--sans)}
+.count,.dot,.dot[aria-selected="true"]{color:var(--ink3)}
+.count span{color:#121212}

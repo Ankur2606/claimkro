@@ -1,0 +1,320 @@
+{
+  "generatedBy": "scripts/asset-manifest.mjs",
+  "rule": "Nothing stock that is not used ships. A row with no usedIn is a candidate for deletion.",
+  "count": 40,
+  "assets": [
+    {
+      "path": "/fonts/OFL-Archivo.txt",
+      "bytes": 4388,
+      "kb": 4.3,
+      "usedIn": []
+    },
+    {
+      "path": "/fonts/OFL-Newsreader.txt",
+      "bytes": 4394,
+      "kb": 4.3,
+      "usedIn": []
+    },
+    {
+      "path": "/fonts/anek-devanagari-500.woff2",
+      "bytes": 56724,
+      "kb": 55.4,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/anek-latin.woff2",
+      "bytes": 44796,
+      "kb": 43.7,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/archivo-latin.woff2",
+      "bytes": 34928,
+      "kb": 34.1,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/devanagari-14078023.woff2",
+      "bytes": 13576,
+      "kb": 13.3,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/devanagari-5c5b6b8f.woff2",
+      "bytes": 25076,
+      "kb": 24.5,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/devanagari-c33d2510.woff2",
+      "bytes": 120056,
+      "kb": 117.2,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/fonts.css",
+      "bytes": 3945,
+      "kb": 3.9,
+      "usedIn": [
+        "app/layout.tsx",
+        "public/sw.js",
+        "public/offline.html"
+      ]
+    },
+    {
+      "path": "/fonts/geist-04ce1a61.woff2",
+      "bytes": 29400,
+      "kb": 28.7,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-57c9311b.woff2",
+      "bytes": 15084,
+      "kb": 14.7,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-5ca352fa.woff2",
+      "bytes": 8004,
+      "kb": 7.8,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-f8181936.woff2",
+      "bytes": 16512,
+      "kb": 16.1,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-fa6e08c2.woff2",
+      "bytes": 7420,
+      "kb": 7.2,
+      "usedIn": []
+    },
+    {
+      "path": "/fonts/geist-mono-1202a970.woff2",
+      "bytes": 12940,
+      "kb": 12.6,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-mono-341e8238.woff2",
+      "bytes": 14696,
+      "kb": 14.4,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-mono-3f14fa81.woff2",
+      "bytes": 5812,
+      "kb": 5.7,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-mono-749b501e.woff2",
+      "bytes": 23128,
+      "kb": 22.6,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/geist-mono-c7da5b4c.woff2",
+      "bytes": 7696,
+      "kb": 7.5,
+      "usedIn": []
+    },
+    {
+      "path": "/fonts/geist-mono-f62a1b6a.woff2",
+      "bytes": 6176,
+      "kb": 6,
+      "usedIn": []
+    },
+    {
+      "path": "/fonts/instrument-253e49fe.woff2",
+      "bytes": 22128,
+      "kb": 21.6,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/instrument-73b57d12.woff2",
+      "bytes": 11604,
+      "kb": 11.3,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/instrument-7f73269f.woff2",
+      "bytes": 12384,
+      "kb": 12.1,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/instrument-d65c2644.woff2",
+      "bytes": 21032,
+      "kb": 20.5,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/newsreader-italic-latin.woff2",
+      "bytes": 132000,
+      "kb": 128.9,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/newsreader-latin.woff2",
+      "bytes": 63292,
+      "kb": 61.8,
+      "usedIn": [
+        "public/fonts/fonts.css"
+      ]
+    },
+    {
+      "path": "/icons/apple-touch-icon.png",
+      "bytes": 4438,
+      "kb": 4.3,
+      "usedIn": [
+        "app/layout.tsx"
+      ]
+    },
+    {
+      "path": "/icons/favicon-32.png",
+      "bytes": 1516,
+      "kb": 1.5,
+      "usedIn": [
+        "app/layout.tsx"
+      ]
+    },
+    {
+      "path": "/icons/icon-192.png",
+      "bytes": 4279,
+      "kb": 4.2,
+      "usedIn": [
+        "app/layout.tsx",
+        "public/manifest.webmanifest",
+        "public/sw.js"
+      ]
+    },
+    {
+      "path": "/icons/icon-512.png",
+      "bytes": 2174,
+      "kb": 2.1,
+      "usedIn": [
+        "public/manifest.webmanifest",
+        "public/sw.js"
+      ]
+    },
+    {
+      "path": "/icons/icon.svg",
+      "bytes": 796,
+      "kb": 0.8,
+      "usedIn": []
+    },
+    {
+      "path": "/icons/maskable-512.png",
+      "bytes": 7886,
+      "kb": 7.7,
+      "usedIn": [
+        "public/manifest.webmanifest"
+      ]
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "bytes": 1081,
+      "kb": 1.1,
+      "usedIn": [
+        "app/layout.tsx",
+        "public/sw.js"
+      ]
+    },
+    {
+      "path": "/offline.html",
+      "bytes": 2147,
+      "kb": 2.1,
+      "usedIn": [
+        "public/sw.js"
+      ]
+    },
+    {
+      "path": "/register.png",
+      "bytes": 166290,
+      "kb": 162.4,
+      "usedIn": []
+    },
+    {
+      "path": "/shelf.png",
+      "bytes": 449991,
+      "kb": 439.4,
+      "usedIn": []
+    },
+    {
+      "path": "/sw.js",
+      "bytes": 3316,
+      "kb": 3.2,
+      "usedIn": [
+        "components/pwa/register.tsx"
+      ]
+    },
+    {
+      "path": "/sweep-backshelf.jpg",
+      "bytes": 41372,
+      "kb": 40.4,
+      "usedIn": [
+        "app/start/page.tsx",
+        "components/landing/sections.tsx"
+      ]
+    },
+    {
+      "path": "/sweep-counter.jpg",
+      "bytes": 41390,
+      "kb": 40.4,
+      "usedIn": [
+        "app/start/page.tsx",
+        "components/landing/sections.tsx"
+      ]
+    },
+    {
+      "path": "/sweep-storeroom.jpg",
+      "bytes": 38117,
+      "kb": 37.2,
+      "usedIn": [
+        "app/start/page.tsx",
+        "components/landing/sections.tsx"
+      ]
+    }
+  ]
+}
