@@ -64,6 +64,39 @@ const register = run.register.value_paise;
 const share = cover / register;
 const coveredShare = Math.min(1, Math.max(0, share / (1 - FORGIVENESS)));
 
+// ---- the figure's own numbers ------------------------------------------
+
+const FIGURE_CUTS = ['loop-1440.svg', 'loop-390.svg', 'loop-print.svg'];
+
+check('the cover the drawing raises to comes from the payload', () => {
+  for (const file of FIGURE_CUTS) {
+    const text = svgText(file);
+    assert(/\{\{RAISED\}\}/.test(text), `${file} prints a raised cover that was placed by hand`);
+    assert(!/14,20,000/.test(text), `${file} still carries 14,20,000`);
+  }
+  return `raised to ${rupees(run.register.band_high_paise)}, the top of the range`;
+});
+
+check('every rupee figure on the drawing is a figure from the run', () => {
+  const allowed = new Set(
+    [register, cover, run.cover.carried_paise, run.register.band_low_paise, run.register.band_high_paise].map((p) => digits(rupees(p))),
+  );
+  for (const file of FIGURE_CUTS) {
+    const text = svgText(file);
+    for (const found of text.match(/Rs ?[\d,]{5,}/g) ?? []) {
+      assert(allowed.has(digits(found)), `${file} prints ${found.trim()}, which is not in the run`);
+    }
+  }
+  return `${allowed.size} figures, all from the payload`;
+});
+
+check('the caption describes the drawing rather than a series it does not draw', () => {
+  const source = readFileSync(path.join(process.cwd(), 'src/components/landing/flow-figure.tsx'), 'utf8');
+  assert(!/Ten sweeps/i.test(source), 'the caption still promises ten sweeps');
+  assert(/Drawn from the register payload/.test(source), 'the caption no longer says where the drawing comes from');
+  return 'one loss, one raise, and the caption says so';
+});
+
 // ---- the pack id -------------------------------------------------------
 
 check('the pack id is stable across two builds', () => {
@@ -140,7 +173,11 @@ check('the wide figure draws the run, not a number of its own', () => {
 });
 
 check('the tall figure draws the run, not a number of its own', () => {
-  const svg = svgText('loop-390.svg');
+  // the two figures the drawing takes from the payload are filled at render, so
+  // the check fills them the same way before it looks
+  const svg = svgText('loop-390.svg')
+    .replace(/\{\{RAISED\}\}/g, groupIndian(Math.round(run.register.band_high_paise / 100)))
+    .replace(/\{\{CARRIED\}\}/g, groupIndian(Math.round(run.cover.carried_paise / 100)));
   for (const figure of [run.cover.carried_paise, run.cover.stated_paise, run.register.value_paise]) {
     assert(svg.includes(groupIndian(Math.round(figure / 100))), `the tall figure does not draw ${rupees(figure)}`);
   }

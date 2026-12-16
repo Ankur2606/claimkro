@@ -49,7 +49,7 @@ export const COPY = {
   sources: {
     eyebrow: '03 · Where the number comes from',
     h: 'Three shelf photos and ninety days of payments.',
-    sweepNote: 'Synthetic shelves, captured in one sweep in the order he walks them. Each capture is hashed, so a claim can prove which photo it priced.',
+    sweepNote: 'These three shelves are staged for the demo, photographed to show what a sweep captures. A real sweep reads a real shelf. Each capture is hashed, so a claim can prove which photo it priced.',
     paid: { k: 'What he paid · 90 days', p: 'Supplier payments out of the Paytm merchant account he already has.' },
     banked: { k: 'What Paytm settled · 90 days', p: 'Settlements into the Paytm account over the same window. Cash takings never appear here, so the difference between the two trails is not a loss.' },
     recon: 'Where the two meet. A line that shrank against the ledger is shrinkage, a line with no ledger entry is unrecorded, and a line the detector would not price is held for the owner.',

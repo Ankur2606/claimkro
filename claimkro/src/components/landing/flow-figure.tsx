@@ -3,6 +3,11 @@
  * payload. The drawing is used as generated; only its colour tokens are taken
  * from this page so it sits on the paper ground, and the mobile cut is the
  * vertical drawing rather than the wide one scaled down.
+ *
+ * Two numbers on the drawing are filled here rather than baked into the file,
+ * so a figure that appears on the page comes from the same payload as the rest
+ * of it: the cover it is raised to, which is the top of the register's range,
+ * and the amount carried at the loss.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -23,15 +28,22 @@ const wide = load('loop-1440.svg', 'wide');
 const tall = load('loop-390.svg', 'tall');
 const print = load('loop-print.svg', 'print');
 
-export function FlowFigure() {
+export type FlowFigures = { raised: string; carried: string };
+
+function fill(svg: string, figures: FlowFigures): string {
+  return svg.replace(/\{\{RAISED\}\}/g, figures.raised).replace(/\{\{CARRIED\}\}/g, figures.carried);
+}
+
+export function FlowFigure({ figures }: { figures: FlowFigures }) {
   return (
     <figure className={styles.wrap}>
-      <div className={styles.wide} dangerouslySetInnerHTML={{ __html: wide }} />
-      <div className={styles.tall} dangerouslySetInnerHTML={{ __html: tall }} />
-      <div className={styles.print} dangerouslySetInnerHTML={{ __html: print }} />
+      <div className={styles.wide} dangerouslySetInnerHTML={{ __html: fill(wide, figures) }} />
+      <div className={styles.tall} dangerouslySetInnerHTML={{ __html: fill(tall, figures) }} />
+      <div className={styles.print} dangerouslySetInnerHTML={{ __html: fill(print, figures) }} />
       <figcaption className={styles.cap}>
-        Ten sweeps, the register moving under them, the cover he holds and the gap that opens at the
-        loss. Drawn from the register payload, not placed by hand.
+        The cover he holds against the register at the loss, the gap between them, and the cover raised to
+        the top of the register&rsquo;s range after fifteen days. Drawn from the register payload, not placed
+        by hand.
       </figcaption>
     </figure>
   );

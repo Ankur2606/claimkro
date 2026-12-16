@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { Arrow } from './arrow';
-import { FlowFigure } from './flow-figure';
+import { FlowFigure, type FlowFigures } from './flow-figure';
 import styles from './sections.module.css';
 
 type ClauseRow = { label: string; lossPaise: number; paidPaise: number; carriesPaise: number; total: boolean };
@@ -55,7 +55,7 @@ export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPai
           {CAPTURES.map((cap) => (
             <figure key={cap.src} className={styles.capture}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cap.src} alt={`${cap.label} shelf as the sweep captured it: twelve rows of packaged stock, each package read for its label`} width={560} height={373} className={styles.captureImg} decoding="async" />
+              <img src={cap.src} alt={`${cap.label} shelf, staged for the demo: twelve rows of packaged stock`} width={560} height={373} className={styles.captureImg} decoding="async" />
               <figcaption className={styles.captureCap}>
                 <span>{cap.label}</span>
                 <span>{cap.time}</span>
@@ -136,13 +136,13 @@ export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPai
   );
 }
 
-export function Clause({ rows, sharePct, paidSharePct, coverPaise }: { rows: ClauseRow[]; sharePct: number; paidSharePct: number; coverPaise: number }) {
+export function Clause({ rows, sharePct, paidSharePct, coverPaise, figures }: { rows: ClauseRow[]; sharePct: number; paidSharePct: number; coverPaise: number; figures: FlowFigures }) {
   return (
     <section className="paper-sec tint sec" id="clause">
       <div className="shell">
         <p className="sec-eyebrow">{COPY.clause.eyebrow}</p>
         <h2>{COPY.clause.h}</h2>
-        <FlowFigure />
+        <FlowFigure figures={figures} />
         <div className={styles.clauseGrid}>
           <div>
             <p>{COPY.clause.p1}</p>
@@ -164,7 +164,7 @@ export function Clause({ rows, sharePct, paidSharePct, coverPaise }: { rows: Cla
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.label} className={r.total ? styles.totalRow : undefined}>
+                <tr key={`${r.label}-${r.lossPaise}`} className={r.total ? styles.totalRow : undefined}>
                   <th scope="row">
                     <span className={styles.lossValue}>{rupees(r.lossPaise)}</span>
                     <span className={styles.lossLabel}>{r.total ? COPY.clause.totalLoss : COPY.clause.partial}</span>

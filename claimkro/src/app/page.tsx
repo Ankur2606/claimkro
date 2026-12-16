@@ -145,7 +145,16 @@ export default function LandingPage() {
           lines={run.sweep.lines}
           held={run.sweep.held}
         />
-        <Clause rows={clauseRows} sharePct={share} paidSharePct={Math.round(coveredShare * 1000) / 10} coverPaise={cover} />
+        <Clause
+          rows={clauseRows}
+          sharePct={share}
+          paidSharePct={Math.round(coveredShare * 1000) / 10}
+          coverPaise={cover}
+          figures={{
+            raised: rupees(run.register.band_high_paise).replace('Rs ', ''),
+            carried: rupees(run.cover.carried_paise).replace('Rs ', ''),
+          }}
+        />
         <Measured proof={run.proof} />
         <Refusals sampled={run.checks.sampled} total={run.checks.total} abstained={Math.round((run.proof.cases * run.proof.abstain_pct) / 100)} cases={run.proof.cases} />
         <Close />
