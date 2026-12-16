@@ -630,3 +630,31 @@
   .cellMat { padding: 14px 0; }
   .wallPhone { width: min(150px, 70%); }
 }
+
+/* Reduced motion is enforced in CSS, not only in the component, so it holds even
+   before hydration and even if the media query never changes under a running
+   page: the band is drawn, the loop stacks, and nothing is hidden behind a
+   sticky stage. */
+@media (prefers-reduced-motion: reduce) {
+  .loopTrack { height: auto !important; }
+  .stage { position: static; height: auto; display: block; padding: 80px 0 8px; }
+  .beat, .beatOn { display: block !important; margin-bottom: 64px; padding-top: 36px; }
+  .beatFig { margin-top: 26px; }
+  .rail { display: none; }
+  .track [data-band="covered"] { transform: none !important; }
+  .track [data-band="gap"] { opacity: 1 !important; }
+  .cta:hover { transform: none; }
+}
+
+/* on a wide screen, reduced motion keeps the two column beat rather than
+   stacking it, because there is room for both and no reason to make the page
+   longer than it has to be */
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) {
+  .beat, .beatOn {
+    display: grid !important;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+}

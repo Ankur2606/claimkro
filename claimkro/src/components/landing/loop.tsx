@@ -57,7 +57,6 @@ export function Loop({ beats }: { beats: Beat[] }) {
               <div
                 key={b.title}
                 className={`${styles.beat} ${i === active ? styles.beatOn : ''}`}
-                aria-hidden={i === active ? undefined : true}
               >
                 <div>
                   <p className={styles.beatIndex}>
