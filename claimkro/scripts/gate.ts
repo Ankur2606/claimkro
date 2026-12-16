@@ -83,7 +83,7 @@ check('every rupee figure on the drawing is a figure from the run', () => {
   );
   for (const file of FIGURE_CUTS) {
     const text = svgText(file);
-    for (const found of text.match(/Rs ?[\d,]{5,}/g) ?? []) {
+    for (const found of text.match(/Rs[\s\u00A0]?[\d,]{5,}/g) ?? []) {
       assert(allowed.has(digits(found)), `${file} prints ${found.trim()}, which is not in the run`);
     }
   }

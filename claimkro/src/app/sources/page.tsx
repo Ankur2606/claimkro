@@ -113,7 +113,7 @@ export default function SourcesPage() {
   ];
 
   return (
-    <div className="cine legal">
+    <div className="cine legal k-legal">
       <header className="shell nav">
         <Link href="/" className="wordmark">ClaimKro</Link>
         <nav className="links" aria-label="Sections">

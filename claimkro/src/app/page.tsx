@@ -20,13 +20,13 @@ export default function Landing() {
     <div className="k-page">
       <TopBar link="Open the app" href="/demo" />
 
-      <h1 className="k-hero" style={{ marginTop: 40 }}>
-        The sum insured is a guess. This prices it.
+      <p className="k-label" style={{ marginTop: 40 }}>Stock cover for shops</p>
+      <h1 className="k-hero" style={{ marginTop: 12 }}>
+        Insurance pays on what you can prove.
       </h1>
       <p className="k-body" style={{ marginTop: 18, color: 'var(--ink2)' }}>
-        A kirana shop&rsquo;s fire policy covers a number nobody measured. ClaimKro builds the register from
-        the shop&rsquo;s own supplier payments and a weekly sweep of three shelves, then prices what the policy
-        leaves him carrying.
+        ClaimKro photographs your shelves, reconciles them against the payments you already take, and tells
+        you what your cover does not reach.
       </p>
       <p style={{ marginTop: 28 }}>
         <Link className="k-btn" href="/demo">See the product</Link>
@@ -46,10 +46,10 @@ export default function Landing() {
           <span className="gapbar" />
         </div>
         <div className="k-cap">
-          <span className="c1">One shelf, framed by the camera.</span>
-          <span className="c2">Three shelves. Three packages do not match the ledger.</span>
-          <span className="c3">The register is {rupees(register)}.</span>
-          <span className="c4">The cover is {rupees(cover)}. He carries {rupees(carried)}.</span>
+          <span className="c1">Photograph the shelf</span>
+          <span className="c2">Reconcile the payments</span>
+          <span className="c3">The register appears</span>
+          <span className="c4">The gap opens</span>
         </div>
         <div className="k-rail"><b className="r1" /><b className="r2" /><b className="r3" /><b className="r4" /></div>
       </div>
