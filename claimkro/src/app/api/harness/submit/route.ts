@@ -7,6 +7,7 @@ export const maxDuration = 60;
 const SHELF_NAME: Record<string, string> = {
   storeroom: 'Storeroom',
   counter: 'Counter',
+  back: 'Back shelf',
   'back shelf': 'Back shelf',
   backshelf: 'Back shelf',
 };
@@ -43,7 +44,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const shelf = SHELF_NAME[(body.shelf ?? 'storeroom').toLowerCase()] ?? 'Storeroom';
+  // A shelf the map does not know keeps the caller's own word rather than being
+  // relabelled as the storeroom: a trace that names the wrong shelf is worse than
+  // one that names an unfamiliar one.
+  const said = (body.shelf ?? 'storeroom').trim();
+  const shelf = SHELF_NAME[said.toLowerCase()] ?? (said ? said.charAt(0).toUpperCase() + said.slice(1) : 'Storeroom');
   const job = await db.readJob.create({
     data: { shelf, sample: typeof body.sample === 'string' ? body.sample : null, image: base64, state: 'queued', stage: 'frame stored' },
     select: { id: true, state: true, stage: true },
