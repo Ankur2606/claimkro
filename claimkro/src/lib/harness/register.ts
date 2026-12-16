@@ -7,7 +7,7 @@
  * against the cover. The read route, the queued read and the answer route all
  * go through here, so the screen and the stored sweep cannot disagree.
  */
-import { matchPlacement, ACCEPT_RGB, type PlacementMatch } from '@/lib/harness/placements';
+import { priceGroup, ACCEPT_RGB, type PlacementMatch } from '@/lib/harness/placements';
 import type { ReadGroup, ReaderResult } from '@/lib/harness/read-photo';
 import { valueRegister, type Policy, type Valuation } from '@/lib/harness/valuation';
 import { getAccount } from '@/lib/auth/account';
@@ -43,7 +43,7 @@ export type Register = {
   groups: number;
 };
 
-function questionFor(qty: number, match: ReturnType<typeof matchPlacement>): string | null {
+function questionFor(qty: number, match: PlacementMatch): string | null {
   if (match.method === 'ambiguous' && match.candidates.length > 1) {
     const [a, b] = match.candidates;
     return `${qty} ${a.brand} ${a.pack} hai ya ${b.brand} ${b.pack}? Dono ek jaise dikh rahe hain, ek baar bata dijiye.`;
@@ -73,7 +73,7 @@ export function placeGroups(groups: ReadGroup[]): Placed[] {
   const byQuestion = new Map<string, Placed>();
 
   for (const group of groups) {
-    const match = matchPlacement(group);
+    const match = priceGroup(group);
     if (match.band === 'ask' && match.candidates.length > 1) {
       // The same question asked four times down one shelf is one question. Groups
       // that could be any of the same items are added up and asked once.
