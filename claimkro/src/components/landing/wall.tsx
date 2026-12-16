@@ -48,9 +48,9 @@ export function Wall() {
                 <a className={styles.cellShot} href={item.route} aria-label={`${item.name}, ${item.route}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`/shots/${item.file}-1440.webp`}
+                    src={`/shots/${item.file}-1440-crop.webp`}
                     alt={`${item.name}, a screen from the shipped app`}
-                    width={1280}
+                    width={860}
                     height={800}
                     loading="lazy"
                     decoding="async"

@@ -218,7 +218,7 @@
 }
 .beat {
   display: none;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 340px minmax(0, 1fr);
   gap: 56px;
   align-items: center;
   padding-top: 36px;
@@ -243,8 +243,8 @@
 .beatTitle {
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(30px, 3.1vw, 44px);
-  line-height: 1.02;
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.04;
   letter-spacing: -.01em;
   font-variation-settings: "opsz" 90, "SOFT" 0, "WONK" 1;
   margin: 18px 0 0;
@@ -398,7 +398,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 420px;
   gap: 80px;
-  align-items: start;
+  align-items: center;
 }
 .triptych {
   display: grid;

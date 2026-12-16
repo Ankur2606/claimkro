@@ -40,7 +40,6 @@ for (const [route, name] of ROUTES) {
     await page.screenshot({ path: png });
     await page.close();
     execFileSync('python3', ['-c', `
-import sys
 from PIL import Image
 im = Image.open("${png}").convert("RGB")
 w, h = im.size
@@ -48,6 +47,13 @@ tw = 1280 if "${tag}" == "1440" else 780
 if w > tw:
     im = im.resize((tw, round(h * tw / w)), Image.LANCZOS)
 im.save("${OUT}/${name}-${tag}.webp", "WEBP", quality=82, method=6)
+# the app draws its content in the middle of a wide window, so a full width
+# capture is mostly margin. The crop keeps the column and a little air, which is
+# what the loop and the wall actually show.
+if "${tag}" == "1440":
+    cw, ch = im.size
+    im.crop((round(cw * 0.164), 0, round(cw * 0.836), ch)).save(
+        "${OUT}/${name}-${tag}-crop.webp", "WEBP", quality=84, method=6)
 `]);
     console.log(`${name}-${tag}.webp`);
   }
