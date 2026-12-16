@@ -130,7 +130,13 @@ if (all.length) {
     cases: all.length,
     lineItemRecall: round(mean(all.map((r) => r.recall))),
     skuMatchPrecision: round(mean(all.map((r) => r.precision))),
-    rupeeVarianceMedian: round(sorted[Math.floor(sorted.length / 2)]),
+    // the median of an even count is the mean of the two middle cases, the same
+    // definition the Python eval used, so the two runs stay comparable
+    rupeeVarianceMedian: round(
+      sorted.length % 2
+        ? sorted[(sorted.length - 1) / 2]
+        : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2,
+    ),
     rupeeVarianceMean: round(mean(all.map((r) => r.variance))),
     abstainRate: round(all.filter((r) => r.abstained).length / all.length),
     questionsAsked: all.reduce((n, r) => n + r.questions, 0),

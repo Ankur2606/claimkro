@@ -112,7 +112,7 @@ export default function ProofPage() {
         <LiveRunButton />
 
         <p className="foot-note">
-          The stored run is produced by <code>npx tsx scripts/harness-sweep.ts --provider baseline</code> and written to{' '}
+          The stored run is produced by <code>npx tsx scripts/harness-sweep.ts --provider model</code> and written to{' '}
           <code>src/data/harness-run.json</code>. The live button posts to <code>/api/harness/run</code>, which runs the
           same graph with the vision model on the same photograph, and needs a model key on the deployment.
         </p>

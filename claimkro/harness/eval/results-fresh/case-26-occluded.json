@@ -1,0 +1,15 @@
+{
+ "case": "case-26-occluded",
+ "family": "occluded",
+ "gtItems": 8,
+ "hit": 6,
+ "recall": 0.75,
+ "precision": 1,
+ "trueValueRupees": 67291.2,
+ "registerValueRupees": 81796.16,
+ "variance": 0.2156,
+ "abstained": false,
+ "questions": 1,
+ "steps": 25,
+ "verdict": "valued"
+}
