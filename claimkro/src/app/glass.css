@@ -1,62 +1,68 @@
-/* Glass and clay on a dark base, one neon green accent. Tokens only. */
+/* Glass and clay on Astra's palette. Every value here is the one that was
+   specified, not an approximation: ink, slate, graphite and one accent. */
 :root {
-  --g-void: #050807;
-  --g-base: #0a0f0d;
-  --g-rise: #101815;
-  --g-glass: rgba(255, 255, 255, 0.06);
-  --g-glass-strong: rgba(255, 255, 255, 0.1);
-  --g-edge: rgba(255, 255, 255, 0.14);
-  --g-edge-soft: rgba(255, 255, 255, 0.08);
-  --g-blur: 22px;
-  --g-clay: #12352a;
-  --g-clay-hi: #1b4a38;
-  --g-clay-lo: #0b241c;
-  --g-neon: #3bf5a4;
-  --g-neon-soft: rgba(59, 245, 164, 0.18);
-  --g-neon-line: rgba(59, 245, 164, 0.5);
-  --g-text: #f1f6f3;
-  --g-text-2: #a6b3ac;
-  --g-text-3: #6f7d76;
+  --g-ink: #090d10;
+  --g-slate: #121a1e;
+  --g-graphite: #202a2f;
+  --g-accent: #42f58d;
+  --g-accent-18: rgba(66, 245, 141, 0.18);
+  --g-accent-90: rgba(66, 245, 141, 0.9);
+
+  --g-text: #f2f6f4;
+  --g-text-2: #a9b6b4;
+  --g-text-3: #71807f;
   --g-loss: #ff7a68;
-  --g-r-sm: 14px;
-  --g-r: 20px;
-  --g-r-lg: 28px;
+
+  --g-glass: rgb(32 42 47 / 54%);
+  --g-glass-blur: 24px;
+  --g-glass-sat: 115%;
+  --g-glass-edge: rgb(255 255 255 / 10%);
+  --g-glass-edge-top: rgb(255 255 255 / 22%);
+
+  --g-r-glass: 24px;
+  --g-r-clay: 16px;
   --g-r-pill: 999px;
+
   --g-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --g-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 .g {
-  background: var(--g-base);
+  background: var(--g-ink);
   color: var(--g-text);
   font-family: var(--g-font);
   -webkit-font-smoothing: antialiased;
 }
 
-/* one slow green light that travels across the page rather than sitting in a
-   section, so the surface never looks printed */
+/* the wave: green light drifting left to right, 24px of travel, 12 seconds, and
+   it passes behind the glass so the panel softens and sharpens it as it goes.
+   That edge is the effect; the glow on its own is not. */
 .g::before {
   content: '';
   position: fixed;
-  inset: -20vh -20vw;
+  inset: -10vh -10vw;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(46vw 30vw at 14% 18%, rgba(59, 245, 164, 0.34), rgba(59, 245, 164, 0.08) 46%, transparent 70%),
-    radial-gradient(38vw 24vw at 82% 62%, rgba(59, 245, 164, 0.24), rgba(59, 245, 164, 0.06) 48%, transparent 72%),
-    radial-gradient(60vw 20vw at 50% 96%, rgba(59, 245, 164, 0.16), transparent 70%);
-  filter: blur(6px) saturate(120%);
-  animation: g-wave 26s var(--g-ease) infinite alternate;
+    radial-gradient(40vw 26vw at 22% 30%, var(--g-accent-18), transparent 68%),
+    radial-gradient(34vw 22vw at 74% 66%, rgba(66, 245, 141, 0.14), transparent 70%);
+  filter: blur(18px) saturate(115%);
+  animation: g-wave 12s var(--g-ease) infinite alternate;
+  will-change: transform;
 }
 
 @keyframes g-wave {
-  0% { transform: translate3d(-8%, 4%, 0) scale(1.02) rotate(-2deg); opacity: 0.75; }
-  50% { transform: translate3d(4%, -6%, 0) scale(1.12) rotate(1deg); opacity: 1; }
-  100% { transform: translate3d(10%, 2%, 0) scale(1.06) rotate(3deg); opacity: 0.8; }
+  from { transform: translate3d(-24px, 0, 0); }
+  to { transform: translate3d(24px, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .g::before { animation: none; }
+}
+
+.g :focus-visible {
+  outline: 2px solid var(--g-accent-90);
+  outline-offset: 3px;
 }
 
 .g-num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
