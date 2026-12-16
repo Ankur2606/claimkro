@@ -20,6 +20,8 @@ export function Dashboard({
   ledger,
   ledgerTotal,
   ledgerAgree,
+  band,
+  checks,
 }: {
   register: string;
   cover: string;
@@ -30,6 +32,8 @@ export function Dashboard({
   ledger: { sku: string; amount: string; state: string }[];
   ledgerTotal: number;
   ledgerAgree: number;
+  band: { coverPct: number; lowPct: number; registerPct: number };
+  checks: { total: number; flagged: number; sampled: number };
 }) {
   const [beat, setBeat] = useState(0);
   const [claim, setClaim] = useState<number | null>(null);
@@ -87,6 +91,20 @@ export function Dashboard({
               <span className={`${s.pairV} ${s.loss}`}>{gap}</span>
             </div>
           </div>
+          <div className={s.band} aria-hidden="true">
+            <div className={s.bandTrack}>
+              <span className={s.bandCover} style={{ width: `${band.coverPct}%` }} />
+              <span
+                className={s.bandZone}
+                style={{ left: `${band.lowPct}%`, width: `${band.registerPct - band.lowPct}%` }}
+              />
+              <span className={s.bandMark} style={{ left: `${band.registerPct}%` }} />
+            </div>
+            <div className={s.bandKeys}>
+              <span>Cover ends here</span>
+              <span>Stock is worth this</span>
+            </div>
+          </div>
         </section>
 
         <section className={`${s.panel} ${s.seq}`} aria-label="How the number was made">
@@ -110,15 +128,33 @@ export function Dashboard({
           </p>
         </section>
 
-        <section className={`${s.panel} ${s.claimPanel}`} aria-label="File a claim">
+        <section className={`${s.panel} ${s.claimPanel}`} aria-label="Your claim">
+          <div className={s.stateTop}>
+            <p className={s.panelK}>Your claim</p>
+            <span className={claim === null ? s.pillWait : s.pillOk}>{claim === null ? 'Not filed' : 'Filed'}</span>
+          </div>
+          <dl className={s.facts}>
+            <div>
+              <dt>Checks in the file</dt>
+              <dd>{checks.total}</dd>
+            </div>
+            <div>
+              <dt>Need a surveyor</dt>
+              <dd className={checks.flagged > 0 ? s.loss : undefined}>{checks.flagged}</dd>
+            </div>
+          </dl>
           {claim === null ? (
             <>
+              <p className={s.stateLine}>Nothing claimed yet.</p>
               <button type="button" className={s.clay} onClick={() => setClaim(0)}>
                 File a claim
               </button>
             </>
           ) : (
             <>
+              <p className={s.stateLine}>
+                With the surveyor. <em className={s.em}>You do nothing.</em>
+              </p>
               <ol className={s.steps}>
                 {claimSteps.map((say, i) => (
                   <li key={say} className={`${s.step} ${claim > i ? s.stepOn : ''}`}>

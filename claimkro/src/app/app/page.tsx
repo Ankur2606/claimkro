@@ -21,7 +21,7 @@ export default function AppHome() {
   const rows = demoDetail().reconciliation;
   const ledger = [...rows]
     .sort((a, b) => Math.abs(b.variance_rupees) - Math.abs(a.variance_rupees))
-    .slice(0, 5)
+    .slice(0, 6)
     .map((r) => ({
       sku: r.sku,
       amount: rupees(toPaise(Math.abs(r.variance_rupees))),
@@ -33,6 +33,16 @@ export default function AppHome() {
             : 'short',
     }));
   const agrees = rows.filter((r) => r.verdict === 'match').length;
+
+  // The coverage band is drawn from the run's own band, so a merchant can see
+  // where their cover stops and the stock carries on without a number to read.
+  const bandHigh = run.register.band_high_paise;
+  const bandLow = run.register.band_low_paise;
+  const band = {
+    coverPct: Number(((cover / bandHigh) * 100).toFixed(2)),
+    lowPct: Number(((bandLow / bandHigh) * 100).toFixed(2)),
+    registerPct: Number(((register / bandHigh) * 100).toFixed(2)),
+  };
 
   return (
     <div className="g">
@@ -46,6 +56,8 @@ export default function AppHome() {
         ledger={ledger}
         ledgerTotal={rows.length}
         ledgerAgree={agrees}
+        band={band}
+        checks={run.checks}
       />
     </div>
   );

@@ -52,7 +52,28 @@
 .rowOk { color: var(--g-accent); font-weight: 600; }
 .rowLoss { color: var(--g-loss); font-weight: 600; font-variant-numeric: tabular-nums; }
 .rowWait { color: var(--g-text-3); font-weight: 500; font-variant-numeric: tabular-nums; }
-.note { margin: 14px 0 0; font-size: 14px; line-height: 21px; color: var(--g-text-2); }
+.stateTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pillWait, .pillOk { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; padding: 4px 10px; border-radius: var(--g-r-pill); }
+.pillWait { color: var(--g-text-2); background: rgb(255 255 255 / 7%); border: 1px solid var(--g-glass-edge); }
+.pillOk { color: var(--g-ink); background: var(--g-accent); }
+.stateLine { margin: 12px 0 0; font-size: 16px; line-height: 23px; font-weight: 600; color: var(--g-text); }
+/* the coverage band: the run's own error band drawn on one line, with the cover
+   stopping well before it. The shape says what the two figures cannot. */
+.band { margin-top: 18px; }
+.bandTrack { position: relative; height: 26px; border-radius: 8px; background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 7%); }
+.bandCover { position: absolute; inset: 0 auto 0 0; border-radius: 8px 0 0 8px; background: linear-gradient(90deg, rgba(66,245,141,0.6), rgba(66,245,141,0.28)); }
+.bandZone { position: absolute; top: 0; bottom: 0; background: rgb(255 255 255 / 7%); }
+.bandMark { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--g-text); border-radius: 2px; }
+.bandKeys { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--g-text-3); }
+/* the claim card carries the state in figures, so it is not a panel holding one
+   button */
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; }
+.facts div { padding: 12px 14px; border-radius: 12px; background: rgb(255 255 255 / 4%); border: 1px solid var(--g-glass-edge); }
+.facts dt { font-size: 12px; color: var(--g-text-3); }
+.facts dd { margin: 6px 0 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* the ledger is the wide layout's evidence, so the phone keeps the screen that
+   was signed off */
+.ledger { display: none; }
 
 @media (min-width: 900px) {
   .bar { padding: 22px 48px; }
@@ -60,13 +81,16 @@
     grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
     grid-template-areas:
       'stock claim'
-      'seq ledger'
+      'ledger seq'
       'nav nav';
     align-items: start;
     align-content: start;
     gap: 18px;
     padding: 16px 48px 56px;
   }
+  .main { min-height: calc(100dvh - 76px); grid-template-rows: auto auto 1fr; }
+  .ledger { display: block; height: 100%; }
+  .ledger .rows { flex: 1; align-content: start; }
   .card { grid-area: stock; }
   .seq { grid-area: seq; }
   .claimPanel { grid-area: claim; }
