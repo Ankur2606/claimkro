@@ -192,7 +192,7 @@ export function demoDetail() {
     lines,
     reconciliation,
     trace,
-    questions: run.questions.map((q) => q.question),
+    questions: (run.questions as unknown as { question: string }[]).map((q) => q.question),
     security: (run.quarantine as unknown as { pattern: string; action: string }[]).map((q) => ({
       pattern: q.pattern,
       action: q.action,

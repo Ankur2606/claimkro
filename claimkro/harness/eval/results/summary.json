@@ -1,0 +1,76 @@
+{
+ "aggregate": {
+  "cases": 4,
+  "lineItemRecall": 0.933,
+  "skuMatchPrecision": 1,
+  "rupeeVarianceMedian": 0.1005,
+  "rupeeVarianceMean": 0.0839,
+  "abstainRate": 0,
+  "questionsAsked": 2,
+  "traceStepsMean": 24.5,
+  "provider": "baseline",
+  "measured": "the harness loop end to end: offline detector, judge with tools, deterministic valuation"
+ },
+ "cases": [
+  {
+   "case": "case-01-clean",
+   "family": "clean",
+   "gtItems": 4,
+   "hit": 4,
+   "recall": 1,
+   "precision": 1,
+   "trueValueRupees": 28116,
+   "registerValueRupees": 28181.44,
+   "variance": 0.0023,
+   "abstained": false,
+   "questions": 0,
+   "steps": 24,
+   "verdict": "valued"
+  },
+  {
+   "case": "case-02-clean",
+   "family": "clean",
+   "gtItems": 8,
+   "hit": 8,
+   "recall": 1,
+   "precision": 1,
+   "trueValueRupees": 54317.6,
+   "registerValueRupees": 58865.96,
+   "variance": 0.0837,
+   "abstained": false,
+   "questions": 0,
+   "steps": 24,
+   "verdict": "valued"
+  },
+  {
+   "case": "case-03-clean",
+   "family": "clean",
+   "gtItems": 7,
+   "hit": 6,
+   "recall": 0.8571,
+   "precision": 1,
+   "trueValueRupees": 32863.6,
+   "registerValueRupees": 37759.2,
+   "variance": 0.149,
+   "abstained": false,
+   "questions": 1,
+   "steps": 25,
+   "verdict": "valued"
+  },
+  {
+   "case": "case-04-clean",
+   "family": "clean",
+   "gtItems": 8,
+   "hit": 7,
+   "recall": 0.875,
+   "precision": 1,
+   "trueValueRupees": 71068,
+   "registerValueRupees": 78209,
+   "variance": 0.1005,
+   "abstained": false,
+   "questions": 1,
+   "steps": 25,
+   "verdict": "valued"
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 {
- "runId": "sweep-20261216075447",
- "startedAt": "2026-12-16T07:54:47.842Z",
- "durationMs": 18595,
- "provider": "baseline",
+ "runId": "sweep-20261216075904",
+ "startedAt": "2026-12-16T07:59:04.004Z",
+ "durationMs": 102286,
+ "provider": "model:gemini-3.5-flash",
  "model": "gemini-3.1-flash-lite",
  "photos": [
   {
@@ -22,25 +22,25 @@
   {
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "provider": "baseline",
+   "provider": "model:gemini-3.5-flash",
    "lines": 12,
-   "ms": 266,
+   "ms": 25286,
    "error": null
   },
   {
    "photoIndex": 1,
    "shelf": "Counter",
-   "provider": "baseline",
+   "provider": "model:gemini-3.5-flash",
    "lines": 12,
-   "ms": 222,
+   "ms": 24243,
    "error": null
   },
   {
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "provider": "baseline",
+   "provider": "model:gemini-3.5-flash",
    "lines": 12,
-   "ms": 219,
+   "ms": 35298,
    "error": null
   }
  ],
@@ -49,946 +49,909 @@
    "id": "p1-l1",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#C8102E label x62",
-   "labelRgb": "#C8102E",
-   "qty": 62,
-   "confidence": 0.748,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Aashirvaad 4u",
+   "labelRgb": "#8CE68C",
+   "qty": 20,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Aashirvaad 4u"
   },
   {
    "id": "p1-l2",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#F97070 label x51",
-   "labelRgb": "#F97070",
-   "qty": 51,
-   "confidence": 0.771,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Amul 24u",
+   "labelRgb": "#4EE34E",
+   "qty": 23,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Amul 24u"
   },
   {
    "id": "p1-l3",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#8C0707 label x43",
-   "labelRgb": "#8C0707",
+   "rawText": "Britannia 24u",
+   "labelRgb": "#E06060",
    "qty": 43,
-   "confidence": 0.925,
-   "sizeClass": "M",
-   "printed": ""
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Britannia 24u"
   },
   {
    "id": "p1-l4",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#24F224 label x34",
-   "labelRgb": "#24F224",
-   "qty": 34,
-   "confidence": 0.495,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Colgate 24u",
+   "labelRgb": "#5B9BD5",
+   "qty": 14,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Colgate 24u"
   },
   {
    "id": "p1-l5",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#24F28B label x32",
-   "labelRgb": "#24F28B",
-   "qty": 32,
-   "confidence": 0.795,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Fortune 12u",
+   "labelRgb": "#50E3C2",
+   "qty": 26,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Fortune 12u"
   },
   {
    "id": "p1-l6",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#078C07 label x30",
-   "labelRgb": "#078C07",
-   "qty": 30,
-   "confidence": 0.943,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Kurkure 30u",
+   "labelRgb": "#FFE033",
+   "qty": 24,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Kurkure 30u"
   },
   {
    "id": "p1-l7",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#F2F224 label x28",
-   "labelRgb": "#F2F224",
-   "qty": 28,
-   "confidence": 0.805,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Lay's 30u",
+   "labelRgb": "#F5A623",
+   "qty": 12,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Lay's 30u"
   },
   {
    "id": "p1-l8",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#70F970 label x21",
-   "labelRgb": "#70F970",
-   "qty": 21,
-   "confidence": 0.808,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Nestle 48u",
+   "labelRgb": "#8B971A",
+   "qty": 15,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Nestle 48u"
   },
   {
    "id": "p1-l9",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#8C8C07 label x18",
-   "labelRgb": "#8C8C07",
-   "qty": 18,
-   "confidence": 0.941,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Parle 24u",
+   "labelRgb": "#800000",
+   "qty": 34,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Parle 24u"
   },
   {
    "id": "p1-l10",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#F28B24 label x16",
-   "labelRgb": "#F28B24",
-   "qty": 16,
-   "confidence": 0.827,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Surf Excel 12u",
+   "labelRgb": "#1F3A93",
+   "qty": 13,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Surf Excel 12u"
   },
   {
    "id": "p1-l11",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#248BF2 label x16",
-   "labelRgb": "#248BF2",
-   "qty": 16,
-   "confidence": 0.822,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Tata 24u",
+   "labelRgb": "#27AE60",
+   "qty": 29,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Tata 24u"
   },
   {
    "id": "p1-l12",
    "photoIndex": 0,
    "shelf": "Storeroom",
-   "rawText": "#07078C label x13",
-   "labelRgb": "#07078C",
-   "qty": 13,
-   "confidence": 0.941,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Thums Up 12u",
+   "labelRgb": "#D0021B",
+   "qty": 39,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Thums Up 12u"
   },
   {
    "id": "p2-l1",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#F97070 label x60",
-   "labelRgb": "#F97070",
-   "qty": 60,
-   "confidence": 0.772,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Aashirvaad 4u",
+   "labelRgb": "#9BE49B",
+   "qty": 19,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Aashirvaad 4u"
   },
   {
    "id": "p2-l2",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#C8102E label x56",
-   "labelRgb": "#C8102E",
-   "qty": 56,
-   "confidence": 0.615,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Amul 24u",
+   "labelRgb": "#33CC33",
+   "qty": 23,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Amul 24u"
   },
   {
    "id": "p2-l3",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#8C0707 label x42",
-   "labelRgb": "#8C0707",
-   "qty": 42,
-   "confidence": 0.928,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Britannia 24u",
+   "labelRgb": "#C0392B",
+   "qty": 47,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Britannia 24u"
   },
   {
    "id": "p2-l4",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#24F28B label x34",
-   "labelRgb": "#24F28B",
-   "qty": 34,
-   "confidence": 0.716,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Colgate 24u",
+   "labelRgb": "#337AB7",
+   "qty": 15,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Colgate 24u"
   },
   {
    "id": "p2-l5",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#F2F224 label x31",
-   "labelRgb": "#F2F224",
-   "qty": 31,
-   "confidence": 0.725,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Fortune 12u",
+   "labelRgb": "#40D380",
+   "qty": 25,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Fortune 12u"
   },
   {
    "id": "p2-l6",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#24F224 label x30",
-   "labelRgb": "#24F224",
-   "qty": 30,
-   "confidence": 0.756,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Kurkure 30u",
+   "labelRgb": "#EEEE22",
+   "qty": 26,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Kurkure 30u"
   },
   {
    "id": "p2-l7",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#078C07 label x30",
-   "labelRgb": "#078C07",
-   "qty": 30,
-   "confidence": 0.937,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Lay's 30u",
+   "labelRgb": "#E67E22",
+   "qty": 13,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Lay's 30u"
   },
   {
    "id": "p2-l8",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#F28B24 label x19",
-   "labelRgb": "#F28B24",
-   "qty": 19,
-   "confidence": 0.471,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Nestle 48u",
+   "labelRgb": "#7D7D24",
+   "qty": 15,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Nestle 48u"
   },
   {
    "id": "p2-l9",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#70F970 label x19",
-   "labelRgb": "#70F970",
-   "qty": 19,
-   "confidence": 0.896,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Parle 24u",
+   "labelRgb": "#851E1E",
+   "qty": 38,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Parle 24u"
   },
   {
    "id": "p2-l10",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#8C8C07 label x17",
-   "labelRgb": "#8C8C07",
-   "qty": 17,
-   "confidence": 0.934,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Surf Excel 12u",
+   "labelRgb": "#1A237E",
+   "qty": 12,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Surf Excel 12u"
   },
   {
    "id": "p2-l11",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#248BF2 label x16",
-   "labelRgb": "#248BF2",
-   "qty": 16,
-   "confidence": 0.828,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Tata 24u",
+   "labelRgb": "#1E8449",
+   "qty": 31,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Tata 24u"
   },
   {
    "id": "p2-l12",
    "photoIndex": 1,
    "shelf": "Counter",
-   "rawText": "#07078C label x12",
-   "labelRgb": "#07078C",
-   "qty": 12,
-   "confidence": 0.93,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Thums Up 12u",
+   "labelRgb": "#D32F2F",
+   "qty": 40,
+   "confidence": 0.95,
+   "sizeClass": null,
+   "printed": "Thums Up 12u"
   },
   {
    "id": "p3-l1",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#F97070 label x72",
-   "labelRgb": "#F97070",
-   "qty": 72,
-   "confidence": 0.56,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Aashirvaad 4u",
+   "labelRgb": "#7ED957",
+   "qty": 17,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Aashirvaad 4u"
   },
   {
    "id": "p3-l2",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#C8102E label x48",
-   "labelRgb": "#C8102E",
-   "qty": 48,
-   "confidence": 0.621,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Amul 24u",
+   "labelRgb": "#50E3C2",
+   "qty": 24,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Amul 24u"
   },
   {
    "id": "p3-l3",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#8C0707 label x42",
-   "labelRgb": "#8C0707",
-   "qty": 42,
-   "confidence": 0.93,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Britannia 24u",
+   "labelRgb": "#FF5757",
+   "qty": 46,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Britannia 24u"
   },
   {
    "id": "p3-l4",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#24F28B label x31",
-   "labelRgb": "#24F28B",
-   "qty": 31,
-   "confidence": 0.792,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Colgate 24u",
+   "labelRgb": "#38B6FF",
+   "qty": 12,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Colgate 24u"
   },
   {
    "id": "p3-l5",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#24F224 label x29",
-   "labelRgb": "#24F224",
-   "qty": 29,
-   "confidence": 0.777,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Fortune 12u",
+   "labelRgb": "#7ED957",
+   "qty": 26,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Fortune 12u"
   },
   {
    "id": "p3-l6",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#078C07 label x29",
-   "labelRgb": "#078C07",
-   "qty": 29,
-   "confidence": 0.934,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Kurkure 30u",
+   "labelRgb": "#FFDE59",
+   "qty": 24,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Kurkure 30u"
   },
   {
    "id": "p3-l7",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#F2F224 label x28",
-   "labelRgb": "#F2F224",
-   "qty": 28,
-   "confidence": 0.583,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Lay's 30u",
+   "labelRgb": "#FF914D",
+   "qty": 13,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Lay's 30u"
   },
   {
    "id": "p3-l8",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#F28B24 label x21",
-   "labelRgb": "#F28B24",
-   "qty": 21,
-   "confidence": 0.596,
-   "sizeClass": "S",
-   "printed": ""
+   "rawText": "Nestle 48u",
+   "labelRgb": "#8B943E",
+   "qty": 14,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Nestle 48u"
   },
   {
    "id": "p3-l9",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#70F970 label x20",
-   "labelRgb": "#70F970",
-   "qty": 20,
-   "confidence": 0.805,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Parle 24u",
+   "labelRgb": "#800000",
+   "qty": 37,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Parle 24u"
   },
   {
    "id": "p3-l10",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#8C8C07 label x17",
-   "labelRgb": "#8C8C07",
-   "qty": 17,
-   "confidence": 0.934,
-   "sizeClass": "M",
-   "printed": ""
+   "rawText": "Surf Excel 12u",
+   "labelRgb": "#000080",
+   "qty": 11,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Surf Excel 12u"
   },
   {
    "id": "p3-l11",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#248BF2 label x15",
-   "labelRgb": "#248BF2",
-   "qty": 15,
-   "confidence": 0.883,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Tata 24u",
+   "labelRgb": "#008000",
+   "qty": 29,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Tata 24u"
   },
   {
    "id": "p3-l12",
    "photoIndex": 2,
    "shelf": "Back shelf",
-   "rawText": "#07078C label x12",
-   "labelRgb": "#07078C",
-   "qty": 12,
-   "confidence": 0.942,
-   "sizeClass": "L",
-   "printed": ""
+   "rawText": "Thums Up 12u",
+   "labelRgb": "#D32F2F",
+   "qty": 38,
+   "confidence": 0.98,
+   "sizeClass": null,
+   "printed": "Thums Up 12u"
   }
  ],
  "quarantine": [],
  "matches": [
   {
    "lineId": "p1-l1",
-   "skuCode": "THUMS-750",
-   "skuName": "Thums Up 750ml",
-   "method": "colour_ambiguous",
-   "score": 0.62,
-   "ambiguousWith": [
-    "COKE-750"
-   ],
-   "reason": "colour #C8102E also fits COKE-750"
+   "skuCode": "AASH-ATTA",
+   "skuName": "Aashirvaad Atta 5kg",
+   "method": "text",
+   "score": 0.99,
+   "ambiguousWith": [],
+   "reason": "printed label names Aashirvaad"
   },
   {
    "lineId": "p1-l2",
-   "skuCode": "BRIT-GD",
-   "skuName": "Good Day Cashew 100g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "AMUL-BTR",
+   "skuName": "Amul Butter 500g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Amul"
   },
   {
    "lineId": "p1-l3",
-   "skuCode": "PARLEG-80",
-   "skuName": "Parle-G Biscuit 80g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "BRIT-GD",
+   "skuName": "Good Day Cashew 100g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Britannia"
   },
   {
    "lineId": "p1-l4",
-   "skuCode": "AMUL-BTR",
-   "skuName": "Amul Butter 500g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "COLG-200",
+   "skuName": "Colgate Strong Teeth",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Colgate"
   },
   {
    "lineId": "p1-l5",
    "skuCode": "FORT-OIL",
    "skuName": "Fortune Sunflower 1L",
-   "method": "colour",
-   "score": 0.95,
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Fortune"
   },
   {
    "lineId": "p1-l6",
-   "skuCode": "TATA-SLT",
-   "skuName": "Tata Salt 1kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "KURK-90",
+   "skuName": "Kurkure Masala Munch",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Kurkure"
   },
   {
    "lineId": "p1-l7",
-   "skuCode": "KURK-90",
-   "skuName": "Kurkure Masala Munch",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "LAYS-52",
+   "skuName": "Lay's Magic Masala 52g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Lay's"
   },
   {
    "lineId": "p1-l8",
-   "skuCode": "AASH-ATTA",
-   "skuName": "Aashirvaad Atta 5kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "MAGGI-70",
+   "skuName": "Maggi 2-Min Noodles",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Nestle"
   },
   {
    "lineId": "p1-l9",
-   "skuCode": "MAGGI-70",
-   "skuName": "Maggi 2-Min Noodles",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "PARLEG-80",
+   "skuName": "Parle-G Biscuit 80g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Parle"
   },
   {
    "lineId": "p1-l10",
-   "skuCode": "LAYS-52",
-   "skuName": "Lay's Magic Masala 52g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "SURF-1K",
+   "skuName": "Surf Excel 1kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Surf Excel"
   },
   {
    "lineId": "p1-l11",
-   "skuCode": "COLG-200",
-   "skuName": "Colgate Strong Teeth",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "TATA-SLT",
+   "skuName": "Tata Salt 1kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Tata"
   },
   {
    "lineId": "p1-l12",
-   "skuCode": "SURF-1K",
-   "skuName": "Surf Excel 1kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "THUMS-750",
+   "skuName": "Thums Up 750ml",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Thums Up"
   },
   {
    "lineId": "p2-l1",
-   "skuCode": "BRIT-GD",
-   "skuName": "Good Day Cashew 100g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "AASH-ATTA",
+   "skuName": "Aashirvaad Atta 5kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Aashirvaad"
   },
   {
    "lineId": "p2-l2",
-   "skuCode": "THUMS-750",
-   "skuName": "Thums Up 750ml",
-   "method": "colour_ambiguous",
-   "score": 0.62,
-   "ambiguousWith": [
-    "COKE-750"
-   ],
-   "reason": "colour #C8102E also fits COKE-750"
+   "skuCode": "AMUL-BTR",
+   "skuName": "Amul Butter 500g",
+   "method": "text",
+   "score": 0.99,
+   "ambiguousWith": [],
+   "reason": "printed label names Amul"
   },
   {
    "lineId": "p2-l3",
-   "skuCode": "PARLEG-80",
-   "skuName": "Parle-G Biscuit 80g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "BRIT-GD",
+   "skuName": "Good Day Cashew 100g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Britannia"
   },
   {
    "lineId": "p2-l4",
-   "skuCode": "FORT-OIL",
-   "skuName": "Fortune Sunflower 1L",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "COLG-200",
+   "skuName": "Colgate Strong Teeth",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Colgate"
   },
   {
    "lineId": "p2-l5",
-   "skuCode": "KURK-90",
-   "skuName": "Kurkure Masala Munch",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "FORT-OIL",
+   "skuName": "Fortune Sunflower 1L",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Fortune"
   },
   {
    "lineId": "p2-l6",
-   "skuCode": "AMUL-BTR",
-   "skuName": "Amul Butter 500g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "KURK-90",
+   "skuName": "Kurkure Masala Munch",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Kurkure"
   },
   {
    "lineId": "p2-l7",
-   "skuCode": "TATA-SLT",
-   "skuName": "Tata Salt 1kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "LAYS-52",
+   "skuName": "Lay's Magic Masala 52g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Lay's"
   },
   {
    "lineId": "p2-l8",
-   "skuCode": "LAYS-52",
-   "skuName": "Lay's Magic Masala 52g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "MAGGI-70",
+   "skuName": "Maggi 2-Min Noodles",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Nestle"
   },
   {
    "lineId": "p2-l9",
-   "skuCode": "AASH-ATTA",
-   "skuName": "Aashirvaad Atta 5kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "PARLEG-80",
+   "skuName": "Parle-G Biscuit 80g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Parle"
   },
   {
    "lineId": "p2-l10",
-   "skuCode": "MAGGI-70",
-   "skuName": "Maggi 2-Min Noodles",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "SURF-1K",
+   "skuName": "Surf Excel 1kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Surf Excel"
   },
   {
    "lineId": "p2-l11",
-   "skuCode": "COLG-200",
-   "skuName": "Colgate Strong Teeth",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "TATA-SLT",
+   "skuName": "Tata Salt 1kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Tata"
   },
   {
    "lineId": "p2-l12",
-   "skuCode": "SURF-1K",
-   "skuName": "Surf Excel 1kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "THUMS-750",
+   "skuName": "Thums Up 750ml",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Thums Up"
   },
   {
    "lineId": "p3-l1",
-   "skuCode": "BRIT-GD",
-   "skuName": "Good Day Cashew 100g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "AASH-ATTA",
+   "skuName": "Aashirvaad Atta 5kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Aashirvaad"
   },
   {
    "lineId": "p3-l2",
-   "skuCode": "THUMS-750",
-   "skuName": "Thums Up 750ml",
-   "method": "colour_ambiguous",
-   "score": 0.62,
-   "ambiguousWith": [
-    "COKE-750"
-   ],
-   "reason": "colour #C8102E also fits COKE-750"
+   "skuCode": "AMUL-BTR",
+   "skuName": "Amul Butter 500g",
+   "method": "text",
+   "score": 0.99,
+   "ambiguousWith": [],
+   "reason": "printed label names Amul"
   },
   {
    "lineId": "p3-l3",
-   "skuCode": "PARLEG-80",
-   "skuName": "Parle-G Biscuit 80g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "BRIT-GD",
+   "skuName": "Good Day Cashew 100g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Britannia"
   },
   {
    "lineId": "p3-l4",
-   "skuCode": "FORT-OIL",
-   "skuName": "Fortune Sunflower 1L",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "COLG-200",
+   "skuName": "Colgate Strong Teeth",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Colgate"
   },
   {
    "lineId": "p3-l5",
-   "skuCode": "AMUL-BTR",
-   "skuName": "Amul Butter 500g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "FORT-OIL",
+   "skuName": "Fortune Sunflower 1L",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Fortune"
   },
   {
    "lineId": "p3-l6",
-   "skuCode": "TATA-SLT",
-   "skuName": "Tata Salt 1kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "KURK-90",
+   "skuName": "Kurkure Masala Munch",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Kurkure"
   },
   {
    "lineId": "p3-l7",
-   "skuCode": "KURK-90",
-   "skuName": "Kurkure Masala Munch",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "LAYS-52",
+   "skuName": "Lay's Magic Masala 52g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Lay's"
   },
   {
    "lineId": "p3-l8",
-   "skuCode": "LAYS-52",
-   "skuName": "Lay's Magic Masala 52g",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "MAGGI-70",
+   "skuName": "Maggi 2-Min Noodles",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Nestle"
   },
   {
    "lineId": "p3-l9",
-   "skuCode": "AASH-ATTA",
-   "skuName": "Aashirvaad Atta 5kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "PARLEG-80",
+   "skuName": "Parle-G Biscuit 80g",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Parle"
   },
   {
    "lineId": "p3-l10",
-   "skuCode": "MAGGI-70",
-   "skuName": "Maggi 2-Min Noodles",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "SURF-1K",
+   "skuName": "Surf Excel 1kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Surf Excel"
   },
   {
    "lineId": "p3-l11",
-   "skuCode": "COLG-200",
-   "skuName": "Colgate Strong Teeth",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "TATA-SLT",
+   "skuName": "Tata Salt 1kg",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Tata"
   },
   {
    "lineId": "p3-l12",
-   "skuCode": "SURF-1K",
-   "skuName": "Surf Excel 1kg",
-   "method": "colour",
-   "score": 0.95,
+   "skuCode": "THUMS-750",
+   "skuName": "Thums Up 750ml",
+   "method": "text",
+   "score": 0.99,
    "ambiguousWith": [],
-   "reason": "colour distance 0"
+   "reason": "printed label names Thums Up"
   }
  ],
  "judgments": [
   {
    "lineId": "p1-l1",
-   "decision": "ask",
-   "reason": "Ambiguous with COKE-750, owner must confirm."
+   "decision": "accept",
+   "reason": "Matched to AASH-ATTA with high confidence."
   },
   {
    "lineId": "p1-l2",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to AMUL-BTR with high confidence."
   },
   {
    "lineId": "p1-l3",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to BRIT-GD with high confidence."
   },
   {
    "lineId": "p1-l4",
-   "decision": "ask",
-   "reason": "Confidence below 0.55, owner must confirm."
+   "decision": "accept",
+   "reason": "Matched to COLG-200 with high confidence."
   },
   {
    "lineId": "p1-l5",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to FORT-OIL with high confidence."
   },
   {
    "lineId": "p1-l6",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to KURK-90 with high confidence."
   },
   {
    "lineId": "p1-l7",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to LAYS-52 with high confidence."
   },
   {
    "lineId": "p1-l8",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to MAGGI-70 with high confidence."
   },
   {
    "lineId": "p1-l9",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to PARLEG-80 with high confidence."
   },
   {
    "lineId": "p1-l10",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to SURF-1K with high confidence."
   },
   {
    "lineId": "p1-l11",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to TATA-SLT with high confidence."
   },
   {
    "lineId": "p1-l12",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to THUMS-750 with high confidence."
   },
   {
    "lineId": "p2-l1",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to AASH-ATTA with high confidence."
   },
   {
    "lineId": "p2-l2",
-   "decision": "ask",
-   "reason": "Ambiguous with COKE-750, owner must confirm."
+   "decision": "accept",
+   "reason": "Matched to AMUL-BTR with high confidence."
   },
   {
    "lineId": "p2-l3",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to BRIT-GD with high confidence."
   },
   {
    "lineId": "p2-l4",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to COLG-200 with high confidence."
   },
   {
    "lineId": "p2-l5",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to FORT-OIL with high confidence."
   },
   {
    "lineId": "p2-l6",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to KURK-90 with high confidence."
   },
   {
    "lineId": "p2-l7",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to LAYS-52 with high confidence."
   },
   {
    "lineId": "p2-l8",
-   "decision": "ask",
-   "reason": "Confidence below 0.55, owner must confirm."
+   "decision": "accept",
+   "reason": "Matched to MAGGI-70 with high confidence."
   },
   {
    "lineId": "p2-l9",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to PARLEG-80 with high confidence."
   },
   {
    "lineId": "p2-l10",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to SURF-1K with high confidence."
   },
   {
    "lineId": "p2-l11",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to TATA-SLT with high confidence."
   },
   {
    "lineId": "p2-l12",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to THUMS-750 with high confidence."
   },
   {
    "lineId": "p3-l1",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to AASH-ATTA with high confidence."
   },
   {
    "lineId": "p3-l2",
-   "decision": "ask",
-   "reason": "Ambiguous with COKE-750, owner must confirm."
+   "decision": "accept",
+   "reason": "Matched to AMUL-BTR with high confidence."
   },
   {
    "lineId": "p3-l3",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to BRIT-GD with high confidence."
   },
   {
    "lineId": "p3-l4",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to COLG-200 with high confidence."
   },
   {
    "lineId": "p3-l5",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to FORT-OIL with high confidence."
   },
   {
    "lineId": "p3-l6",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to KURK-90 with high confidence."
   },
   {
    "lineId": "p3-l7",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to LAYS-52 with high confidence."
   },
   {
    "lineId": "p3-l8",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to MAGGI-70 with high confidence."
   },
   {
    "lineId": "p3-l9",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to PARLEG-80 with high confidence."
   },
   {
    "lineId": "p3-l10",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to SURF-1K with high confidence."
   },
   {
    "lineId": "p3-l11",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to TATA-SLT with high confidence."
   },
   {
    "lineId": "p3-l12",
    "decision": "accept",
-   "reason": "Confirmed by matcher."
+   "reason": "Matched to THUMS-750 with high confidence."
   }
  ],
- "questions": [
-  {
-   "lineId": "p1-l1",
-   "question": "I see 62 packages that fit Thums Up 750ml, which also fits COKE-750. Confirm which before this goes into the register.",
-   "about": "THUMS-750",
-   "answer": null
-  },
-  {
-   "lineId": "p1-l4",
-   "question": "I see 34 packages that fit Amul Butter 500g. Confirm which before this goes into the register.",
-   "about": "AMUL-BTR",
-   "answer": null
-  },
-  {
-   "lineId": "p2-l2",
-   "question": "I see 56 packages that fit Thums Up 750ml, which also fits COKE-750. Confirm which before this goes into the register.",
-   "about": "THUMS-750",
-   "answer": null
-  },
-  {
-   "lineId": "p2-l8",
-   "question": "I see 19 packages that fit Lay's Magic Masala 52g. Confirm which before this goes into the register.",
-   "about": "LAYS-52",
-   "answer": null
-  },
-  {
-   "lineId": "p3-l2",
-   "question": "I see 48 packages that fit Thums Up 750ml, which also fits COKE-750. Confirm which before this goes into the register.",
-   "about": "THUMS-750",
-   "answer": null
-  }
- ],
+ "questions": [],
  "reconciliation": {
   "rows": [
    {
@@ -996,106 +959,118 @@
     "purchasedQty": 270,
     "purchasedValuePaise": 64414836,
     "soldQtyEst": 195,
-    "shelfQty": 37,
+    "shelfQty": 36,
     "expectedQty": 75,
-    "varianceQty": -38,
-    "variancePaise": -9211200,
+    "varianceQty": -39,
+    "variancePaise": -9453600,
     "verdict": "shortfall",
-    "reason": "38 cartons short of the ledger (51% of expected); read as a loss: Last purchase 2026-11-28 is outside 5 days."
-   },
-   {
-    "skuCode": "AMUL-BTR",
-    "purchasedQty": 267,
-    "purchasedValuePaise": 165991189,
-    "soldQtyEst": 194,
-    "shelfQty": 59,
-    "expectedQty": 73,
-    "varianceQty": -14,
-    "variancePaise": -8870400,
-    "verdict": "shortfall",
-    "reason": "14 cartons short of the ledger (19% of expected)"
-   },
-   {
-    "skuCode": "THUMS-750",
-    "purchasedQty": 347,
-    "purchasedValuePaise": 14217327,
-    "soldQtyEst": 237,
-    "shelfQty": 0,
-    "expectedQty": 110,
-    "varianceQty": -110,
-    "variancePaise": -4514400,
-    "verdict": "pending",
-    "reason": "one line for this SKU is waiting on the owner's answer, so it is not counted either way"
-   },
-   {
-    "skuCode": "FORT-OIL",
-    "purchasedQty": 294,
-    "purchasedValuePaise": 53252024,
-    "soldQtyEst": 215,
-    "shelfQty": 97,
-    "expectedQty": 79,
-    "varianceQty": 18,
-    "variancePaise": 3283200,
-    "verdict": "unrecorded",
-    "reason": "18 cartons more than the ledger: a purchase not in the Paytm ledger yet"
+    "reason": "39 cartons short of the ledger (52% of expected); read as a loss: Last purchase 2026-11-28 is outside 5-day window."
    },
    {
     "skuCode": "MAGGI-70",
     "purchasedQty": 329,
     "purchasedValuePaise": 18794149,
     "soldQtyEst": 224,
-    "shelfQty": 52,
+    "shelfQty": 44,
     "expectedQty": 105,
-    "varianceQty": -53,
-    "variancePaise": -3052800,
+    "varianceQty": -61,
+    "variancePaise": -3513600,
     "verdict": "shortfall",
-    "reason": "53 cartons short of the ledger (50% of expected); read as a loss: Last purchase 2026-11-19 is outside 5 days."
+    "reason": "61 cartons short of the ledger (58% of expected); read as a loss: Last purchase 2026-11-19 is outside 5-day window."
+   },
+   {
+    "skuCode": "AMUL-BTR",
+    "purchasedQty": 267,
+    "purchasedValuePaise": 165991189,
+    "soldQtyEst": 194,
+    "shelfQty": 70,
+    "expectedQty": 73,
+    "varianceQty": -3,
+    "variancePaise": -1900800,
+    "verdict": "match",
+    "reason": "shelf count agrees with the ledger inside tolerance"
    },
    {
     "skuCode": "BRIT-GD",
     "purchasedQty": 507,
     "purchasedValuePaise": 32038287,
     "soldQtyEst": 356,
-    "shelfQty": 183,
+    "shelfQty": 136,
     "expectedQty": 151,
-    "varianceQty": 32,
-    "variancePaise": 2012160,
-    "verdict": "unrecorded",
-    "reason": "32 cartons more than the ledger: a purchase not in the Paytm ledger yet"
-   },
-   {
-    "skuCode": "COLG-200",
-    "purchasedQty": 138,
-    "purchasedValuePaise": 33012276,
-    "soldQtyEst": 96,
-    "shelfQty": 47,
-    "expectedQty": 42,
-    "varianceQty": 5,
-    "variancePaise": 1224000,
-    "verdict": "unrecorded",
-    "reason": "5 cartons more than the ledger: a purchase not in the Paytm ledger yet"
-   },
-   {
-    "skuCode": "AASH-ATTA",
-    "purchasedQty": 189,
-    "purchasedValuePaise": 18719236,
-    "soldQtyEst": 136,
-    "shelfQty": 60,
-    "expectedQty": 53,
-    "varianceQty": 7,
-    "variancePaise": 702800,
-    "verdict": "unrecorded",
-    "reason": "7 cartons more than the ledger: a purchase not in the Paytm ledger yet"
+    "varianceQty": -15,
+    "variancePaise": -943200,
+    "verdict": "timing",
+    "reason": "15 cartons short of the ledger (10% of expected); read as a delivery not yet scanned: Last purchase 2026-12-07 is inside 5-day window."
    },
    {
     "skuCode": "KURK-90",
     "purchasedQty": 266,
     "purchasedValuePaise": 13752818,
     "soldQtyEst": 183,
-    "shelfQty": 87,
+    "shelfQty": 74,
     "expectedQty": 83,
-    "varianceQty": 4,
-    "variancePaise": 206400,
+    "varianceQty": -9,
+    "variancePaise": -464400,
+    "verdict": "timing",
+    "reason": "9 cartons short of the ledger (11% of expected); read as a delivery not yet scanned: Last purchase 2026-12-07 is inside 5-day window."
+   },
+   {
+    "skuCode": "PARLEG-80",
+    "purchasedQty": 429,
+    "purchasedValuePaise": 9047725,
+    "soldQtyEst": 302,
+    "shelfQty": 109,
+    "expectedQty": 127,
+    "varianceQty": -18,
+    "variancePaise": -380160,
+    "verdict": "timing",
+    "reason": "18 cartons short of the ledger (14% of expected); read as a delivery not yet scanned: Last purchase 2026-12-07 is inside 5-day window."
+   },
+   {
+    "skuCode": "FORT-OIL",
+    "purchasedQty": 294,
+    "purchasedValuePaise": 53252024,
+    "soldQtyEst": 215,
+    "shelfQty": 77,
+    "expectedQty": 79,
+    "varianceQty": -2,
+    "variancePaise": -364800,
+    "verdict": "match",
+    "reason": "shelf count agrees with the ledger inside tolerance"
+   },
+   {
+    "skuCode": "AASH-ATTA",
+    "purchasedQty": 189,
+    "purchasedValuePaise": 18719236,
+    "soldQtyEst": 136,
+    "shelfQty": 56,
+    "expectedQty": 53,
+    "varianceQty": 3,
+    "variancePaise": 301200,
+    "verdict": "match",
+    "reason": "shelf count agrees with the ledger inside tolerance"
+   },
+   {
+    "skuCode": "THUMS-750",
+    "purchasedQty": 347,
+    "purchasedValuePaise": 14217327,
+    "soldQtyEst": 237,
+    "shelfQty": 117,
+    "expectedQty": 110,
+    "varianceQty": 7,
+    "variancePaise": 287280,
+    "verdict": "match",
+    "reason": "shelf count agrees with the ledger inside tolerance"
+   },
+   {
+    "skuCode": "COLG-200",
+    "purchasedQty": 138,
+    "purchasedValuePaise": 33012276,
+    "soldQtyEst": 96,
+    "shelfQty": 41,
+    "expectedQty": 42,
+    "varianceQty": -1,
+    "variancePaise": -244800,
     "verdict": "match",
     "reason": "shelf count agrees with the ledger inside tolerance"
    },
@@ -1104,22 +1079,10 @@
     "purchasedQty": 122,
     "purchasedValuePaise": 6219061,
     "soldQtyEst": 83,
-    "shelfQty": 37,
+    "shelfQty": 38,
     "expectedQty": 39,
-    "varianceQty": -2,
-    "variancePaise": -102000,
-    "verdict": "match",
-    "reason": "shelf count agrees with the ledger inside tolerance"
-   },
-   {
-    "skuCode": "PARLEG-80",
-    "purchasedQty": 429,
-    "purchasedValuePaise": 9047725,
-    "soldQtyEst": 302,
-    "shelfQty": 127,
-    "expectedQty": 127,
-    "varianceQty": 0,
-    "variancePaise": 0,
+    "varianceQty": -1,
+    "variancePaise": -51000,
     "verdict": "match",
     "reason": "shelf count agrees with the ledger inside tolerance"
    },
@@ -1138,26 +1101,26 @@
   ],
   "purchasesValuePaise": 447602161,
   "salesValuePaise": 358081683,
-  "unexplainedShortfallPaise": 25648800,
-  "unrecordedPaise": 7222160,
-  "matchedShare": 0.3333333333333333
+  "unexplainedShortfallPaise": 14754960,
+  "unrecordedPaise": 0,
+  "matchedShare": 0.5833333333333334
  },
  "valuation": {
-  "registerValuePaise": 109153863,
-  "bandLowPaise": 86971910,
-  "bandHighPaise": 120244817,
+  "registerValuePaise": 110665740,
+  "bandLowPaise": 106226871,
+  "bandHighPaise": 112885147,
   "statedSumInsuredPaise": 80000000,
-  "shortfallPaise": 29153863,
-  "shortfallPct": 0.2671,
-  "totalLossBornePaise": 15036216,
-  "proposedSumInsuredPaise": 142000000,
+  "shortfallPaise": 30665740,
+  "shortfallPct": 0.2771,
+  "totalLossBornePaise": 16548093,
+  "proposedSumInsuredPaise": 144000000,
   "basis": "highest value in the month, at cost, error band from line confidence"
  },
  "verdict": "valued",
  "abstainReason": "",
  "usage": {
-  "inputTokens": 34388,
-  "outputTokens": 2868
+  "inputTokens": 28292,
+  "outputTokens": 4080
  },
  "trace": [
   {
@@ -1180,10 +1143,10 @@
    "decision": "read the Storeroom capture, 12 package groups found",
    "tool": "read_shelf_photo",
    "input": "/downloads/repo/claimkro/harness/photos/shelf-11-1.png",
-   "output": "#C8102E label x62 x62 (0.748); #F97070 label x51 x51 (0.771); #8C0707 label x43 x43 (0.925); #24F224 label x34 x34 (0.495); #24F28B label x32 x32 (0.795); #078C07 label x30 x30 (0.943); #F2F224 label x28 x28 (0.805); #70F970 label x21 x21 (0.808)",
-   "reason": "baseline on the photograph",
-   "ms": 268,
-   "tokens": 0,
+   "output": "Aashirvaad 4u x20 (0.95); Amul 24u x23 (0.95); Britannia 24u x43 (0.95); Colgate 24u x14 (0.95); Fortune 12u x26 (0.95); Kurkure 30u x24 (0.95); Lay's 30u x12 (0.95); Nestle 48u x15 (0.95)",
+   "reason": "model:gemini-3.5-flash on the photograph",
+   "ms": 25286,
+   "tokens": 1902,
    "blocked": false
   },
   {
@@ -1193,10 +1156,10 @@
    "decision": "read the Counter capture, 12 package groups found",
    "tool": "read_shelf_photo",
    "input": "/downloads/repo/claimkro/harness/photos/shelf-11-2.png",
-   "output": "#F97070 label x60 x60 (0.772); #C8102E label x56 x56 (0.615); #8C0707 label x42 x42 (0.928); #24F28B label x34 x34 (0.716); #F2F224 label x31 x31 (0.725); #24F224 label x30 x30 (0.756); #078C07 label x30 x30 (0.937); #F28B24 label x19 x19 (0.471)",
-   "reason": "baseline on the photograph",
-   "ms": 222,
-   "tokens": 0,
+   "output": "Aashirvaad 4u x19 (0.95); Amul 24u x23 (0.95); Britannia 24u x47 (0.95); Colgate 24u x15 (0.95); Fortune 12u x25 (0.95); Kurkure 30u x26 (0.95); Lay's 30u x13 (0.95); Nestle 48u x15 (0.95)",
+   "reason": "model:gemini-3.5-flash on the photograph",
+   "ms": 24243,
+   "tokens": 2212,
    "blocked": false
   },
   {
@@ -1206,10 +1169,10 @@
    "decision": "read the Back shelf capture, 12 package groups found",
    "tool": "read_shelf_photo",
    "input": "/downloads/repo/claimkro/harness/photos/shelf-11-3.png",
-   "output": "#F97070 label x72 x72 (0.56); #C8102E label x48 x48 (0.621); #8C0707 label x42 x42 (0.93); #24F28B label x31 x31 (0.792); #24F224 label x29 x29 (0.777); #078C07 label x29 x29 (0.934); #F2F224 label x28 x28 (0.583); #F28B24 label x21 x21 (0.596)",
-   "reason": "baseline on the photograph",
-   "ms": 219,
-   "tokens": 0,
+   "output": "Aashirvaad 4u x17 (0.98); Amul 24u x24 (0.98); Britannia 24u x46 (0.98); Colgate 24u x12 (0.98); Fortune 12u x26 (0.98); Kurkure 30u x24 (0.98); Lay's 30u x13 (0.98); Nestle 48u x14 (0.98)",
+   "reason": "model:gemini-3.5-flash on the photograph",
+   "ms": 35298,
+   "tokens": 2019,
    "blocked": false
   },
   {
@@ -1234,8 +1197,8 @@
    "input": "36 lines, 0 matched so far",
    "output": "tool calls: list_detected_lines",
    "reason": "the judgment the arithmetic cannot make: which line is which SKU, what goes to the owner, timing or loss",
-   "ms": 2541,
-   "tokens": 1138,
+   "ms": 4538,
+   "tokens": 1147,
    "blocked": false
   },
   {
@@ -1247,8 +1210,8 @@
    "input": "36 lines, 0 matched so far",
    "output": "tool calls: match_sku",
    "reason": "the judgment the arithmetic cannot make: which line is which SKU, what goes to the owner, timing or loss",
-   "ms": 1329,
-   "tokens": 3291,
+   "ms": 2898,
+   "tokens": 3083,
    "blocked": false
   },
   {
@@ -1260,8 +1223,8 @@
    "input": "36 lines, 0 matched so far",
    "output": "tool calls: reconcile_ledger",
    "reason": "the judgment the arithmetic cannot make: which line is which SKU, what goes to the owner, timing or loss",
-   "ms": 1786,
-   "tokens": 5937,
+   "ms": 1340,
+   "tokens": 5641,
    "blocked": false
   },
   {
@@ -1273,45 +1236,45 @@
    "input": "36 lines, 36 matched so far",
    "output": "tool calls: submit_verdict",
    "reason": "the judgment the arithmetic cannot make: which line is which SKU, what goes to the owner, timing or loss",
-   "ms": 4203,
-   "tokens": 8070,
+   "ms": 5756,
+   "tokens": 8042,
    "blocked": false
   },
   {
    "step": 10,
    "node": "judge",
    "actor": "agent",
-   "decision": "called submit_verdict",
-   "tool": "submit_verdict",
+   "decision": "reached a verdict without another tool call",
+   "tool": null,
    "input": "36 lines, 36 matched so far",
-   "output": "tool calls: submit_verdict",
+   "output": "The shelf sweep was successfully reconciled. All 36 detected lines were matched to their respective SKUs with high confidence (0.95-0.98). \n\nBased on the ledger reconciliation:\n- **Shortfalls identified:** SURF-1K, MAGGI-70, BRIT-GD, KURK-90, and PARLEG-80 showed variances against the ledger.\n- **Timing vs. Loss:** \n    - Shortfalls for **BRIT-GD**, **KURK-90**, and **PARLEG-80** were classified a",
    "reason": "the judgment the arithmetic cannot make: which line is which SKU, what goes to the owner, timing or loss",
-   "ms": 3150,
-   "tokens": 9283,
+   "ms": 2708,
+   "tokens": 8326,
    "blocked": false
   },
   {
    "step": 11,
-   "node": "judge",
+   "node": "value",
    "actor": "agent",
-   "decision": "reached a verdict without another tool call",
+   "decision": "SURF-1K: a loss, not a timing difference",
    "tool": null,
-   "input": "36 lines, 36 matched so far",
-   "output": "The shelf reconciliation is complete. 36 lines were analyzed. 31 lines were accepted based on high confidence and clear SKU matching, while 5 lines were referred to the owner due to ambiguity (colour twins) or low confidence scores.\n\nThe ledger reconciliation identified three primary variances:\n*   **THUMS-750:** A shortfall was identified, but as the last purchase was on 2026-12-07 (within the 5-",
-   "reason": "the judgment the arithmetic cannot make: which line is which SKU, what goes to the owner, timing or loss",
-   "ms": 4552,
-   "tokens": 9537,
+   "input": "SURF-1K",
+   "output": "Last purchase 2026-11-28 is outside 5-day window.",
+   "reason": "the one gap verdict arithmetic cannot make: a purchase inside the settlement window explains a shortfall",
+   "ms": 0,
+   "tokens": 0,
    "blocked": false
   },
   {
    "step": 12,
-   "node": "owner",
-   "actor": "human",
-   "decision": "5 lines held: the owner has not answered",
-   "tool": "ask_owner",
-   "input": "THUMS-750; AMUL-BTR; THUMS-750; LAYS-52; THUMS-750",
-   "output": "held out of the register, not counted either way",
-   "reason": "a question the evidence cannot settle is the owner's to answer, not the model's to guess",
+   "node": "value",
+   "actor": "agent",
+   "decision": "MAGGI-70: a loss, not a timing difference",
+   "tool": null,
+   "input": "MAGGI-70",
+   "output": "Last purchase 2026-11-19 is outside 5-day window.",
+   "reason": "the one gap verdict arithmetic cannot make: a purchase inside the settlement window explains a shortfall",
    "ms": 0,
    "tokens": 0,
    "blocked": false
@@ -1320,10 +1283,10 @@
    "step": 13,
    "node": "value",
    "actor": "agent",
-   "decision": "THUMS-750: a delivery not yet scanned, not a loss",
+   "decision": "BRIT-GD: a delivery not yet scanned, not a loss",
    "tool": null,
-   "input": "THUMS-750",
-   "output": "Last purchase 2026-12-07 is within 5 days.",
+   "input": "BRIT-GD",
+   "output": "Last purchase 2026-12-07 is inside 5-day window.",
    "reason": "the one gap verdict arithmetic cannot make: a purchase inside the settlement window explains a shortfall",
    "ms": 0,
    "tokens": 0,
@@ -1333,10 +1296,10 @@
    "step": 14,
    "node": "value",
    "actor": "agent",
-   "decision": "SURF-1K: a loss, not a timing difference",
+   "decision": "KURK-90: a delivery not yet scanned, not a loss",
    "tool": null,
-   "input": "SURF-1K",
-   "output": "Last purchase 2026-11-28 is outside 5 days.",
+   "input": "KURK-90",
+   "output": "Last purchase 2026-12-07 is inside 5-day window.",
    "reason": "the one gap verdict arithmetic cannot make: a purchase inside the settlement window explains a shortfall",
    "ms": 0,
    "tokens": 0,
@@ -1346,10 +1309,10 @@
    "step": 15,
    "node": "value",
    "actor": "agent",
-   "decision": "MAGGI-70: a loss, not a timing difference",
+   "decision": "PARLEG-80: a delivery not yet scanned, not a loss",
    "tool": null,
-   "input": "MAGGI-70",
-   "output": "Last purchase 2026-11-19 is outside 5 days.",
+   "input": "PARLEG-80",
+   "output": "Last purchase 2026-12-07 is inside 5-day window.",
    "reason": "the one gap verdict arithmetic cannot make: a purchase inside the settlement window explains a shortfall",
    "ms": 0,
    "tokens": 0,
@@ -1359,10 +1322,10 @@
    "step": 16,
    "node": "value",
    "actor": "tool",
-   "decision": "valued 31 accepted lines at cost, Rs 10,91,538.63",
+   "decision": "valued 36 accepted lines at cost, Rs 11,06,657.4",
    "tool": "value_register",
-   "input": "31 accepted of 36 detected",
-   "output": "band Rs 8,69,719.1 to Rs 12,02,448.17, 86% of lines placed",
+   "input": "36 accepted of 36 detected",
+   "output": "band Rs 10,62,268.71 to Rs 11,28,851.47, 100% of lines placed",
    "reason": "arithmetic on the accepted lines, with the band widened by each line's own confidence",
    "ms": 0,
    "tokens": 0,
@@ -1372,10 +1335,10 @@
    "step": 17,
    "node": "clause",
    "actor": "tool",
-   "decision": "cover is 73.29% of the register",
+   "decision": "cover is 72.29% of the register",
    "tool": "average_clause",
-   "input": "register Rs 10,91,538.63, cover Rs 8,00,000",
-   "output": "under-insured by 26.7% of stock value: the merchant carries the excess himself; the merchant carries Rs 1,50,362.16 on a total loss at register value; propose Rs 14,20,000",
+   "input": "register Rs 11,06,657.4, cover Rs 8,00,000",
+   "output": "under-insured by 27.7% of stock value: the merchant carries the excess himself; the merchant carries Rs 1,65,480.93 on a total loss at register value; propose Rs 14,40,000",
    "reason": "the average clause is policy arithmetic, so it is computed and never judged",
    "ms": 0,
    "tokens": 0,
@@ -1388,7 +1351,7 @@
    "decision": "sealed the pack: the register, the reconciliation and the line confidence behind it",
    "tool": "seal_pack",
    "input": "register + reconciliation + detected lines",
-   "output": "sha256 2d30142e32466918…",
+   "output": "sha256 6f4afe3c6fe7c165…",
    "reason": "the surveyor reads a pack, not an account: every figure traces to a line and a ledger row",
    "ms": 0,
    "tokens": 0,
@@ -1397,176 +1360,124 @@
  ],
  "checkpoints": [
   {
-   "seq": 20,
-   "node": "__start__",
-   "at": "2026-12-16T07:54:47.855Z",
-   "steps": 0,
-   "verdict": "pending"
-  },
-  {
-   "seq": 19,
-   "node": "intake",
-   "at": "2026-12-16T07:54:47.860Z",
-   "steps": 0,
-   "verdict": "pending"
-  },
-  {
-   "seq": 18,
-   "node": "extract",
-   "at": "2026-12-16T07:54:47.879Z",
-   "steps": 1,
-   "verdict": "pending"
-  },
-  {
    "seq": 17,
-   "node": "guardrail",
-   "at": "2026-12-16T07:54:48.598Z",
-   "steps": 4,
+   "node": "__start__",
+   "at": "2026-12-16T07:59:04.016Z",
+   "steps": 0,
    "verdict": "pending"
   },
   {
    "seq": 16,
-   "node": "judge",
-   "at": "2026-12-16T07:54:48.629Z",
-   "steps": 5,
+   "node": "intake",
+   "at": "2026-12-16T07:59:04.021Z",
+   "steps": 0,
    "verdict": "pending"
   },
   {
    "seq": 15,
-   "node": "judge_tools",
-   "at": "2026-12-16T07:54:51.183Z",
-   "steps": 6,
+   "node": "extract",
+   "at": "2026-12-16T07:59:04.039Z",
+   "steps": 1,
    "verdict": "pending"
   },
   {
    "seq": 14,
-   "node": "judge",
-   "at": "2026-12-16T07:54:51.196Z",
-   "steps": 6,
+   "node": "guardrail",
+   "at": "2026-12-16T08:00:28.871Z",
+   "steps": 4,
    "verdict": "pending"
   },
   {
    "seq": 13,
-   "node": "judge_tools",
-   "at": "2026-12-16T07:54:52.534Z",
-   "steps": 7,
+   "node": "judge",
+   "at": "2026-12-16T08:00:28.876Z",
+   "steps": 5,
    "verdict": "pending"
   },
   {
    "seq": 12,
-   "node": "judge",
-   "at": "2026-12-16T07:54:52.540Z",
-   "steps": 7,
+   "node": "judge_tools",
+   "at": "2026-12-16T08:00:33.421Z",
+   "steps": 6,
    "verdict": "pending"
   },
   {
    "seq": 11,
-   "node": "judge_tools",
-   "at": "2026-12-16T07:54:54.332Z",
-   "steps": 8,
+   "node": "judge",
+   "at": "2026-12-16T08:00:33.431Z",
+   "steps": 6,
    "verdict": "pending"
   },
   {
    "seq": 10,
-   "node": "judge",
-   "at": "2026-12-16T07:54:54.337Z",
-   "steps": 8,
+   "node": "judge_tools",
+   "at": "2026-12-16T08:00:36.335Z",
+   "steps": 7,
    "verdict": "pending"
   },
   {
    "seq": 9,
-   "node": "judge_tools",
-   "at": "2026-12-16T07:54:58.550Z",
-   "steps": 9,
+   "node": "judge",
+   "at": "2026-12-16T08:00:36.342Z",
+   "steps": 7,
    "verdict": "pending"
   },
   {
    "seq": 8,
-   "node": "judge",
-   "at": "2026-12-16T07:54:58.565Z",
-   "steps": 9,
+   "node": "judge_tools",
+   "at": "2026-12-16T08:00:37.690Z",
+   "steps": 8,
    "verdict": "pending"
   },
   {
    "seq": 7,
-   "node": "judge_tools",
-   "at": "2026-12-16T07:55:01.720Z",
-   "steps": 10,
+   "node": "judge",
+   "at": "2026-12-16T08:00:37.694Z",
+   "steps": 8,
    "verdict": "pending"
   },
   {
    "seq": 6,
-   "node": "judge",
-   "at": "2026-12-16T07:55:01.724Z",
-   "steps": 10,
+   "node": "judge_tools",
+   "at": "2026-12-16T08:00:43.452Z",
+   "steps": 9,
    "verdict": "pending"
   },
   {
    "seq": 5,
-   "node": "owner",
-   "at": "2026-12-16T07:55:06.286Z",
-   "steps": 11,
+   "node": "judge",
+   "at": "2026-12-16T08:00:43.460Z",
+   "steps": 9,
    "verdict": "pending"
   },
   {
    "seq": 4,
    "node": "value",
-   "at": "2026-12-16T07:55:06.338Z",
-   "steps": 12,
+   "at": "2026-12-16T08:00:46.178Z",
+   "steps": 10,
    "verdict": "pending"
   },
   {
    "seq": 3,
    "node": "clause",
-   "at": "2026-12-16T07:55:06.342Z",
+   "at": "2026-12-16T08:00:46.185Z",
    "steps": 16,
    "verdict": "pending"
   },
   {
    "seq": 2,
    "node": "seal",
-   "at": "2026-12-16T07:55:06.345Z",
+   "at": "2026-12-16T08:00:46.187Z",
    "steps": 17,
    "verdict": "pending"
   },
   {
    "seq": 1,
    "node": "end",
-   "at": "2026-12-16T07:55:06.349Z",
+   "at": "2026-12-16T08:00:46.191Z",
    "steps": 18,
    "verdict": "valued"
   }
  ],
- "interrupts": [
-  {
-   "questions": [
-    {
-     "lineId": "p1-l1",
-     "question": "I see 62 packages that fit Thums Up 750ml, which also fits COKE-750. Confirm which before this goes into the register.",
-     "about": "THUMS-750"
-    },
-    {
-     "lineId": "p1-l4",
-     "question": "I see 34 packages that fit Amul Butter 500g. Confirm which before this goes into the register.",
-     "about": "AMUL-BTR"
-    },
-    {
-     "lineId": "p2-l2",
-     "question": "I see 56 packages that fit Thums Up 750ml, which also fits COKE-750. Confirm which before this goes into the register.",
-     "about": "THUMS-750"
-    },
-    {
-     "lineId": "p2-l8",
-     "question": "I see 19 packages that fit Lay's Magic Masala 52g. Confirm which before this goes into the register.",
-     "about": "LAYS-52"
-    },
-    {
-     "lineId": "p3-l2",
-     "question": "I see 48 packages that fit Thums Up 750ml, which also fits COKE-750. Confirm which before this goes into the register.",
-     "about": "THUMS-750"
-    }
-   ],
-   "answered": 0
-  }
- ]
+ "interrupts": []
 }

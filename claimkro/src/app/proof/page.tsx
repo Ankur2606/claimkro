@@ -24,6 +24,7 @@ const rupees = (paise: number) => `Rs ${(paise / 100).toLocaleString('en-IN')}`;
 export default function ProofPage() {
   const d = demoDetail();
   const run = d.harness;
+  const questions = run.questions as unknown as { lineId: string; question: string; answer: string | null }[];
   const accepted = run.judgments.filter((j) => j.decision === 'accept').length;
   const asked = run.judgments.filter((j) => j.decision === 'ask').length;
   const rejected = run.judgments.filter((j) => j.decision === 'reject').length;
@@ -99,7 +100,8 @@ export default function ProofPage() {
 
         <h2>What the owner was asked</h2>
         <ul className="questions">
-          {run.questions.map((q) => (
+          {questions.length === 0 && <li>No line needed the owner on this sweep: every line could be placed from what was printed on it.</li>}
+          {questions.map((q) => (
             <li key={q.lineId}>
               {q.question}
               <span className="q-state">{q.answer === null ? 'held: not answered' : q.answer}</span>
