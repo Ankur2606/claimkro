@@ -95,7 +95,9 @@ export function HarnessFlow({ register, lines, hash }: Props) {
   // close, so it renders the sentence without a figure rather than a stale one.
   const digits = typeof register === 'string' ? register.replace(/[^0-9]/g, '') : '';
   const figure = digits && Number(digits) > 0 ? register : null;
-  const sealed = hash ? `, sealed to one sha256 · ${hash}` : ', sealed to one sha256';
+  /* the hash is proof for someone who wants to check it, not something to read
+     mid sentence, so it sits under the line with a label of its own */
+  const sealed = ', sealed to one sha256';
   const closeNote = `${
     figure ? `${typeof lines === 'number' ? `${lines} lines, ` : ''}priced at cost` : 'Priced at cost'
   }${sealed}. Nobody types the number.`;
@@ -144,6 +146,11 @@ export function HarnessFlow({ register, lines, hash }: Props) {
             <p className={s.closeK}>The register closes</p>
             {figure && <p className={s.figure}>{figure}</p>}
             <p className={s.closeNote}>{closeNote}</p>
+            {hash && (
+              <p className={s.seal}>
+                <span className={s.sealK}>Seal hash</span> {hash}
+              </p>
+            )}
             <p className={s.abstain}>
               <span className={s.abstainK}>When the evidence is not there</span> {ABSTAIN} A figure nobody can defend
               is worse than none.

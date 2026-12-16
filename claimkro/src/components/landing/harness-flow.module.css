@@ -290,3 +290,7 @@
     transition: none;
   }
 }
+
+/* the seal hash is proof, not prose: small, quiet, and on its own line */
+.seal { margin: 6px 0 0; font-size: 12px; line-height: 18px; color: var(--g-text-3, #71807f); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.sealK { color: var(--g-text-3, #71807f); text-transform: uppercase; font-size: 10px; letter-spacing: .1em; margin-right: 8px; }

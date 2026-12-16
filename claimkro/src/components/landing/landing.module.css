@@ -119,3 +119,15 @@
   .proofGrid > div { padding: 34px 28px; }
   .foot { padding: 34px 48px 48px; }
 }
+
+/* a quiet control still has to look like a control: same height as the accent
+   button, hairline border, accent only on hover */
+.outline {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 24px; border-radius: var(--g-r-clay);
+  border: 1px solid rgb(255 255 255 / 22%); background: transparent;
+  color: var(--g-text); font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: border-color 140ms var(--g-ease), color 140ms var(--g-ease);
+}
+.outline:hover, .outline:focus-visible { border-color: var(--g-accent); color: var(--g-accent); }
+.outlineSm { min-height: 40px; padding: 0 16px; font-size: 14px; border-radius: 12px; }

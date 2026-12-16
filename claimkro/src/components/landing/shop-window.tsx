@@ -21,7 +21,7 @@ export function ShopWindow() {
         <Link href="/" className={s.mark} aria-label="ClaimKro">
           <Wordmark size={26} />
         </Link>
-        <Link href="/signin" className={s.ghost}>
+        <Link href="/signin" className={`${s.outline} ${s.outlineSm}`}>
           Sign in
         </Link>
       </header>
@@ -37,7 +37,7 @@ export function ShopWindow() {
               surveyor reads.
             </p>
             <div className={s.actions}>
-              <Link href="/tour" className={s.quiet}>
+              <Link href="/tour" className={s.outline}>
                 Try a tour
               </Link>
               <Link href="/portal" className={s.clay}>
