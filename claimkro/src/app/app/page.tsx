@@ -18,8 +18,9 @@ export default async function Dashboard(){
    const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true}}):null;
    const sweep=last?.valuation?{id:last.id,runId:saved?.id??null,reference:saved?.status==='reference',date:dateLong(last.capturedAt),register:last.valuation.registerValue,photos:last.photos,lines:last._count.lines,cover:last.valuation.statedCover||null}:null;
    const trend=rows.reverse().flatMap(r=>r.valuation?[{date:dateShort(r.capturedAt),register:r.valuation.registerValue,cover:r.valuation.statedCover||null}]:[]);
+   const cumulative=(kind:'out'|'in')=>{let subtotal=0;return [...money.rows].reverse().filter(r=>r.kind===kind).map(r=>(subtotal+=kind==='out'?-r.amount:r.amount));};
    return <WorkspaceShell active="/app" title={shop.name} label={sample?'Sample workspace':'Shop dashboard'} detail={sample?'Sample supplier and settlement records. Your sweeps and claim files here are private tests.':shop.city}>
-    <ProductDashboard sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state}:null} money={{paid:money.paid,in:money.in,payments:money.payments,settlements:money.settlements}}/>
+    <ProductDashboard sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state}:null} money={{paid:money.paid,in:money.in,payments:money.payments,settlements:money.settlements,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
    </WorkspaceShell>;
  }catch(error){if(error instanceof ProductError){if(error.status===401)redirect('/signin');if(error.status===409)redirect('/start/merchant');}throw error;}
 }

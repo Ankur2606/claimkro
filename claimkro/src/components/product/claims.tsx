@@ -6,6 +6,7 @@ import { rupees } from '@/lib/money';
 import { loadFrame } from '@/lib/product/browser-frame';
 import type { ClaimSource, ProductClaimView } from '@/lib/product/types';
 import s from './product.module.css';
+import { StatusBadge } from './row-signals';
 import { WorkspaceHeader } from './shell';
 
 type Photo={name:string;url:string};
@@ -43,7 +44,7 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
  <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName} · {sample?'Sample claim workspace':'Claims workspace'}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>{title}</h1>
  <p className={s.lead}>Put your loss photos, damaged quantities and costs from a saved register in one file. Nothing is sent to an insurer.</p>
  {error&&<p className={s.notice} role="alert" style={{marginBottom:10}}>{error}</p>}
- {!draft&&file?<div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card}><p className={s.eyebrow}>{file.lossType} · {file.lossDate}</p><h2>Damaged stock at cost</h2><p className={s.amount}>{rupees(file.estimatePaise)}</p><div className={s.table}>
+ {!draft&&file?<div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card}><div className={s.cardEyebrow}><p className={s.eyebrow}>{file.lossType} · {file.lossDate}</p><StatusBadge state={file.state}/></div><h2>Damaged stock at cost</h2><p className={s.amount}>{rupees(file.estimatePaise)}</p><div className={s.table}>
   <div className={s.row}><span>Saved register</span><b>{rupees(file.summary.registerPaise)}</b></div><div className={s.row}><span>Sum insured on the loss date</span><b>{file.summary.coverPaise===null?'Not on file':rupees(file.summary.coverPaise)}</b></div><div className={s.row}><span>Upper limit before policy terms</span><b>{file.coverCeiling===null?'Not calculated':rupees(file.coverCeiling)}</b></div>
  </div><p className={s.note}>The upper limit is the lower of damaged stock at cost and the stated sum insured. It is not a payout or eligibility decision.</p>
  <div className={s.sectionActions}>{file.state==='draft'&&<button className={s.primary} disabled={busy} onClick={()=>void seal()}><FileCheck2 size={17}/> {busy?'Sealing…':'Seal for download'}</button>}<a className={file.state==='draft'?s.outline:s.primary} href={`/api/product/claims/${file.id}/export`}><Download size={17}/> Download {file.state==='sealed'?'claim file':'draft'}</a><button className={s.outline} onClick={start} disabled={busy}>New file</button></div>
