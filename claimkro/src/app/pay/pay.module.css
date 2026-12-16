@@ -92,7 +92,8 @@
 .sheet > div:first-child { border-top: 0; }
 .sheet dt { font-size: 13px; color: var(--g-text-3); }
 .sheet dd { margin: 0; font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.mono { font-size: 13px; letter-spacing: 0.01em; word-break: break-all; }
+.mono { font-size: 12.5px; letter-spacing: 0.02em; word-break: normal; }
+.sheet dd { max-width: 64%; }
 .simNote { margin: 16px 0 0; font-size: 13px; font-weight: 600; color: var(--g-text-2); }
 .staged { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 8%); background: rgb(255 255 255 / 3%); font-size: 13px; line-height: 20px; color: var(--g-text-2); }
 .staged strong { color: var(--g-text); }

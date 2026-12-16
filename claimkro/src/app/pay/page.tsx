@@ -40,6 +40,15 @@ type Receipt = {
 
 const rupees = (paise: number) => money(paise);
 
+/** A long id reads as one number in groups, so a break falls on a group
+ *  boundary or not at all rather than splitting it into two stacked fields. */
+const group = (value: string, size = 8) => value.replace(new RegExp(`(.{${size}})`, 'g'), '$1 ').trim();
+
+/** A configuration value that was never set is not a fact about the payment,
+ *  so it never reaches the screen. */
+const realId = (value: string | undefined | null) =>
+  value && !/UNSET|PLACEHOLDER|undefined|null/i.test(value) ? value : null;
+
 export default function PayPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [stage, setStage] = useState<'start' | 'method' | 'app' | 'processing' | 'done'>('start');
@@ -109,8 +118,10 @@ export default function PayPage() {
       <main className={s.shell}>
         {order?.gateway.simulated && (
           <p role="status" className={s.sim}>
-            Simulated Paytm checkout. No money moves. The merchant id is {order.gateway.mid} in {order.gateway.mode} mode,
-            and the gateway values on this screen come from the deployment configuration.
+            Simulated Paytm checkout. No money moves.{' '}
+            {realId(order.gateway.mid)
+              ? `The merchant id is ${realId(order.gateway.mid)} in ${order.gateway.mode} mode, and the gateway values on this screen come from the deployment configuration.`
+              : 'The gateway values on this screen come from the deployment configuration.'}
           </p>
         )}
 
@@ -217,11 +228,11 @@ export default function PayPage() {
                   </div>
                   <div>
                     <dt>Paytm transaction id</dt>
-                    <dd className={s.mono}>{receipt.receipt.txnId}</dd>
+                    <dd className={s.mono}>{group(receipt.receipt.txnId)}</dd>
                   </div>
                   <div>
                     <dt>Bank reference</dt>
-                    <dd className={s.mono}>{receipt.receipt.bankTxnId}</dd>
+                    <dd className={s.mono}>{group(receipt.receipt.bankTxnId, 4)}</dd>
                   </div>
                   <div>
                     <dt>Order</dt>
@@ -230,7 +241,8 @@ export default function PayPage() {
                   <div>
                     <dt>Mode</dt>
                     <dd>
-                      {receipt.gateway.mode} · merchant {receipt.gateway.mid}
+                      {receipt.gateway.mode}
+                      {realId(receipt.gateway.mid) ? ` · merchant ${realId(receipt.gateway.mid)}` : ''}
                       {receipt.gateway.simulated ? ' · simulated' : ''}
                     </dd>
                   </div>
