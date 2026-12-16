@@ -26,7 +26,8 @@ export default function Clause() {
 
       <p className="k-label" style={{ marginTop: 24 }}>The clause, as arithmetic</p>
       <p className="k-d1" style={{ marginTop: 12 }}>
-        {rupees(cover)} &divide; {rupees(register)}
+        <span style={{ whiteSpace: 'nowrap' }}>{rupees(cover)}</span>{' '}
+        <span style={{ whiteSpace: 'nowrap' }}>&divide; {rupees(register)}</span>
       </p>
       <p className="k-d2" style={{ marginTop: 8, color: 'var(--ink2)' }}>= {ratio.toFixed(4)}</p>
 
@@ -45,7 +46,11 @@ export default function Clause() {
           <span className="k-rv">{rupees(deduction)}</span>
         </li>
         <li className="k-row">
-          <span className="k-rl">The most the policy can pay</span>
+          <span className="k-rl">What the clause leaves</span>
+          <span className="k-rv">{rupees(register - deduction)}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Capped at the sum insured</span>
           <span className="k-rv">{rupees(cover)}</span>
         </li>
       </ul>
