@@ -131,7 +131,10 @@ export function buildClaim(draft: ClaimDraft): ClaimFile {
     : `Every claimed quantity is covered by what sweep ${sweep.id} recorded, plus anything bought since.`;
 
   const checks = runChecks({
-    rows: sweep.lines.map((l) => ({ skuCode: l.skuCode, expectedQty: l.qty })),
+    // Only the lines the shop stands behind. A line that went back as a question
+    // is not stock the claim is asking to be paid for, and counting it made every
+    // honest claim fail the trail on its own open questions.
+    rows: sweep.lines.filter((l) => l.decision === 'accept').map((l) => ({ skuCode: l.skuCode, expectedQty: l.qty })),
     registerPaise: sweep.registerPaise,
     coverPaise: sweep.coverPaise,
     payments: draft.payments.map((p) => ({ note: p.note ?? null, lines: p.lines })),
@@ -144,7 +147,20 @@ export function buildClaim(draft: ClaimDraft): ClaimFile {
   if (unsupported.length) reasons.push(unexplainedReason);
 
   const head = headline(checks);
-  const needsSurveyor = head.needsSurveyor || Boolean(reused) || unsupported.length > 0;
+  // A reused frame or an unexplained line is a finding in its own right, and the
+  // headline has to carry it: a claim that says "Seal pack" while the reason list
+  // says the photograph was filed before the loss is the page disagreeing with
+  // itself.
+  const findings = [...(reused ? ['reused_photo'] : []), ...(unsupported.length ? ['unexplained_line'] : [])];
+  const needsSurveyor = head.needsSurveyor || findings.length > 0;
+  const headlineOut = findings.length
+    ? {
+        ...head,
+        flags: [...new Set([...head.flags, ...findings])],
+        needsSurveyor: true,
+        primaryAction: 'Route to surveyor',
+      }
+    : head;
 
   return {
     claimNo: `CK-${sweep.id.replace(/^sweep-/, '').slice(0, 6).toUpperCase()}-${draft.lossType.slice(0, 3).toUpperCase()}`,
@@ -178,7 +194,7 @@ export function buildClaim(draft: ClaimDraft): ClaimFile {
       })),
     },
     checks,
-    headline: head,
+    headline: headlineOut,
     route: needsSurveyor ? 'surveyor' : 'seal',
     reasons,
   };

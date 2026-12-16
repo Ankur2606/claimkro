@@ -107,7 +107,11 @@ export function runChecks(input: CheckInput): Check[] {
   // up to the cover.
   const claimPaise = registerPaise; // a total loss is the whole register
   const insideRegister = claimPaise <= registerPaise;
-  const insideCover = claimPaise <= coverPaise;
+  // Being over the cover is a payout rule, not a suspicion. A shop that declared
+  // less cover than it holds is the ordinary case this product exists to price,
+  // so the claim is not failed for it: it is paid up to the cover and the rest
+  // is the merchant's, said in rupees on the same line.
+  const overCover = Math.max(0, claimPaise - coverPaise);
   let waitOk = true;
   if (input.raisedSignedAt && input.raisedPaise) {
     const loss = input.lossAt ? Date.parse(input.lossAt) : Date.parse(input.raisedSignedAt);
@@ -116,10 +120,12 @@ export function runChecks(input: CheckInput): Check[] {
   out.push({
     name: 'claim_cap_and_wait',
     label: 'Claim capped at the register value, and the 15 day wait on a raised cover',
-    result: insideRegister && insideCover && waitOk ? PASS : FLAG,
-    reason: insideRegister && insideCover
-      ? `claim Rs ${(claimPaise / 100).toFixed(0)} sits inside the register and inside the cover`
-      : `claim Rs ${(claimPaise / 100).toFixed(0)} against cover Rs ${(coverPaise / 100).toFixed(0)}: paid to the cover only`,
+    result: insideRegister && waitOk ? PASS : FLAG,
+    reason: insideRegister
+      ? overCover > 0
+        ? `claim Rs ${(claimPaise / 100).toFixed(0)} sits inside the register. The cover is Rs ${(coverPaise / 100).toFixed(0)}, so the insurer pays to the cover and the merchant carries the remaining Rs ${(overCover / 100).toFixed(0)}.`
+        : `claim Rs ${(claimPaise / 100).toFixed(0)} sits inside the register and inside the cover`
+      : `claim Rs ${(claimPaise / 100).toFixed(0)} is above the register value Rs ${(registerPaise / 100).toFixed(0)}, which no sweep supports`,
   });
 
   out.push({
