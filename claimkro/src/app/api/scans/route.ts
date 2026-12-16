@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
 import { evaluate } from '@/lib/domain/averageClause';
-import { readSession, SESSION_COOKIE } from '@/lib/auth/session';
+import { readAnySession } from '@/lib/auth/session';
 import { cookies } from 'next/headers';
 
 export const dynamic = 'force-dynamic';
@@ -22,7 +22,7 @@ const MAX_LINES = 80;
 type InLine = { skuCode?: unknown; qty?: unknown; unitCostPaise?: unknown; confidence?: unknown; decision?: unknown; shelf?: unknown };
 
 export async function POST(request: Request) {
-  const session = readSession(cookies().get(SESSION_COOKIE)?.value);
+  const session = readAnySession(cookies());
   if (!session) return Response.json({ error: 'sign in to save a sweep' }, { status: 401 });
 
   const db = database();

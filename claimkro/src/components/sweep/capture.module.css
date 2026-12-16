@@ -65,3 +65,72 @@
 .askTyped{display:flex;align-items:center;gap:10px}
 .askInput{flex:1;font-size:14px;line-height:20px;color:#F2F2EF;background:transparent;border:1px solid #3A3A36;border-radius:2px;padding:8px 10px}
 .askInput::placeholder{color:#6A6A64}
+
+/* The sample photographs, and the chain of states behind a read. */
+.sampleRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2, 8px);
+  margin: var(--s-2, 8px) 0 var(--s-3, 12px);
+}
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 0 var(--s-2, 8px);
+  background: transparent;
+  border: 1px solid #2a2a26;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sample[data-on='yes'] { border-color: #f2f2ef; }
+.sampleImg { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.sampleName { font-size: var(--t-11, 11px); line-height: var(--lh-11, 14px); padding: 0 var(--s-2, 8px); color: #f2f2ef; }
+.sampleAbout { font-size: var(--t-11, 11px); line-height: var(--lh-11, 14px); padding: 0 var(--s-2, 8px); color: #8a8a84; }
+.steps {
+  list-style: none;
+  margin: var(--s-2, 8px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #1c1c19;
+  width: 100%;
+  text-align: left;
+}
+.step {
+  display: grid;
+  grid-template-columns: 64px 58px minmax(0, 1fr);
+  gap: var(--s-2, 8px);
+  background: #0d0d0d;
+  padding: var(--s-2, 8px) var(--s-3, 12px);
+  align-items: baseline;
+}
+.stepKey, .stepState {
+  font-family: var(--mono);
+  font-size: var(--t-11, 11px);
+  line-height: var(--lh-11, 14px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8a84;
+}
+.step[data-state='refused'] .stepState { color: #e8a79e; }
+.step[data-state='ask'] .stepState { color: #e8d79e; }
+.step[data-state='pass'] .stepState { color: #9ec9a4; }
+.stepReason { font-size: var(--t-13, 13px); line-height: var(--lh-13, 18px); color: #c8c8c2; }
+.refusal {
+  border-left: 2px solid #e8a79e;
+  padding: var(--s-2, 8px) 0 var(--s-2, 8px) var(--s-3, 12px);
+  margin: var(--s-2, 8px) 0 0;
+  text-align: left;
+}
+.refusalStep {
+  font-family: var(--mono);
+  font-size: var(--t-11, 11px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8a79e;
+  margin: 0 0 4px;
+}
+.refusalText { font-size: var(--t-13, 13px); line-height: var(--lh-13, 18px); color: #f2f2ef; margin: 0; }

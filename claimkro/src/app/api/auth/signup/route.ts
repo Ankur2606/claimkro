@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { database } from '@/lib/db';
 import { hashPassword, passwordProblem } from '@/lib/auth/password';
-import { SESSION_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
+import { DEMO_COOKIE, SESSION_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,7 +30,11 @@ export async function POST(request: Request) {
 
   const existing = await db.user.findUnique({ where: { email }, select: { id: true } });
   if (existing) {
-    return NextResponse.json({ error: 'there is already an account on that address. Sign in instead.' }, { status: 409 });
+    // The demo shop's cookie goes with the sign in, so a merchant session never
+  // sits beside a demo session and the demo shop is never writable from here.
+  cookies().delete(DEMO_COOKIE);
+
+  return NextResponse.json({ error: 'there is already an account on that address. Sign in instead.' }, { status: 409 });
   }
 
   const user = await db.user.create({

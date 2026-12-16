@@ -1,7 +1,7 @@
 import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
 import { deleteShop, saveShop } from '@/lib/shop/store';
-import { readSession, SESSION_COOKIE } from '@/lib/auth/session';
+import { readAnySession } from '@/lib/auth/session';
 import { cookies } from 'next/headers';
 
 export const dynamic = 'force-dynamic';
@@ -24,7 +24,7 @@ export async function DELETE() {
  * merchant, only the fields.
  */
 export async function POST(request: Request) {
-  const session = readSession(cookies().get(SESSION_COOKIE)?.value);
+  const session = readAnySession(cookies());
   if (!session) return Response.json({ error: 'sign in to save your shop' }, { status: 401 });
 
   const db = database();

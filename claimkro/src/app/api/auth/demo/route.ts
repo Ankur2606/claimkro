@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { database } from '@/lib/db';
 import { openDemoShop } from '@/lib/auth/demo';
-import { SESSION_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
+import { DEMO_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -30,7 +30,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'this deployment has no signing key, so no session can be set' }, { status: 503 });
   }
 
-  cookies().set(SESSION_COOKIE, token, {
+  cookies().set(DEMO_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',

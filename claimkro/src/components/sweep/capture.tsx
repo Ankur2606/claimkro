@@ -97,12 +97,32 @@ async function frameAsPng(url: string): Promise<string> {
   return canvas.toDataURL('image/png');
 }
 
+/**
+ * The five sample photographs a judge can pick.
+ *
+ * Ordinary shop photos, ungraded on purpose, so what the detector does with them
+ * is what it would do with a photo someone took that morning. The last one is a
+ * wall with a switchboard: it is there so the refusal is part of the demo.
+ */
+const SAMPLES: { name: string; file: string; about: string }[] = [
+  { name: 'Good light', file: 'shelf-good-light.jpg', about: 'Straight on, neat rows' },
+  { name: 'Low light', file: 'shelf-low-light.jpg', about: 'Hard shadow across half the frame' },
+  { name: 'On an angle', file: 'shelf-angle.jpg', about: 'Perspective running away, one shelf cut off' },
+  { name: 'Gaps on the shelf', file: 'shelf-gaps.jpg', about: 'Stock sold, bare board showing' },
+  { name: 'Not a shelf', file: 'not-a-shelf.jpg', about: 'A wall with a switchboard' },
+];
+
+type StepState = { key: string; state: 'pass' | 'ask' | 'refused' | 'skipped'; reason: string; ms: number };
+
 function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash: string }[]; onRead: () => void }) {
   const [run, setRun] = useState<RunResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number | null>>({});
+  const [sample, setSample] = useState<{ name: string; url: string } | null>(null);
+  const [steps, setSteps] = useState<StepState[]>([]);
+  const [refused, setRefused] = useState<{ reason: string; step: string } | null>(null);
 
   /**
    * Send one answer back and take the register the server recomputes.
@@ -140,14 +160,27 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
   const runSweep = async () => {
     setBusy(true);
     setNote(null);
+    setRefused(null);
     try {
-      const image = await frameAsPng(frames[0].url);
+      const image = sample ? await frameAsPng(sample.url) : await frameAsPng(frames[0].url);
       const response = await fetch('/api/harness/read', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ image, shelf: frames[0].key }),
+        body: JSON.stringify({ image, shelf: sample ? 'storeroom' : frames[0].key, sample: sample?.name ?? null }),
       });
-      const body = (await response.json()) as RunResult & { error?: string };
+      const body = (await response.json()) as RunResult & {
+        error?: string;
+        refused?: boolean;
+        reason?: string;
+        step?: string;
+        steps?: StepState[];
+      };
+      setSteps(body.steps ?? []);
+      if (response.status === 422 && body.refused) {
+        setRefused({ reason: body.reason ?? 'The detector refused this frame.', step: body.step ?? 'detect' });
+        setRun(null);
+        return;
+      }
       if (!response.ok) {
         setNote(body.error ?? 'The sweep did not run.');
         return;
@@ -203,12 +236,47 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
 
   if (!run) {
     return (
-      <span className={styles.saveWrap}>
+      <div className={styles.result}>
+        <p className={styles.resultHead}>Or read one of the sample photographs</p>
+        <div className={styles.sampleRow}>
+          {SAMPLES.map((smp) => (
+            <button
+              key={smp.file}
+              type="button"
+              className={styles.sample}
+              data-on={sample?.name === smp.name ? 'yes' : 'no'}
+              onClick={() => setSample({ name: smp.name, url: `/samples/${smp.file}` })}
+              disabled={busy}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/samples/${smp.file}`} alt="" className={styles.sampleImg} />
+              <span className={styles.sampleName}>{smp.name}</span>
+              <span className={styles.sampleAbout}>{smp.about}</span>
+            </button>
+          ))}
+        </div>
         <button type="button" className={styles.under} onClick={() => void runSweep()} disabled={busy}>
-          {busy ? 'Reading the shelf…' : 'Read this shelf'}
+          {busy ? 'Reading the shelf…' : sample ? `Read the ${sample.name.toLowerCase()} frame` : 'Read this shelf'}
         </button>
+        {refused && (
+          <div className={styles.refusal} role="alert">
+            <p className={styles.refusalStep}>Refused at the {refused.step} step</p>
+            <p className={styles.refusalText}>{refused.reason}</p>
+          </div>
+        )}
+        {steps.length > 0 && (
+          <ul className={styles.steps}>
+            {steps.map((st) => (
+              <li key={st.key} className={styles.step} data-state={st.state}>
+                <span className={styles.stepKey}>{st.key}</span>
+                <span className={styles.stepState}>{st.state}</span>
+                <span className={styles.stepReason}>{st.reason}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {note && <span className={styles.error}>{note}</span>}
-      </span>
+      </div>
     );
   }
 
@@ -217,6 +285,20 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
       <p className={styles.resultHead}>
         {run.shelf} · {run.lines.length} {run.lines.length === 1 ? 'line' : 'lines'} · read by {run.provider}
       </p>
+      <button
+        type="button"
+        className={styles.under}
+        onClick={() => {
+          setRun(null);
+          setAnswers({});
+          setSteps([]);
+          setRefused(null);
+          setNote(null);
+          setSaved(false);
+        }}
+      >
+        Read another frame
+      </button>
       <ul className={styles.lines}>
         {run.lines.map((l) => (
           <li key={l.lineId} className={styles.line}>
@@ -228,6 +310,17 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
           </li>
         ))}
       </ul>
+      {steps.length > 0 && (
+        <ul className={styles.steps}>
+          {steps.map((st) => (
+            <li key={st.key} className={styles.step} data-state={st.state}>
+              <span className={styles.stepKey}>{st.key}</span>
+              <span className={styles.stepState}>{st.state}</span>
+              <span className={styles.stepReason}>{st.reason}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       {run.valuation && (
         <p className={styles.register}>
           Register {rupeesFromPaise(run.valuation.registerValuePaise)} · band {rupeesFromPaise(run.valuation.bandLowPaise)} to {rupeesFromPaise(run.valuation.bandHighPaise)}

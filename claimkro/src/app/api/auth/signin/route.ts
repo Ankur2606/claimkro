@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { database } from '@/lib/db';
 import { verifyPassword } from '@/lib/auth/password';
-import { SESSION_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
+import { DEMO_COOKIE, SESSION_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +26,11 @@ export async function POST(request: Request) {
   const user = await db.user.findUnique({ where: { email }, select: { id: true, passwordHash: true } });
   const ok = user ? await verifyPassword(password, user.passwordHash) : false;
   if (!user || !ok) {
-    return NextResponse.json({ error: 'that email and password do not match an account' }, { status: 401 });
+    // The demo shop's cookie goes with the sign in, so a merchant session never
+  // sits beside a demo session and the demo shop is never writable from here.
+  cookies().delete(DEMO_COOKIE);
+
+  return NextResponse.json({ error: 'that email and password do not match an account' }, { status: 401 });
   }
 
   const token = signSession(user.id, Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);

@@ -5,13 +5,12 @@
  */
 import { cookies } from 'next/headers';
 import { database } from '@/lib/db';
-import { SESSION_COOKIE, readSession } from '@/lib/auth/session';
+import { readAnySession } from '@/lib/auth/session';
 
 export type Account = { email: string; merchantId: string };
 
 export async function getAccount(): Promise<Account | null> {
-  const raw = cookies().get(SESSION_COOKIE)?.value;
-  const session = readSession(raw);
+  const session = readAnySession(cookies());
   if (!session) return null;
 
   const db = database();

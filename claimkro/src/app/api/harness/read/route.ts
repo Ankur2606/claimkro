@@ -26,7 +26,7 @@ const SHELF_NAME: Record<string, string> = {
  * judge ran, the response says so, and the screen must not imply otherwise.
  */
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => ({}))) as { image?: string; shelf?: string };
+  const body = (await request.json().catch(() => ({}))) as { image?: string; shelf?: string; sample?: string };
 
   const dataUrl = typeof body.image === 'string' ? body.image : '';
   const comma = dataUrl.indexOf(',');
@@ -41,12 +41,38 @@ export async function POST(request: Request) {
 
   const shelf = SHELF_NAME[(body.shelf ?? 'storeroom').toLowerCase()] ?? 'Storeroom';
   const started = Date.now();
+  const steps: { key: string; state: 'pass' | 'ask' | 'refused' | 'skipped'; reason: string; ms: number }[] = [];
 
   let readings;
+  const detectAt = Date.now();
   try {
     readings = readShelf(bytes, CATALOG);
   } catch {
     return NextResponse.json({ error: 'that frame could not be decoded as a PNG' }, { status: 400 });
+  }
+  steps.push({
+    key: 'detect',
+    state: readings.length ? 'pass' : 'refused',
+    reason: readings.length
+      ? `${readings.length} product rows found in the frame`
+      : 'no shelf-like content: the frame reads as a flat surface with no product rows, so nothing was counted',
+    ms: Date.now() - detectAt,
+  });
+
+  if (readings.length === 0) {
+    return NextResponse.json(
+      {
+        refused: true,
+        step: 'detect',
+        sample: typeof body.sample === 'string' ? body.sample : null,
+        reason:
+          'The detector refused this frame at the detect step: it found no product rows, no shelf edges and no repeated package shapes. Nothing was counted and no register was produced.',
+        steps,
+        provider: 'baseline',
+        note: 'No model ran on this frame. The refusal is the detector own, not a staged failure.',
+      },
+      { status: 422, headers: { 'cache-control': 'no-store' } },
+    );
   }
 
   const lines = readings.map((reading, index) => {
@@ -75,8 +101,31 @@ export async function POST(request: Request) {
     };
   });
 
+  const matchedCount = lines.filter((l) => l.skuName).length;
   const accepted = lines.filter((l) => l.decision === 'accept');
+  const askedLines = lines.filter((l) => l.decision === 'ask');
   const registerPaise = accepted.reduce((sum, l) => sum + l.valuePaise, 0);
+
+  steps.push({
+    key: 'match',
+    state: matchedCount === lines.length ? 'pass' : matchedCount > 0 ? 'ask' : 'refused',
+    reason: `${matchedCount} of ${lines.length} rows resolved to a SKU in the catalogue`,
+    ms: 0,
+  });
+  steps.push({
+    key: 'quantity',
+    state: askedLines.length ? 'ask' : 'pass',
+    reason: askedLines.length
+      ? `${askedLines.length} line${askedLines.length === 1 ? '' : 's'} under the confidence floor went back as questions`
+      : 'every quantity cleared the confidence floor',
+    ms: 0,
+  });
+  steps.push({
+    key: 'price',
+    state: 'pass',
+    reason: 'each accepted line valued at cost from the catalogue, never at retail',
+    ms: 0,
+  });
 
   const db = database();
   const account = db ? await getAccount() : null;
@@ -91,10 +140,29 @@ export async function POST(request: Request) {
 
   const valuation = valueRegister(registerPaise, policy);
 
+  steps.push({
+    key: 'policy',
+    state: valuation ? 'pass' : 'skipped',
+    reason: valuation
+      ? `register compared against cover Rs ${Math.round((policy?.sumInsured ?? 0) / 100)}`
+      : 'nothing accepted, so there was no register to compare against cover',
+    ms: 0,
+  });
+  steps.push({
+    key: 'claim',
+    state: valuation ? 'pass' : 'skipped',
+    reason: valuation
+      ? 'a claim file can be built on this register, with these lines and these frame hashes'
+      : 'no register, so no claim file',
+    ms: 0,
+  });
+
   return NextResponse.json(
     {
       provider: 'baseline',
       judge: 'rules',
+      sample: typeof body.sample === 'string' ? body.sample : null,
+      steps,
       note: 'No vision model and no judge ran on this frame. The detector read the pixels, the confidence floor decided what to accept, and lines under it came back as questions.',
       shelf,
       ms: Date.now() - started,

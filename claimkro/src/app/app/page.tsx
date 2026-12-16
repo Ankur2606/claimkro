@@ -4,7 +4,7 @@ import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
 import { loadDashboard } from '@/lib/account/dashboard';
 import { DEMO_EMAIL } from '@/lib/auth/demo';
-import { readSession, SESSION_COOKIE } from '@/lib/auth/session';
+import { readAnySession } from '@/lib/auth/session';
 import { cookies } from 'next/headers';
 import { rupees } from '@/lib/money';
 import s from './app.module.css';
@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
  * empty state, never the demo shop's.
  */
 export default async function AccountHome() {
-  const session = readSession(cookies().get(SESSION_COOKIE)?.value);
+  const session = readAnySession(cookies());
   // A stranger sees the working app, not a sign up. The demo shop opens itself
   // and the session it sets is a real one.
   if (!session) redirect('/api/auth/demo');
