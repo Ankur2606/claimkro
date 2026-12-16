@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Camera, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, Play, ShieldCheck, Trash2 } from 'lucide-react';
+import { loadFrame, type LocalFrame } from '@/lib/product/browser-frame';
 import { rupees } from '@/lib/money';
 import type { ProductFrameView, ProductLine, ProductRun } from '@/lib/product/types';
 import s from './product.module.css';
@@ -11,39 +12,6 @@ const samplePhotos=[{name:'Good light',src:'/samples/shelf-good-light.jpg'},{nam
 const frameLabel={upload:'Uploaded photo',camera:'Camera photo',sample:'Sample photo',video:'Still from video'};
 const delay=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
 
-type LocalFrame={url:string;name:string;source:ProductFrameView['source']};
-async function png(image:CanvasImageSource,width:number,height:number){
- if(width<32||height<32)throw new Error('Choose a photo with enough detail to read.');
- for(const bound of [900,760,640,520,420]){
-   const ratio=Math.min(1,bound/Math.max(width,height));
-   const canvas=document.createElement('canvas');canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
-   const ctx=canvas.getContext('2d');if(!ctx)break;
-   ctx.drawImage(image,0,0,canvas.width,canvas.height);
-   const data=canvas.toDataURL('image/png');
-   if(data.length<=1_460_000)return data;
- }
- throw new Error('This frame could not be reduced to a readable size.');
-}
-const mediaOnce=(target:HTMLVideoElement,success:string)=>new Promise<void>((resolve,reject)=>{
- const clean=()=>{clearTimeout(timer);target.removeEventListener(success,ok);target.removeEventListener('error',bad);};
- const ok=()=>{clean();resolve();};const bad=()=>{clean();reject(new Error('This browser could not read the video. Choose an MP4 or upload a photo.'));};
- const timer=setTimeout(bad,8000);
- target.addEventListener(success,ok,{once:true});target.addEventListener('error',bad,{once:true});
-});
-async function loadFrame(frame:LocalFrame){
- if(frame.source==='video'){
-   const video=document.createElement('video');video.preload='auto';video.muted=true;video.playsInline=true;
-   try{
-     const ready=mediaOnce(video,'loadeddata');video.src=frame.url;await ready;
-     if(!Number.isFinite(video.duration)||video.duration<0.2||video.duration>31)throw new Error('Use a clip between 1 and 30 seconds.');
-     const seek=mediaOnce(video,'seeked');video.currentTime=video.duration/2;await seek;
-     return await png(video,video.videoWidth,video.videoHeight);
-   }finally{video.removeAttribute('src');video.load();}
- }
- const image=new Image();image.src=frame.url;
- try{await image.decode();}catch{throw new Error('This image format could not be read. Try a JPEG or PNG.');}
- return png(image,image.naturalWidth,image.naturalHeight);
-}
 async function request<T>(url:string,body?:Record<string,unknown>):Promise<T>{
  const res=await fetch(url,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
  const data=await res.json().catch(()=>null);
@@ -140,7 +108,7 @@ export function ProductSweep({sample,resumeId,shopName}:{sample:boolean;resumeId
  <p className={s.eyebrow} style={{marginTop:16}}>{finished?'Saved register':'Confirmed stock at cost'}</p><p className={s.amount}>{run.accepted?rupees(run.totalPaise):'No value yet'}</p>
  {run.coverPaise!==null&&<p className={s.note}>{rupees(run.coverPaise)} sum insured on file for this sweep.</p>}
  {!finished&&!run.totalPaise&&<p className={s.note}>No purchase-backed costs have been confirmed. <Link href="/start/merchant">Add supplier records</Link> before starting a new read.</p>}
- <div className={s.sectionActions}>{finished?<><Link href="/app" className={s.primary}>Open dashboard <ArrowRight size={16}/></Link><Link href="/claims" className={s.outline}>Open claim file</Link><Link href="/transactions" className={s.outline}>View money trail</Link></>:<button className={s.primary} disabled={!canSave||busy} onClick={()=>void action({action:'save'})}>Save stock register <ArrowRight size={16}/></button>}</div>
+ <div className={s.sectionActions}>{finished?<><Link href="/app" className={s.primary}>Open dashboard <ArrowRight size={16}/></Link><Link href={`/claims?new=1&scan=${encodeURIComponent(run.scanId??'')}`} className={s.outline}>Open claim file</Link><Link href="/transactions" className={s.outline}>View money trail</Link></>:<button className={s.primary} disabled={!canSave||busy} onClick={()=>void action({action:'save'})}>Save stock register <ArrowRight size={16}/></button>}</div>
  </section>}
  </div><section className={s.card} aria-labelledby="trace-title"><p className={s.eyebrow}>Server activity</p><h2 id="trace-title">Sweep trace</h2>
  {focus&&<>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={`Frame: ${focus.name}`} className={s.activeFrame} src={focus.imageUrl}/><p className={s.note}>{focus.name} · {frameLabel[focus.source]}</p></>}

@@ -53,6 +53,7 @@ model Merchant {
   settlements Settlement[]
   claims   Claim[]
   productSweeps ProductSweep[]
+  productClaims ProductClaim[]
 }
 
 model Policy {
@@ -268,4 +269,37 @@ model ProductTrace {
   detail     String
   createdAt  DateTime @default(now())
   @@index([sweepId, createdAt])
+}
+
+model ProductClaim {
+  id             String @id @default(cuid())
+  merchantId     String
+  merchant       Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  scanId         String
+  clientKey      String
+  state          String @default("draft")
+  lossType       String
+  lossDate       String
+  estimatePaise  Int
+  coverCeiling   Int?
+  checks         Json
+  lines          Json
+  summary        Json
+  digest         String?
+  createdAt      DateTime @default(now())
+  sealedAt       DateTime?
+  photos         ProductClaimPhoto[]
+  @@unique([merchantId, clientKey])
+  @@index([merchantId, createdAt])
+}
+
+model ProductClaimPhoto {
+  id           String @id @default(cuid())
+  claimId      String
+  claim        ProductClaim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  name         String
+  sha256       String
+  image        Bytes
+  createdAt    DateTime @default(now())
+  @@index([claimId, createdAt])
 }

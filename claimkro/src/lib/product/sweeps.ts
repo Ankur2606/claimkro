@@ -1,15 +1,14 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { readPhoto } from '@/lib/harness/read-photo';
 import { priceLines } from '@/lib/harness/register';
 import { scanText } from '@/lib/harness/guardrail';
 import { valueRegister } from '@/lib/harness/valuation';
 import { purchaseCosts } from '@/lib/shop/workspace';
+import { parseEncodedFrame } from './encoded-frame';
 import { ProductError, type Access } from './access';
 import type { Candidate, ProductAnswer, ProductFrameView, ProductLine, ProductRun } from './types';
 
-const PREFIX=Buffer.from('89504e470d0a1a0a','hex');
-const MAX_IMAGE=1_100_000;
 const MAX_FRAMES=4;
 const MAX_ATTEMPTS=3;
 const LEASE_MS=65_000;
@@ -52,13 +51,7 @@ export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<
  const name=typeof payload.name==='string'?payload.name.trim().slice(0,50):'';
  const source=typeof payload.source==='string'&&sourceOptions.includes(payload.source)?payload.source:'';
  if(!name||!source||(!sample&&source==='sample'))throw new ProductError('Choose a valid source for this frame.',400);
- const data=typeof payload.image==='string'?payload.image:'';
- if(data.length>Math.ceil(MAX_IMAGE/3)*4+30||!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(data))throw new ProductError('The frame must be a PNG under 1.1 MB after resizing.',400);
- const image=Buffer.from(data.slice(22),'base64');
- if(image.length<64||image.length>MAX_IMAGE||!image.subarray(0,8).equals(PREFIX)||image.toString('ascii',12,16)!=='IHDR')throw new ProductError('This frame is not a valid PNG.',400);
- const w=image.readUInt32BE(16),h=image.readUInt32BE(20);
- if(w<32||h<32||w>1000||h>1000)throw new ProductError('The resized image must be between 32 and 1,000 pixels on each side.',400);
- const sha256=createHash('sha256').update(image).digest('hex');
+ const {image,sha256,w,h}=parseEncodedFrame(payload.image);
  return db.$transaction(async tx=>{
    const run=await tx.productSweep.findFirst({where:{id,merchantId:shop.id,status:'open'},select:{id:true,_count:{select:{frames:true}}}});
    if(!run)throw new ProductError('Open an unsaved sweep before adding a photo.',404);

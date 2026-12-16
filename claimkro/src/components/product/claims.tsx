@@ -1,0 +1,61 @@
+'use client';
+import Link from 'next/link';
+import { useRef, useState } from 'react';
+import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, Download, FileCheck2, FileImage, FlaskConical, Info, ShieldCheck } from 'lucide-react';
+import { rupees } from '@/lib/money';
+import { loadFrame } from '@/lib/product/browser-frame';
+import type { ClaimSource, ProductClaimView } from '@/lib/product/types';
+import s from './product.module.css';
+
+type Photo={name:string;url:string};
+export function ProductClaims({shopName,sample,source,saved,today}:{shopName:string;sample:boolean;source:ClaimSource|null;saved:ProductClaimView|null;today:string}){
+ const [file,setFile]=useState(saved),[draft,setDraft]=useState(!saved),[busy,setBusy]=useState(false),[error,setError]=useState(''),[photos,setPhotos]=useState<Photo[]>([]),[lossType,setLossType]=useState('Flood'),[lossDate,setLossDate]=useState(today),[qty,setQty]=useState<Record<string,string>>({}),[filter,setFilter]=useState('');
+ const clientKey=useRef('');
+ function choosePhotos(files:FileList|null){
+  if(!files?.length)return;
+  if(files.length>2||Array.from(files).some(f=>f.size>30_000_000)){setError('Choose up to two photos, no larger than 30 MB each.');return;}
+  photos.filter(p=>p.url.startsWith('blob:')).forEach(p=>URL.revokeObjectURL(p.url));setPhotos(Array.from(files).map(f=>({name:f.name,url:URL.createObjectURL(f)})));setError('');
+ }
+ function start(){clientKey.current='';setDraft(true);setQty({});setFilter('');setPhotos([]);setError('');}
+ async function build(e:React.FormEvent){
+  e.preventDefault();if(!source||busy)return;setError('');
+  const damaged=Object.entries(qty).filter(([,v])=>Number(v)>0).map(([skuCode,v])=>({skuCode,qty:Number(v)}));
+  if(!damaged.length||!photos.length){setError('Add at least one damaged quantity and one loss photo.');return;}
+  setBusy(true);
+  try{
+    if(!clientKey.current)clientKey.current=crypto.randomUUID();
+    const encoded=await Promise.all(photos.map(p=>loadFrame({...p,source:'upload'})));
+    const res=await fetch('/api/product/claims',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({clientKey:clientKey.current,scanId:source.id,lossType,lossDate,damaged,photos:encoded})});
+    const result=await res.json();if(!res.ok)throw new Error(result.error??'The claim was not created.');
+    setFile(result);setDraft(false);photos.filter(p=>p.url.startsWith('blob:')).forEach(p=>URL.revokeObjectURL(p.url));setPhotos([]);history.replaceState(null,'',`/claims?id=${encodeURIComponent(result.id)}`);window.scrollTo(0,0);
+  }catch(e){setError(e instanceof Error?e.message:'The claim file could not be created.');}finally{setBusy(false);}
+ }
+ async function seal(){
+  if(!file||busy)return;setBusy(true);setError('');
+  try{const res=await fetch(`/api/product/claims/${file.id}`,{method:'POST'});const data=await res.json();if(!res.ok)throw new Error(data.error??'The pack could not be sealed.');setFile(data);}
+  catch(e){setError(e instanceof Error?e.message:'The pack could not be sealed.');}finally{setBusy(false);}
+ }
+ const items=source?.lines.filter(l=>l.name.toLowerCase().includes(filter.trim().toLowerCase()))??[];
+ const picked=Object.values(qty).filter(value=>Number(value)>0).length;
+ const title=!draft&&file?file.state==='sealed'?'Sealed for download':file.state==='needs_review'?'Needs review':'Draft saved':'Claim file';
+ return <div className={s.shell}><header className={s.header}><Link href="/app" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/app" className={s.outline}>Dashboard <ArrowRight size={16}/></Link></header>
+ <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName} · {sample?'Sample claim workspace':'Claims workspace'}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>{title}</h1>
+ <p className={s.lead}>Put your loss photos, damaged quantities and costs from a saved register in one file. Nothing is sent to an insurer.</p>
+ {error&&<p className={s.notice} role="alert" style={{marginBottom:10}}>{error}</p>}
+ {!draft&&file?<div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card}><p className={s.eyebrow}>{file.lossType} · {file.lossDate}</p><h2>Damaged stock at cost</h2><p className={s.amount}>{rupees(file.estimatePaise)}</p><div className={s.table}>
+  <div className={s.row}><span>Saved register</span><b>{rupees(file.summary.registerPaise)}</b></div><div className={s.row}><span>Sum insured on the loss date</span><b>{file.summary.coverPaise===null?'Not on file':rupees(file.summary.coverPaise)}</b></div><div className={s.row}><span>Upper limit before policy terms</span><b>{file.coverCeiling===null?'Not calculated':rupees(file.coverCeiling)}</b></div>
+ </div><p className={s.note}>The upper limit is the lower of damaged stock at cost and the stated sum insured. It is not a payout or eligibility decision.</p>
+ <div className={s.sectionActions}>{file.state==='draft'&&<button className={s.primary} disabled={busy} onClick={()=>void seal()}><FileCheck2 size={17}/> {busy?'Sealing…':'Seal for download'}</button>}<a className={file.state==='draft'?s.outline:s.primary} href={`/api/product/claims/${file.id}/export`}><Download size={17}/> Download {file.state==='sealed'?'claim file':'draft'}</a><button className={s.outline} onClick={start} disabled={busy}>New file</button></div>
+ {file.digest&&<p className={s.note}>Sealed fingerprint: <code>{file.digest.slice(0,16)}…</code></p>}
+ </section><section className={s.card}><h2>Items and photos</h2>{file.lines.map(l=><div className={s.row} key={l.skuCode}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.amountPaise)}</b></div>)}<div className={s.samples}>{file.photos.map(p=><a href={p.imageUrl} key={p.id}>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={p.name} src={p.imageUrl}/><span>{p.name}</span></a>)}</div></section></div>
+ <section className={s.card}><h2>Checks</h2><ol className={s.trace}>{file.checks.map(c=><li key={c.label} data-outcome={c.outcome==='review'?'failed':'done'}>{c.outcome==='review'?<CircleAlert size={18}/>:c.outcome==='pass'?<CheckCircle2 size={18}/>:<Info size={18}/>}<div><b>{c.label}</b><p>{c.detail}</p></div></li>)}</ol></section></div>
+ :!source?<section className={s.card}><h2>No saved register yet</h2><p className={s.lead}>Save a purchase-backed shelf sweep before creating a claim file.</p><Link href="/sweep" className={s.primary}>Start shelf sweep <ArrowRight size={16}/></Link></section>
+ :<form onSubmit={build} className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Saved sweep · {source.date}</p><h2>Damage details</h2><p className={s.note}>The selected register has {rupees(source.registerPaise)} of stock at cost.</p><div className={s.form} style={{marginTop:14}}><div className={s.options}><label>Loss type<select value={lossType} onChange={e=>setLossType(e.target.value)}><option>Flood</option><option>Fire</option><option>Other</option></select></label><label>Date of loss<input required type="date" value={lossDate} min={source.date} max={today} onChange={e=>setLossDate(e.target.value)}/></label></div><label>Find a product<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="Search saved stock"/></label></div>
+ {items.length>0?<div className={s.table}>{items.map(l=><label className={s.row} key={l.skuCode}><span>{l.name}<small style={{display:'block'}}>{l.qty} counted · {rupees(l.unitCostPaise)} per pack</small></span><input type="number" className={s.qty} inputMode="numeric" min="0" max="10000" step="1" placeholder="0" aria-label={`Damaged quantity for ${l.name}`} value={qty[l.skuCode]??''} onChange={e=>setQty(v=>({...v,[l.skuCode]:e.target.value}))}/></label>)}</div>:<p className={s.note}>No products match this search.</p>}
+ </section></div><section className={s.card}><h2>Loss photos</h2><div className={s.form}><label><FileImage size={18}/> Attach one or two images<input type="file" accept="image/*" multiple onChange={e=>choosePhotos(e.target.files)}/></label></div>
+ {sample&&<button className={s.outline} type="button" style={{marginTop:10}} onClick={()=>{photos.filter(p=>p.url.startsWith('blob:')).forEach(p=>URL.revokeObjectURL(p.url));setPhotos([{name:'Illustrative flood damage',url:'/claims/flood.jpg'}]);}}><FlaskConical size={16}/> Use a sample loss photo</button>}
+ <div className={s.samples}>{photos.map((p,i)=><div key={p.name+i}>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={p.name} src={p.url}/></div>)}</div>
+ <p className={s.note}>{photos.length} {photos.length===1?'photo':'photos'} · {picked} {picked===1?'product':'products'} selected.</p><button className={s.primary} disabled={busy||!photos.length||!picked} style={{marginTop:14}}>{busy?'Computing and saving…':'Build claim file'} <ArrowRight size={16}/></button>{saved&&<button className={s.outline} style={{marginTop:10}} type="button" onClick={()=>{setFile(saved);setDraft(false);setError('');}}>Back to saved file</button>}
+ </section></form>}
+ </main></div>;
+}
