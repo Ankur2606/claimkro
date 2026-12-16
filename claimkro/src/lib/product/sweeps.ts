@@ -51,7 +51,13 @@ export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<
  const name=typeof payload.name==='string'?payload.name.trim().slice(0,50):'';
  const source=typeof payload.source==='string'&&sourceOptions.includes(payload.source)?payload.source:'';
  if(!name||!source||(!sample&&source==='sample'))throw new ProductError('Choose a valid source for this frame.',400);
- const {image,sha256,w,h}=parseEncodedFrame(payload.image);
+ const parsed=parseEncodedFrame(payload.image);
+ // A frame carries the digest the phone computed before sending. The server
+ // recomputes it from the bytes it received; a mismatch means the bytes changed
+ // on the way and the frame is refused rather than stored under a false number.
+ const claimed=typeof payload.sha256==='string'&&/^[a-f0-9]{64}$/.test(payload.sha256)?payload.sha256:null;
+ if(claimed&&claimed!==parsed.sha256)throw new ProductError('The frame did not arrive intact. Take the photo again.',400);
+ const {image,sha256,w,h}=parsed;
  return db.$transaction(async tx=>{
    const run=await tx.productSweep.findFirst({where:{id,merchantId:shop.id,status:'open'},select:{id:true,_count:{select:{frames:true}}}});
    if(!run)throw new ProductError('Open an unsaved sweep before adding a photo.',404);

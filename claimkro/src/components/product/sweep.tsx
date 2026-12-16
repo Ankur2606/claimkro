@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Camera, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, Play, ShieldCheck, Trash2 } from 'lucide-react';
-import { loadFrame, type LocalFrame } from '@/lib/product/browser-frame';
+import { loadFrame, sha256OfFrame, type LocalFrame } from '@/lib/product/browser-frame';
 import { rupees } from '@/lib/money';
 import type { ProductFrameView, ProductLine, ProductRun } from '@/lib/product/types';
 import s from './product.module.css';
@@ -91,10 +91,13 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
      for(const frame of frames){
        setPending(frame.source==='video'?'Extracting one still from the clip':'Preparing frame');
        const image=await loadFrame(frame);
+       // The fingerprint is taken here, on the phone, from the bytes about to be
+       // sent. The server recomputes it and refuses a frame that does not match.
+       const sha256=await sha256OfFrame(image);
        setPending(id?'Storing frame':'Setting up your sweep and storing the first frame');
        // One request for the first frame: opening a sweep and storing a photo in
        // two calls cost the phone two round trips at about four seconds each.
-       const stored=await request<{id:string}>(id?endpoint(id):'/api/product/sweeps',id?{action:'upload',image,source:frame.source,name:frame.name}:{image,source:frame.source,name:frame.name});
+       const stored=await request<{id:string}>(id?endpoint(id):'/api/product/sweeps',id?{action:'upload',image,sha256,source:frame.source,name:frame.name}:{image,sha256,source:frame.source,name:frame.name});
        if(!id){id=stored.id;history.replaceState(null,'',`/sweep?run=${encodeURIComponent(id)}`);}
        setActiveId(stored.id);await refresh(id);
        if(andRead)await process(id,stored.id);

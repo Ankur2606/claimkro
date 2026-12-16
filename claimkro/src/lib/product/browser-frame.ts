@@ -1,5 +1,23 @@
 import type { ProductFrameView } from './types';
 
+/**
+ * The fingerprint, taken on the phone before the frame leaves it.
+ *
+ * The bytes hashed are exactly the bytes that go in the request: the base64 body
+ * of the data URL. The server recomputes the same digest and refuses a frame that
+ * does not match, so the number shown on the screen was produced by the device
+ * that took the photo, not by the machine that stored it.
+ */
+export async function sha256OfFrame(dataUrl:string){
+ const comma=dataUrl.indexOf(',');
+ const base64=comma>=0?dataUrl.slice(comma+1):dataUrl;
+ const binary=atob(base64);
+ const bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i+=1)bytes[i]=binary.charCodeAt(i);
+ const digest=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
 export type LocalFrame={url:string;name:string;source:ProductFrameView['source']};
 async function png(image:CanvasImageSource,width:number,height:number){
  if(width<32||height<32)throw new Error('Choose a photo with enough detail to read.');
