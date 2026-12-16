@@ -108,8 +108,9 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
       const primaryError = (error as Error).message.slice(0, 160);
       const backup = fallbackConfig();
       if (!backup) {
-        rounds.push({ round: 1, step: 'read', provider: 'Google Gemini', model, ms: Date.now() - started, detail: `Primary failed: ${primaryError}. No backup provider is configured on this deployment.` });
-        throw new Error(`the vision model could not read this frame (${primaryError}). Nothing was guessed, and the frame is still queued, so try again in a moment`);
+        console.warn('[claimkro] primary reader failed:', primaryError);
+        rounds.push({ round: 1, step: 'read', provider: 'Google Gemini', model, ms: Date.now() - started, detail: 'The reader could not answer this frame, and no backup provider is configured on this deployment.' });
+        throw new Error('The reader could not answer this frame. Nothing was guessed, and the frame is still queued, so try again in a moment.');
       }
       const fallbackStart = Date.now();
       try {
@@ -119,10 +120,10 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
         placements = placementsFrom(packsFromText(text));
         readerModel = backup.model;
         readerProvider = backup.name;
-        rounds.push({ round: 1, step: 'fallback', provider: backup.name, model: backup.model, ms: Date.now() - fallbackStart, detail: `Primary failed: ${primaryError}. Backup answered and its answer passed the same validation.` });
+        rounds.push({ round: 1, step: 'fallback', provider: backup.name, model: backup.model, ms: Date.now() - fallbackStart, detail: 'The reader could not answer this frame, so the backup read it, and its answer passed the same validation.' });
       } catch (backupError) {
-        rounds.push({ round: 1, step: 'fallback', provider: backup.name, model: backup.model, ms: Date.now() - fallbackStart, detail: `Primary failed: ${primaryError}. Backup failed too: ${(backupError as Error).message.slice(0, 160)}.` });
-        throw new Error(`both readers failed on this frame (${primaryError}). Nothing was guessed, and the frame is still queued`);
+        rounds.push({ round: 1, step: 'fallback', provider: backup.name, model: backup.model, ms: Date.now() - fallbackStart, detail: 'Neither the reader nor the backup could answer this frame.' });
+        throw new Error('Neither reader could answer this frame. Nothing was guessed, and the frame is still queued.');
       }
     }
 
@@ -160,7 +161,8 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
             }
           } catch (error) {
             check.push({ name: item.name ?? '', reader: `${item.brand ? item.brand + ' ' : ''}${item.name}, qty ${item.qty}`, critic: d.reason, reason: 'The re-read failed, so the two readings stand side by side.' });
-            rounds.push({ round: 2, step: 're-read', provider: readerProvider, model: readerModel, ms: Date.now() - t0, detail: `Re-read failed: ${(error as Error).message.slice(0, 120)}. The disagreement goes to the owner.` });
+            console.warn('[claimkro] re-read failed:', (error as Error).message.slice(0, 300));
+            rounds.push({ round: 2, step: 're-read', provider: readerProvider, model: readerModel, ms: Date.now() - t0, detail: 'The re-read did not answer, so the disagreement goes to the owner.' });
           }
         }
         for (const d of c.disagreements.slice(rereads.length)) {
@@ -169,7 +171,8 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
           check.push({ name: item.name ?? '', reader: `${item.brand ? item.brand + ' ' : ''}${item.name}, qty ${item.qty}`, critic: d.reason, reason: 'The loop is capped at two rounds, so this disagreement goes to the owner.' });
         }
       } catch (error) {
-        rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: `The critic could not answer (${(error as Error).message.slice(0, 120)}), so this frame stands as round one read it.` });
+        console.warn('[claimkro] critic failed:', (error as Error).message.slice(0, 300));
+        rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'The critic could not answer, so this frame stands as round one read it.' });
       }
     } else if (placements.length) {
       rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'No item was uncertain enough to be worth a second opinion, so the critic was not run.' });
