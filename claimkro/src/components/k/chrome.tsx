@@ -18,6 +18,7 @@ const TABS = [
   { href: '/', label: 'Home', d: 'M3 10.5 12 3l9 7.5V21H3z' },
   { href: '/app', label: 'Register', d: 'M4 4h16v16H4zM4 10h16M10 10v10' },
   { href: '/claims', label: 'Pack', d: 'M6 3h9l3 3v15H6zM9 12h6M9 16h6' },
+  { href: '/transactions', label: 'Money', d: 'M4 7h16v10H4zM8 12h.01M16 12h.01' },
   { href: '/start', label: 'You', d: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6' },
 ];
 
