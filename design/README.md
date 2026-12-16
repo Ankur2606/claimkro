@@ -9,6 +9,11 @@ invent a colour, a size or a duration of its own.
 outside its own directory. Change both in the same commit; if they disagree, the app wins and
 this page is wrong.
 
+The design system sits at the repository root while the app sits in `claimkro/`. The split is
+deliberate for now: the tokens outlive any one app, and the next screen should start from them
+rather than from whatever the last one happened to use. It is not a bug, and `npm run assets`
+fails if the app's copy drifts from this file.
+
 ## The palette
 
 Two grounds and one colour.

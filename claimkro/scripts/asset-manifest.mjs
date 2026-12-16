@@ -84,3 +84,13 @@ const lines = [
 ];
 await writeFile(join(ROOT, '..', 'design', 'asset-library.md'), lines.join('\n'));
 console.log(`${rows.length} assets indexed, ${rows.filter((r) => !r.usedIn.length).length} unused`);
+
+// The app carries a copy of the tokens because Next cannot import from outside
+// its own directory. A promise to keep them in step is worth nothing; this is
+// the check that makes it true.
+const rootTokens = await readFile(join(ROOT, '..', 'design', 'tokens.css'), 'utf8');
+const appTokens = await readFile(join(ROOT, 'src', 'app', 'tokens.css'), 'utf8');
+if (rootTokens !== appTokens) {
+  console.error('tokens drift: design/tokens.css and claimkro/src/app/tokens.css differ. Copy one over the other.');
+  process.exit(1);
+}

@@ -109,7 +109,7 @@ export default function ProofPage() {
           ))}
         </ul>
 
-        <LiveRunButton />
+        <LiveRunButton enabled={Boolean(process.env.GEMINI_API_KEY)} />
 
         <p className="foot-note">
           The stored run is produced by <code>npx tsx scripts/harness-sweep.ts --provider model</code> and written to{' '}
