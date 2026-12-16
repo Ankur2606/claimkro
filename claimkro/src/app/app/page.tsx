@@ -18,7 +18,9 @@ export const dynamic = 'force-dynamic';
  */
 export default async function AccountHome() {
   const session = readSession(cookies().get(SESSION_COOKIE)?.value);
-  if (!session) redirect('/start/setup');
+  // A stranger sees the working app, not a sign up. The demo shop opens itself
+  // and the session it sets is a real one.
+  if (!session) redirect('/api/auth/demo');
 
   const db = database();
   if (!db) redirect('/start/setup');
@@ -118,6 +120,39 @@ export default async function AccountHome() {
                 </>
               ) : (
                 <p className={s.empty}>Waiting on the first sweep.</p>
+              )}
+            </div>
+            <div className={s.panel}>
+              <p className={s.label}>Money the register rests on</p>
+              {d.transactions.length ? (
+                <ul className={s.txns}>
+                  {d.transactions.map((t) => (
+                    <li key={t.id} className={s.txn} data-kind={t.kind}>
+                      <span className={s.txnAt}>
+                        {new Date(t.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                      </span>
+                      <span className={s.txnWho}>
+                        {t.counterparty}
+                        <span className={s.txnRef}>{t.reference}</span>
+                        {t.explains.length > 0 && (
+                          <span className={s.txnExplains}>
+                            {t.explains.map((e) => `${e.qty} x ${e.skuName}`).join(', ')}
+                          </span>
+                        )}
+                      </span>
+                      <span className={s.txnAmt} data-kind={t.kind}>
+                        {t.kind === 'payment' ? '−' : '+'}
+                        {rupees(t.amountPaise)}
+                      </span>
+                      <span className={s.txnBal}>{rupees(t.balancePaise)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className={s.empty}>
+                  No supplier payments or settlements on this shop yet. A claim filed today would say the same, and a
+                  quantity no payment explains is the first thing a surveyor looks for.
+                </p>
               )}
             </div>
           </section>

@@ -181,3 +181,73 @@
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
   .figure { font-size: var(--t-44); line-height: var(--lh-44); }
 }
+
+/* The money trail: every movement of money with the balance it leaves and the
+   lines it explains. Tokens only, so a re-skin does not touch this file. */
+.txns {
+  list-style: none;
+  margin: var(--s-2, 8px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--rule, #2a2a26);
+}
+.txn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'at who amt'
+    'at who bal';
+  gap: 2px var(--s-3, 12px);
+  background: var(--paper, #fbfaf7);
+  padding: var(--s-2, 8px) var(--s-3, 12px);
+  align-items: baseline;
+}
+.txnAt {
+  grid-area: at;
+  font-family: var(--mono);
+  font-size: var(--t-11, 11px);
+  line-height: var(--lh-11, 14px);
+  color: var(--text-3, #8a8a84);
+  white-space: nowrap;
+}
+.txnWho {
+  grid-area: who;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: var(--t-13, 13px);
+  line-height: var(--lh-13, 18px);
+  color: var(--text, #0c120e);
+  min-width: 0;
+}
+.txnRef,
+.txnExplains {
+  font-family: var(--mono);
+  font-size: var(--t-11, 11px);
+  line-height: var(--lh-11, 14px);
+  color: var(--text-3, #8a8a84);
+  overflow-wrap: anywhere;
+}
+.txnAmt {
+  grid-area: amt;
+  font-family: var(--mono);
+  font-size: var(--t-13, 13px);
+  line-height: var(--lh-13, 18px);
+  text-align: right;
+  white-space: nowrap;
+  color: var(--text, #0c120e);
+}
+.txnAmt[data-kind='settlement'] {
+  color: var(--signal-ink, #1f6b3a);
+}
+.txnBal {
+  grid-area: bal;
+  font-family: var(--mono);
+  font-size: var(--t-11, 11px);
+  line-height: var(--lh-11, 14px);
+  text-align: right;
+  color: var(--text-3, #8a8a84);
+  white-space: nowrap;
+}

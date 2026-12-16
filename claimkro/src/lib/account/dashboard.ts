@@ -6,6 +6,7 @@
  * gets an empty state rather than the demo shop's numbers.
  */
 import type { PrismaClient } from '@prisma/client';
+import { CATALOG } from '@/lib/domain/catalog';
 
 export type DashboardSweep = {
   id: string;
@@ -24,6 +25,24 @@ export type DashboardSweep = {
   } | null;
 };
 
+/**
+ * One movement of money, with the running balance it leaves behind and, for a
+ * payment, the lines it explains. This is the evidence the register rests on:
+ * a claimed quantity that no payment explains is the thing a surveyor looks
+ * for, so the list belongs on the account screen rather than buried.
+ */
+export type DashboardTxn = {
+  id: string;
+  kind: 'payment' | 'settlement';
+  at: string;
+  amountPaise: number;
+  reference: string;
+  counterparty: string;
+  note: string | null;
+  balancePaise: number;
+  explains: { skuCode: string; skuName: string; qty: number }[];
+};
+
 export type Dashboard = {
   email: string;
   shop: { name: string; city: string; paytmMid: string | null } | null;
@@ -37,6 +56,7 @@ export type Dashboard = {
   } | null;
   sweep: DashboardSweep | null;
   sweeps: number;
+  transactions: DashboardTxn[];
 };
 
 export async function loadDashboard(db: PrismaClient, userId: string, merchantId: string): Promise<Dashboard> {
@@ -62,9 +82,69 @@ export async function loadDashboard(db: PrismaClient, userId: string, merchantId
       },
     },
   });
+  const [payments, settlements] = await Promise.all([
+    db.supplierPayment.findMany({
+      where: { merchantId },
+      orderBy: { paidAt: 'asc' },
+      take: 60,
+      select: { id: true, supplier: true, amount: true, utr: true, paidAt: true, note: true, lines: { select: { skuCode: true, qty: true } } },
+    }),
+    db.settlement.findMany({
+      where: { merchantId },
+      orderBy: { settledAt: 'asc' },
+      take: 60,
+      select: { id: true, amount: true, bankRef: true, settledAt: true },
+    }),
+  ]);
   const sweeps = await db.scan.count({ where: { merchantId } });
   const policy = merchant?.policies[0] ?? null;
   const scan = merchant?.scans[0] ?? null;
+
+  const names = new Map(CATALOG.map((s) => [s.code, s.name]));
+  const perCarton = new Map(CATALOG.map((s) => [s.code, s.unitsPerCarton]));
+  const ordered = [
+    ...payments.map((p) => ({
+      id: p.id,
+      kind: 'payment' as const,
+      at: p.paidAt,
+      amountPaise: -p.amount,
+      reference: p.utr,
+      counterparty: p.supplier,
+      note: p.note,
+      explains: p.lines.map((l) => ({
+        skuCode: l.skuCode,
+        skuName: names.get(l.skuCode) ?? l.skuCode,
+        qty: l.qty * (perCarton.get(l.skuCode) ?? 1),
+      })),
+    })),
+    ...settlements.map((s) => ({
+      id: s.id,
+      kind: 'settlement' as const,
+      at: s.settledAt,
+      amountPaise: s.amount,
+      reference: s.bankRef,
+      counterparty: 'Settlement',
+      note: null,
+      explains: [] as { skuCode: string; skuName: string; qty: number }[],
+    })),
+  ].sort((a, b) => a.at.getTime() - b.at.getTime());
+
+  let balance = 0;
+  const transactions: DashboardTxn[] = ordered.map((t) => {
+    balance += t.amountPaise;
+    return {
+      id: t.id,
+      kind: t.kind,
+      at: t.at.toISOString(),
+      amountPaise: Math.abs(t.amountPaise),
+      reference: t.reference,
+      counterparty: t.counterparty,
+      note: t.note,
+      balancePaise: balance,
+      explains: t.explains,
+    };
+  });
+  transactions.reverse();
 
   return {
     email: user?.email ?? '',
@@ -100,5 +180,6 @@ export async function loadDashboard(db: PrismaClient, userId: string, merchantId
         }
       : null,
     sweeps,
+    transactions,
   };
 }
