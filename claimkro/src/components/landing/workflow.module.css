@@ -89,3 +89,24 @@
   .dot{padding:8px 2px}
   .dotMark{width:6px;height:6px}
 }
+
+/* On paper the drawing needs more ink than it did on the night ground: the
+   same strokes that read at 13 percent of white are almost invisible at 13
+   percent of black. The beats also start fully drawn, because the strip is
+   swipeable from the first frame and a half-drawn beat looks broken. */
+.strip{background:transparent}
+.beat{opacity:1}
+.fade>*{opacity:1;transform:none}
+.draw path{stroke-opacity:.55;stroke-dashoffset:0}
+.bracket path{stroke-opacity:.9;stroke-dashoffset:0}
+.link path{stroke-opacity:.6;stroke-dashoffset:0}
+.art rect{fill-opacity:.32}
+.art .fill{fill-opacity:.5}
+.shutter{stroke-opacity:.7;opacity:0}
+.line{color:var(--ink);font-family:var(--sans);font-size:15px;line-height:22px}
+.figure{color:var(--ink);font-family:var(--serif);font-size:34px;line-height:38px}
+.label,.caption{color:var(--ink3)}
+@media(max-width:640px){
+  .beat{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 0 12px}
+  .art{max-width:100%}
+}
