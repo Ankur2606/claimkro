@@ -91,9 +91,11 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
      for(const frame of frames){
        setPending(frame.source==='video'?'Extracting one still from the clip':'Preparing frame');
        const image=await loadFrame(frame);
-       if(!id){setPending('Setting up your sweep');const added=await request<{id:string}>('/api/product/sweeps',{});id=added.id;history.replaceState(null,'',`/sweep?run=${encodeURIComponent(id)}`);}
-       setPending('Storing frame');
-       const stored=await request<{id:string}>(endpoint(id),{action:'upload',image,source:frame.source,name:frame.name});
+       setPending(id?'Storing frame':'Setting up your sweep and storing the first frame');
+       // One request for the first frame: opening a sweep and storing a photo in
+       // two calls cost the phone two round trips at about four seconds each.
+       const stored=await request<{id:string}>(id?endpoint(id):'/api/product/sweeps',id?{action:'upload',image,source:frame.source,name:frame.name}:{image,source:frame.source,name:frame.name});
+       if(!id){id=stored.id;history.replaceState(null,'',`/sweep?run=${encodeURIComponent(id)}`);}
        setActiveId(stored.id);await refresh(id);
        if(andRead)await process(id,stored.id);
      }

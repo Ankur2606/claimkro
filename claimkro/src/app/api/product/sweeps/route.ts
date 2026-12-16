@@ -1,4 +1,22 @@
 import { productAccess,productError,json } from '@/lib/product/access';
-import { createSweep } from '@/lib/product/sweeps';
+import { addFrame,createSweep } from '@/lib/product/sweeps';
 export const dynamic='force-dynamic';
-export async function POST(){try{return json(await createSweep(await productAccess()),201);}catch(e){return productError(e);}}
+export const maxDuration=60;
+/**
+ * Open a sweep, and optionally store its first frame in the same request.
+ *
+ * Every call to this deployment costs about four seconds, so the phone must not
+ * make one request to open a sweep and a second to put a photo in it. When the
+ * body carries an image, the frame is stored before the sweep id is returned.
+ */
+export async function POST(request:Request){
+ try{
+   const access=await productAccess();
+   const body=await request.json().catch(()=>null) as {image?:unknown;source?:unknown;name?:unknown}|null;
+   const sweep=await createSweep(access);
+   if(body&&typeof body.image==='string'){
+     await addFrame(access,sweep.id,{image:body.image,source:body.source,name:body.name});
+   }
+   return json(sweep,201);
+ }catch(e){return productError(e);}
+}
