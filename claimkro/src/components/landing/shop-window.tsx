@@ -35,9 +35,9 @@ export function ShopWindow() {
               surveyor reads.
             </p>
             <div className={s.actions}>
-              <Link href="/api/auth/demo?next=/app" className={s.clay}>
+              <a href="/api/auth/demo?next=/app" className={s.clay}>
                 Try it
-              </Link>
+              </a>
               <Link href="/signin" className={s.outline}>
                 Set up my shop
               </Link>

@@ -7,7 +7,6 @@
  * ClaimKro on the home screen. They sit at the bottom of sign in because the
  * email link is the slowest way in and the one that lands in spam.
  */
-import Link from 'next/link';
 import { ArrowRight, Download, Smartphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import s from './product.module.css';
@@ -43,13 +42,13 @@ export function Doors() {
 
   return (
     <div className={s.doors}>
-      <Link className={s.demoDoor} href="/api/auth/demo?next=/app">
+      <a className={s.demoDoor} href="/api/auth/demo?next=/app">
         <span>
           <b>Open the demo shop</b>
           <small>No email, no password. A sample shop with stock, a policy and a claim already in it.</small>
         </span>
         <ArrowRight size={19} />
-      </Link>
+      </a>
       <div className={s.installDoor}>
         <span>
           <b>Download the app</b>
