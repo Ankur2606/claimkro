@@ -65,7 +65,7 @@
      the shop's own Devanagari. All four are SIL OFL and self hosted. */
   --display: "Fraunces", "Newsreader", Georgia, serif;
   --text: "Archivo", "Anek Latin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono: "Archivo", ui-monospace, SFMono-Regular, Menlo, monospace;
   --deva: "Mukta", "Anek Devanagari", sans-serif;
 
   /* the older names, pointed at the same faces so no screen had to change */

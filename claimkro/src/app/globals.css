@@ -10,7 +10,7 @@
   --gap:var(--gap); --gap-tint:var(--gap-tint);
   --ask:var(--ask); --ask-tint:var(--ask-tint); --ask-text:var(--ask-text);
   --sans:var(--text);
-  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:"Archivo",ui-monospace,SFMono-Regular,Menlo,monospace;
   --serif:var(--display);
 }
 *{box-sizing:border-box}

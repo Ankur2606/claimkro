@@ -71,10 +71,6 @@ export function Dashboard({
         <section className={s.card} aria-label="Stock and cover">
           <div className={s.cardTop}>
             <span className={s.kicker}>Stock in the shop</span>
-            <span className={s.live}>
-              <i className={s.dot} aria-hidden="true" />
-              Live
-            </span>
           </div>
           <p className={s.figure}>{register}</p>
           <div className={s.track} role="img" aria-label={`${cover} covered, ${gap} not covered`}>

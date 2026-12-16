@@ -35,7 +35,7 @@
   --voice:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --merchant:"Anek Devanagari","Anek Latin",sans-serif;
   --figure:"Archivo","Anek Latin",sans-serif;
-  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:"Archivo",ui-monospace,SFMono-Regular,Menlo,monospace;
   --serif:"Newsreader",Georgia,serif;
   --sans:var(--voice);
 

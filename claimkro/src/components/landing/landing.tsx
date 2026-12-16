@@ -171,10 +171,7 @@ export function Landing(p: Props) {
         {/* 1. the shop, and one action */}
         <section className={s.hero}>
           <div className={s.heroCopy}>
-            <p className={s.eyebrow}>
-              <span className={s.dot} aria-hidden="true" />
-              Live for one shop
-            </p>
+
             <h1 className={s.h1}>
               Your shop, <em className={s.em}>counted</em> and covered.
             </h1>
