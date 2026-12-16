@@ -1,4 +1,7 @@
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { readAnySession } from '@/lib/auth/session';
 import { rupees, toPaise } from '@/lib/money';
 import { Dashboard } from '@/components/app/dashboard';
 import { InstallHint } from '@/components/pwa/register';
@@ -15,7 +18,16 @@ export const dynamic = 'force-dynamic';
  * The app, at /app, which is also the manifest start_url so an installed app
  * opens here. No name, no email, no waiting: the shop is already open.
  */
-export default function AppHome() {
+export default async function AppHome() {
+  // A session with no shop behind it has nothing here to look at, so it goes to
+  // the account screen to open one. The check is here rather than in the sign in
+  // link, so every way into the app lands a new merchant in the right place.
+  if (readAnySession(cookies())) {
+    const { getAccount } = await import('@/lib/auth/account');
+    const account = await getAccount();
+    if (!account) redirect('/start');
+  }
+
   const run = buildDemoRun();
   const register = run.register.value_paise;
   const cover = run.cover.stated_paise;
