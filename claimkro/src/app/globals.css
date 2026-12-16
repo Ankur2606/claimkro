@@ -78,7 +78,8 @@ footer{border-top:1px solid var(--rule);padding:32px 0 64px;font-family:var(--mo
 
 /* the ink belongs to the document, not to a body that is only as tall as its
    content: at 1440 a short page showed 452px of the old paper underneath it */
-html{background:#090D10;color-scheme:dark}
+html{background:var(--ck-bg);color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
 body{min-height:100%}
 
 /* The host-injected iframe can cover controls in the standalone workspace. */

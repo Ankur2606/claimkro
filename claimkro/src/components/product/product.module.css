@@ -183,3 +183,9 @@
 /* The install pill is a desktop affordance; on a phone it sits on top of the tab
    bar and the quick actions, so it goes. */
 @media(max-width:760px){.desktopInstall{display:none}}
+
+/* Appearance switch: the one place the theme is chosen, in the account area. */
+.themeRow{display:grid;gap:10px;margin-top:8px}
+.segmented{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--ck-border);border-radius:12px;background:var(--ck-elevated);width:fit-content}
+.segment{min-height:40px;padding:6px 20px;border:0;border-radius:9px;background:transparent;color:var(--ck-text-2);font:inherit;font-weight:600;cursor:pointer}
+.segment[aria-pressed=true]{background:var(--ck-accent);color:var(--ck-on-accent)}
