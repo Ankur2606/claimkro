@@ -5,7 +5,7 @@ import { RowSparkline, StatusBadge } from '@/components/product/row-signals';
 import { MoneyChart } from '@/components/product/charts';
 import { PurchaseImport } from '@/components/product/purchases';
 import { workspacePage } from '@/lib/product/page-access';
-import { loadMoneyTrail } from '@/lib/product/money-trail';
+import { loadMoneyTrail,trendLabels } from '@/lib/product/money-trail';
 import { rupees } from '@/lib/money';
 import s from '@/components/product/product.module.css';
 export const dynamic='force-dynamic';
@@ -19,7 +19,9 @@ export default async function Transactions({searchParams}:{searchParams:{kind?:s
  let net=0;
  const history=new Map<string,number[]>();
  const totals:number[]=[];
- const curve=[...shown].reverse().map(r=>{net+=r.kind==='in'?r.amount:-r.amount;totals.push(net);history.set(r.id,[...totals]);return {date:r.short,balance:net};});
+ const curveRows=[...shown].reverse();
+ const labels=trendLabels(curveRows.map(r=>new Date(r.at)));
+ const curve=curveRows.map((r,index)=>{net+=r.kind==='in'?r.amount:-r.amount;totals.push(net);history.set(r.id,[...totals]);return {date:labels[index],balance:net};});
  return <WorkspaceShell active="/transactions" title="Money trail" label={sample?'Sample records':'Supplier and settlement records'} detail={sample?'These transactions are sample data for testing the live sweep. No money moves.':'This workspace uses records you import. It is not connected to Paytm or your bank.'}>
  <div className={s.metrics}><article className={s.metric}><p className={s.eyebrow}>Supplier payments</p><p className={s.metricValue}>{rupees(data.paid)}</p><p className={s.note}>{data.payments} on file</p></article><article className={s.metric}><p className={s.eyebrow}>Settlements</p><p className={s.metricValue}>{rupees(data.in)}</p><p className={s.note}>{data.settlements} on file</p></article><article className={s.metric}><p className={s.eyebrow}>Net of these records</p><p className={s.metricValue}>{rupees(data.in-data.paid)}</p><p className={s.note}>Not a bank balance</p></article></div>
  <div className={s.sweepGrid}><section className={`${s.card} ${s.tableCard}`}><h2>Recent records</h2><nav aria-label="Transaction filters" className={s.filterChips}>{filters.map(f=><Link className={s.filterChip} data-state={filter===f.key?'active':'inactive'} key={f.key} href={f.key==='all'?'/transactions':`/transactions?kind=${f.key}`} aria-current={filter===f.key?'page':undefined}>{f.name}</Link>)}</nav>
