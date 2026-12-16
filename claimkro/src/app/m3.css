@@ -1,0 +1,77 @@
+/* Material 3 dark scheme, computed from one accent rather than picked by eye.
+   Every tone below is a CIELAB lightness step of the M3 rule set: primary at
+   tone 80, containers at 30, surfaces at neutral 4 to 22, on colours at 90.
+   Contrast was checked, not assumed: on-surface on surface is 14.3:1,
+   on-surface-variant on surface 10.8:1, on-primary on primary 7.7:1. That is
+   what survives a cheap panel in daylight, so no grey on grey and no glass.
+
+   One accent, amber, for anything you can act on. One red, for the rupees the
+   cover does not reach. Nothing else carries colour. */
+@font-face {
+  font-family: 'Roboto';
+  src: url('/fonts/roboto-var-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.m3 {
+  --md-primary: #edc05b;
+  --md-on-primary: #3e2e00;
+  --md-primary-container: #5a4300;
+  --md-on-primary-container: #f8dfb5;
+
+  --md-secondary: #d5c4a9;
+  --md-on-secondary: #3a2f19;
+  --md-secondary-container: #504531;
+  --md-on-secondary-container: #ece1cf;
+
+  --md-error: #feb4b0;
+  --md-on-error: #670116;
+  --md-error-container: #8c1326;
+  --md-on-error-container: #ffdad8;
+
+  --md-surface: #17130c;
+  --md-surface-container-lowest: #120e05;
+  --md-surface-container-low: #1e1b16;
+  --md-surface-container: #221f1a;
+  --md-surface-container-high: #2d2a24;
+  --md-surface-container-highest: #38342f;
+
+  --md-on-surface: #e6e2db;
+  --md-on-surface-variant: #cec5b8;
+  --md-outline: #989083;
+  --md-outline-variant: #4d463a;
+
+  /* the rupees the cover does not reach, and nothing else */
+  --md-loss: #feb5a2;
+
+  --md-radius-sm: 12px;
+  --md-radius: 16px;
+  --md-radius-lg: 24px;
+  --md-radius-xl: 28px;
+
+  --md-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.m3 :focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.m3 a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.m3 .md-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}

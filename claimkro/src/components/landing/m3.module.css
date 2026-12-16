@@ -1,0 +1,579 @@
+/* The landing, built as the app it installs as: Material 3 dark, tonal
+   surfaces instead of hairlines, one accent for anything you can act on, and
+   the register itself at reading size instead of a picture of it. The copy is
+   short on purpose: each section says what to do next, not what the idea is. */
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-surface);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+/* ---------------- top app bar ---------------- */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 16px;
+  background: var(--md-surface-container);
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--md-on-surface);
+  text-decoration: none;
+}
+
+.barNav {
+  display: none;
+}
+
+.barCta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ---------------- hero: the screen, then the words ---------------- */
+
+.main {
+  flex: 1;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: 32px 16px 40px;
+}
+
+.heroCopy {
+  order: 1;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--md-on-surface-variant);
+}
+
+.h1 {
+  margin: 0;
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(32px, 8.6vw, 40px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -0.022em;
+  color: var(--md-on-surface);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--md-on-surface-variant);
+  max-width: 44ch;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.filled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: var(--md-radius);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--md-ease) 120ms;
+}
+
+.filled:hover {
+  background: var(--md-on-primary-container);
+}
+
+.outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 22px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-outline);
+  color: var(--md-primary);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--md-on-surface-variant);
+}
+
+/* the register, as the app draws it, not as a picture of the app */
+.screen {
+  order: 2;
+  background: var(--md-surface-container-low);
+  border-radius: var(--md-radius-xl);
+  padding: 20px;
+}
+
+.screenTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.screenTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+}
+
+.screenId {
+  font-family: ui-monospace, 'Roboto Mono', Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: right;
+}
+
+.bigFigure {
+  margin: 10px 0 0;
+  font-size: clamp(38px, 11vw, 52px);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-on-surface);
+}
+
+.figureLabel {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--md-on-surface-variant);
+}
+
+.track {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 24px 0 0;
+  background: var(--md-surface-container-highest);
+}
+
+/* covered stock is the normal state, so it recedes into a mid tone. the gap is
+   the one thing in the card that carries the accent, because it is the number
+   the product exists to name. */
+.barCovered {
+  display: block;
+  height: 100%;
+  background: var(--md-outline);
+}
+
+.barGap {
+  display: block;
+  height: 100%;
+  background: var(--md-loss);
+}
+
+.rows {
+  margin: 20px 0 0;
+  display: grid;
+}
+
+.rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--md-outline-variant);
+}
+
+.rows dt {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--md-on-surface-variant);
+}
+
+.rows dd {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-on-surface);
+}
+
+.loss {
+  color: var(--md-loss) !important;
+}
+
+.screenAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 0 4px;
+  color: var(--md-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ---------------- three things to do ---------------- */
+
+.steps {
+  display: grid;
+  gap: 12px;
+  padding: 0 16px 40px;
+}
+
+.step {
+  display: block;
+  padding: 20px;
+  border-radius: var(--md-radius-lg);
+  background: var(--md-surface-container);
+  text-decoration: none;
+  color: inherit;
+  transition: background var(--md-ease) 120ms;
+}
+
+.step:hover {
+  background: var(--md-surface-container-high);
+}
+
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stepTitle {
+  margin: 16px 0 0;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.stepLine {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--md-on-surface-variant);
+}
+
+.stepCta {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--md-primary);
+}
+
+/* ---------------- measured ---------------- */
+
+.proof {
+  padding: 0 16px 48px;
+}
+
+.proofHead {
+  margin: 0 0 20px;
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.figures > div {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--md-surface-container-low);
+}
+
+.figures dt {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--md-on-surface-variant);
+}
+
+.figures dd {
+  margin: 10px 0 0;
+  font-size: clamp(24px, 7vw, 32px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- foot ---------------- */
+
+.foot {
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  padding: 8px 16px 32px;
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.footLine {
+  margin: 0;
+  color: var(--md-on-surface);
+}
+
+.fine {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  max-width: 92ch;
+}
+
+.footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 8px;
+}
+
+.footLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--md-primary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* ---------------- bottom navigation, compact only ---------------- */
+
+.bottomNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: stretch;
+  height: calc(80px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--md-surface-container);
+}
+
+.navItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  color: var(--md-on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pill {
+  display: block;
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+  background: transparent;
+  transition: background var(--md-ease) 120ms;
+}
+
+.navOn {
+  color: var(--md-on-surface);
+}
+
+.navOn .pill {
+  background: var(--md-secondary-container);
+}
+
+/* ---------------- medium and expanded windows ---------------- */
+
+@media (min-width: 900px) {
+  .page {
+    padding-bottom: 0;
+  }
+
+  .bar {
+    height: 72px;
+    padding: 0 48px;
+    gap: 32px;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .barNav {
+    display: flex;
+    gap: 4px;
+    margin-left: 24px;
+  }
+
+  .barNav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--md-on-surface-variant);
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .barNav a:hover {
+    background: var(--md-surface-container-high);
+    color: var(--md-on-surface);
+  }
+
+  .barCta {
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: 15px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 72px;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 72px 48px 64px;
+  }
+
+  .h1 {
+    font-size: clamp(40px, 3.6vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    max-width: 16ch;
+  }
+
+  .lede {
+    font-size: 18px;
+    line-height: 28px;
+    margin-top: 20px;
+  }
+
+  .screen {
+    padding: 28px;
+  }
+
+  .bigFigure {
+    font-size: clamp(44px, 4vw, 60px);
+  }
+
+  .track {
+    height: 16px;
+    border-radius: 8px;
+  }
+
+  .rows dd {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 48px 72px;
+  }
+
+  .step {
+    padding: 28px;
+  }
+
+  .proof {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 48px 88px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .figures > div {
+    padding: 24px;
+  }
+
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 24px 48px 56px;
+  }
+
+  .bottomNav {
+    display: none;
+  }
+}

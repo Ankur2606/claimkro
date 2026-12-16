@@ -2,24 +2,18 @@ import Link from 'next/link';
 import { buildDemoRun } from '@/lib/demo/run';
 import { rupees } from '@/lib/money';
 import { COPY, DISCLAIMER } from '@/lib/copy';
-import { LANDING } from '@/lib/landing-copy';
-import { Band } from '@/components/landing/band';
-import { Loop, type Beat } from '@/components/landing/loop';
-import { Wall } from '@/components/landing/wall';
-import { Proof } from '@/components/landing/proof';
-import styles from '@/components/landing/landing.module.css';
+import s from '@/components/landing/m3.module.css';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * The front door, set as a printed sheet: a numbered folio on every section, one
- * photograph that leaves the grid, and the register drawn to scale on its own
- * ruled strip. A shopkeeper's phone, then a judge's laptop.
+ * The front door, built as the app it installs as. Material 3, dark, one
+ * accent, tonal surfaces instead of hairlines, and the register itself at
+ * reading size: the page leads with the screen rather than a picture of it,
+ * because a shopkeeper recognises the screen and a judge cannot fake one.
  *
- * Everything below the headline is either a figure read from the stored run or a
- * screen captured from the build. The images were made for this page and are
- * labelled as such, because a drawing would read as a drawing and a borrowed
- * photograph would read as a claim about a customer.
+ * Every figure comes from the stored run. The copy says what to do next in
+ * each section, not what the idea is.
  */
 export default function Landing() {
   const run = buildDemoRun();
@@ -27,178 +21,167 @@ export default function Landing() {
   const cover = run.cover.stated_paise;
   const gap = run.cover.carried_paise;
   const sharePct = Number(((cover / register) * 100).toFixed(2));
-  const deduction = run.cover.average_clause_deduction_paise;
+  const gapPct = Number((100 - sharePct).toFixed(2));
 
-  const beats: Beat[] = [
+  const steps = [
     {
-      ...LANDING.loop.beats[0],
-      side: 'a',
-      figure: `${run.sweep.captures} captures, ${run.sweep.captures} hashes`,
-      media: {
-        kind: 'photo',
-        src: '/photos/astra-shelf-1800.webp',
-        alt: 'A phone held up at a shelf of oil, flour and packets, price tags clipped to the shelf edge',
-        cap: ['The sweep', 'Three captures a week'],
-      },
+      n: '1',
+      title: 'Photograph three shelves',
+      line: 'Counter, storeroom, back shelf. The camera in the phone he already owns.',
+      href: '/start/setup',
+      cta: 'Set up the camera',
     },
     {
-      ...LANDING.loop.beats[1],
-      side: 'b',
-      figure: rupees(register),
-      media: {
-        kind: 'frame',
-        src: '/shots/register-1440-crop.webp',
-        alt: 'The register screen: the figure at display size with the cover bar under it',
-        cap: ['The register', rupees(register)],
-        width: 860,
-        height: 800,
-      },
+      n: '2',
+      title: 'Open the register',
+      line: 'Every line at what he paid, inside the band the sweep is sure of.',
+      href: '/demo',
+      cta: 'Open the register',
     },
     {
-      ...LANDING.loop.beats[2],
-      side: 'a',
-      figure: rupees(gap),
-      media: {
-        kind: 'frame',
-        src: '/shots/clause-1440-crop.webp',
-        alt: 'The average clause screen: the deduction worked row by row',
-        cap: ['The clause', rupees(deduction)],
-        width: 860,
-        height: 800,
-      },
+      n: '3',
+      title: 'Hand over the pack',
+      line: 'The claim pack names the photo behind every line it prices.',
+      href: '/demo/pack',
+      cta: 'See the pack',
     },
   ];
 
   return (
-    <div className={styles.page}>
-      <header className={styles.bar}>
-        <div className={styles.shell}>
-          <div className={styles.barInner}>
-            <Link href="/" className={styles.mark}>
-              Claim<span>Kro</span>
-            </Link>
-            <p className={styles.barMeta}>Stock cover for shops</p>
-            <Link href="/demo" className={styles.go}>
-              {LANDING.nav.cta}
-            </Link>
-          </div>
-        </div>
+    <div className={`m3 ${s.page}`}>
+      <header className={s.bar}>
+        <Link href="/" className={s.brand}>
+          ClaimKro
+        </Link>
+        <nav className={s.barNav} aria-label="The product">
+          <Link href="/demo">Register</Link>
+          <Link href="/sweep">Sweep</Link>
+          <Link href="/proof">Proof</Link>
+          <Link href="/policy">Policy</Link>
+        </nav>
+        <Link href="/demo" className={s.barCta}>
+          Open the register
+        </Link>
       </header>
 
-      <section className={styles.hero} id="register" aria-labelledby="hero-h">
-        <div className={styles.shell}>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <p className={styles.folio}>
-                <b>{LANDING.hero.folio[0]}</b>
-                {LANDING.hero.folio[1]}
-              </p>
-              <h1 id="hero-h" className={styles.h1}>
-                {LANDING.hero.h1}
-              </h1>
-              <p className={styles.lede}>{LANDING.hero.lede}</p>
-              <div className={styles.actions}>
-                <Link href="/demo" className={styles.cta}>
-                  {LANDING.hero.cta}
-                  <span className={styles.ctaArrow} aria-hidden="true">
-                    &#8594;
-                  </span>
-                </Link>
-                <span className={styles.ctaNote}>{LANDING.hero.note}</span>
-              </div>
-            </div>
-
-            <div className={styles.heroShotWrap}>
-            <figure className={styles.heroShot}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/photos/astra-counter-2000.webp"
-                alt="A shopkeeper behind his counter looking at a phone, shelves of stock behind him"
-                width={2000}
-                height={1333}
-                decoding="async"
-              />
-            </figure>
-            <p className={styles.shotCap}>
-              <span>{LANDING.hero.photoCap}</span>
-              <span>{LANDING.hero.photoTag}</span>
+      <main className={s.main}>
+        <section className={s.hero} aria-labelledby="hero-h">
+          <div className={s.heroCopy}>
+            <p className={s.eyebrow}>Stock cover for shops</p>
+            <h1 id="hero-h" className={s.h1}>
+              Nobody counted the stock before the policy was signed.
+            </h1>
+            <p className={s.lede}>
+              ClaimKro counts it from three photographs a week, then prices the part of the loss the cover
+              does not reach.
             </p>
+            <div className={s.actions}>
+              <Link href="/demo" className={s.filled}>
+                Open the register
+              </Link>
             </div>
+            <p className={s.note}>No account. It opens on a stored run.</p>
           </div>
-        </div>
 
-        <div className={styles.bandWrap}>
-          <div className={styles.shell}>
-            <Band
-              registerPaise={register}
-              coverPaise={cover}
-              gapPaise={gap}
-              sharePct={sharePct}
-              runId={run.harness.run_id}
-            />
+          <div className={s.screen}>
+            <div className={s.screenTop}>
+              <span className={s.screenTitle}>Register</span>
+              <span className={s.screenId}>{run.harness.run_id}</span>
+            </div>
+            <p className={s.bigFigure}>{rupees(register)}</p>
+            <p className={s.figureLabel}>Stock in the shop, at cost</p>
+            <div
+              className={s.track}
+              role="img"
+              aria-label={`${rupees(cover)} of cover against ${rupees(register)} of stock, leaving ${rupees(gap)} uncovered`}
+            >
+              <span className={s.barCovered} style={{ width: `${sharePct}%` }} />
+              <span className={s.barGap} style={{ width: `${gapPct}%` }} />
+            </div>
+            <dl className={s.rows}>
+              <div>
+                <dt>Cover you bought</dt>
+                <dd>{rupees(cover)}</dd>
+              </div>
+              <div>
+                <dt>Not covered</dt>
+                <dd className={s.loss}>{rupees(gap)}</dd>
+              </div>
+            </dl>
+            <Link href="/demo/clause" className={s.screenAction}>
+              See how the clause prices it
+            </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Loop beats={beats} />
+        <section className={s.steps} aria-label="What to do next">
+          {steps.map((st) => (
+            <Link key={st.n} href={st.href} className={s.step}>
+              <span className={s.stepNum}>{st.n}</span>
+              <h2 className={s.stepTitle}>{st.title}</h2>
+              <p className={s.stepLine}>{st.line}</p>
+              <span className={s.stepCta}>{st.cta}</span>
+            </Link>
+          ))}
+        </section>
 
-      <section className={styles.strip} aria-label={LANDING.strip.folio[1]}>
-        <div className={styles.shell}>
-          <p className={styles.folio}>
-            <b>{LANDING.strip.folio[0]}</b>
-            {LANDING.strip.folio[1]}
-          </p>
-          <div className={styles.stripGrid}>
-            {LANDING.strip.items.map((item) => (
-              <figure key={item.src} className={styles.stripItem}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
-                <figcaption className={styles.stripCap}>
-                  <b>{item.cap}</b>
-                  <span>{item.tag}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className={styles.stripNote}>{LANDING.strip.note}</p>
-        </div>
-      </section>
-
-      <Wall />
-
-      <Proof
-        recallPct={run.proof.recall_pct}
-        variancePct={run.proof.variance_median_pct}
-        cases={run.proof.cases}
-        steps={run.harness.steps}
-        checkpoints={run.harness.checkpoints}
-        runId={run.harness.run_id}
-      />
-
-      <footer className={styles.foot}>
-        <div className={styles.shell}>
-          <div className={styles.footGrid}>
+        <section className={s.proof} aria-label="Measured">
+          <h2 className={s.proofHead}>Measured on thirty test shelves</h2>
+          <dl className={s.figures}>
             <div>
-              <p className={styles.footWord}>Team Leviathan</p>
-              <p className={styles.footLine}>{LANDING.foot.line}</p>
+              <dt>Lines read</dt>
+              <dd>{run.proof.recall_pct} percent</dd>
             </div>
-            <nav className={styles.footLinks} aria-label="The company">
-              <a href="mailto:bhavyapratapsinghtomar@gmail.com">bhavyapratapsinghtomar@gmail.com</a>
-              <a href="https://github.com/Ankur2606/claimkro">GitHub</a>
-              {COPY.footer.links.map((l) => (
-                <Link key={l.label} href={l.href}>
-                  {l.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <p className={styles.footFine}>
-            {COPY.footer.note} {DISCLAIMER} Demo merchant, staged data, no account needed. Paytm assists the
-            merchant under a written mandate and receives nothing from the insurer. Nothing here is submitted to
-            Paytm.
+            <div>
+              <dt>Median value error</dt>
+              <dd>{run.proof.variance_median_pct} percent</dd>
+            </div>
+            <div>
+              <dt>Wrong SKUs named</dt>
+              {/* the run stores SKU precision, so the wrong count is what is left of it */}
+              <dd>{100 - run.proof.sku_precision_pct}</dd>
+            </div>
+            <div>
+              <dt>Test shelves</dt>
+              <dd>{run.proof.cases}</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+
+      <footer className={s.foot}>
+        <div>
+          <p className={s.footLine}>ClaimKro, stock cover priced from the shop&apos;s own record.</p>
+          <p className={s.fine}>
+            {COPY.footer.note} {DISCLAIMER} Demo merchant, staged data, no account needed. Built by Team
+            Leviathan.
           </p>
         </div>
+        <nav className={s.footLinks} aria-label="The company">
+          <a href="mailto:bhavyapratapsinghtomar@gmail.com">bhavyapratapsinghtomar@gmail.com</a>
+          <a href="https://github.com/Ankur2606/claimkro">GitHub</a>
+          {COPY.footer.links.map((l) => (
+            <Link key={l.label} href={l.href}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
       </footer>
+
+      <nav className={s.bottomNav} aria-label="Sections">
+        <Link href="/demo" className={`${s.navItem} ${s.navOn}`}>
+          <span className={s.pill} aria-hidden="true" />
+          Register
+        </Link>
+        <Link href="/sweep" className={s.navItem}>
+          <span className={s.pill} aria-hidden="true" />
+          Sweep
+        </Link>
+        <Link href="/proof" className={s.navItem}>
+          <span className={s.pill} aria-hidden="true" />
+          Proof
+        </Link>
+      </nav>
     </div>
   );
 }
