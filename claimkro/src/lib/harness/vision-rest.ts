@@ -70,7 +70,7 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
       signal: AbortSignal.timeout(opts.timeoutMs ?? 22_000),
       body: JSON.stringify({
         contents: [{ parts: [{ text: PLACE_PROMPT }, { inline_data: { mime_type: mime, data: bytes.toString('base64') } }] }],
-        generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+        generationConfig: { temperature: 0, topK: 1, topP: 1, seed: 42, candidateCount: 1, responseMimeType: 'application/json' },
       }),
     },
   );
