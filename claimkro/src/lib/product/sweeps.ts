@@ -132,7 +132,10 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    // The critic's answer is keyed to the frame's fingerprint, under the stage the
    // critic rows are actually written with. Reading the wrong stage name here made
    // the cache silently miss every time.
-   const cached=await db.productTrace.findFirst({where:{stage:'Critic pass',detail:{startsWith:`sha:${frame.sha256}`}},select:{detail:true}});
+   // Only a real critic answer is cached. A pass that failed (a provider refusing,
+   // a timeout) must not stand in for an answer next time, or one bad minute would
+   // stop the critic from ever running again on that frame.
+   const cached=await db.productTrace.findFirst({where:{stage:'Critic pass',AND:[{detail:{startsWith:`sha:${frame.sha256}`}},{detail:{contains:'Critic checked'}}]},select:{detail:true}});
    const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,budgetMs:20_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite',skipCritic:!!cached});
    // Three numbers appear on this screen and they are different things: packs the
    // reader returned, stock lines after identical packs are grouped, and items the
