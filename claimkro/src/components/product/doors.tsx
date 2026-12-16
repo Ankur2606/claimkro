@@ -45,7 +45,7 @@ export function Doors() {
       <a className={s.demoDoor} href="/api/auth/demo?next=/app">
         <span>
           <b>Open the demo shop</b>
-          <small>No email, no password. A sample shop with stock, a policy and a claim already in it.</small>
+          <small>No email, no password. A sample shop with a stock register, a policy and a money trail already in it.</small>
         </span>
         <ArrowRight size={19} />
       </a>

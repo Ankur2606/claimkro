@@ -39,7 +39,8 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
  }
  const items=source?.lines.filter(l=>l.name.toLowerCase().includes(filter.trim().toLowerCase()))??[];
  const picked=Object.values(qty).filter(value=>Number(value)>0).length;
- const title=!draft&&file?file.state==='sealed'?'Sealed for download':file.state==='needs_review'?'Needs review':'Draft saved':'Claim file';
+ // The page keeps its name. The state is a badge on the file card, not the title.
+ const title='Claim file';
  return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/claims"/>
  <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName} · {sample?'Sample claim workspace':'Claims workspace'}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>{title}</h1>
  <p className={s.lead}>Put your loss photos, damaged quantities and costs from a saved register in one file. Nothing is sent to an insurer.</p>
