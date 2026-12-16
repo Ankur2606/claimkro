@@ -2,7 +2,9 @@
 // the register it produces, and the claim pack built from it.
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // Netlify runs functions on Amazon Linux, which is not the build image.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 // Local dev runs SQLite so the app boots with no services. Production sets
