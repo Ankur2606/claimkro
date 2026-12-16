@@ -92,7 +92,7 @@ export function Band({ valuePaise, lowPaise, highPaise, statedPaise, tone = 'ink
         <span className={styles.rangeDot} aria-hidden="true">·</span>
         <span className={styles.rangeK}>Register range</span>
         <span className={styles.rangeV}>{rupees(lowPaise)}</span>
-        <span className={styles.rangeDash} aria-hidden="true" />
+        <span className={styles.rangeTo}>to</span>
         <span className={styles.rangeV}>{rupees(highPaise)}</span>
       </p>
     </div>

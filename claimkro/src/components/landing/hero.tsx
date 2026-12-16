@@ -41,7 +41,10 @@ export function Hero({ shop, city, runAtLabel, carriedPaise, statedPaise, valueP
               <span className={styles.currency} aria-hidden="true">Rs</span>
               <span className={styles.number} aria-hidden="true">{groupIndian(carriedPaise / 100)}</span>
             </p>
-            <p className={styles.figureLabel}>{shop}, {city} · run {runAtLabel}</p>
+            <p className={styles.figureLabel}>
+              <span>{shop}, {city}</span>
+              <span className={styles.runLine}> · run {runAtLabel}</span>
+            </p>
           </div>
 
           <div className={styles.copy}>

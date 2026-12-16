@@ -1,8 +1,18 @@
 .wrap{margin:32px 0 0;color:var(--ink-0);--deficit:var(--deficit-paper);border:1px solid var(--rule);border-radius:2px;padding:18px 20px 14px;background:var(--paper-0)}
+@media(max-width:720px){
+  /* the vertical cut takes the screen edge, because an unreadable proof is
+     worse than a smaller honest one */
+  .wrap{margin-left:-32px;margin-right:-32px;border-left:0;border-right:0;border-radius:0;padding:10px 8px 8px}
+}
 .wide svg{display:block;width:100%;height:auto}
+/* the drawing's own fills are set for print at 1.5 stroke; on screen the covered
+   region has to read as a fill rather than as an empty box */
+.wrap svg rect[fill="currentColor"]{fill-opacity:.09}
+.wrap svg path[stroke-opacity=".4"]{stroke-opacity:.55}
+.wrap svg path[stroke-opacity=".75"]{stroke-opacity:.85}
 .tall{display:none}
 .tall svg{display:block;width:100%;height:auto}
-.cap{font-family:var(--mono);font-size:10px;line-height:16px;letter-spacing:.04em;color:var(--ink-2);margin:12px 0 0;max-width:76ch}
+.cap{font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2);margin:12px 0 0;max-width:620px}
 @media(max-width:720px){
   .wide{display:none}
   .tall{display:block}

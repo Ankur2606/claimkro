@@ -3,6 +3,9 @@
 import Link from 'next/link';
 import { COPY, DISCLAIMER } from '@/lib/copy';
 import { rupees } from '@/lib/money';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { Arrow } from './arrow';
 import { FlowFigure } from './flow-figure';
 import styles from './sections.module.css';
@@ -24,11 +27,16 @@ function VerdictChip({ verdict }: { verdict: string }) {
   return <em className={`vchip ${label}`}>{label}</em>;
 }
 
+/** Each capture's hash is taken from that capture's own bytes, so three photos
+ *  cannot share one hash and a claim can name which file it priced. */
 const CAPTURES = [
-  { src: '/sweep-storeroom.jpg', label: 'Storeroom', time: '22:24 UTC', hash: '2795b6cc' },
-  { src: '/sweep-counter.jpg', label: 'Counter', time: '22:24 UTC', hash: '2795b6cc' },
-  { src: '/sweep-backshelf.jpg', label: 'Back shelf', time: '22:24 UTC', hash: '2795b6cc' },
-];
+  { src: '/sweep-storeroom.jpg', label: 'Storeroom', time: '22:24 UTC' },
+  { src: '/sweep-counter.jpg', label: 'Counter', time: '22:24 UTC' },
+  { src: '/sweep-backshelf.jpg', label: 'Back shelf', time: '22:24 UTC' },
+].map((c) => ({
+  ...c,
+  hash: createHash('sha256').update(readFileSync(path.join(process.cwd(), 'public', c.src))).digest('hex').slice(0, 8),
+}));
 
 /**
  * Where the number comes from, shown rather than described: the three captures
@@ -51,7 +59,7 @@ export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPai
               <figcaption className={styles.captureCap}>
                 <span>{cap.label}</span>
                 <span>{cap.time}</span>
-                <span>{cap.hash}</span>
+                <span className={styles.hash}>{cap.hash}</span>
               </figcaption>
             </figure>
           ))}
@@ -82,7 +90,7 @@ export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPai
               <th scope="col">{c.sku}</th>
               <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.shelf}</th>
               <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.ledger}</th>
-              <th scope="col" className={styles.num}>{c.variance}</th>
+              <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.variance}</th>
               <th scope="col" className={styles.num}>{c.rupees}</th>
               <th scope="col">{c.verdict}</th>
             </tr>
@@ -91,10 +99,10 @@ export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPai
             {rows.slice(0, 6).map((r) => (
               <tr key={`${r.sku}-${r.shelf}`}>
                 <th scope="row">{r.sku}</th>
-                <td className={`${styles.num} ${styles.hideSm}`}>{r.shelf || '—'}</td>
-                <td className={`${styles.num} ${styles.hideSm}`}>{r.expected || '—'}</td>
-                <td className={styles.num}>{r.variance ? r.variance : '—'}</td>
-                <td className={styles.num}>{r.variance_rupees ? rupees(Math.round(r.variance_rupees * 100)) : '—'}</td>
+                <td className={`${styles.num} ${styles.hideSm}`}>{r.shelf || 'none'}</td>
+                <td className={`${styles.num} ${styles.hideSm}`}>{r.expected || 'none'}</td>
+                <td className={`${styles.num} ${styles.hideSm}`}>{r.variance ? r.variance : 'none'}</td>
+                <td className={styles.num}>{r.variance_rupees ? rupees(Math.round(r.variance_rupees * 100)) : 'none'}</td>
                 <td><VerdictChip verdict={r.verdict} /></td>
               </tr>
             ))}
@@ -190,6 +198,7 @@ export function Refusals({ sampled, total, abstained, cases }: { sampled: number
     <section className="paper-sec tint sec" id="refuses">
       <div className="shell">
         <p className="sec-eyebrow">{COPY.refuses.eyebrow}</p>
+        <h2>{COPY.refuses.h}</h2>
         <p className={styles.refuseLede}>{COPY.refuses.lede}</p>
         <div className={styles.refuseGrid}>
           {COPY.refuses.items.map((item, i) => (

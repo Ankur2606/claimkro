@@ -89,10 +89,10 @@ export default function DemoPage() {
             {d.reconciliation.map((r) => (
               <tr key={`${r.sku}-${r.shelf}`}>
                 <th scope="row">{r.sku}</th>
-                <td className="num">{r.shelf || '—'}</td>
-                <td className="num">{r.expected || '—'}</td>
-                <td className="num">{r.variance || '—'}</td>
-                <td className="num">{r.variance_rupees ? rupees(Math.round(r.variance_rupees * 100)) : '—'}</td>
+                <td className="num">{r.shelf || 'none'}</td>
+                <td className="num">{r.expected || 'none'}</td>
+                <td className="num">{r.variance || 'none'}</td>
+                <td className="num">{r.variance_rupees ? rupees(Math.round(r.variance_rupees * 100)) : 'none'}</td>
                 <td className="demo-verdict">{r.verdict}</td>
               </tr>
             ))}
