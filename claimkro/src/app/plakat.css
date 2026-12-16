@@ -1,0 +1,60 @@
+/* Plakatstil tokens. Four colours, two faces, one radius: zero. Shared by the
+   landing and the app so the two read as one printed product. The reasoning and
+   the contrast numbers are in design/design-guide.md. */
+@font-face {
+  font-family: 'Anton';
+  src: url('/fonts/anton-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pl-paper: #f4efe3;
+  --pl-ink: #17130e;
+  --pl-red: #c8102e;
+  --pl-steel: #5c5548;
+
+  --pl-display: 'Anton', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --pl-text: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+
+  --pl-4: 4px;
+  --pl-8: 8px;
+  --pl-12: 12px;
+  --pl-16: 16px;
+  --pl-24: 24px;
+  --pl-32: 32px;
+  --pl-48: 48px;
+  --pl-64: 64px;
+  --pl-96: 96px;
+  --pl-128: 128px;
+
+  --pl-rule: 2px;
+  --pl-rule-heavy: 4px;
+
+  --pl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pl {
+  background: var(--pl-paper);
+  color: var(--pl-ink);
+  font-family: var(--pl-text);
+  font-size: 16px;
+  line-height: 25px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pl ::selection {
+  background: var(--pl-red);
+  color: var(--pl-paper);
+}
+
+.pl :focus-visible {
+  outline: 3px solid var(--pl-red);
+  outline-offset: 2px;
+}
+
+.pl .pl-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}

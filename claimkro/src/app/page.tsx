@@ -2,18 +2,19 @@ import Link from 'next/link';
 import { buildDemoRun } from '@/lib/demo/run';
 import { rupees } from '@/lib/money';
 import { COPY, DISCLAIMER } from '@/lib/copy';
-import s from '@/components/landing/m3.module.css';
+import { Poster } from '@/components/landing/poster';
+import s from '@/components/landing/plakat.module.css';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * The front door, built as the app it installs as. Material 3, dark, one
- * accent, tonal surfaces instead of hairlines, and the register itself at
- * reading size: the page leads with the screen rather than a picture of it,
- * because a shopkeeper recognises the screen and a judge cannot fake one.
+ * The front door as a printed poster. One subject per screen: the photograph,
+ * then the gap, then the three things to do, then the measured band. Plakatstil,
+ * one named aesthetic, built from the tokens in src/app/plakat.css and the guide
+ * in design/design-guide.md.
  *
- * Every figure comes from the stored run. The copy says what to do next in
- * each section, not what the idea is.
+ * Every figure comes from the stored run. The copy says what to do, not what the
+ * idea is, and it is deliberately short.
  */
 export default function Landing() {
   const run = buildDemoRun();
@@ -21,7 +22,6 @@ export default function Landing() {
   const cover = run.cover.stated_paise;
   const gap = run.cover.carried_paise;
   const sharePct = Number(((cover / register) * 100).toFixed(2));
-  const gapPct = Number((100 - sharePct).toFixed(2));
 
   const steps = [
     {
@@ -33,7 +33,7 @@ export default function Landing() {
     },
     {
       n: '2',
-      title: 'Open the register',
+      title: 'Read the register',
       line: 'Every line at what he paid, inside the band the sweep is sure of.',
       href: '/demo',
       cta: 'Open the register',
@@ -48,32 +48,28 @@ export default function Landing() {
   ];
 
   return (
-    <div className={`m3 ${s.page}`}>
+    <div className={`pl ${s.page}`}>
       <header className={s.bar}>
-        <Link href="/" className={s.brand}>
-          ClaimKro
-        </Link>
-        <nav className={s.barNav} aria-label="The product">
-          <Link href="/demo">Register</Link>
-          <Link href="/sweep">Sweep</Link>
-          <Link href="/proof">Proof</Link>
-          <Link href="/policy">Policy</Link>
-        </nav>
-        <Link href="/demo" className={s.barCta}>
-          Open the register
-        </Link>
+        <div className={s.barIn}>
+          <Link href="/" className={s.mark}>
+            ClaimKro
+          </Link>
+          <Link href="/demo" className={s.barGo}>
+            Open the register
+          </Link>
+        </div>
       </header>
 
-      <main className={s.main}>
+      <main>
         <section className={s.hero} aria-labelledby="hero-h">
-          <div className={s.heroCopy}>
-            <p className={s.eyebrow}>Stock cover for shops</p>
-            <h1 id="hero-h" className={s.h1}>
+          <div className={s.shell}>
+            <p className={s.label}>Stock cover for shops</p>
+            <h1 id="hero-h" className={s.headline}>
               Nobody counted the stock before the policy was signed.
             </h1>
             <p className={s.lede}>
-              ClaimKro counts it from three photographs a week, then prices the part of the loss the cover
-              does not reach.
+              ClaimKro counts it from three photographs a week, then prices the part of the loss the cover does
+              not reach.
             </p>
             <div className={s.actions}>
               <Link href="/demo" className={s.filled}>
@@ -83,42 +79,40 @@ export default function Landing() {
             <p className={s.note}>No account. It opens on a stored run.</p>
           </div>
 
-          <div className={s.screen}>
-            <div className={s.screenTop}>
-              <span className={s.screenTitle}>Register</span>
-              <span className={s.screenId}>{run.harness.run_id}</span>
-            </div>
-            <p className={s.bigFigure}>{rupees(register)}</p>
-            <p className={s.figureLabel}>Stock in the shop, at cost</p>
-            <div
-              className={s.track}
-              role="img"
-              aria-label={`${rupees(cover)} of cover against ${rupees(register)} of stock, leaving ${rupees(gap)} uncovered`}
-            >
-              <span className={s.barCovered} style={{ width: `${sharePct}%` }} />
-              <span className={s.barGap} style={{ width: `${gapPct}%` }} />
-            </div>
-            <dl className={s.rows}>
-              <div>
-                <dt>Cover you bought</dt>
-                <dd>{rupees(cover)}</dd>
-              </div>
-              <div>
-                <dt>Not covered</dt>
-                <dd className={s.loss}>{rupees(gap)}</dd>
-              </div>
-            </dl>
-            <Link href="/demo/clause" className={s.screenAction}>
-              See how the clause prices it
-            </Link>
-          </div>
         </section>
+
+        <figure className={s.shot}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/photos/astra-counter-2000.webp"
+            alt="A shopkeeper behind his counter looking at a phone, shelves of stock behind him"
+            width={2000}
+            height={1333}
+            decoding="async"
+          />
+          <figcaption className={s.shotCap}>
+            <span>The counter, and the phone he already owns.</span>
+            <span>Generated image</span>
+          </figcaption>
+        </figure>
+
+        <Poster
+          registerPaise={register}
+          coverPaise={cover}
+          gapPaise={gap}
+          sharePct={sharePct}
+          runId={run.harness.run_id}
+          capturedAt={run.run_at.slice(0, 10)}
+          shelves={run.sweep.shelves.length}
+        />
 
         <section className={s.steps} aria-label="What to do next">
           {steps.map((st) => (
             <Link key={st.n} href={st.href} className={s.step}>
-              <span className={s.stepNum}>{st.n}</span>
-              <h2 className={s.stepTitle}>{st.title}</h2>
+              <div className={s.stepTop}>
+                <span className={s.stepNum}>{st.n}</span>
+                <h2 className={s.stepTitle}>{st.title}</h2>
+              </div>
               <p className={s.stepLine}>{st.line}</p>
               <span className={s.stepCta}>{st.cta}</span>
             </Link>
@@ -126,31 +120,32 @@ export default function Landing() {
         </section>
 
         <section className={s.proof} aria-label="Measured">
-          <h2 className={s.proofHead}>Measured on thirty test shelves</h2>
-          <dl className={s.figures}>
-            <div>
-              <dt>Lines read</dt>
-              <dd>{run.proof.recall_pct} percent</dd>
-            </div>
-            <div>
-              <dt>Median value error</dt>
-              <dd>{run.proof.variance_median_pct} percent</dd>
-            </div>
-            <div>
-              <dt>Wrong SKUs named</dt>
-              {/* the run stores SKU precision, so the wrong count is what is left of it */}
-              <dd>{100 - run.proof.sku_precision_pct}</dd>
-            </div>
-            <div>
-              <dt>Test shelves</dt>
-              <dd>{run.proof.cases}</dd>
-            </div>
-          </dl>
+          <div className={s.shell}>
+            <h2 className={s.proofHead}>Measured on thirty test shelves</h2>
+            <dl className={s.proofFigures}>
+              <div>
+                <dt>Lines read</dt>
+                <dd>{run.proof.recall_pct}%</dd>
+              </div>
+              <div>
+                <dt>Median value error</dt>
+                <dd>{run.proof.variance_median_pct}%</dd>
+              </div>
+              <div>
+                <dt>Wrong SKUs named</dt>
+                <dd>{100 - run.proof.sku_precision_pct}</dd>
+              </div>
+              <div>
+                <dt>Test shelves</dt>
+                <dd>{run.proof.cases}</dd>
+              </div>
+            </dl>
+          </div>
         </section>
       </main>
 
       <footer className={s.foot}>
-        <div>
+        <div className={s.shell}>
           <p className={s.footLine}>ClaimKro, stock cover priced from the shop&apos;s own record.</p>
           <p className={s.fine}>
             {COPY.footer.note} {DISCLAIMER} Demo merchant, staged data, no account needed. Built by Team
@@ -167,21 +162,6 @@ export default function Landing() {
           ))}
         </nav>
       </footer>
-
-      <nav className={s.bottomNav} aria-label="Sections">
-        <Link href="/demo" className={`${s.navItem} ${s.navOn}`}>
-          <span className={s.pill} aria-hidden="true" />
-          Register
-        </Link>
-        <Link href="/sweep" className={s.navItem}>
-          <span className={s.pill} aria-hidden="true" />
-          Sweep
-        </Link>
-        <Link href="/proof" className={s.navItem}>
-          <span className={s.pill} aria-hidden="true" />
-          Proof
-        </Link>
-      </nav>
     </div>
   );
 }

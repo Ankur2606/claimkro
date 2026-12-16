@@ -1,5 +1,5 @@
 @import '/fonts/fonts.css';
-@import './m3.css';
+@import './plakat.css';
 /* Every value here comes from tokens.css; this block only names the handful of
    aliases the older screens still read. */
 :root{

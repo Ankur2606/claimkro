@@ -1,0 +1,556 @@
+/* The landing as a printed poster. One subject per screen, flat fields, two
+   faces, no radius, no shadow, no gradient, and four colours with one job each.
+   Tokens come from src/app/plakat.css; the reasoning is in
+   design/design-guide.md. */
+
+.page {
+  min-height: 100dvh;
+  background: var(--pl-paper);
+  color: var(--pl-ink);
+}
+
+.shell {
+  padding: 0 20px;
+}
+
+/* ---------------- top bar ---------------- */
+
+.bar {
+  border-bottom: var(--pl-rule) solid var(--pl-ink);
+}
+
+.barIn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-16);
+  padding: 14px 20px;
+}
+
+.mark {
+  font-family: var(--pl-display);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--pl-ink);
+  text-decoration: none;
+}
+
+.barGo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  background: var(--pl-red);
+  color: var(--pl-paper);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------------- the hero poster ---------------- */
+
+.hero {
+  padding: var(--pl-32) 0 0;
+}
+
+.label {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pl-steel);
+}
+
+.headline {
+  margin: var(--pl-12) 0 0;
+  font-family: var(--pl-display);
+  font-size: 34px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--pl-ink);
+  text-wrap: balance;
+}
+
+.lede {
+  margin: var(--pl-16) 0 0;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--pl-ink);
+  max-width: 46ch;
+}
+
+.actions {
+  margin: var(--pl-24) 0 0;
+}
+
+.filled {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 24px;
+  background: var(--pl-red);
+  color: var(--pl-paper);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.note {
+  margin: var(--pl-12) 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--pl-steel);
+}
+
+/* the photograph is printed, not placed: full bleed, flat, with the plate over
+   its corner, and the wipe is the number arriving in one hard move */
+.shot {
+  position: relative;
+  margin: var(--pl-32) 0 0;
+  background: var(--pl-ink);
+  overflow: hidden;
+  width: 100%;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 44vh, 420px);
+  object-fit: cover;
+  object-position: 62% 40%;
+  animation: wipe var(--pl-wipe, 520ms) var(--pl-ease) both;
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.shotCap {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--pl-12);
+  margin: 0;
+  padding: 10px 20px;
+  background: var(--pl-ink);
+  color: var(--pl-paper);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+/* ---------------- the poster band ---------------- */
+
+.poster {
+  padding: var(--pl-48) 0 var(--pl-64);
+  border-top: var(--pl-rule) solid var(--pl-ink);
+  margin-top: var(--pl-48);
+}
+
+.gapFigure {
+  margin: var(--pl-8) 0 0;
+  font-family: var(--pl-display);
+  font-size: clamp(38px, 11.4vw, 64px);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--pl-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.gapLine {
+  margin: var(--pl-12) 0 0;
+  font-size: 16px;
+  line-height: 25px;
+  max-width: 40ch;
+}
+
+/* the true proportion, printed: ink for the cover he bought, poster red for the
+   rupees it does not reach. The bar is the page's one diagram. */
+.ruleTrack {
+  display: flex;
+  height: 20px;
+  margin: var(--pl-24) 0 0;
+  background: var(--pl-red);
+}
+
+.ruleCovered {
+  display: block;
+  height: 100%;
+  background: var(--pl-ink);
+  transition-property: width;
+  transition-timing-function: var(--pl-ease);
+}
+
+.figures {
+  margin: var(--pl-24) 0 0;
+  display: grid;
+  gap: 0;
+}
+
+.figures > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--pl-16);
+  padding: 14px 0;
+  border-bottom: var(--pl-rule) solid var(--pl-ink);
+}
+
+.figures dt {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--pl-ink);
+}
+
+.figures dd {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.loss {
+  color: var(--pl-red);
+}
+
+/* the plate: the imprint of the printed sheet */
+.plate {
+  margin: var(--pl-24) 0 0;
+  border-top: var(--pl-rule-heavy) solid var(--pl-ink);
+  padding-top: var(--pl-12);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pl-12) var(--pl-16);
+}
+
+.plate > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.plateK {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pl-steel);
+}
+
+.plateV {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--pl-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- three things to do ---------------- */
+
+.steps {
+  border-top: var(--pl-rule) solid var(--pl-ink);
+  padding: var(--pl-32) 0 0;
+}
+
+.step {
+  display: block;
+  padding: var(--pl-24) 0;
+  border-bottom: var(--pl-rule) solid var(--pl-ink);
+  text-decoration: none;
+  color: inherit;
+}
+
+.stepTop {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pl-12);
+}
+
+.stepNum {
+  font-family: var(--pl-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--pl-red);
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--pl-display);
+  font-size: 24px;
+  line-height: 26px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.stepLine {
+  margin: var(--pl-8) 0 0;
+  font-size: 16px;
+  line-height: 25px;
+  max-width: 42ch;
+}
+
+.stepCta {
+  display: inline-block;
+  margin-top: var(--pl-12);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pl-red);
+}
+
+/* ---------------- the ink band ---------------- */
+
+.proof {
+  margin-top: var(--pl-64);
+  background: var(--pl-ink);
+  color: var(--pl-paper);
+  padding: var(--pl-48) 0;
+}
+
+.proofHead {
+  margin: 0;
+  font-family: var(--pl-display);
+  font-size: 28px;
+  line-height: 30px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.proofFigures {
+  margin: var(--pl-24) 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pl-24) var(--pl-16);
+}
+
+.proofFigures dt {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pl-paper);
+  opacity: 0.72;
+}
+
+.proofFigures dd {
+  margin: var(--pl-8) 0 0;
+  font-family: var(--pl-display);
+  font-size: 34px;
+  line-height: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- foot ---------------- */
+
+.foot {
+  padding: var(--pl-32) 0 var(--pl-48);
+}
+
+.footLine {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.fine {
+  margin: var(--pl-12) 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--pl-steel);
+  max-width: 92ch;
+}
+
+.footLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--pl-24);
+  margin-top: var(--pl-16);
+}
+
+.footLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--pl-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footLinks a:hover {
+  color: var(--pl-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img {
+    animation: none;
+  }
+}
+
+/* ---------------- desktop: the poster gets the width ---------------- */
+
+@media (min-width: 900px) {
+  .shell {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  .barIn {
+    padding: 18px 48px;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  .mark {
+    font-size: 34px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--pl-48);
+    align-items: start;
+    padding-top: var(--pl-64);
+  }
+
+  .headline {
+    font-size: 56px;
+    line-height: 56px;
+    max-width: 15ch;
+  }
+
+  .lede {
+    font-size: 18px;
+    line-height: 29px;
+    max-width: 40ch;
+  }
+
+  .shot {
+    margin: var(--pl-48) 0 0;
+  }
+
+  .shot img {
+    height: clamp(420px, 62vh, 620px);
+    object-position: 58% 42%;
+  }
+
+  .poster {
+    padding: var(--pl-64) 0 var(--pl-96);
+    margin-top: var(--pl-64);
+  }
+
+  .gapFigure {
+    font-size: 128px;
+    line-height: 118px;
+  }
+
+  .gapLine {
+    font-size: 18px;
+    line-height: 29px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--pl-32);
+  }
+
+  .figures > div {
+    display: block;
+    border-bottom: var(--pl-rule) solid var(--pl-ink);
+    padding: var(--pl-12) 0 var(--pl-16);
+  }
+
+  .figures dd {
+    font-size: 24px;
+    line-height: 30px;
+    margin-top: var(--pl-8);
+  }
+
+  .plate {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: var(--pl-32);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 var(--pl-32);
+    padding-top: var(--pl-48);
+  }
+
+  .step {
+    padding: var(--pl-32) 0;
+  }
+
+  .stepTitle {
+    font-size: 30px;
+    line-height: 32px;
+  }
+
+  .proof {
+    padding: var(--pl-64) 0 var(--pl-96);
+    margin-top: var(--pl-96);
+  }
+
+  .proofHead {
+    font-size: 40px;
+    line-height: 42px;
+  }
+
+  .proofFigures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--pl-32);
+    margin-top: var(--pl-32);
+  }
+
+  .proofFigures dd {
+    font-size: 56px;
+    line-height: 56px;
+  }
+
+  .ruleTrack {
+    height: 28px;
+  }
+
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--pl-48);
+    padding: var(--pl-48) 0 var(--pl-64);
+  }
+}
+
+.ruleRest {
+  display: block;
+  flex: 1;
+  height: 100%;
+  background: var(--pl-red);
+}
