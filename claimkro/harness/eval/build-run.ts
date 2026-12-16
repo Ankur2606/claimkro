@@ -8,7 +8,7 @@
  * variance table and call it a clean shop.
  */
 import fs from 'node:fs';
-import { BY_CODE } from '../../src/lib/domain/catalog';
+import { BY_CODE, CATALOG } from '../../src/lib/domain/catalog';
 import { evaluate } from '../../src/lib/domain/averageClause';
 import { valueRegister } from '../../src/lib/harness/valuation';
 import { build } from '../../src/lib/domain/reconcile';
@@ -16,7 +16,7 @@ import ledgerData from '../../src/data/ledger.json';
 
 const DECLARED_RUPEES = 8000;
 
-type LogRow = { said: string; code: string; by: 'named' | 'colour' | 'none'; decision: string; qty: number; unit: number };
+type LogRow = { said: string; code: string; by: 'named' | 'colour' | 'none'; decision: string; qty: number; unit: number; candidates?: string[]; colour?: string; pack?: string; question?: string | null };
 type Bay = { file: string; packs: number; groups: number; accepted: number; asked: number; unpriced: number; demoted: number; rupees: number; log: LogRow[] };
 
 const source = process.argv[2];
@@ -61,7 +61,43 @@ bays.forEach((bay, photoIndex) => {
         ? `accepted at ${row.unit / 100} rupees a unit`
         : 'went back to the merchant as a question',
     });
-    if (row.decision === 'ask') questions.push({ lineId: id, shelf, asked: `${row.qty} ${row.said} hai?` });
+    if (row.decision === 'ask') {
+      // A question is not a text box. The merchant is standing in front of a
+      // shelf on a phone, so every question carries a shape the screen can render
+      // without them typing: a choice between named options, a yes or no against
+      // the line the reader is proposing, or a quantity. It also carries the
+      // photograph that raised it, and a way to say the line is not there at all,
+      // because a question with no way to say no is not a question.
+      // A named line's rivals come from the words alone, so they can be worked
+      // out here without another read: same keys, same longest key wins, exactly
+      // as priceGroup does it.
+      const said = row.said.toLowerCase();
+      const rivals = row.by === 'named'
+        ? CATALOG
+            .map((s) => ({ code: s.code, key: s.matchKeys.reduce((best, k) => (said.includes(k) && k.length > best ? k.length : best), 0) }))
+            .filter((h) => h.key > 0)
+            .sort((a, b) => b.key - a.key)
+        : [];
+      const best = rivals[0]?.key ?? 0;
+      const candidates = rivals.filter((h) => h.key === best).map((h) => h.code);
+      const options = candidates.map((code) => {
+        const s = BY_CODE[code];
+        return { code, name: s?.name ?? code, pack: s?.pack ?? '', priceRupees: (s?.costPaise ?? 0) / 100 };
+      });
+      const kind: 'choice' | 'confirm' = options.length > 1 ? 'choice' : 'confirm';
+      questions.push({
+        lineId: id,
+        shelf,
+        photoIndex,
+        kind,
+        asked: row.question ?? `${row.qty} ${row.said} hai?`,
+        options: kind === 'choice' ? options : [],
+        proposed: { code: row.code, name: sku?.name ?? row.said, pack: sku?.pack ?? '', priceRupees: (sku?.costPaise ?? 0) / 100, qty: row.qty },
+        crop: { photoIndex, shelf, lineId: id, box: null, of: row.said },
+        canReject: true,
+        rejectLabel: 'Yeh shelf par nahi hai',
+      });
+    }
   });
   captures.push({ photoIndex, shelf, provider: 'model:gemini-2.5-flash', lines: bay.log.length, ms: 0, error: null });
 });

@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import { groupPlacements } from '../../src/lib/harness/placements';
 import { priceLines, demoteOutliers } from '../../src/lib/harness/register';
+import { groupPlacements as group } from '../../src/lib/harness/placements';
 import { placePacks } from '../../src/lib/harness/vision-rest';
 
 const bays = process.argv.slice(2);
@@ -50,7 +51,11 @@ const bays = process.argv.slice(2);
       file: shelf, packs: placements.length, groups: groups.length,
       accepted: accepted.length, asked: asked.length, unpriced, demoted,
       rupees: Number(rupees.toFixed(2)), lines: shown,
-      log: lines.map((l) => ({ said: l.said, code: l.skuCode, by: l.matchedBy, decision: l.decision, qty: l.qty, unit: l.unitCostPaise })),
+      log: lines.map((l) => ({
+        said: l.said, code: l.skuCode, by: l.matchedBy, decision: l.decision, qty: l.qty, unit: l.unitCostPaise,
+        candidates: l.candidates.map((c) => c.code),
+        colour: l.colour, pack: l.pack, question: l.question,
+      })),
     }));
   }
 })();

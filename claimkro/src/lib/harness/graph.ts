@@ -376,11 +376,11 @@ export function buildHarness(opts: HarnessOptions) {
       const t0 = Date.now();
       let reading: Awaited<ReturnType<typeof opts.vision.extract>> | null = null;
       let lastError = '';
-      // Two goes at every photograph. The model returns high demand on roughly one
-      // call in three, and a shop's register should not fail because of that. The
-      // second try is a row in the trace, so a page can show that the reader
+      // Three goes at every photograph. The model returns high demand on roughly
+      // one call in three, and a shop's register should not fail because of that.
+      // Every retry is a row in the trace, so a page can show that the reader
       // struggled and recovered rather than pretending it was a clean read.
-      for (let attempt = 1; attempt <= 2; attempt += 1) {
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
         try {
           reading = await opts.vision.extract(photo, i);
           if (attempt > 1) {
@@ -400,13 +400,13 @@ export function buildHarness(opts: HarnessOptions) {
           break;
         } catch (err) {
           lastError = err instanceof Error ? err.message : String(err);
-          if (attempt === 1) {
+          if (attempt < 3) {
             trace.push(
               row({
                 node: 'extract',
                 actor: 'tool',
                 tool: 'read_shelf_photo',
-                decision: `the ${photo.shelf} capture did not come back, trying it again`,
+                decision: `the ${photo.shelf} capture did not come back, trying it again (${attempt} of 3)`,
                 input: photo.path,
                 output: lastError.slice(0, 140),
                 reason: 'the model is busy rather than the photograph being wrong, so the same frame is read again',
@@ -449,10 +449,10 @@ export function buildHarness(opts: HarnessOptions) {
             node: 'extract',
             actor: 'tool',
             tool: 'read_shelf_photo',
-            decision: `the ${photo.shelf} capture could not be read, even on a second try`,
+            decision: `the ${photo.shelf} capture could not be read, even on a third try`,
             input: photo.path,
             output: message,
-            reason: 'two attempts failed, so this bay has no count and the run will not value the rest',
+            reason: 'three attempts failed, so this bay has no count and the run will not value the rest',
             ms: Date.now() - t0,
             blocked: true,
           }),
