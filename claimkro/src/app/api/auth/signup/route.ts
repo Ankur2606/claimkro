@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json(
-    { ok: true, email: user.email, next: '/start/setup' },
+    { ok: true, email: user.email, next: '/start/merchant' },
     { headers: { 'cache-control': 'no-store' } },
   );
 }
