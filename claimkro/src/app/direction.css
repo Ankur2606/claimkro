@@ -140,3 +140,49 @@ details.k-open .k-inside{padding:2px 0 18px;font-size:13px;line-height:20px;colo
 .k-range b{color:var(--ink);font-weight:500}
 .k-btn[disabled]{background:var(--line);color:var(--ink3);cursor:not-allowed}
 .k-btn[disabled]:hover{background:var(--line)}
+
+/* ---- the document pages, on the same paper as the product ---- */
+div.cine.k-legal{background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;--serif:'Instrument Serif',Georgia,serif;--sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--mono:'Instrument Sans',sans-serif;--figure:'Instrument Serif',Georgia,serif;--voice:'Instrument Sans',sans-serif}
+.k-legal .shell{max-width:620px;margin:0 auto;padding:0 var(--gutter)}
+.k-legal .nav{display:flex;align-items:baseline;justify-content:space-between;padding:22px 0 18px;border:0}
+.k-legal .wordmark{font-family:var(--serif);font-size:22px;letter-spacing:-0.01em;color:var(--ink)}
+.k-legal .links{display:none}
+.k-legal .nav-link{font-size:14px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:2px}
+.k-legal .demo-head{padding:0}
+.k-legal .eyebrow{font-size:11px;line-height:14px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:32px 0 0}
+div.cine.k-legal h1{font-family:var(--serif);font-size:34px;line-height:38px;font-weight:400;letter-spacing:-0.005em;margin:12px 0 0;max-width:none}
+div.cine.k-legal h2{font-family:var(--serif);font-size:24px;line-height:28px;font-weight:400;margin:36px 0 0;color:var(--ink)}
+div.cine.k-legal h3{font-family:var(--sans);font-size:15px;line-height:20px;font-weight:500;margin:24px 0 0;color:var(--ink)}
+div.cine.k-legal p{font-size:15px;line-height:22px;color:var(--ink2);margin:12px 0 0}
+.k-legal .demo-lede{font-size:15px;line-height:22px;color:var(--ink2);margin-top:12px}
+div.cine.k-legal li{font-size:15px;line-height:22px;color:var(--ink2)}
+div.cine.k-legal ul,div.cine.k-legal ol{padding-left:18px;margin:12px 0 0}
+div.cine.k-legal a{color:var(--ink);border-bottom:1px solid var(--line)}
+.k-legal .demo-figures{display:block;margin:28px 0 0;border-top:1px solid var(--line)}
+.k-legal .demo-figures > div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.k-legal .demo-figures dt{font-size:15px;line-height:20px;color:var(--ink2)}
+.k-legal .demo-figures dd{font-size:15px;line-height:20px;font-weight:500;margin:0;text-align:right}
+.k-legal .demo-block{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+.k-legal .demo-checks > div{border-bottom:1px solid var(--line);padding:14px 0}
+.k-legal .demo-check-name{font-size:15px;color:var(--ink);margin:0}
+.k-legal .demo-check-reason{font-size:13px;line-height:20px;color:var(--ink2);margin:4px 0 0}
+.k-legal .src-list{margin-top:24px}
+.k-legal .src-row{border-bottom:1px solid var(--line);padding:15px 0}
+.k-legal .src-what{font-size:15px;line-height:20px;color:var(--ink);margin:0;font-weight:500}
+.k-legal .src-where{font-size:13px;line-height:20px;color:var(--ink2);margin:4px 0 0}
+.k-legal .src-how{font-size:11px;line-height:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:6px 0 0}
+.k-legal .deficit{color:var(--signal)}
+.k-legal .demo-note{font-size:13px;line-height:20px;color:var(--ink2);margin-top:18px}
+div.cine.k-legal table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}
+div.cine.k-legal th{text-align:left;font-size:11px;line-height:14px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);padding:10px 0;border-bottom:1px solid var(--line);font-weight:500}
+div.cine.k-legal td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:20px}
+.k-legal .foot, .k-legal footer{margin-top:56px;border-top:1px solid var(--ink);padding-top:22px}
+.k-legal .foot-banner,.k-legal .foot-cols{display:block}
+.k-legal .foot-tag,.k-legal .disclaimer{font-size:13px;line-height:20px;color:var(--ink2)}
+.k-legal .foot-cols h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin:20px 0 6px}
+.k-legal .foot-cols a{display:block;font-size:13px;line-height:20px;color:var(--ink2);border:0;margin-top:6px}
+.k-legal .legal{max-width:620px;margin:0 auto;padding:0 var(--gutter)}
+@media(min-width:900px){
+  div.cine.k-legal h1{font-size:40px;line-height:44px}
+  div.cine.k-legal h2{font-size:26px;line-height:30px}
+}

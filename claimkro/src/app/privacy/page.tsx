@@ -31,7 +31,7 @@ const HELD: { what: string; detail: string }[] = [
 
 export default function PrivacyPage() {
   return (
-    <div className="cine legal">
+    <div className="cine legal k-legal">
       <header className="shell nav">
         <Link href="/" className="wordmark">ClaimKro</Link>
         <nav className="links" aria-label="Sections">

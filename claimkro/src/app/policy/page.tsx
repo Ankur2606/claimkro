@@ -18,7 +18,7 @@ export default function PolicyPage() {
   const [from, to] = policy.cover.split(' to ');
 
   return (
-    <div className="cine policy">
+    <div className="cine policy k-legal">
       <header className="shell nav">
         <Link href="/" className="wordmark">ClaimKro</Link>
         <nav className="links" aria-label="Sections">

@@ -1,0 +1,7 @@
+/manifest.webmanifest
+  content-type: application/manifest+json
+  cache-control: public, max-age=3600
+
+/sw.js
+  content-type: application/javascript
+  cache-control: no-cache
