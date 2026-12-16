@@ -1,13 +1,40 @@
-# Stock register
+# ClaimKro
 
 A kirana's stock cover is priced on a sum insured the shopkeeper guesses once a
-year, and settled by a surveyor who deducts for missing records. This turns the
-merchant's own Paytm payments and settlements plus a shelf photo into a stock
-register, sets it against the sum insured in rupees, and turns the same register
-into the evidence pack at claim time.
+year, and settled by a surveyor who deducts for missing records. ClaimKro turns
+the merchant's own Paytm payments and settlements plus a weekly sweep of three
+shelf photographs into a stock register, prices what the policy leaves him
+carrying on a total loss, and turns the same sheet into the evidence pack a
+surveyor reads.
 
-Three screens, one Python service, Postgres (SQLite by default), and an agent
-harness around the vision step.
+Live: https://claimkro.netlify.app
+
+- `/` the front door
+- `/demo` the product: the number, the register, where the number comes from, the clause
+- `/demo/pack` the sealed evidence pack
+- `/start` the first run: the shop, the policy, the account, export and delete
+- `/policy`, `/sources`, `/terms`, `/privacy`
+
+The app is Next.js 14 (App Router) in `claimkro/`, served by the Next runtime on
+Netlify. It runs on a staged demo merchant with no account, and every screen
+that would need a database says so rather than pretending.
+
+## Running it
+
+```
+cd claimkro
+npm install
+npm run build && npm start          # or npm run dev
+npm run gate                        # 39 assertions against a running server
+npm run check:account               # export and delete against a real SQLite file
+```
+
+## What is in the repository
+
+- `claimkro/` the product
+- `app/`, `web/` the earlier Python prototype and its static page, kept for the
+  detector and the claim-pack model, not deployed
+- `evals/` the detector cases
 
 ## The three screens
 

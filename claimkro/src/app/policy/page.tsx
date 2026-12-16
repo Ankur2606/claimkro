@@ -22,12 +22,12 @@ export default function PolicyPage() {
       <header className="shell nav">
         <Link href="/" className="wordmark">ClaimKro</Link>
         <nav className="links" aria-label="Sections">
-          <Link href="/#number">The number</Link>
-          <Link href="/#clause">The clause</Link>
-          <Link href="/demo">The demo shop</Link>
+          <Link href="/demo#number">The number</Link>
+          <Link href="/demo#clause">The clause</Link>
+          <Link href="/demo/pack">The demo shop</Link>
         </nav>
         <div className="right">
-          <Link className="nav-link" href="/">Back to the page</Link>
+          <Link className="nav-link" href="/demo">Back to the product</Link>
         </div>
       </header>
 
@@ -82,8 +82,8 @@ export default function PolicyPage() {
         <div className="shell">
           <div className="cols">
             <div>
-              <Link href="/">The page</Link>
-              <Link href="/demo">The demo shop</Link>
+              <Link href="/demo">The product</Link>
+              <Link href="/demo/pack">The demo shop</Link>
             </div>
             <div>Nothing here is submitted to Paytm.</div>
           </div>
