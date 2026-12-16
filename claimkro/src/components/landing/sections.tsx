@@ -272,7 +272,7 @@ export function Footer() {
           <div>
             <h3>Contact</h3>
             <a href="mailto:bhavyapratapsinghtomar@gmail.com">bhavyapratapsinghtomar@gmail.com</a>
-            <a href="https://github.com/Ankur2606/stock-register">GitHub</a>
+            <a href="https://github.com/Ankur2606/claimkro">GitHub</a>
           </div>
           <div>
             <h3>The small print</h3>
