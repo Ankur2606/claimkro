@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, Download, FileCheck2, FileImage, FlaskConical, Info, ShieldCheck } from 'lucide-react';
 import { rupees } from '@/lib/money';
 import { loadFrame } from '@/lib/product/browser-frame';
@@ -15,6 +15,12 @@ type Photo={name:string;url:string};
 export function ProductClaims({shopName,sample,source,saved,today}:{shopName:string;sample:boolean;source:ClaimSource|null;saved:ProductClaimView|null;today:string}){
  const [file,setFile]=useState(saved),[draft,setDraft]=useState(!saved),[busy,setBusy]=useState(false),[error,setError]=useState(''),[photos,setPhotos]=useState<Photo[]>([]),[lossType,setLossType]=useState('Flood'),[lossDate,setLossDate]=useState(today),[qty,setQty]=useState<Record<string,string>>({}),[filter,setFilter]=useState('');
  const clientKey=useRef('');
+ // A download used to be a bare link: the browser saved the file and the card said
+ // nothing, so a shop owner could not tell whether the file had landed or the tap
+ // had missed. The card now holds the bytes itself before it says so, and names the
+ // file and the fingerprint it was sealed under for a few seconds.
+ const [landed,setLanded]=useState<{name:string;digest:string;bytes:number}|null>(null),[grabbing,setGrabbing]=useState(false);
+ useEffect(()=>{if(!landed)return;const t=setTimeout(()=>setLanded(null),3000);return()=>clearTimeout(t);},[landed]);
  function choosePhotos(files:FileList|null){
   if(!files?.length)return;
   if(files.length>2||Array.from(files).some(f=>f.size>30_000_000)){setError('Choose up to two photos, no larger than 30 MB each.');return;}
@@ -36,6 +42,22 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
     const result=await res.json();if(!res.ok)throw new Error(result.error??'The claim was not created.');
     setFile(result);setDraft(false);photos.filter(p=>p.url.startsWith('blob:')).forEach(p=>URL.revokeObjectURL(p.url));setPhotos([]);history.replaceState(null,'',`/claims?id=${encodeURIComponent(result.id)}`);window.scrollTo(0,0);
   }catch(e){setError(e instanceof Error?e.message:'The claim file could not be created.');}finally{setBusy(false);}
+ }
+ async function download(){
+  if(!file||grabbing)return;
+  setGrabbing(true);setError('');
+  try{
+   const res=await fetch(`/api/product/claims/${file.id}/export`);
+   if(!res.ok){const data=await res.json().catch(()=>null);throw new Error(data?.error??'The file could not be downloaded. Try again.');}
+   const blob=await res.blob();
+   if(!blob.size)throw new Error('The file came back empty. Try again.');
+   const named=/filename="([^"]+)"/.exec(res.headers.get('content-disposition')??'')?.[1]??`ClaimKro-${file.id}.json`;
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement('a');link.href=url;link.download=named;document.body.appendChild(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),4000);
+   setLanded({name:named,digest:file.digest??'',bytes:blob.size});
+  }catch(e){setError(e instanceof Error?e.message:'The file could not be downloaded. Try again.');}
+  finally{setGrabbing(false);}
  }
  async function seal(){
   if(!file||busy)return;setBusy(true);setError('');
@@ -62,8 +84,9 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
  {!draft&&file?<div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card}><div className={s.cardEyebrow}><p className={s.eyebrow}>{file.lossType} · {file.lossDate}</p><StatusBadge state={file.state}/></div><h2>Damaged stock at cost</h2><p className={s.amount}>{rupees(file.estimatePaise)}</p><div className={s.table}>
   <div className={s.row}><span>Saved register</span><b>{rupees(file.summary.registerPaise)}</b></div><div className={s.row}><span>Sum insured on the loss date</span><b>{file.summary.coverPaise===null?'Not on file':rupees(file.summary.coverPaise)}</b></div><div className={s.row}><span>Upper limit before policy terms</span><b>{file.coverCeiling===null?'Not calculated':rupees(file.coverCeiling)}</b></div>
  </div><p className={s.note}>The upper limit is the lower of damaged stock at cost and the stated sum insured. It is not a payout or eligibility decision.</p>
- <div className={s.sectionActions}>{file.state==='draft'&&<button className={s.primary} disabled={busy} onClick={()=>void seal()}><FileCheck2 size={17}/> {busy?'Sealing…':'Seal for download'}</button>}<a className={file.state==='draft'?s.outline:s.primary} href={`/api/product/claims/${file.id}/export`}><Download size={17}/> Download {file.state==='sealed'?'claim file':'draft'}</a><button className={s.outline} onClick={start} disabled={busy}>New file</button></div>
+ <div className={s.sectionActions}>{file.state==='draft'&&<button className={s.primary} disabled={busy} onClick={()=>void seal()}><FileCheck2 size={17}/> {busy?'Sealing…':'Seal for download'}</button>}<button type="button" className={file.state==='draft'?s.outline:s.primary} disabled={grabbing} onClick={()=>void download()}><Download size={17}/> {grabbing?'Preparing…':`Download ${file.state==='sealed'?'claim file':'draft'}`}</button><button className={s.outline} onClick={start} disabled={busy}>New file</button></div>
  {file.digest&&<p className={s.note}>Sealed fingerprint: <code>{file.digest.slice(0,16)}…</code></p>}
+ {landed&&<div className={s.landed} role="status" data-landed="1"><CheckCircle2 size={20}/><div><b>Downloaded {landed.name}</b><small>{landed.digest?`Sealed fingerprint ${landed.digest.slice(0,16)}… · `:'Draft, not sealed · '}{Math.max(1,Math.round(landed.bytes/1024))} KB in your downloads</small></div></div>}
  </section><section className={s.card}><h2>Items and photos</h2>{file.lines.map(l=><div className={s.row} key={l.skuCode}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.amountPaise)}</b></div>)}<div className={s.samples}>{file.photos.map(p=><a href={p.imageUrl} key={p.id}>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={p.name} src={p.imageUrl}/><span>{p.name}</span></a>)}</div></section></div>
  <section className={s.card}><h2>Checks</h2><p className={s.note} data-checks="summary">{passed} of {counted.length} checks passed{needsReview?` · ${needsReview} ${needsReview===1?'needs':'need'} review`:''}{notMeasured?` · ${notMeasured} not measured`:''}. The insurer decision below is not a check this app makes.</p><ol className={s.trace}>{file.checks.map(c=><li key={c.label} data-outcome={c.outcome==='review'?'failed':c.outcome==='pass'?'done':'unchecked'}>{c.outcome==='review'?<CircleAlert size={18}/>:c.outcome==='pass'?<CheckCircle2 size={18}/>:<Info size={18}/>}<div><b>{c.label}{c.outcome==='review'&&<span className={s.checkBadge}>Needs review</span>}{c.outcome==='not-measured'&&<span className={s.checkBadge} data-tone="none">Not measured</span>}{c.outcome==='not-checked'&&<span className={s.checkBadge} data-tone="none">Not a check</span>}</b><p>{c.detail}</p>{c.limit&&<p className={s.note} data-checks="limit" style={{opacity:.75}}>{c.limit}</p>}</div></li>)}</ol></section>
  <ClaimLocationCard location={file.location}/></div>

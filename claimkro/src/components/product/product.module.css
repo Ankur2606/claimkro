@@ -297,3 +297,16 @@
 .sheetActions{display:grid;gap:8px;margin-top:12px}
 .sheetActions .primary,.sheetActions .outline{justify-content:center;width:100%}
 @media(max-width:520px){.sheetGrid{grid-template-columns:1fr}}
+
+/* The claim file has landed. A shop owner who tapped download needs the card to
+   say so, with the name of the file and the fingerprint it was sealed under, for
+   long enough to read and then out of the way again. */
+.landed{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:11px;margin-top:12px;
+  padding:12px 13px;border-radius:14px;border:1px solid var(--ck-success);background:var(--ck-success-soft);
+  color:var(--ck-text);animation:ckLanded .22s ease-out}
+.landed svg{color:var(--ck-success);margin-top:1px}
+.landed b{display:block;font-size:14px;line-height:1.3;color:var(--ck-text);overflow-wrap:anywhere}
+.landed small{display:block;margin-top:3px;font-size:12px;line-height:1.45;color:var(--ck-text-2);overflow-wrap:anywhere}
+.landed code{font-family:var(--mono),monospace}
+@keyframes ckLanded{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.landed{animation:none}}
