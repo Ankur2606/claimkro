@@ -129,9 +129,15 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    // A repeated frame is never criticised twice: the critic's answer is kept on
    // the trace against the frame's own fingerprint, and a frame that already has
    // one is read as round one left it.
-   const cached=await db.productTrace.findFirst({where:{stage:'Critic',detail:{startsWith:`sha:${frame.sha256}`}},select:{detail:true}});
+   // The critic's answer is keyed to the frame's fingerprint, under the stage the
+   // critic rows are actually written with. Reading the wrong stage name here made
+   // the cache silently miss every time.
+   const cached=await db.productTrace.findFirst({where:{stage:'Critic pass',detail:{startsWith:`sha:${frame.sha256}`}},select:{detail:true}});
    const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,budgetMs:20_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite',skipCritic:!!cached});
-   await event(db,id,stage,'done',`${read.groups.length} group${read.groups.length===1?'':'s'} read in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?read.modelName||'vision model':'sample-only pixel detector'}.`,frameId);
+   // Three numbers appear on this screen and they are different things: packs the
+   // reader returned, stock lines after identical packs are grouped, and items the
+   // critic looked at. Each row names its own count so they cannot contradict.
+   await event(db,id,stage,'done',`${read.groups.length} stock line${read.groups.length===1?'':'s'} after grouping identical packs, in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?read.modelName||'vision model':'sample-only pixel detector'}.`,frameId);
    // Every round writes its own line, with the model and the argument, so a
    // reader of the trace sees the disagreement rather than a summary of it.
    for(const r of read.rounds) await event(db,id,r.step==='critic'?'Critic pass':r.step==='re-read'?'Re-read after criticism':r.step==='fallback'?'Backup reader':'Read frame',r.step==='skip'?'skipped':'done',r.step==='critic'?`sha:${frame.sha256} · round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`:`round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`,frameId);

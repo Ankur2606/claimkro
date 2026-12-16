@@ -103,7 +103,7 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
     try {
       const reading = await placePacks(bytes, 'image/png', { timeoutMs: opts.timeoutMs, model });
       placements = reading.placements;
-      rounds.push({ round: 1, step: 'read', provider: readerProvider, model, ms: reading.ms, detail: `Read ${placements.length} pack groups from the frame.` });
+      rounds.push({ round: 1, step: 'read', provider: readerProvider, model, ms: reading.ms, detail: `Returned ${placements.length} packs from the frame.` });
     } catch (error) {
       const primaryError = (error as Error).message.slice(0, 160);
       const backup = fallbackConfig();
