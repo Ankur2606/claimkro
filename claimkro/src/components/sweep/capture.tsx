@@ -62,6 +62,7 @@ type RunLine = {
   lineId: string;
   skuCode: string;
   skuName: string | null;
+  candidates?: { code: string; name: string }[];
   qty: number;
   valuePaise: number;
   unitCostPaise?: number;
@@ -130,17 +131,23 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
    * The phone does not do the arithmetic: it sends the lines it was given and
    * the answer, and the value that comes back was computed from the catalog.
    */
-  const resolve = async (lineId: string, qty: number | null) => {
+  const resolve = async (lineId: string, qty: number | null, pick?: string) => {
     if (!run) return;
     const next = { ...answers, [lineId]: qty };
     setAnswers(next);
     setBusy(true);
     setNote(null);
     try {
+      // Picking one of the two items the reader offered is an answer, not a
+      // rewrite: the line keeps its quantity and changes which catalogue item it
+      // is, and the server prices that item from its own catalogue.
+      const sent = pick
+        ? run.lines.map((l) => (l.lineId === lineId ? { ...l, skuCode: pick } : l))
+        : run.lines;
       const response = await fetch('/api/harness/answer', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ lines: run.lines, answers: next }),
+        body: JSON.stringify({ lines: sent, answers: next }),
       });
       const body = (await response.json()) as RunResult & { error?: string };
       if (!response.ok) {
@@ -358,13 +365,30 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
         if (!next) {
           return run.asked > 0 ? <p className={styles.askMeta}>Saare sawaalon ka jawab mil gaya.</p> : null;
         }
+        const offered = (next.candidates ?? []).filter((c) => c.code !== next.skuCode).slice(0, 3);
         return (
-          <AskVoice
-            key={next.lineId}
-            line={next}
-            disabled={busy}
-            onResolve={(qty) => void resolve(next.lineId, qty)}
-          />
+          <div key={next.lineId}>
+            {offered.length > 0 && (
+              <div className={styles.actions}>
+                {offered.map((c) => (
+                  <button
+                    key={c.code}
+                    type="button"
+                    className={styles.under}
+                    disabled={busy}
+                    onClick={() => void resolve(next.lineId, next.qty, c.code)}
+                  >
+                    It is {c.name}
+                  </button>
+                ))}
+              </div>
+            )}
+            <AskVoice
+              line={next}
+              disabled={busy}
+              onResolve={(qty) => void resolve(next.lineId, qty)}
+            />
+          </div>
         );
       })()}
       <div className={styles.actions}>
