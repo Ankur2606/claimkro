@@ -1,7 +1,7 @@
 {
   "generatedBy": "scripts/asset-manifest.mjs",
   "rule": "Nothing stock that is not used ships. A row with no usedIn is a candidate for deletion.",
-  "count": 72,
+  "count": 73,
   "assets": [
     {
       "path": "/_headers",
@@ -363,138 +363,140 @@
       "path": "/shelf.png",
       "bytes": 449991,
       "kb": 439.4,
+      "usedIn": [
+        "../design/plates.md"
+      ]
+    },
+    {
+      "path": "/shots/clause-1440-crop.webp",
+      "bytes": 33990,
+      "kb": 33.2,
       "usedIn": []
     },
     {
       "path": "/shots/clause-1440.webp",
-      "bytes": 31228,
-      "kb": 30.5,
+      "bytes": 32160,
+      "kb": 31.4,
       "usedIn": []
     },
     {
       "path": "/shots/clause-390.webp",
-      "bytes": 61552,
-      "kb": 60.1,
+      "bytes": 64968,
+      "kb": 63.4,
       "usedIn": []
     },
     {
-      "path": "/shots/clause-crop.webp",
-      "bytes": 32474,
-      "kb": 31.7,
-      "usedIn": [
-        "app/page.tsx"
-      ]
-    },
-    {
-      "path": "/shots/pack-1440.webp",
-      "bytes": 25340,
+      "path": "/shots/pack-1440-crop.webp",
+      "bytes": 25300,
       "kb": 24.7,
       "usedIn": []
     },
     {
-      "path": "/shots/pack-390.webp",
-      "bytes": 56496,
-      "kb": 55.2,
+      "path": "/shots/pack-1440.webp",
+      "bytes": 24238,
+      "kb": 23.7,
       "usedIn": []
     },
     {
-      "path": "/shots/pack-crop.webp",
-      "bytes": 25984,
-      "kb": 25.4,
+      "path": "/shots/pack-390.webp",
+      "bytes": 58046,
+      "kb": 56.7,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/proof-1440-crop.webp",
+      "bytes": 37880,
+      "kb": 37,
       "usedIn": []
     },
     {
       "path": "/shots/proof-1440.webp",
-      "bytes": 41510,
-      "kb": 40.5,
+      "bytes": 37186,
+      "kb": 36.3,
       "usedIn": []
     },
     {
       "path": "/shots/proof-390.webp",
-      "bytes": 65622,
-      "kb": 64.1,
+      "bytes": 60196,
+      "kb": 58.8,
       "usedIn": []
     },
     {
-      "path": "/shots/proof-crop.webp",
-      "bytes": 42774,
-      "kb": 41.8,
+      "path": "/shots/register-1440-crop.webp",
+      "bytes": 19580,
+      "kb": 19.1,
       "usedIn": []
     },
     {
       "path": "/shots/register-1440.webp",
-      "bytes": 19216,
+      "bytes": 19226,
       "kb": 18.8,
       "usedIn": []
     },
     {
       "path": "/shots/register-390.webp",
-      "bytes": 42058,
+      "bytes": 42078,
       "kb": 41.1,
       "usedIn": []
     },
     {
-      "path": "/shots/register-crop.webp",
-      "bytes": 19834,
-      "kb": 19.4,
-      "usedIn": [
-        "app/page.tsx"
-      ]
-    },
-    {
       "path": "/shots/setup-1440.webp",
-      "bytes": 29062,
-      "kb": 28.4,
+      "bytes": 27790,
+      "kb": 27.1,
       "usedIn": []
     },
     {
       "path": "/shots/setup-390.webp",
-      "bytes": 53436,
-      "kb": 52.2,
+      "bytes": 52102,
+      "kb": 50.9,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/sources-1440-crop.webp",
+      "bytes": 35446,
+      "kb": 34.6,
       "usedIn": []
     },
     {
       "path": "/shots/sources-1440.webp",
-      "bytes": 42888,
-      "kb": 41.9,
+      "bytes": 44746,
+      "kb": 43.7,
       "usedIn": []
     },
     {
       "path": "/shots/sources-390.webp",
-      "bytes": 60628,
-      "kb": 59.2,
+      "bytes": 62160,
+      "kb": 60.7,
       "usedIn": []
     },
     {
-      "path": "/shots/sources-crop.webp",
-      "bytes": 33660,
-      "kb": 32.9,
-      "usedIn": [
-        "app/page.tsx"
-      ]
+      "path": "/shots/start-1440-crop.webp",
+      "bytes": 29010,
+      "kb": 28.3,
+      "usedIn": []
     },
     {
       "path": "/shots/start-1440.webp",
-      "bytes": 28294,
-      "kb": 27.6,
+      "bytes": 28154,
+      "kb": 27.5,
       "usedIn": []
     },
     {
       "path": "/shots/start-390.webp",
-      "bytes": 62684,
-      "kb": 61.2,
+      "bytes": 63030,
+      "kb": 61.6,
       "usedIn": []
     },
     {
       "path": "/shots/sweep-1440.webp",
-      "bytes": 8984,
-      "kb": 8.8,
+      "bytes": 8092,
+      "kb": 7.9,
       "usedIn": []
     },
     {
       "path": "/shots/sweep-390.webp",
-      "bytes": 20294,
-      "kb": 19.8,
+      "bytes": 18216,
+      "kb": 17.8,
       "usedIn": [
         "app/page.tsx"
       ]
