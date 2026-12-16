@@ -1,3 +1,4 @@
+import { sendSignInLink } from '@/lib/mail/signin';
 import { database } from '@/lib/db';
 import { newToken } from '@/lib/auth/session';
 
@@ -40,13 +41,21 @@ export async function POST(request: Request) {
   await db.loginToken.create({ data: { userId: user.id, tokenHash: hash, expiresAt } });
 
   const origin = new URL(request.url).origin;
+  const link = `${origin}/api/auth/verify?t=${token}`;
+
+  // One token, one mail, and the link goes back in the response either way, so
+  // a failed send never leaves someone on a screen with no way in.
+  const mail = await sendSignInLink(email, link);
+
   return Response.json(
     {
       ok: true,
-      emailed: false,
-      link: `${origin}/api/auth/verify?t=${token}`,
+      emailed: mail.sent,
+      link,
       expiresAt: expiresAt.toISOString(),
-      note: 'This build has no mail server, so the link is shown here instead of being sent.',
+      note: mail.sent
+        ? 'The link has been mailed, and it is also on this screen in case the mail is slow.'
+        : `The mail did not go: ${mail.reason ?? 'unknown reason'}. Use the link on this screen.`,
     },
     { headers: { 'cache-control': 'no-store' } },
   );
