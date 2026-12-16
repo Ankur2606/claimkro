@@ -4,7 +4,7 @@
    CONTRAST LEDGER (measured against the two grounds, AA for body text)
      ink ground #0C120E   L 0.0053
        --ink-text  #FBFAF7   18.20 : 1
-       --ink-label #8E8A7B    5.46 : 1
+       --ink-label #A9A495    7.63 : 1
        --deficit   #E0685A    5.78 : 1   the only colour on the page
      paper ground #FBFAF7  L 0.9558
        --ink-0     #17160F   16.4  : 1
@@ -21,7 +21,7 @@
   --ink-rule-strong:#3A413B;
   --ink-text:#FBFAF7;
   --ink-text-2:#B9B5A6;
-  --ink-label:#8E8A7B;
+  --ink-label:#A9A495;
   --deficit:#E0685A;
   --deficit-paper:#A8402F;
 
@@ -98,7 +98,7 @@
 .cine .vchip.MATCHED{background:var(--cover-tint);color:var(--cover)}
 .cine .vchip.SHRINKAGE{background:var(--gap-tint);color:var(--gap)}
 .cine .vchip.UNRECORDED{background:var(--paper-1);color:var(--ink-1);border-color:var(--rule-strong)}
-.cine .vchip.HELD{background:var(--ask-tint);color:var(--ask)}
+.cine .vchip.HELD{background:var(--ask-tint);color:var(--ask-text)}
 
 .cine .foot{background:var(--paper-1);border-top:1px solid var(--rule-strong);padding:40px 0 56px}
 .cine .foot .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2)}
@@ -169,7 +169,7 @@
 .cine .demo-flag{font-family:var(--voice);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid transparent;justify-self:start}
 .cine .demo-flag.PASS{background:var(--cover-tint);color:var(--cover)}
 .cine .demo-flag.FLAG{background:var(--gap-tint);color:var(--gap)}
-.cine .demo-flag.SAMPLE{background:var(--ask-tint);color:var(--ask)}
+.cine .demo-flag.SAMPLE{background:var(--ask-tint);color:var(--ask-text)}
 .cine .demo-check-name{font-family:var(--voice);font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-0)}
 .cine .demo-check-reason{font-size:15px;line-height:23px;color:var(--ink-1)}
 .cine .demo-seal{padding:64px 0 96px}
@@ -210,12 +210,14 @@
    wide. No width setting fixes a squashed viewBox. Every size below is a real
    pixel, and the only computed number is the fill, cover divided by register. */
 .cine .bandwrap{display:block;padding:16px 0 0}
-.cine .bv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cine .bv-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px;padding-top:30px}
 .cine .bv-b{text-align:right}
 .cine .bv-lab{display:block;font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:.04em;color:var(--ink-2)}
 .cine .bv-val{display:block;font-family:var(--mono);font-size:16px;line-height:22px;margin-top:2px;font-variant-numeric:tabular-nums slashed-zero;color:var(--ink-0)}
-.cine .bv-a .bv-lab,.cine .bv-a .bv-val{color:var(--ink-0)}
-.cine .bv-stamp{display:inline-block;border:1.5px solid var(--gap);color:var(--gap);font-family:var(--mono);font-size:11px;line-height:13px;letter-spacing:.06em;padding:3px 6px;border-radius:1px;transform:rotate(-2deg);margin-bottom:8px;text-transform:uppercase}
+/* the left figure takes the cover's own colour, the right one takes the ink,
+   which is what makes the two numbers a comparison rather than two labels */
+.cine .bv-a .bv-val{color:var(--cover)}
+.cine .bv-stamp{position:absolute;right:0;top:0;display:inline-block;border:1.5px solid var(--gap);color:var(--gap);font-family:var(--mono);font-size:11px;line-height:13px;letter-spacing:.06em;padding:3px 6px;border-radius:1px;transform:rotate(-2deg);text-transform:uppercase}
 .cine .bv-bar{display:grid;height:28px;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;background:var(--gap-tint)}
 .cine .bv-fill{background:var(--cover)}
 .cine .bv-gap{border-left:2px solid var(--paper-0);background:repeating-linear-gradient(45deg,rgba(158,43,32,.55) 0 1px,transparent 1px 8px),var(--gap-tint)}
@@ -228,7 +230,7 @@
 
 /* the same band on the ink ground, where the paper palette would disappear */
 .cine .bandwrap.ink .bv-lab{color:var(--ink-label)}
-.cine .bandwrap.ink .bv-val,.cine .bandwrap.ink .bv-a .bv-lab,.cine .bandwrap.ink .bv-a .bv-val{color:var(--ink-text)}
+.cine .bandwrap.ink .bv-val,.cine .bandwrap.ink .bv-a .bv-val{color:var(--ink-text)}
 .cine .bandwrap.ink .bv-stamp{border-color:var(--deficit);color:var(--deficit)}
 .cine .bandwrap.ink .bv-bar{border-color:var(--ink-rule-strong);background:rgba(224,104,90,.12)}
 .cine .bandwrap.ink .bv-fill{background:var(--ink-text)}

@@ -6,3 +6,6 @@ data/uploads/
 data/packs/
 evals/cases/*.png
 .pytest_cache/
+
+# Local Netlify folder
+.netlify
