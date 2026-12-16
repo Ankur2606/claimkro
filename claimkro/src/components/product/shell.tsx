@@ -4,7 +4,9 @@ import { useRouter } from 'next/navigation';
 import { BarChart3, Camera, ClipboardList, FolderClosed, ShieldCheck, UserRound, Wallet } from 'lucide-react';
 import s from './product.module.css';
 
-const NAV=[{href:'/app',label:'Home',Icon:BarChart3},{href:'/sweep',label:'Sweep',Icon:Camera},{href:'/claims',label:'Claims',Icon:ClipboardList},{href:'/transactions',label:'Money',Icon:Wallet},{href:'/start',label:'Account',Icon:UserRound}];
+// Four tabs, as the reference has: Account and Documents sit behind the account
+// entry on the home screen rather than taking a tab of their own.
+const NAV=[{href:'/app',label:'Home',Icon:BarChart3},{href:'/sweep',label:'Scan',Icon:Camera},{href:'/claims',label:'Claims',Icon:ClipboardList},{href:'/transactions',label:'Money',Icon:Wallet}];
 export function WorkspaceNav({active}:{active:string}){
  // A tab starts fetching the moment a thumb touches it, not when the route
  // mounts, so the tap feels instant even on a slow query.

@@ -126,3 +126,54 @@
 .checkBadge{margin-left:8px;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;
   color:#f3c7c1;background:rgba(196,117,107,.18);border:1px solid rgba(196,117,107,.45);vertical-align:1px}
 .checkBadge[data-tone=none]{color:#9fb2c6;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+
+/* ---- The home screen ------------------------------------------------------
+   One hero card that holds the three numbers once, then rows for anything that
+   repeats. Cream for the card that carries the figure, navy for the ground,
+   green and amber only where they mean covered and not covered. */
+.homeTop{display:grid;gap:14px;margin-bottom:22px}
+.homeHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.shopName{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8ea4bb}
+.homeTitle{margin:4px 0 4px;font-size:28px;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.homeSub{margin:0;font-size:13px;color:#9fb2c6}
+.bell{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dbe7f3;flex:none}
+.bell:active{transform:scale(.96)}
+
+.heroCard{background:#f3eee4;color:#0b1b30;border-radius:20px;padding:18px 18px 16px;
+  box-shadow:0 18px 40px -30px rgba(0,0,0,.8)}
+.heroLabel{margin:0;font-size:13px;color:#4b5a6b}
+.heroValue{margin:4px 0 14px;font-size:44px;line-height:1.02;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.splitBar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:rgba(11,27,48,.08)}
+.splitCovered{background:#2f9e6b;display:block}
+.splitAbove{background:#e0a83a;display:block}
+.splitLegend{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.splitLegend [data-tone=covered]{color:#1d6a48}
+.splitLegend [data-tone=above]{color:#8a5a09;text-align:right}
+.heroFigures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(11,27,48,.12)}
+.heroFigLabel{margin:0;font-size:12px;color:#4b5a6b}
+.heroFig{margin:2px 0 0;font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.heroFig[data-tone=above]{color:#8a5a09}
+.heroNote{margin:14px 0 0;font-size:12px;line-height:1.45;color:#5a6a7b}
+
+.scanBtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;
+  background:#2f8dff;color:#04101f;font-weight:700;font-size:16px;box-shadow:0 14px 30px -20px rgba(0,0,0,.9)}
+.scanBtn:active{transform:scale(.99)}
+.quickRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quick{display:grid;gap:4px;min-height:88px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.045);color:#dbe7f3;align-content:start}
+.quick svg{color:#2f8dff}
+.quick b{font-size:13px;line-height:1.25}
+.quick small{font-size:11px;color:#8ea4bb}
+.activity{display:grid;gap:8px}
+.sectionTitle{margin:4px 0 0;font-size:16px;letter-spacing:-.01em;color:#fff}
+.actRow{display:flex;align-items:center;gap:11px;min-height:64px;padding:10px 12px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#dbe7f3}
+.actIcon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+  background:rgba(47,141,255,.14);color:#2f8dff;flex:none}
+.actText{display:grid;gap:2px;min-width:0;flex:1}
+.actText b{font-size:14px;font-weight:600}
+.actText small{font-size:12px;color:#8ea4bb}
+.badge{flex:none;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.badge[data-tone=saved]{background:rgba(47,158,107,.18);color:#7fe0b0;border:1px solid rgba(47,158,107,.45)}
+.badge[data-tone=progress]{background:rgba(255,255,255,.08);color:#c3d2e0;border:1px solid rgba(255,255,255,.18)}
