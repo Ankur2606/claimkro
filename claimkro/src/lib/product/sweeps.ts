@@ -9,7 +9,7 @@ import { parseEncodedFrame } from './encoded-frame';
 import { ProductError, type Access } from './access';
 import type { Candidate, ProductAnswer, ProductFrameView, ProductLine, ProductRun } from './types';
 
-const MAX_FRAMES=4;
+const MAX_FRAMES=5;
 const MAX_ATTEMPTS=3;
 const LEASE_MS=65_000;
 const MAX_REGISTER=2_000_000_000;
@@ -57,7 +57,7 @@ export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<
    if(!run)throw new ProductError('Open an unsaved sweep before adding a photo.',404);
    const duplicate=await tx.productFrame.findUnique({where:{sweepId_sha256:{sweepId:id,sha256}},select:{id:true}});
    if(duplicate)throw new ProductError('This exact frame is already in the sweep.',409);
-   if(run._count.frames>=MAX_FRAMES)throw new ProductError('A sweep holds up to four frames.',400);
+   if(run._count.frames>=MAX_FRAMES)throw new ProductError('A sweep holds up to five frames.',400);
    const frame=await tx.productFrame.create({data:{sweepId:id,name,source,sha256,image},select:{id:true}});
    await event(tx,id,'Store frame','done',`${w} × ${h} pixels stored. Fingerprint ${sha256.slice(0,12)}.`,frame.id);
    return frame;

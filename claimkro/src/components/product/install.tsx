@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import s from './product.module.css';
 
 type Prompt=Event&{prompt:()=>Promise<void>;userChoice:Promise<{outcome:'accepted'|'dismissed'}>};
-const protectedPages=new Set(['/app','/sweep','/claims','/transactions','/policy','/policies','/documents','/profile','/start','/start/merchant']);
+const protectedPages=new Set(['/app','/sweep','/claims','/transactions','/policy','/policies','/documents','/profile','/start','/start/merchant','/sample-reference']);
 export function ProductInstall({children}:{children:React.ReactNode}){
  const path=usePathname();
  const [prompt,setPrompt]=useState<Prompt|null>(null),[installed,setInstalled]=useState(false),[phone,setPhone]=useState(false),[ios,setIos]=useState(false),[installBusy,setInstallBusy]=useState(false),[dismissed,setDismissed]=useState(false);

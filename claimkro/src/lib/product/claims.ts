@@ -23,7 +23,7 @@ export async function claimSource({db,shop}:Access,scanId?:string):Promise<Claim
  if(!row?.valuation)return null;
  const grouped=new Map<string,{qty:number;value:number}>();
  for(const l of row.lines){const prior=grouped.get(l.skuCode)??{qty:0,value:0};grouped.set(l.skuCode,{qty:prior.qty+l.qty,value:prior.value+l.qty*l.unitCost});}
- return {id:row.id,date:localDay(row.capturedAt),registerPaise:row.valuation.registerValue,coverPaise:row.valuation.statedCover||null,lines:[...grouped].map(([skuCode,x])=>({skuCode,name:BY_CODE[skuCode]?.name??skuCode,qty:x.qty,unitCostPaise:Math.round(x.value/x.qty)})).sort((a,b)=>a.name.localeCompare(b.name))};
+ return {id:row.id,date:localDay(row.capturedAt),registerPaise:row.valuation.registerValue,coverPaise:row.valuation.statedCover||null,lines:[...grouped].map(([skuCode,x])=>({skuCode,name:BY_CODE[skuCode]?.name??skuCode,qty:x.qty,stockValuePaise:x.value,unitCostPaise:Math.round(x.value/x.qty)})).sort((a,b)=>a.name.localeCompare(b.name))};
 }
 
 export async function latestClaim({db,shop}:Access){
@@ -37,7 +37,7 @@ export async function claimFile({db,shop}:Access,id:string){
 }
 
 export async function createClaim(access:Access,payload:Record<string,unknown>){
- const {db,shop}=access;
+ const {db,shop,sample}=access;
  const lossType=payload.lossType,lossDate=payload.lossDate;
  const clientKey=typeof payload.clientKey==='string'&&/^[a-f0-9-]{36}$/.test(payload.clientKey)?payload.clientKey:null;
  if(!clientKey||!isLossType(lossType)||!normalDay(lossDate)||lossDate>localDay(new Date()))throw new ProductError('Choose a loss type and enter a date on or before today.',400);
@@ -60,7 +60,7 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
    const src=registerLines.get(skuCode),qty=l?.qty;
    if(!src||used.has(skuCode)||typeof qty!=='number'||!Number.isInteger(qty)||qty<1||qty>10000)throw new ProductError('Use a whole quantity for each listed product, one row per product.',400);
    used.add(skuCode);
-   return {skuCode,qty,name:src.name,unitCostPaise:src.unitCostPaise,amountPaise:src.unitCostPaise*qty};
+   return {skuCode,qty,name:src.name,unitCostPaise:src.unitCostPaise,amountPaise:Math.round(src.stockValuePaise*qty/src.qty)};
  });
  const estimatePaise=lines.reduce((n,l)=>n+l.amountPaise,0);
  if(estimatePaise<=0||estimatePaise>MAX_PAISA)throw new ProductError('The damaged stock cost is outside the range we can record.',400);
@@ -79,7 +79,7 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  const known=new Set(history.flatMap(h=>h.photoHashes));
  const reused=photos.filter(p=>known.has(p.sha256));
  const duplicate=new Set(photos.map(p=>p.sha256)).size<photos.length;
- const bought=new Map<string,number>();for(const p of purchases)bought.set(p.skuCode,(bought.get(p.skuCode)??0)+p.qty*(BY_CODE[p.skuCode]?.unitsPerCarton??1));
+ const bought=new Map<string,number>();for(const p of purchases)bought.set(p.skuCode,(bought.get(p.skuCode)??0)+p.qty*(sample?1:(BY_CODE[p.skuCode]?.unitsPerCarton??1)));
  const excess=lines.filter(l=>l.qty>(registerLines.get(l.skuCode)?.qty??0)+(bought.get(l.skuCode)??0));
  const coverCeiling=policy?Math.min(estimatePaise,policy.sumInsured):null;
  const checks:ProductCheck[]=[

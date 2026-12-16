@@ -11,7 +11,7 @@ export type ProductRun={
 };
 export type ProductAnswer={skuCode?:string;qty?:number;exclude?:boolean};
 
-export type ClaimSource={id:string;date:string;registerPaise:number;coverPaise:number|null;lines:{skuCode:string;name:string;qty:number;unitCostPaise:number}[]};
+export type ClaimSource={id:string;date:string;registerPaise:number;coverPaise:number|null;lines:{skuCode:string;name:string;qty:number;unitCostPaise:number;stockValuePaise:number}[]};
 export type ProductCheck={label:string;outcome:'pass'|'review'|'not-checked';detail:string};
 export type ProductClaimView={
   id:string;state:'draft'|'needs_review'|'sealed';lossType:string;lossDate:string;estimatePaise:number;coverCeiling:number|null;createdAt:string;sealedAt:string|null;digest:string|null;

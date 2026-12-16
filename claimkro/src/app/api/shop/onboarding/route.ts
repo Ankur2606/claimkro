@@ -4,6 +4,7 @@ import { database } from '@/lib/db';
 import { createWorkspace } from '@/lib/shop/workspace';
 import { DEMO_EMAIL } from '@/lib/auth/demo';
 export const dynamic='force-dynamic';
+export const maxDuration=60;
 const headers={'cache-control':'no-store'};
 export async function POST(request:Request){
  const db=database();
