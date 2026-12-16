@@ -9,6 +9,7 @@ deletion, not a spare.
 
 | File | Size | Used in |
 | --- | --- | --- |
+| `/_headers` | 0.2 KB | **unused** |
 | `/fonts/OFL-Archivo.txt` | 4.3 KB | **unused** |
 | `/fonts/OFL-Newsreader.txt` | 4.3 KB | **unused** |
 | `/fonts/anek-devanagari-500.woff2` | 55.4 KB | public/fonts/fonts.css |
@@ -17,7 +18,8 @@ deletion, not a spare.
 | `/fonts/devanagari-14078023.woff2` | 13.3 KB | public/fonts/fonts.css |
 | `/fonts/devanagari-5c5b6b8f.woff2` | 24.5 KB | public/fonts/fonts.css |
 | `/fonts/devanagari-c33d2510.woff2` | 117.2 KB | public/fonts/fonts.css |
-| `/fonts/fonts.css` | 3.9 KB | app/layout.tsx, public/sw.js, public/offline.html |
+| `/fonts/direction-fonts.css` | 1 KB | app/direction.css |
+| `/fonts/fonts.css` | 3.9 KB | app/direction.css, app/globals.css, public/sw.js, public/offline.html |
 | `/fonts/geist-04ce1a61.woff2` | 28.7 KB | public/fonts/fonts.css |
 | `/fonts/geist-57c9311b.woff2` | 14.7 KB | public/fonts/fonts.css |
 | `/fonts/geist-5ca352fa.woff2` | 7.8 KB | public/fonts/fonts.css |
@@ -33,30 +35,23 @@ deletion, not a spare.
 | `/fonts/instrument-73b57d12.woff2` | 11.3 KB | public/fonts/fonts.css |
 | `/fonts/instrument-7f73269f.woff2` | 12.1 KB | public/fonts/fonts.css |
 | `/fonts/instrument-d65c2644.woff2` | 20.5 KB | public/fonts/fonts.css |
+| `/fonts/instrument-sans-400.woff2` | 29.4 KB | public/fonts/direction-fonts.css |
+| `/fonts/instrument-sans-500.woff2` | 29.4 KB | public/fonts/direction-fonts.css |
+| `/fonts/instrument-sans-600.woff2` | 29.4 KB | public/fonts/direction-fonts.css |
+| `/fonts/instrument-serif-400-italic.woff2` | 21.6 KB | public/fonts/direction-fonts.css |
+| `/fonts/instrument-serif-400.woff2` | 20.5 KB | public/fonts/direction-fonts.css |
+| `/fonts/mukta-400.woff2` | 20 KB | public/fonts/direction-fonts.css |
+| `/fonts/mukta-500.woff2` | 20.7 KB | public/fonts/direction-fonts.css |
 | `/fonts/newsreader-italic-latin.woff2` | 128.9 KB | public/fonts/fonts.css |
 | `/fonts/newsreader-latin.woff2` | 61.8 KB | public/fonts/fonts.css |
-| `/icons/apple-touch-icon.png` | 4.3 KB | app/layout.tsx |
-| `/icons/favicon-32.png` | 1.5 KB | app/layout.tsx |
-| `/icons/icon-192.png` | 4.2 KB | app/layout.tsx, public/manifest.webmanifest, public/sw.js |
-| `/icons/icon-512.png` | 2.1 KB | public/manifest.webmanifest, public/sw.js |
-| `/icons/icon.svg` | 0.8 KB | **unused** |
-| `/icons/maskable-512.png` | 7.7 KB | public/manifest.webmanifest |
-| `/manifest.webmanifest` | 1.1 KB | app/layout.tsx, public/sw.js |
+| `/icon-192.png` | 0.6 KB | public/manifest.webmanifest, public/sw.js |
+| `/icon-512.png` | 1.9 KB | public/manifest.webmanifest, public/sw.js |
+| `/icon-maskable-512.png` | 1.9 KB | public/manifest.webmanifest |
+| `/manifest.webmanifest` | 0.6 KB | app/layout.tsx, public/sw.js |
 | `/offline.html` | 2.1 KB | public/sw.js |
 | `/register.png` | 162.4 KB | **unused** |
 | `/shelf.png` | 439.4 KB | **unused** |
-| `/sw.js` | 3.2 KB | components/pwa/register.tsx |
-| `/sweep-backshelf.jpg` | 40.4 KB | app/start/page.tsx, components/landing/sections.tsx |
-| `/sweep-counter.jpg` | 40.4 KB | app/start/page.tsx, components/landing/sections.tsx |
-| `/sweep-storeroom.jpg` | 37.2 KB | app/start/page.tsx, components/landing/sections.tsx |
-
-## What the unused rows are
-
-- The two `OFL-*.txt` files are the licences for Archivo and Newsreader. They ship
-  because the OFL requires the notice to travel with the font, not because a page
-  links them.
-- `register.png` and `shelf.png` are left over from the earlier landing page. Nothing
-  in `src/` references them; they are candidates for deletion.
-- Three Geist subsets and the icon source are referenced by the font stack and the
-  manifest rather than by a component; the manifest and the worker are scanned, so a
-  row here really is unreferenced.
+| `/sw.js` | 3.2 KB | components/k/install.tsx, components/pwa/register.tsx |
+| `/sweep-backshelf.jpg` | 40.4 KB | app/start/setup/page.tsx, components/landing/sections.tsx |
+| `/sweep-counter.jpg` | 40.4 KB | app/start/setup/page.tsx, components/landing/sections.tsx |
+| `/sweep-storeroom.jpg` | 37.2 KB | app/start/setup/page.tsx, components/landing/sections.tsx |

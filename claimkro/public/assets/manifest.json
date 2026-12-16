@@ -1,8 +1,14 @@
 {
   "generatedBy": "scripts/asset-manifest.mjs",
   "rule": "Nothing stock that is not used ships. A row with no usedIn is a candidate for deletion.",
-  "count": 40,
+  "count": 46,
   "assets": [
+    {
+      "path": "/_headers",
+      "bytes": 175,
+      "kb": 0.2,
+      "usedIn": []
+    },
     {
       "path": "/fonts/OFL-Archivo.txt",
       "bytes": 4388,
@@ -64,11 +70,20 @@
       ]
     },
     {
+      "path": "/fonts/direction-fonts.css",
+      "bytes": 1056,
+      "kb": 1,
+      "usedIn": [
+        "app/direction.css"
+      ]
+    },
+    {
       "path": "/fonts/fonts.css",
       "bytes": 3945,
       "kb": 3.9,
       "usedIn": [
-        "app/layout.tsx",
+        "app/direction.css",
+        "app/globals.css",
         "public/sw.js",
         "public/offline.html"
       ]
@@ -188,6 +203,62 @@
       ]
     },
     {
+      "path": "/fonts/instrument-sans-400.woff2",
+      "bytes": 30092,
+      "kb": 29.4,
+      "usedIn": [
+        "public/fonts/direction-fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/instrument-sans-500.woff2",
+      "bytes": 30092,
+      "kb": 29.4,
+      "usedIn": [
+        "public/fonts/direction-fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/instrument-sans-600.woff2",
+      "bytes": 30092,
+      "kb": 29.4,
+      "usedIn": [
+        "public/fonts/direction-fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/instrument-serif-400-italic.woff2",
+      "bytes": 22128,
+      "kb": 21.6,
+      "usedIn": [
+        "public/fonts/direction-fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/instrument-serif-400.woff2",
+      "bytes": 21032,
+      "kb": 20.5,
+      "usedIn": [
+        "public/fonts/direction-fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/mukta-400.woff2",
+      "bytes": 20480,
+      "kb": 20,
+      "usedIn": [
+        "public/fonts/direction-fonts.css"
+      ]
+    },
+    {
+      "path": "/fonts/mukta-500.woff2",
+      "bytes": 21236,
+      "kb": 20.7,
+      "usedIn": [
+        "public/fonts/direction-fonts.css"
+      ]
+    },
+    {
       "path": "/fonts/newsreader-italic-latin.woff2",
       "bytes": 132000,
       "kb": 128.9,
@@ -204,58 +275,35 @@
       ]
     },
     {
-      "path": "/icons/apple-touch-icon.png",
-      "bytes": 4438,
-      "kb": 4.3,
-      "usedIn": [
-        "app/layout.tsx"
-      ]
-    },
-    {
-      "path": "/icons/favicon-32.png",
-      "bytes": 1516,
-      "kb": 1.5,
-      "usedIn": [
-        "app/layout.tsx"
-      ]
-    },
-    {
-      "path": "/icons/icon-192.png",
-      "bytes": 4279,
-      "kb": 4.2,
-      "usedIn": [
-        "app/layout.tsx",
-        "public/manifest.webmanifest",
-        "public/sw.js"
-      ]
-    },
-    {
-      "path": "/icons/icon-512.png",
-      "bytes": 2174,
-      "kb": 2.1,
+      "path": "/icon-192.png",
+      "bytes": 579,
+      "kb": 0.6,
       "usedIn": [
         "public/manifest.webmanifest",
         "public/sw.js"
       ]
     },
     {
-      "path": "/icons/icon.svg",
-      "bytes": 796,
-      "kb": 0.8,
-      "usedIn": []
+      "path": "/icon-512.png",
+      "bytes": 1915,
+      "kb": 1.9,
+      "usedIn": [
+        "public/manifest.webmanifest",
+        "public/sw.js"
+      ]
     },
     {
-      "path": "/icons/maskable-512.png",
-      "bytes": 7886,
-      "kb": 7.7,
+      "path": "/icon-maskable-512.png",
+      "bytes": 1914,
+      "kb": 1.9,
       "usedIn": [
         "public/manifest.webmanifest"
       ]
     },
     {
       "path": "/manifest.webmanifest",
-      "bytes": 1081,
-      "kb": 1.1,
+      "bytes": 618,
+      "kb": 0.6,
       "usedIn": [
         "app/layout.tsx",
         "public/sw.js"
@@ -283,9 +331,10 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 3316,
+      "bytes": 3320,
       "kb": 3.2,
       "usedIn": [
+        "components/k/install.tsx",
         "components/pwa/register.tsx"
       ]
     },
@@ -294,7 +343,7 @@
       "bytes": 41372,
       "kb": 40.4,
       "usedIn": [
-        "app/start/page.tsx",
+        "app/start/setup/page.tsx",
         "components/landing/sections.tsx"
       ]
     },
@@ -303,7 +352,7 @@
       "bytes": 41390,
       "kb": 40.4,
       "usedIn": [
-        "app/start/page.tsx",
+        "app/start/setup/page.tsx",
         "components/landing/sections.tsx"
       ]
     },
@@ -312,7 +361,7 @@
       "bytes": 38117,
       "kb": 37.2,
       "usedIn": [
-        "app/start/page.tsx",
+        "app/start/setup/page.tsx",
         "components/landing/sections.tsx"
       ]
     }
