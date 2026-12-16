@@ -36,7 +36,8 @@ async function walkSrc(dir) {
   }
 }
 await walkSrc(join(ROOT, 'src'));
-await walkSrc(join(ROOT, 'design'));
+// the design system lives at the repository root, one level above the app
+await walkSrc(join(ROOT, '..', 'design'));
 // a stylesheet inside public/ is what references the font files, so it counts
 await walkSrc(join(ROOT, 'public', 'fonts'));
 // the manifest, the worker and the offline page reference files too
@@ -81,5 +82,5 @@ const lines = [
   ...rows.map((r) => `| \`${r.path}\` | ${r.kb} KB | ${r.usedIn.length ? r.usedIn.join(', ') : '**unused**'} |`),
   '',
 ];
-await writeFile(join(ROOT, 'design', 'asset-library.md'), lines.join('\n'));
+await writeFile(join(ROOT, '..', 'design', 'asset-library.md'), lines.join('\n'));
 console.log(`${rows.length} assets indexed, ${rows.filter((r) => !r.usedIn.length).length} unused`);

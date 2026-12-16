@@ -11,7 +11,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "check:voice": "tsx scripts/voice-check.ts",
     "gate": "tsx scripts/gate.ts && tsx scripts/account-check.ts",
-    "check:account": "tsx scripts/account-check.ts"
+    "check:account": "tsx scripts/account-check.ts",
+    "assets": "node scripts/asset-manifest.mjs"
   },
   "dependencies": {
     "@langchain/core": "^1.5.5",
