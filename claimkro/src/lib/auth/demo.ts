@@ -18,6 +18,7 @@ import { readShelf } from '@/lib/harness/baseline';
 import { matchLine } from '@/lib/harness/match';
 import { CATALOG } from '@/lib/domain/catalog';
 import { FLOOR } from '@/lib/harness/valuation';
+import { seedDemoLedger } from '@/lib/demo/ledger';
 
 export const DEMO_EMAIL = 'demo@claimkro.app';
 
@@ -66,6 +67,23 @@ export async function openDemoShop(db: PrismaClient): Promise<string> {
     const file = path.join(process.cwd(), 'harness', 'photos', 'shelf-11-1.png');
     const bytes = await readFile(file);
     const hash = createHash('sha256').update(bytes).digest('hex');
+    // The shop swept three frames that morning, and one of them is the aisle
+    // that later flooded, so its hash is on the sweep. That is what makes a
+    // control frame filed later as loss evidence detectable.
+    const otherFrames = await Promise.all(
+      [
+        path.join(process.cwd(), 'harness', 'photos', 'shelf-11-2.png'),
+        path.join(process.cwd(), 'public', 'claims', 'control.jpg'),
+      ].map(async (f) => {
+        try {
+          const b = await readFile(f);
+          return createHash('sha256').update(b).digest('hex');
+        } catch {
+          return '';
+        }
+      }),
+    );
+    const hashes = [hash, ...otherFrames].filter(Boolean);
     const readings = readShelf(bytes, CATALOG);
 
     const lines = readings.map((reading) => {
@@ -90,9 +108,9 @@ export async function openDemoShop(db: PrismaClient): Promise<string> {
         data: {
           merchantId,
           runId: `demo-${hash.slice(0, 12)}`,
-          photos: 1,
+          photos: hashes.length,
           label: `sweep-${hash.slice(0, 8)}`,
-          photoHashes: [hash],
+          photoHashes: hashes,
           status: 'captured',
           lines: { create: lines },
           valuation: {
@@ -115,6 +133,36 @@ export async function openDemoShop(db: PrismaClient): Promise<string> {
       });
     }
   }
+
+  // A demo sweep written before this change carries one frame hash; bring it up
+  // to the three frames the shop actually swept, so the control frame is on file.
+  const demoScan = await db.scan.findFirst({
+    where: { merchantId },
+    orderBy: { capturedAt: 'desc' },
+    select: { id: true, photoHashes: true },
+  });
+  if (demoScan && demoScan.photoHashes.length < 3) {
+    const extra = await Promise.all(
+      [
+        path.join(process.cwd(), 'harness', 'photos', 'shelf-11-2.png'),
+        path.join(process.cwd(), 'public', 'claims', 'control.jpg'),
+      ].map(async (f) => {
+        try {
+          const b = await readFile(f);
+          return createHash('sha256').update(b).digest('hex');
+        } catch {
+          return '';
+        }
+      }),
+    );
+    const merged = Array.from(new Set([...demoScan.photoHashes, ...extra.filter(Boolean)]));
+    await db.scan.update({ where: { id: demoScan.id }, data: { photoHashes: merged, photos: merged.length } });
+  }
+
+  // The ledger the money trail check reconciles against. Demo data, seeded once,
+  // dated before the sweep so a payment can explain what the shelf held.
+  const sweep = await db.scan.findFirst({ where: { merchantId }, orderBy: { capturedAt: 'asc' }, select: { capturedAt: true } });
+  await seedDemoLedger(db, merchantId, sweep?.capturedAt ?? new Date());
 
   return user.id;
 }

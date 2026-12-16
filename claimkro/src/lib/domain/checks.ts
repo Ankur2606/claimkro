@@ -15,10 +15,10 @@ export type CheckResult = 'PASS' | 'FLAG' | 'SAMPLE';
 export type Check = { name: string; label: string; result: CheckResult; reason: string };
 
 export type CheckInput = {
-  rows: { expectedQty: number }[];
+  rows: { skuCode?: string; expectedQty: number }[];
   registerPaise: number;
   coverPaise: number;
-  payments: { note?: string | null }[];
+  payments: { note?: string | null; lines?: { skuCode: string; qty: number }[] }[];
   photoHashes: (string | null)[];
   raisedSignedAt?: string | null;
   raisedPaise?: number | null;
@@ -34,14 +34,35 @@ export function runChecks(input: CheckInput): Check[] {
   const out: Check[] = [];
   const { rows, registerPaise, coverPaise, payments, photoHashes } = input;
 
-  const backed = rows.filter((r) => r.expectedQty > 0).length;
-  const share = backed / Math.max(1, rows.length);
-  out.push({
-    name: 'money_trail',
-    label: 'Money trail: stock value backed by Paytm payments',
-    result: share >= 0.8 ? PASS : FLAG,
-    reason: `${backed} of ${rows.length} SKUs carry a ledger quantity`,
-  });
+  // The money trail is a comparison, not a count. When the ledger carries its
+  // own lines, a SKU counts only if a supplier payment covers the quantity the
+  // shelf held. Counting rows and calling that a trail was passing on nothing.
+  const ledger = new Map<string, number>();
+  let ledgerLines = 0;
+  for (const p of payments) {
+    for (const l of p.lines ?? []) {
+      ledgerLines += 1;
+      ledger.set(l.skuCode, (ledger.get(l.skuCode) ?? 0) + l.qty);
+    }
+  }
+  const withSku = rows.filter((r) => typeof r.skuCode === 'string' && r.skuCode) as { skuCode: string; expectedQty: number }[];
+  if (ledgerLines > 0 && withSku.length > 0) {
+    const covered = withSku.filter((r) => (ledger.get(r.skuCode) ?? 0) >= r.expectedQty).length;
+    out.push({
+      name: 'money_trail',
+      label: 'Money trail: stock value backed by Paytm payments',
+      result: covered / withSku.length >= 0.8 ? PASS : FLAG,
+      reason: `${covered} of ${withSku.length} SKUs are covered by a supplier payment on file, across ${ledger.size} SKUs in the ledger`,
+    });
+  } else {
+    const backed = rows.filter((r) => r.expectedQty > 0).length;
+    out.push({
+      name: 'money_trail',
+      label: 'Money trail: stock value backed by Paytm payments',
+      result: backed / Math.max(1, rows.length) >= 0.8 ? PASS : FLAG,
+      reason: `${backed} of ${rows.length} SKUs carry a ledger quantity, and no payment ledger was supplied to compare against`,
+    });
+  }
 
   const withInvoice = payments.filter((p) => (p.note || '').toLowerCase().includes('invoice'));
   out.push({

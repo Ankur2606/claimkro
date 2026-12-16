@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
 import { loadDashboard } from '@/lib/account/dashboard';
+import { DEMO_EMAIL } from '@/lib/auth/demo';
 import { readSession, SESSION_COOKIE } from '@/lib/auth/session';
 import { cookies } from 'next/headers';
 import { rupees } from '@/lib/money';
@@ -47,9 +48,7 @@ export default async function AccountHome() {
           <Link className={s.navLink} href="/demo/pack">Claim pack</Link>
           <Link className={s.navLink} href="/proof">The eval</Link>
         </nav>
-        <form action="/api/auth/signout" method="post" className={s.signout}>
-          <button className={s.signoutButton} type="submit">Sign out</button>
-        </form>
+
       </aside>
 
       <main className={s.main}>
@@ -124,6 +123,12 @@ export default async function AccountHome() {
             </div>
             <div className={s.panel}>
               <p className={s.label}>Money the register rests on</p>
+              {d.email === DEMO_EMAIL && (
+                <p className={s.meta}>
+                  Demo data. These payments and settlements were written for the demo shop so the money trail has
+                  something to reconcile against. They are not a merchant&apos;s Paytm history.
+                </p>
+              )}
               {d.transactions.length ? (
                 <ul className={s.txns}>
                   {d.transactions.map((t) => (

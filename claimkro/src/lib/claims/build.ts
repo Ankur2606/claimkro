@@ -131,10 +131,10 @@ export function buildClaim(draft: ClaimDraft): ClaimFile {
     : `Every claimed quantity is covered by what sweep ${sweep.id} recorded, plus anything bought since.`;
 
   const checks = runChecks({
-    rows: sweep.lines.map((l) => ({ expectedQty: l.qty })),
+    rows: sweep.lines.map((l) => ({ skuCode: l.skuCode, expectedQty: l.qty })),
     registerPaise: sweep.registerPaise,
     coverPaise: sweep.coverPaise,
-    payments: draft.payments.map((p) => ({ note: p.note ?? null })),
+    payments: draft.payments.map((p) => ({ note: p.note ?? null, lines: p.lines })),
     photoHashes: draft.photos.map((p) => p.sha256),
     lossAt: draft.lossAt,
   });
