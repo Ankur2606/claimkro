@@ -30,7 +30,8 @@ button{font:inherit;color:inherit}
 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
 
 .k-page{max-width:620px;margin:0 auto;padding:0 var(--gutter) 40px}
-.k-page.has-tabs{padding-bottom:92px}
+.k-page.has-tabs{padding-bottom:40px}
+.k-tabspad{height:88px}
 
 .k-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 16px;border-bottom:1px solid var(--line)}
 .k-word{font-size:19px;line-height:24px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
@@ -75,6 +76,10 @@ details.k-open .k-inside .k-rows{border-top:1px solid var(--line)}
 /* a block of rows is one glass surface, so a screen carries its state in the
    surface rather than in a caption that explains it */
 .k-block{margin-top:28px;background:var(--sunk);border:1px solid var(--line);border-radius:24px;padding:0 18px;overflow:hidden}
+/* a block that ends in an action gets the same air the rows get, and the action
+   clears the fixed bar rather than sitting under it */
+.k-block .k-btn{margin-top:16px}
+.k-block .k-btn + .k-sec{margin:12px 0 16px}
 
 .k-tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#090D10;border-top:1px solid var(--line);padding:8px 0 10px;z-index:20}
 .k-tabs a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:14px;color:var(--ink3)}
@@ -95,6 +100,7 @@ details.k-open .k-inside .k-rows{border-top:1px solid var(--line)}
   .k-d1{font-size:64px;line-height:66px}
   .k-d2{font-size:34px;line-height:38px}
   .k-body{font-size:17px;line-height:26px}
+  .k-tabspad{height:0}
   .k-tabs{position:static;grid-template-columns:repeat(4,auto);justify-content:start;gap:28px;border-top:1px solid var(--line);background:transparent;padding:18px 0 0;margin-top:40px}
   .k-tabs a{flex-direction:row;gap:8px;font-size:13px}
   .k-page.has-tabs{padding-bottom:64px}

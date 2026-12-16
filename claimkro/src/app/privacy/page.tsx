@@ -56,22 +56,22 @@ export default function PrivacyPage() {
       <section className="shell demo-block">
         <h2>Today, in this build</h2>
         <p className="demo-note">
-          There is no account, no upload and no database. The demo shop runs on a fixture committed to
-          the repository, and every figure is recomputed from it on the server each time the page
-          loads. Nothing you type is stored, because nothing you can type is sent anywhere.
+          There is a real account behind this build. Signing up and signing in are real, your password
+          is stored hashed and your session is a signed cookie. Everything described below is held in a
+          database against your account rather than in a fixture, and a new shop starts empty with no
+          ledger, no sweep and no photographs. The shop you can walk into without signing up is a
+          seeded demo shop, and every screen that shows its rows says so.
         </p>
         <p className="demo-note">
           The host keeps ordinary request logs for the paths that were requested, and that is all this
-          build keeps about a visitor. The detector runs on the same server as the page and spends no
-          tokens, so no photograph leaves the deployment.
+          build keeps about a visitor.
         </p>
       </section>
 
       <section className="shell demo-block">
-        <h2>What the data model holds, when accounts open</h2>
+        <h2>What the data model holds</h2>
         <p className="demo-note">
-          This section describes the tables in the repository. No account exists yet, so nothing in
-          this list is held today.
+          This section describes the tables in the repository.
         </p>
         <dl className="demo-figures legal-two">
           {HELD.map((h) => (
@@ -104,6 +104,11 @@ export default function PrivacyPage() {
           Deleting a shop deletes its sweeps, its registers and its packs. What remains is the payment
           reference the bank already holds, which this product never owned.
         </p>
+        <p className="demo-note">
+          The reader on this build is Gemini 2.5 Flash, one call per frame at temperature zero. If a
+          call fails the frame is held and a retry is offered. If no model is configured the offline
+          detector runs instead, and the screen always names the reader that ran.
+        </p>
       </section>
 
       <section className="shell demo-block">
@@ -118,10 +123,9 @@ export default function PrivacyPage() {
       <section className="shell demo-block">
         <h2>What it never holds</h2>
         <p className="demo-note">
-          Your Aadhaar number, your card number, your face, and your password. The card stays with
-          Paytm, the identity documents stay where they were produced, faces are blurred on capture,
-          and there is no password because sign in is a link. The surveyor&apos;s line on a pack stays
-          empty until a surveyor signs it.
+          Your Aadhaar number, your card number and your face. The card stays with Paytm, the identity
+          documents stay where they were produced, and faces are blurred on capture. The surveyor&apos;s
+          line on a pack stays empty until a surveyor signs it.
         </p>
       </section>
 
@@ -136,9 +140,7 @@ export default function PrivacyPage() {
           rather than half gone.
         </p>
         <p className="demo-note">
-          Both are built. Both refuse while nobody is signed in, which is what you get today, because
-          accounts are not open. The person who answers a data request is named on this page at the
-          same time the first account opens.
+          Both are built. Both refuse while nobody is signed in.
         </p>
       </section>
 

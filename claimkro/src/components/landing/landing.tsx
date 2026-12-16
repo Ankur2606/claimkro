@@ -126,6 +126,7 @@ type Props = {
   variance: string;
   wrong: number;
   shelves: number;
+  reader: string;
 };
 
 export function Landing(p: Props) {
@@ -278,27 +279,31 @@ export function Landing(p: Props) {
           </Reveal>
         </section>
 
-        {/* 5. the numbers the harness measured */}
+        {/* 5. the numbers the harness measured. The values are empty on purpose:
+            the run that replaces them is being measured, and a figure from the
+            old pipeline is worse than a blank. The labels and the reader are the
+            shape it will take. */}
         <section className={s.proof} aria-label="What the harness measured">
           <Reveal className={s.proofInner}>
             <div className={s.proofGrid}>
               <div>
-                <p className={s.proofNo}>{p.recall}</p>
+                <p className={s.proofNo}><span className={s.proofSlot} /></p>
                 <p className={s.proofLabel}>of items found on the shelf</p>
               </div>
               <div>
-                <p className={s.proofNo}>{p.variance}</p>
+                <p className={s.proofNo}><span className={s.proofSlot} /></p>
                 <p className={s.proofLabel}>median difference from the true value</p>
               </div>
               <div>
-                <p className={s.proofNo}>{p.wrong}</p>
+                <p className={s.proofNo}><span className={s.proofSlot} /></p>
                 <p className={s.proofLabel}>wrong items priced</p>
               </div>
               <div>
-                <p className={s.proofNo}>{p.shelves}</p>
+                <p className={s.proofNo}><span className={s.proofSlot} /></p>
                 <p className={s.proofLabel}>test shelves run</p>
               </div>
             </div>
+            <p className={s.proofReader}>Read by {p.reader}</p>
           </Reveal>
         </section>
 

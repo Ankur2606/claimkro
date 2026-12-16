@@ -15,6 +15,7 @@ export default function Home() {
   const gap = run.cover.carried_paise;
   const sharePct = Number(((cover / register) * 100).toFixed(2));
   const proof = run.proof;
+  const reader = String(demoDetail().harness.provider).replace(/^model:/, '');
 
   return (
     <Landing
@@ -28,6 +29,7 @@ export default function Home() {
       variance={`${proof.variance_median_pct}%`}
       wrong={100 - proof.sku_precision_pct}
       shelves={proof.cases}
+      reader={reader}
     />
   );
 }

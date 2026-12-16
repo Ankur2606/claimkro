@@ -93,6 +93,8 @@
 .proofGrid > div { padding: 24px 20px; background: var(--g-slate); }
 .proofNo { margin: 0; font-size: clamp(30px, 7vw, 46px); line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .proofLabel { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--g-text-2); }
+.proofSlot { display: block; height: 30px; width: 64%; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+.proofReader { margin: 18px 0 0; font-size: 12px; line-height: 16px; color: var(--g-text-3); }
 
 /* 6. the foot */
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 28px 20px 40px; max-width: 1440px; margin: 0 auto; border-top: 1px solid rgb(255 255 255 / 8%); }

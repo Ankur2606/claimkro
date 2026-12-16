@@ -74,9 +74,9 @@ export default function PolicyPage() {
         <p className="demo-note">{DISCLAIMER}</p>
         <p className="demo-note">
           The demo merchant and its ninety days of payments are synthetic. Three of the ten checks
-          have no third party source and say SAMPLE. The sweep in this demo is a real harness run read by a vision
-          model, and the accuracy figures come from thirty test shelves measured on the offline detector with the
-          judge in the loop.
+          have no third party source and say SAMPLE. The sweep in this demo is a real harness run read
+          by the model, and the accuracy figures come from the thirty committed cases scored by the
+          same reader.
         </p>
       </section>
 
