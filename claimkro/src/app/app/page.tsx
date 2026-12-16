@@ -66,9 +66,12 @@ export default async function AppHome() {
   let isSampleShop = false;
   let account: { email: string; merchantId: string } | null = null;
   const session = readAnySession(cookies());
+  // No shop yet: the first screen is the two doors, not a dashboard with
+  // nothing behind it and not a sign up form for someone who only wants to look.
+  if (!session) redirect('/welcome');
   if (session) {
     account = await getAccount();
-    if (!account) redirect('/start');
+    if (!account) redirect('/welcome');
     isSampleShop = account.email === DEMO_EMAIL;
   }
 
@@ -175,6 +178,7 @@ export default async function AppHome() {
         }
       : null,
     claim: claimView(claim),
+    isSample: isSampleShop,
     money,
   };
 

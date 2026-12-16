@@ -32,6 +32,8 @@ export type DashboardView = {
   trendNote: string;
   policy: { insurer: string; policyNo: string; product: string; sumInsured: string; renews: string } | null;
   claim: { stage: string; filed: boolean; waiting: string; checks: number; flagged: number; evidence: number };
+  /** True when this is the sample shop rather than the visitor's own. */
+  isSample: boolean;
   money: {
     rows: { id: string; at: string; who: string; ref: string; amount: string; dir: 'out' | 'in'; balance: string; seeded: boolean }[];
     totals: { paid: string; settled: string; net: string; closing: string; payments: number; settlements: number };
@@ -126,6 +128,15 @@ export function Dashboard({ view }: { view: DashboardView }) {
             </Link>
           </div>
         </header>
+
+        {view.isSample ? (
+          <div className={s.sampleBar}>
+            <span>You are looking at the sample shop.</span>
+            <Link href="/welcome" className={s.sampleLink}>
+              Set up my own
+            </Link>
+          </div>
+        ) : null}
 
         <main className={s.board}>
           <section className={`${s.card} ${s.cover}`} id="cover" aria-label="Cover and exposure">

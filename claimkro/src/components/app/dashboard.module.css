@@ -783,3 +783,27 @@
 .rowWait {
   color: var(--g-text-3, #71807f);
 }
+
+/* the way out of the sample shop, said once at the top of the screen */
+.sampleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--g-glass-edge, rgb(255 255 255 / 10%));
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--g-text-2, #a9b6b4);
+}
+
+.sampleLink {
+  color: var(--g-text, #f2f6f4);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--g-accent-18, rgba(66, 245, 141, 0.18));
+  white-space: nowrap;
+}
