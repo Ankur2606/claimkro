@@ -17,9 +17,13 @@
 .note{font-size:15px;line-height:22px;margin:0;color:#E8E8E4;max-width:30ch}
 
 .shutter{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
-.dial{width:76px;height:76px;border-radius:999px;background:#F7F7F4;border:2px solid #F7F7F4;box-shadow:0 0 0 2px #0D0D0D,0 0 0 3px #6A6A64;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dial{width:76px;height:76px;border-radius:999px;background:#F7F7F4;border:2px solid #F7F7F4;box-shadow:0 0 0 2px #0D0D0D,0 0 0 3px #6A6A64;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-appearance:none;appearance:none}
+.dialMark{width:58px;height:58px;border-radius:999px;border:1px solid #0D0D0D;display:block}
 .dial[data-busy='yes']{opacity:.6}
 .input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* A file input a phone will actually open: rendered and in layout, never display:none.
+   iOS will not hand a hidden input to the camera app. */
+.fileHidden{position:fixed;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:-1}
 .under{font-size:14px;line-height:20px;color:#A8A8A2;background:none;border:0;padding:0;cursor:pointer}
 .actions{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px}
 .error{font-size:13px;line-height:20px;color:#E8A79E;text-align:center;margin:12px 0 0}

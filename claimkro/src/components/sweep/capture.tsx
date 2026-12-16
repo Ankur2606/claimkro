@@ -53,6 +53,7 @@ export function SweepCapture() {
   const [index, setIndex] = useState(0);
   const [live, setLive] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [perm, setPerm] = useState<'idle' | 'asking' | 'denied' | 'unsupported'>('idle');
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -101,6 +102,12 @@ export function SweepCapture() {
   };
 
   const openLive = async () => {
+    setError(null);
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
+      setPerm('unsupported');
+      return;
+    }
+    setPerm('asking');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 } },
@@ -108,18 +115,26 @@ export function SweepCapture() {
       });
       streamRef.current = stream;
       setLive(true);
-      setError(null);
-      requestAnimationFrame(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          void videoRef.current.play().catch(() => undefined);
-        }
-      });
-    } catch {
-      setError('The viewfinder is not available here. The shutter still opens the camera app.');
-      setLive(false);
+      setPerm('idle');
+    } catch (e) {
+      const name = (e as { name?: string }).name;
+      setPerm(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'unsupported');
     }
   };
+
+  // The stream is attached once the video element is on the page. Doing this in a
+  // requestAnimationFrame from the click handler raced React's commit on a phone,
+  // which is how a granted permission could still show a black frame.
+  useEffect(() => {
+    if (!live) return;
+    const video = videoRef.current;
+    const stream = streamRef.current;
+    if (!video || !stream) return;
+    video.srcObject = stream;
+    void video.play().catch(() => undefined);
+  }, [live]);
+
+  const openCameraApp = () => inputRef.current?.click();
 
   const shoot = async () => {
     const video = videoRef.current;
@@ -176,24 +191,33 @@ export function SweepCapture() {
       ) : (
         <>
           <div className={styles.shutter}>
-            <label className={styles.dial} data-busy={busy ? 'yes' : 'no'} aria-label="Open the camera">
-              <input ref={inputRef} type="file" accept="image/*" capture="environment" className={styles.input}
-                onChange={(e) => void onFile(e.target.files?.[0])} />
-            </label>
-            <p className={styles.meta}>{busy ? 'Hashing…' : 'Tap to open the camera'}</p>
+            <button type="button" className={styles.dial} data-busy={busy ? 'yes' : 'no'} onClick={() => void openLive()} aria-label="Open the camera">
+              <span className={styles.dialMark} aria-hidden="true" />
+            </button>
+            <p className={styles.meta}>
+              {busy
+                ? 'Hashing…'
+                : live
+                  ? 'Camera on. Take the frame when the shelf fills it.'
+                  : perm === 'asking'
+                    ? 'Waiting for the camera permission…'
+                    : 'Tap to open the camera'}
+            </p>
           </div>
           <div className={styles.actions}>
             {live ? (
               <button type="button" className={styles.under} onClick={() => void shoot()} disabled={busy}>Take the frame</button>
             ) : (
-              <button type="button" className={styles.under} onClick={() => void openLive()}>Use the viewfinder</button>
+              <button type="button" className={styles.under} onClick={openCameraApp}>Open the camera app</button>
             )}
-            <label className={styles.under}>
-              Record a video instead
-              <input ref={videoInputRef} type="file" accept="video/*" capture="environment" className={styles.input}
-                onChange={(e) => void onFile(e.target.files?.[0])} />
-            </label>
+            <button type="button" className={styles.under} onClick={() => videoInputRef.current?.click()}>Record a video instead</button>
           </div>
+          <input ref={inputRef} type="file" accept="image/*" capture="environment" className={styles.fileHidden}
+            onChange={(e) => void onFile(e.target.files?.[0])} />
+          <input ref={videoInputRef} type="file" accept="video/*" capture="environment" className={styles.fileHidden}
+            onChange={(e) => void onFile(e.target.files?.[0])} />
+          {perm === 'denied' && <p className={styles.error}>The camera permission was refused. Allow the camera for this site in your browser settings, or open the camera app below.</p>}
+          {perm === 'unsupported' && <p className={styles.error}>This browser will not hand the camera to the page. Open the camera app below instead.</p>}
           {error && <p className={styles.error}>{error}</p>}
         </>
       )}
