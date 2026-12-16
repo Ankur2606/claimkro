@@ -103,7 +103,7 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    // the trace against the frame's own fingerprint, and a frame that already has
    // one is read as round one left it.
    const cached=await db.productTrace.findFirst({where:{stage:'Critic',detail:{startsWith:`sha:${frame.sha256}`}},select:{detail:true}});
-   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite',skipCritic:!!cached});
+   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,budgetMs:20_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite',skipCritic:!!cached});
    await event(db,id,stage,'done',`${read.groups.length} group${read.groups.length===1?'':'s'} read in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?read.modelName||'vision model':'sample-only pixel detector'}.`,frameId);
    // Every round writes its own line, with the model and the argument, so a
    // reader of the trace sees the disagreement rather than a summary of it.

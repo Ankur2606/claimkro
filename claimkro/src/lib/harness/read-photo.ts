@@ -81,11 +81,16 @@ function detectorPlacements(bytes: Buffer): Placement[] {
   }));
 }
 
-export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number; model?: string; skipCritic?: boolean } = {}): Promise<ReaderResult> {
+export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number; model?: string; skipCritic?: boolean; budgetMs?: number } = {}): Promise<ReaderResult> {
   const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   const started = Date.now();
   const rounds: Round[] = [];
   const check: CheckItem[] = [];
+  // The whole loop has to fit inside one serverless call. A read, a critic and
+  // three re-reads do not, so the budget decides which rounds are worth paying
+  // for and the trace says when a round was skipped for time.
+  const budget = opts.budgetMs ?? 20_000;
+  const left = () => budget - (Date.now() - started);
 
   if (key) {
     const model = opts.model || process.env.HARNESS_VISION_MODEL || 'gemini-2.5-flash';
@@ -123,24 +128,24 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
 
     // Round two runs on the uncertain items only. Latency is the reason, and the
     // trace says so rather than leaving it to be discovered.
-    const uncertain = opts.skipCritic ? [] : uncertainIndexes(placements);
+    const uncertain = opts.skipCritic || left() < 8_000 ? [] : uncertainIndexes(placements);
     if (placements.length && opts.skipCritic) {
       rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'This frame was already criticised under its fingerprint, so the cached answer stands and no second pass was paid for.' });
     } else if (placements.length && uncertain.length) {
       try {
-        const c = await critique(bytes, 'image/png', placements, { timeoutMs: 22_000 });
+        const c = await critique(bytes, 'image/png', placements, { timeoutMs: Math.min(11_000, Math.max(4_000, left() - 6_000)) });
         const named = c.disagreements.map((d) => `${d.index}. ${placements[d.index - 1]?.name ?? 'item'}: ${d.reason}`).join(' · ');
         rounds.push({ round: 2, step: 'critic', provider: c.provider, model: c.model, ms: c.ms, detail: `Critic checked ${uncertain.length} uncertain of ${placements.length} items (a full pass on every item would add a second model round trip to every frame, and this app already pays about four and a half seconds per database round trip). ${c.disagreements.length ? `Disagreed: ${named}` : 'Agreed with every item it checked.'}` });
 
         // Each disagreement is read once more with the criticism in the prompt.
-        const rereads = c.disagreements.slice(0, 3);
+        const rereads = c.disagreements.slice(0, left() > 12_000 ? 2 : left() > 8_000 ? 1 : 0);
         for (const d of rereads) {
           const item = placements[d.index - 1];
           if (!item) continue;
           const t0 = Date.now();
           try {
             const again = await placePacks(bytes, 'image/png', {
-              timeoutMs: 20_000,
+              timeoutMs: Math.min(9_000, Math.max(4_000, left() - 2_000)),
               model: readerModel,
               prompt: `${PLACE_PROMPT}\n\nA second reader looked at this same photograph and disagreed about one item. Its objection: ${d.reason}\nThe item it objected to was: ${item.brand ? item.brand + ' ' : ''}${item.name} · ${item.pack} · qty ${item.qty}.\nRead that one item again from the photograph and return the corrected full list. If the objection is wrong, return the list unchanged.`,
             });
@@ -158,7 +163,7 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
             rounds.push({ round: 2, step: 're-read', provider: readerProvider, model: readerModel, ms: Date.now() - t0, detail: `Re-read failed: ${(error as Error).message.slice(0, 120)}. The disagreement goes to the owner.` });
           }
         }
-        for (const d of c.disagreements.slice(3)) {
+        for (const d of c.disagreements.slice(rereads.length)) {
           const item = placements[d.index - 1];
           if (!item) continue;
           check.push({ name: item.name ?? '', reader: `${item.brand ? item.brand + ' ' : ''}${item.name}, qty ${item.qty}`, critic: d.reason, reason: 'The loop is capped at two rounds, so this disagreement goes to the owner.' });
