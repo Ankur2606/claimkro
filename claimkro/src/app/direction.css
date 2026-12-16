@@ -81,9 +81,9 @@ details.k-open .k-inside .k-rows{border-top:1px solid var(--line)}
 .k-block .k-btn{margin-top:16px}
 .k-block .k-btn + .k-sec{margin:12px 0 16px}
 
-.k-tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#090D10;border-top:1px solid var(--line);padding:8px 0 10px;z-index:20}
+.k-tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#090D10;border-top:1px solid var(--line);padding:8px 0 10px;z-index:20}
 .k-tabs a{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:14px;color:var(--ink3)}
-.k-tabs a[aria-current='page']{color:var(--ink)}
+.k-tabs a[aria-current='page']{color:var(--accent)}
 .k-tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
 
 .k-foot{margin-top:56px;border-top:1px solid var(--line);padding-top:22px}
@@ -289,3 +289,49 @@ div.cine.k-legal td{padding:12px 0;border-bottom:1px solid var(--line);color:var
 .k-note{margin:18px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgb(255 255 255 / 3%);font-size:14px;line-height:21px;color:var(--ink2)}
 .k-note b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
 .k-amount{font-variant-numeric:tabular-nums}
+
+/* ---- the pieces every screen is built from --------------------------------
+   Views of one thing get an underline, filters get a chip, a status gets one
+   badge in three meanings, and a row that holds a series carries a sparkline.
+   Same sizes and radii as the rows above, so nothing looks bolted on. */
+
+.k-seg{display:flex;gap:24px;margin:22px 0 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.k-seg::-webkit-scrollbar{display:none}
+.k-seg a{position:relative;padding:0 0 12px;font-size:14px;line-height:20px;color:var(--ink3);white-space:nowrap;min-height:44px;display:flex;align-items:flex-end}
+.k-seg a[aria-current='page']{color:var(--ink)}
+.k-seg a[aria-current='page']::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+
+.k-chips{display:flex;gap:8px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none}
+.k-chips::-webkit-scrollbar{display:none}
+.k-chips a{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;line-height:18px;color:var(--ink2);white-space:nowrap}
+.k-chips a[aria-current='page']{border-color:rgb(66 245 141 / 45%);color:var(--ink);background:rgb(66 245 141 / 10%)}
+
+.k-badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;line-height:14px;letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
+.k-badge.ok{color:var(--accent);border-color:rgb(66 245 141 / 30%);background:rgb(66 245 141 / 10%)}
+.k-badge.wait{color:#E3B34A;border-color:rgb(227 179 74 / 30%);background:rgb(227 179 74 / 10%)}
+.k-badge.bad{color:var(--signal);border-color:rgb(181 113 106 / 35%);background:rgb(181 113 106 / 12%)}
+
+.k-spark{width:64px;height:22px;flex:0 0 auto;overflow:visible}
+.k-spark polyline{fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.k-spark.ok polyline{stroke:var(--accent)}
+.k-spark.bad polyline{stroke:var(--signal)}
+
+.k-list{margin:0;padding:0;list-style:none}
+.k-item{border-bottom:1px solid var(--line)}
+.k-item:first-child{border-top:1px solid var(--line)}
+.k-item-link{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 0;font-size:15px;line-height:20px;color:var(--ink);touch-action:manipulation}
+.k-item-ico{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line);color:var(--ink2)}
+.k-item-ico svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.k-item-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.k-item-label{color:var(--ink)}
+.k-item-sub{font-size:12px;line-height:16px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-item-value{font-size:14px;line-height:20px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.k-item-chev{display:flex;align-items:center;color:var(--ink3)}
+.k-item-chev svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.k-group{margin:26px 0 8px}
+.k-item-link:active{opacity:.72}
+
+@media (min-width:900px){
+  .k-seg a:hover,.k-chips a:hover{color:var(--ink)}
+  .k-item-link:hover .k-item-label{color:var(--ink)}
+}
