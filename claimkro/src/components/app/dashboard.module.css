@@ -111,3 +111,7 @@
 .emptyBody { margin: 12px 0 0; font-size: 15px; line-height: 23px; color: var(--g-text-2); max-width: 44ch; }
 .emptyFine { margin: 18px 0 0; font-size: 14px; line-height: 21px; color: var(--g-text-2); }
 .emptyLink { color: var(--g-text); border-bottom: 1px solid var(--g-glass-edge); text-decoration: none; }
+
+.emptySteps{margin:14px 0 0;padding:0 0 0 18px;font-size:15px;line-height:23px;color:var(--g-text-2)}
+.emptySteps li{margin-top:8px}
+.emptySteps li::marker{color:var(--g-text-3)}

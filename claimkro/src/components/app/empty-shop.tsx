@@ -37,17 +37,12 @@ export function EmptyShop() {
 
         <section className={s.panel} aria-label="What happens next">
           <p className={s.panelK}>What happens next</p>
-          <ol className={s.steps}>
-            <li className={s.step}><span className={s.tick} aria-hidden="true" />You photograph the storeroom, the counter and the back shelf.</li>
-            <li className={s.step}><span className={s.tick} aria-hidden="true" />Every packet on them is read and priced at cost.</li>
-            <li className={s.step}><span className={s.tick} aria-hidden="true" />The register opens here, with what the cover pays and what it does not.</li>
+          <ol className={s.emptySteps}>
+            <li>You photograph the storeroom, the counter and the back shelf.</li>
+            <li>Every packet on them is read and priced at cost.</li>
+            <li>The register opens here, with what the cover pays and what it does not.</li>
           </ol>
         </section>
-
-        <p className={s.emptyFine}>
-          Want to see a finished one first?{' '}
-          <Link href="/app" className={s.emptyLink}>The demo shop</Link> is a staged shelf with a full register.
-        </p>
 
         <InstallHint />
       </main>
