@@ -92,15 +92,22 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
  const lease=randomUUID();
  const changed=await db.productFrame.updateMany({where:{id:frameId,sweepId:id,sweep:{merchantId:shop.id,status:'open'},attempts:{lt:MAX_ATTEMPTS},OR:[{status:{in:['queued','failed']}},{status:'reading',leaseAt:{lt:new Date(now.getTime()-LEASE_MS)}}]},data:{status:'reading',lease,leaseAt:now,attempts:{increment:1}}});
  if(!changed.count)throw new ProductError('The frame is not available to read again yet.',409);
- const frame=await db.productFrame.findFirst({where:{id:frameId,lease,sweep:{merchantId:shop.id}},select:{id:true,image:true,name:true,sweep:{select:{createdAt:true}}}});
+ const frame=await db.productFrame.findFirst({where:{id:frameId,lease,sweep:{merchantId:shop.id}},select:{id:true,image:true,name:true,sha256:true,sweep:{select:{createdAt:true}}}});
  if(!frame)throw new ProductError('That frame is no longer available.',409);
  let stage='Read frame';
  try{
    const hasVision=Boolean(process.env.GEMINI_API_KEY||process.env.GOOGLE_API_KEY||process.env.GOOGLE_GENERATIVE_AI_API_KEY);
    if(!hasVision&&!sample)throw new ProductError('The image reader is not configured. No value was guessed.',503);
    await event(db,id,stage,'active',hasVision?'Sending this frame to the image reader.':'Running the labelled sample-only pixel detector.',frameId);
-   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite'});
+   // A repeated frame is never criticised twice: the critic's answer is kept on
+   // the trace against the frame's own fingerprint, and a frame that already has
+   // one is read as round one left it.
+   const cached=await db.productTrace.findFirst({where:{stage:'Critic',detail:{startsWith:`sha:${frame.sha256}`}},select:{detail:true}});
+   const read=await readPhoto(Buffer.from(frame.image),frame.name,{timeoutMs:24_000,model:process.env.PRODUCT_VISION_MODEL||'gemini-3.1-flash-lite',skipCritic:!!cached});
    await event(db,id,stage,'done',`${read.groups.length} group${read.groups.length===1?'':'s'} read in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?read.modelName||'vision model':'sample-only pixel detector'}.`,frameId);
+   // Every round writes its own line, with the model and the argument, so a
+   // reader of the trace sees the disagreement rather than a summary of it.
+   for(const r of read.rounds) await event(db,id,r.step==='critic'?'Critic pass':r.step==='re-read'?'Re-read after criticism':r.step==='fallback'?'Backup reader':'Read frame',r.step==='skip'?'skipped':'done',r.step==='critic'?`sha:${frame.sha256} · round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`:`round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`,frameId);
    const safe=read.groups.filter(g=>!scanText(`${g.name} ${g.brand}`).quarantined);
    const quarantined=read.groups.length-safe.length;
    if(read.groups.length)await event(db,id,'Check shelf text','done',quarantined?`${quarantined} instruction-shaped line${quarantined===1?' was':'s were'} excluded.`:'No instruction-shaped text found in the returned shelf labels.',frameId);
@@ -122,8 +129,9 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
      const qty=Math.round(l.qty);
      const cost=costs.get(l.skuCode)??0;
      const canCount=qty>0&&qty<=10_000&&qty*cost<=MAX_REGISTER;
-     const decision=l.decision==='reject'||!options.length?'excluded':l.decision==='accept'&&cost&&canCount?'accept':'ask';
-     return {id:l.lineId,name:l.skuName||l.said||'Unplaced item',skuCode:l.skuCode,qty,unitCostPaise:decision==='accept'?cost:0,confidence:l.confidence,decision,reason:decision==='excluded'?(l.decision==='reject'?'No supported match':'No recent purchase-backed cost on file'):decision==='ask'?'Confirm what this item is and how many are on the shelf.':'Matched to supplier cost',options:decision==='ask'?options:[]};
+     const disputed=read.check.find(c=>c.name.toLowerCase()===l.said?.toLowerCase()||c.name.toLowerCase()===l.skuName?.toLowerCase());
+     const decision=l.decision==='reject'||!options.length?'excluded':disputed?'ask':l.decision==='accept'&&cost&&canCount?'accept':'ask';
+     return {id:l.lineId,name:l.skuName||l.said||'Unplaced item',skuCode:l.skuCode,qty,unitCostPaise:decision==='accept'?cost:0,confidence:l.confidence,decision,reason:decision==='excluded'?(l.decision==='reject'?'No supported match':'No recent purchase-backed cost on file'):disputed?`Check this item. The reader said ${disputed.reader}. The critic said ${disputed.critic}.`:'Confirm what this item is and how many are on the shelf.',options:decision==='ask'?options:[]};
    });
    // Prices more than four times the median and over a third of the frame are questions.
    const priced=lines.filter(l=>l.decision==='accept');

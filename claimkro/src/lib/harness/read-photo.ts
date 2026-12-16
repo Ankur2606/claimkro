@@ -1,7 +1,8 @@
 import { CATALOG } from '@/lib/domain/catalog';
 import { readShelf } from '@/lib/harness/baseline';
 import { groupPlacements, type PackFamily, type Placement, type PlacementGroup } from '@/lib/harness/placements';
-import { placePacks } from '@/lib/harness/vision-rest';
+import { PLACE_PROMPT, packsFromText, placePacks, placementsFrom } from '@/lib/harness/vision-rest';
+import { CRITIC_MODEL, critique, fallbackConfig, placeWithFallback } from '@/lib/harness/critic';
 
 /**
  * One photograph in, the groups of packs on the shelf out.
@@ -27,12 +28,27 @@ export type ReadGroup = {
   spots: number;
 };
 
+/** One line of the argument: who read, who criticised, what changed. */
+export type Round = {
+  round: number;
+  step: 'read' | 'fallback' | 'critic' | 're-read' | 'skip';
+  provider: string;
+  model: string;
+  ms: number;
+  detail: string;
+};
+
+/** An item the two readers still disagree about: the owner decides, not us. */
+export type CheckItem = { name: string; reader: string; critic: string; reason: string };
+
 export type ReaderResult = {
   groups: ReadGroup[];
   reader: 'model' | 'baseline';
   modelName?: string;
   note: string;
   ms: number;
+  rounds: Round[];
+  check: CheckItem[];
 };
 
 /**
@@ -65,32 +81,105 @@ function detectorPlacements(bytes: Buffer): Placement[] {
   }));
 }
 
-export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number; model?: string } = {}): Promise<ReaderResult> {
+export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number; model?: string; skipCritic?: boolean } = {}): Promise<ReaderResult> {
   const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   const started = Date.now();
+  const rounds: Round[] = [];
+  const check: CheckItem[] = [];
 
   if (key) {
+    const model = opts.model || process.env.HARNESS_VISION_MODEL || 'gemini-2.5-flash';
+    let placements: Placement[];
+    let readerModel = model;
+    let readerProvider = 'Google Gemini';
+
+    // Round one. If the primary cannot answer at all, the backup reads the same
+    // frame, and the trace says the primary failed and why.
     try {
-      const reading = await placePacks(bytes, 'image/png', { timeoutMs: opts.timeoutMs, model: opts.model });
-      const groups = toReadGroups(groupPlacements(reading.placements));
-      return {
-        groups,
-        reader: 'model',
-        modelName: reading.model,
-        note: `The vision model placed ${reading.placements.length} packs in ${(reading.ms / 1000).toFixed(1)} s, and identical packs grouped into ${groups.length} lines. Each line is placed on a catalogue item, and the confidence you see is that match, not the model's opinion of itself.`,
-        ms: Date.now() - started,
-      };
+      const reading = await placePacks(bytes, 'image/png', { timeoutMs: opts.timeoutMs, model });
+      placements = reading.placements;
+      rounds.push({ round: 1, step: 'read', provider: readerProvider, model, ms: reading.ms, detail: `Read ${placements.length} pack groups from the frame.` });
     } catch (error) {
-      // A model that cannot answer is a failed read, not a reason to hand the
-      // merchant a weaker reader without saying so. The offline detector counts
-      // palette masks rather than packs, so on a real photograph it produces
-      // confident nonsense, and falling back to it silently is how a demo ends up
-      // showing 53 bags of jaggery. The frame is already stored, so the next poll
-      // retries it.
-      throw new Error(
-        `the vision model could not read this frame (${(error as Error).message.slice(0, 140)}). Nothing was guessed, and the frame is still queued, so try again in a moment`,
-      );
+      const primaryError = (error as Error).message.slice(0, 160);
+      const backup = fallbackConfig();
+      if (!backup) {
+        rounds.push({ round: 1, step: 'read', provider: 'Google Gemini', model, ms: Date.now() - started, detail: `Primary failed: ${primaryError}. No backup provider is configured on this deployment.` });
+        throw new Error(`the vision model could not read this frame (${primaryError}). Nothing was guessed, and the frame is still queued, so try again in a moment`);
+      }
+      const fallbackStart = Date.now();
+      try {
+        const text = await placeWithFallback(bytes, 'image/png', PLACE_PROMPT, backup, { timeoutMs: opts.timeoutMs });
+        // The backup's answer goes through the identical parser, so it cannot
+        // skip a check the primary would have faced.
+        placements = placementsFrom(packsFromText(text));
+        readerModel = backup.model;
+        readerProvider = backup.name;
+        rounds.push({ round: 1, step: 'fallback', provider: backup.name, model: backup.model, ms: Date.now() - fallbackStart, detail: `Primary failed: ${primaryError}. Backup answered and its answer passed the same validation.` });
+      } catch (backupError) {
+        rounds.push({ round: 1, step: 'fallback', provider: backup.name, model: backup.model, ms: Date.now() - fallbackStart, detail: `Primary failed: ${primaryError}. Backup failed too: ${(backupError as Error).message.slice(0, 160)}.` });
+        throw new Error(`both readers failed on this frame (${primaryError}). Nothing was guessed, and the frame is still queued`);
+      }
     }
+
+    // Round two runs on the uncertain items only. Latency is the reason, and the
+    // trace says so rather than leaving it to be discovered.
+    const uncertain = opts.skipCritic ? [] : uncertainIndexes(placements);
+    if (placements.length && opts.skipCritic) {
+      rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'This frame was already criticised under its fingerprint, so the cached answer stands and no second pass was paid for.' });
+    } else if (placements.length && uncertain.length) {
+      try {
+        const c = await critique(bytes, 'image/png', placements, { timeoutMs: 22_000 });
+        const named = c.disagreements.map((d) => `${d.index}. ${placements[d.index - 1]?.name ?? 'item'}: ${d.reason}`).join(' · ');
+        rounds.push({ round: 2, step: 'critic', provider: c.provider, model: c.model, ms: c.ms, detail: `Critic checked ${uncertain.length} uncertain of ${placements.length} items (a full pass on every item would add a second model round trip to every frame, and this app already pays about four and a half seconds per database round trip). ${c.disagreements.length ? `Disagreed: ${named}` : 'Agreed with every item it checked.'}` });
+
+        // Each disagreement is read once more with the criticism in the prompt.
+        const rereads = c.disagreements.slice(0, 3);
+        for (const d of rereads) {
+          const item = placements[d.index - 1];
+          if (!item) continue;
+          const t0 = Date.now();
+          try {
+            const again = await placePacks(bytes, 'image/png', {
+              timeoutMs: 20_000,
+              model: readerModel,
+              prompt: `${PLACE_PROMPT}\n\nA second reader looked at this same photograph and disagreed about one item. Its objection: ${d.reason}\nThe item it objected to was: ${item.brand ? item.brand + ' ' : ''}${item.name} · ${item.pack} · qty ${item.qty}.\nRead that one item again from the photograph and return the corrected full list. If the objection is wrong, return the list unchanged.`,
+            });
+            const corrected = again.placements;
+            const changed = changedItem(item, corrected, d.index - 1);
+            if (changed) {
+              placements = corrected;
+              rounds.push({ round: 2, step: 're-read', provider: readerProvider, model: readerModel, ms: Date.now() - t0, detail: `Re-read item ${d.index} after the criticism: ${changed}.` });
+            } else {
+              check.push({ name: item.name ?? '', reader: `${item.brand ? item.brand + ' ' : ''}${item.name}, qty ${item.qty}`, critic: d.reason, reason: `The critic objected (${d.issue}) and the re-read did not settle it.` });
+              rounds.push({ round: 2, step: 're-read', provider: readerProvider, model: readerModel, ms: Date.now() - t0, detail: `Re-read item ${d.index} and it came back unchanged, so the disagreement stands and goes to the owner.` });
+            }
+          } catch (error) {
+            check.push({ name: item.name ?? '', reader: `${item.brand ? item.brand + ' ' : ''}${item.name}, qty ${item.qty}`, critic: d.reason, reason: 'The re-read failed, so the two readings stand side by side.' });
+            rounds.push({ round: 2, step: 're-read', provider: readerProvider, model: readerModel, ms: Date.now() - t0, detail: `Re-read failed: ${(error as Error).message.slice(0, 120)}. The disagreement goes to the owner.` });
+          }
+        }
+        for (const d of c.disagreements.slice(3)) {
+          const item = placements[d.index - 1];
+          if (!item) continue;
+          check.push({ name: item.name ?? '', reader: `${item.brand ? item.brand + ' ' : ''}${item.name}, qty ${item.qty}`, critic: d.reason, reason: 'The loop is capped at two rounds, so this disagreement goes to the owner.' });
+        }
+      } catch (error) {
+        rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: `The critic could not answer (${(error as Error).message.slice(0, 120)}), so this frame stands as round one read it.` });
+      }
+    } else if (placements.length) {
+      rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'No item was uncertain enough to be worth a second opinion, so the critic was not run.' });
+    }
+
+    const groups = toReadGroups(groupPlacements(placements));
+    return {
+      groups,
+      reader: 'model',
+      modelName: readerModel,
+      note: `The vision model placed ${placements.length} packs in ${((Date.now() - started) / 1000).toFixed(1)} s, and identical packs grouped into ${groups.length} lines.${check.length ? ` ${check.length} item${check.length === 1 ? '' : 's'} still carry two readings and are asked, not guessed.` : ''}`,
+      ms: Date.now() - started,
+      rounds,
+      check,
+    };
   }
 
   return {
@@ -98,5 +187,33 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
     reader: 'baseline',
     note: 'No vision model is configured on this deployment, so the offline palette detector read the pixels. It counts blobs of catalogue colours rather than packs, so on a real photograph treat its quantities as a demonstration of the pipeline and not as a measurement of this shelf.',
     ms: Date.now() - started,
+    rounds: [{ round: 1, step: 'read', provider: 'offline', model: 'palette detector', ms: Date.now() - started, detail: 'No key on the deployment, so the offline detector read the pixels.' }],
+    check: [],
   };
+}
+
+/** Which items are worth a second opinion: no brand read, a stack, or a repeat. */
+function uncertainIndexes(placements: Placement[]): number[] {
+  const seen = new Map<string, number>();
+  const out: number[] = [];
+  placements.forEach((p, i) => {
+    const key = `${p.brand}|${p.name}|${p.pack}`.toLowerCase();
+    const first = seen.get(key);
+    if (first !== undefined && out.length < 6) out.push(i + 1);
+    else seen.set(key, i);
+    if (out.length < 6 && (!p.brand || p.qty >= 3)) out.push(i + 1);
+  });
+  return [...new Set(out)].slice(0, 6);
+}
+
+/** What the re-read changed, in words, or null when nothing moved. */
+function changedItem(before: Placement, after: Placement[], index: number): string | null {
+  const now = after[index];
+  if (!now) return null;
+  const parts: string[] = [];
+  const label = (p: Placement) => `${p.brand ? p.brand + ' ' : ''}${p.name}`;
+  if (label(now) !== label(before)) parts.push(`name ${label(before)} → ${label(now)}`);
+  if (now.qty !== before.qty) parts.push(`qty ${before.qty} → ${now.qty}`);
+  if (now.pack !== before.pack) parts.push(`pack ${before.pack} → ${now.pack}`);
+  return parts.length ? parts.join(', ') : null;
 }

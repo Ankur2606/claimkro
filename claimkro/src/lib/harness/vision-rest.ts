@@ -58,7 +58,7 @@ export type PlacementReading = { placements: Placement[]; ms: number; model: str
  * having, so the failure arrives as an error the caller can retry rather than
  * as a request that hangs until the platform kills it.
  */
-export async function placePacks(bytes: Buffer, mime: string, opts: { model?: string; timeoutMs?: number } = {}): Promise<PlacementReading> {
+export async function placePacks(bytes: Buffer, mime: string, opts: { model?: string; timeoutMs?: number; prompt?: string } = {}): Promise<PlacementReading> {
   const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!key) throw new Error('no vision model key is set on this deployment');
   const model = opts.model || process.env.HARNESS_VISION_MODEL || DEFAULT_VISION_MODEL;
@@ -71,7 +71,7 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       signal: AbortSignal.timeout(opts.timeoutMs ?? 30_000),
       body: JSON.stringify({
-        contents: [{ parts: [{ text: PLACE_PROMPT }, { inline_data: { mime_type: mime, data: bytes.toString('base64') } }] }],
+        contents: [{ parts: [{ text: opts.prompt || PLACE_PROMPT }, { inline_data: { mime_type: mime, data: bytes.toString('base64') } }] }],
         generationConfig: { temperature: 0, topK: 1, topP: 1, seed: 42, candidateCount: 1, maxOutputTokens: 4096, responseMimeType: 'application/json', ...(/^gemini-2\.5-flash(?:-lite)?(?:$|-)/.test(model) ? {thinkingConfig:{thinkingBudget:0}} : {}) },
       }),
     },
@@ -95,7 +95,13 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
     throw new Error('the vision model returned JSON that does not parse');
   }
 
-  const placements: Placement[] = (parsed.packs ?? []).flatMap((raw) => {
+  const placements: Placement[] = placementsFrom(parsed.packs ?? []);
+  return { placements, ms: Date.now() - started, model };
+}
+
+/** The one parser both readers go through, so a backup cannot skip a check. */
+export function placementsFrom(raws: RawPack[]): Placement[] {
+  return raws.flatMap((raw) => {
     const hex = colour(raw.colour);
     if (!hex) return [];
     const qty = whole(raw.qty, 1, 500);
@@ -103,6 +109,18 @@ export async function placePacks(bytes: Buffer, mime: string, opts: { model?: st
     const brand = String(raw.brand ?? '').trim().slice(0, 40);
     return [{ name, brand, pack: family(raw.pack), colour: hex, row: whole(raw.row, 0, 40), pos: whole(raw.pos, 0, 200), qty }];
   });
+}
 
-  return { placements, ms: Date.now() - started, model };
+/** The JSON body out of a reader's text, whichever provider produced it. */
+export function packsFromText(text: string): RawPack[] {
+  const open = text.indexOf('{');
+  const close = text.lastIndexOf('}');
+  if (open < 0 || close <= open) throw new Error('the reader returned no JSON body');
+  let parsed: { packs?: RawPack[] };
+  try {
+    parsed = JSON.parse(text.slice(open, close + 1)) as { packs?: RawPack[] };
+  } catch {
+    throw new Error('the reader returned JSON that does not parse');
+  }
+  return parsed.packs ?? [];
 }
