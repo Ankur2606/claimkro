@@ -1,8 +1,8 @@
 import s from './product.module.css';
 
 export function StatusBadge({state}:{state:'paid'|'settled'|'sealed'|'needs_review'|'draft'|string}){
- const label=state==='paid'?'Paid':state==='settled'?'Settled':state==='sealed'?'Sealed for download':state==='needs_review'?'Needs review':'Draft saved';
- const tone=state==='needs_review'?'review':state==='draft'?'pending':'complete';
+ const label=state==='paid'?'Paid':state==='settled'?'Settled':state==='sealed'?'Sealed for download':state==='needs_review'?'Needs review':state==='not_counted'?'Not counted':'Draft saved';
+ const tone=state==='needs_review'||state==='not_counted'?'review':state==='draft'?'pending':'complete';
  return <span className={s.statusBadge} data-tone={tone}>{label}</span>;
 }
 
