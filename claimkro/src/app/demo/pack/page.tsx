@@ -1,143 +1,83 @@
-import '@/app/cine.css';
-import Link from 'next/link';
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
-import { packHash, packId as packIdOf, hashShort as shortOf } from '@/lib/pack/hash';
 import { rupees } from '@/lib/money';
-import { DOCUMENT_PAGES } from '@/lib/document';
-import { RegisterSheet } from '@/components/landing/register-sheet';
+import { packHash, hashShort } from '@/lib/pack/hash';
+import { TIMELINES } from '@/lib/domain/timelines';
+import { TopBar, TabBar } from '@/components/k/chrome';
+import { SealPack } from '@/components/k/seal';
 
 export const dynamic = 'force-dynamic';
 
-/** The demo shop, on the same fixture and the same run as the landing page. */
-export default function DemoPage() {
+/**
+ * The pack. Five rows of what it holds with the counts at the right, the one
+ * sentence about sealing, the regulator's clocks, and the one action. The
+ * clocks are the circular's, written as copy, never read from the payload.
+ */
+export default function Pack() {
   const run = buildDemoRun();
   const d = demoDetail();
-  const hash = packHash(run);
-  const hashShort = shortOf(hash);
-  const packId = packIdOf(hash);
-  const policy = d.policy as { policy_no: string; cover: string };
-  const [coverFrom, coverTo] = policy.cover.split(' to ');
-  const share = Math.round((run.cover.stated_paise / run.register.value_paise) * 1000) / 10;
-  const preparedLabel = new Date(run.run_at).toLocaleString('en-IN', {
-    timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric',
-    hour: '2-digit', minute: '2-digit', hour12: false,
-  }).replace(',', '').toUpperCase() + ' IST';
+  const hash = hashShort(packHash(run));
+
+  const policy = d.policy as { policy_no: string };
+  const swept = new Date(run.run_at).toLocaleTimeString('en-IN', {
+    timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false,
+  });
+  const weekOf = new Date(run.run_at).toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short',
+  });
+
+  const clock = (key: string) => TIMELINES.find((t) => t.key === key)!;
+  const surveyor = clock('surveyor_allocation') as { hours: number };
+  const report = clock('survey_report') as { days: number };
+  const decision = clock('insurer_decision') as { days: number };
 
   return (
-    <div className="cine demo">
-      <header className="shell nav">
-        <Link href="/" className="wordmark">ClaimKro</Link>
-        <nav className="links" aria-label="Sections">
-          <Link href="/demo#number">The number</Link>
-          <Link href="/demo#clause">The clause</Link>
-          <Link href="/policy">Policy</Link>
-        </nav>
-        <div className="right">
-          <Link className="nav-link" href="/demo">Back to the product</Link>
-        </div>
-      </header>
+    <div className="k-page has-tabs">
+      <TopBar link="The register" href="/demo" />
 
-      <section className="shell demo-head">
-        <p className="eyebrow">Demo shop · no account · {preparedLabel}</p>
-        <h1>{run.shop.name}, {run.shop.city}</h1>
-        <p className="demo-lede">
-          The register below is built from one sweep of three shelves and ninety days of the
-          merchant&apos;s own payments. The evidence pack is the same rows, sealed.
+      <p className="k-label" style={{ marginTop: 24 }}>Evidence pack</p>
+      <h1 className="k-d2" style={{ marginTop: 12 }}>Nothing leaves the phone until you seal it.</h1>
+
+      <ul className="k-rows" style={{ marginTop: 28 }}>
+        <li className="k-row">
+          <span className="k-rl">Shelf photographs, swept {swept}</span>
+          <span className="k-rv">{run.sweep.captures}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Register, week of {weekOf}</span>
+          <span className="k-rv">{rupees(run.register.value_paise)}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Policy schedule {policy.policy_no}</span>
+          <span className="k-rv">{rupees(run.cover.stated_paise)}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Sweep lines, with the trace</span>
+          <span className="k-rv">{d.lines.length}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">SKUs reconciled against payments</span>
+          <span className="k-rv">{d.reconciliation.length}</span>
+        </li>
+      </ul>
+
+      <p className="k-body" style={{ marginTop: 22, color: 'var(--ink2)' }}>
+        Sealed on this phone, hashed on the server. The surveyor gets the pack, not the account.
+      </p>
+      <p className="k-body" style={{ marginTop: 12, color: 'var(--ink2)' }}>
+        Surveyor within <span style={{ color: 'var(--ink)' }}>{surveyor.hours} hours</span>, report within{' '}
+        <span style={{ color: 'var(--ink)' }}>{report.days} days</span>, decision within{' '}
+        <span style={{ color: 'var(--ink)' }}>{decision.days} days</span>.
+      </p>
+
+      <div className="k-block" style={{ marginTop: 28 }}>
+        <SealPack hash={hash} />
+        <p className="k-sec" style={{ marginTop: 12 }}>
+          {d.claim.evidence.length} hashed captures, the ledger window, the reconciliation and the checks. The
+          regulator&rsquo;s clocks are the IRDAI master circular of 2024, not this run&rsquo;s numbers.
         </p>
-        <dl className="demo-figures">
-          <div><dt>Register value</dt><dd>{rupees(run.register.value_paise)}</dd></div>
-          <div><dt>Range</dt><dd>{rupees(run.register.band_low_paise)} to {rupees(run.register.band_high_paise)}</dd></div>
-          <div><dt>Stated cover</dt><dd>{rupees(run.cover.stated_paise)}</dd></div>
-          <div><dt>Carried on a total loss</dt><dd className="deficit">{rupees(run.cover.carried_paise)}</dd></div>
-        </dl>
-      </section>
+      </div>
 
-      <section className="shell demo-sheet">
-        <RegisterSheet
-          merchant={run.shop}
-          policyNo={policy.policy_no}
-          coverFrom={coverFrom}
-          coverTo={coverTo}
-          pages={DOCUMENT_PAGES}
-          hash={hashShort}
-          runId={hashShort.replace('…', '')}
-          preparedLabel={preparedLabel}
-          valuePaise={run.register.value_paise}
-          lowPaise={run.register.band_low_paise}
-          highPaise={run.register.band_high_paise}
-          statedPaise={run.cover.stated_paise}
-          carriedPaise={run.cover.carried_paise}
-          deductionPaise={run.cover.average_clause_deduction_paise}
-          sharePct={share}
-        />
-      </section>
-
-      <section className="shell demo-block">
-        <h2>Reconciliation, ninety days of payments and settlements</h2>
-        <table className="demo-table">
-          <thead>
-            <tr>
-              <th scope="col">SKU</th>
-              <th scope="col" className="num">Shelf</th>
-              <th scope="col" className="num">Ledger</th>
-              <th scope="col" className="num">Variance</th>
-              <th scope="col" className="num">Rupees</th>
-              <th scope="col">Verdict</th>
-            </tr>
-          </thead>
-          <tbody>
-            {d.reconciliation.map((r) => (
-              <tr key={`${r.sku}-${r.shelf}`}>
-                <th scope="row">{r.sku}</th>
-                <td className="num">{r.shelf || 'none'}</td>
-                <td className="num">{r.expected || 'none'}</td>
-                <td className="num">{r.variance || 'none'}</td>
-                <td className="num">{r.variance_rupees ? rupees(Math.round(r.variance_rupees * 100)) : 'none'}</td>
-                <td className="demo-verdict">{r.verdict}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-
-      <section className="shell demo-block">
-        <h2>The ten checks the pack runs</h2>
-        <ul className="demo-checks">
-          {d.claim.checks.map((c) => (
-            <li key={c.name}>
-              <span className={`demo-flag ${c.result}`}>{c.result}</span>
-              <span className="demo-check-name">{c.name.replace(/_/g, ' ')}</span>
-              <span className="demo-check-reason">{c.reason}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="shell demo-seal">
-        <h2>Sealed</h2>
-        <dl>
-          <div><dt>Pack id</dt><dd>{packId}</dd></div>
-          <div><dt>Pages</dt><dd>{DOCUMENT_PAGES}</dd></div>
-          <div><dt>Hash</dt><dd>{hash.slice(0, 16)}…</dd></div>
-          <div><dt>Register value at seal</dt><dd>{rupees(run.register.value_paise)}</dd></div>
-        </dl>
-        <p className="demo-note">
-          The hash is taken from the run, so a change to the fixture changes the pack id. The
-          detector in this build runs offline and spends no tokens.
-        </p>
-      </section>
-
-      <footer className="foot">
-        <div className="shell">
-          <div className="cols">
-            <div>
-              <Link href="/demo">The product</Link>
-              <Link href="/policy">Policy</Link>
-            </div>
-            <div>Demo merchant with a synthetic ledger. Nothing here is submitted to Paytm.</div>
-          </div>
-        </div>
-      </footer>
+      <TabBar active="/demo/pack" />
     </div>
   );
 }

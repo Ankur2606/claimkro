@@ -50,13 +50,6 @@ export function evaluate(
   };
 }
 
-/** Raised cover basis: register high end plus 30% for price moves, up to the next Rs 10,000. */
-export function proposeSumInsured(registerHighPaise: number, margin = 0.3): number {
-  const target = Math.round(registerHighPaise * (1 + margin));
-  const step = 1_000_000; // Rs 10,000 in paise
-  return Math.ceil(target / step) * step;
-}
-
 function round4(x: number): number {
   return Math.round(x * 10000) / 10000;
 }

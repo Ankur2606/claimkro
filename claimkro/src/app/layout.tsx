@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './direction.css';
 
 export const metadata: Metadata = {
   title: 'ClaimKro: the sum insured is a guess',
@@ -10,9 +11,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="stylesheet" href="/fonts/fonts.css" />
-      </head>
       <body>{children}</body>
     </html>
   );

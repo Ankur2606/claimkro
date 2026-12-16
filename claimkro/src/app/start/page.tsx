@@ -1,76 +1,72 @@
-import '@/app/cine.css';
 import Link from 'next/link';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
-import { packHash, packId as packIdOf, hashShort as shortOf } from '@/lib/pack/hash';
 import { rupees } from '@/lib/money';
-import { DOCUMENT_PAGES } from '@/lib/document';
-import { TIMELINES } from '@/lib/domain/timelines';
-import { Onboarding } from '@/components/onboarding/onboarding';
+import { packHash, hashShort } from '@/lib/pack/hash';
 import { getAccount } from '@/lib/auth/account';
+import { TopBar, TabBar } from '@/components/k/chrome';
+import { AccountActions } from '@/components/k/account-actions';
 
 export const dynamic = 'force-dynamic';
 
-const CAPTURES = [
-  { src: '/sweep-storeroom.jpg', label: 'Storeroom' },
-  { src: '/sweep-counter.jpg', label: 'Counter' },
-  { src: '/sweep-backshelf.jpg', label: 'Back shelf' },
-].map((c) => ({
-  ...c,
-  hash: createHash('sha256').update(readFileSync(path.join(process.cwd(), 'public', c.src))).digest('hex').slice(0, 8),
-}));
-
-/** The first run through the product: the demo shop first, the account second. */
-export default async function StartPage({ searchParams }: { searchParams: { in?: string } }) {
+/**
+ * The account. What is held, who it belongs to, and the two actions that make
+ * the claim checkable: take a copy, or remove everything. On the demo there is
+ * no account, and the screen says so rather than pretending a delete happened.
+ */
+export default async function You() {
   const account = await getAccount();
   const run = buildDemoRun();
-  const policy = demoDetail().policy as { insurer: string; policy_no: string; cover: string };
-  const [coverFrom, coverTo] = policy.cover.split(' to ');
-  const hash = packHash(run);
-  const clocks = TIMELINES.filter((t) => ['surveyor_allocation', 'survey_report', 'insurer_decision'].includes(t.key));
+  const d = demoDetail();
+  const hash = hashShort(packHash(run));
+  const policy = d.policy as { insurer: string; policy_no: string };
 
   return (
-    <div className="cine onboard">
-      <header className="shell nav">
-        <Link href="/" className="wordmark">ClaimKro</Link>
-        <nav className="links" aria-label="Sections">
-          <Link href="/demo#number">The number</Link>
-          <Link href="/demo#clause">The clause</Link>
-          <Link href="/demo/pack">The demo shop</Link>
-        </nav>
-        <div className="right">
-          <Link className="nav-link" href="/demo">Back to the product</Link>
-        </div>
-      </header>
+    <div className="k-page has-tabs">
+      <TopBar link="The register" href="/demo" />
 
-      <div className="shell">
-        <Onboarding
-          startAt={searchParams.in === '1' ? 8 : 0}
-          knownEmail={account?.email ?? ''}
-          facts={{
-            carried: rupees(run.cover.carried_paise),
-            cover: rupees(run.cover.stated_paise),
-            register: rupees(run.register.value_paise),
-            bandLow: rupees(run.register.band_low_paise),
-            bandHigh: rupees(run.register.band_high_paise),
-            packId: packIdOf(hash),
-            hash: shortOf(hash),
-            pages: DOCUMENT_PAGES,
-            checks: run.checks.total,
-            sampled: run.checks.sampled,
-            captures: CAPTURES,
-            clocks: clocks.map((t) => ({ label: t.label, detail: t.detail })),
-            insurer: policy.insurer,
-            policyNo: policy.policy_no,
-            coverFrom,
-            coverTo,
-            registerRupees: Math.round(run.register.value_paise / 100),
-            coverRupees: Math.round(run.cover.stated_paise / 100),
-          }}
-        />
+      <p className="k-label" style={{ marginTop: 24 }}>You</p>
+      <h1 className="k-d2" style={{ marginTop: 12 }}>{run.shop.name}</h1>
+      <p className="k-sec" style={{ marginTop: 8 }}>
+        {run.shop.city} · {account ? account.email : 'demo shop, no account'}
+      </p>
+
+      <ul className="k-rows" style={{ marginTop: 28 }}>
+        <li className="k-row">
+          <span className="k-rl">Policy</span>
+          <span className="k-rv">{policy.insurer} {policy.policy_no}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Cover</span>
+          <span className="k-rv">{rupees(run.cover.stated_paise)}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Register</span>
+          <span className="k-rv">{rupees(run.register.value_paise)}</span>
+        </li>
+        <li className="k-row">
+          <span className="k-rl">Pack</span>
+          <span className="k-rv">{hash}</span>
+        </li>
+      </ul>
+
+      <p className="k-body" style={{ marginTop: 26 }}>
+        The register, the photographs and the pack are yours. ClaimKro holds them so you can hand them to a
+        surveyor, and gives them back on request. Export takes a copy of all three as one file. Delete removes
+        them and ends the session with them.
+      </p>
+
+      <div className="k-block" style={{ marginTop: 24 }}>
+        <AccountActions signedIn={Boolean(account)} />
       </div>
+
+      {!account && (
+        <p className="k-sec" style={{ marginTop: 22 }}>
+          <Link href="/start/setup" style={{ borderBottom: '1px solid var(--ink)' }}>Set up your own shop</Link>{' '}
+          to hold a register under your own number.
+        </p>
+      )}
+
+      <TabBar active="/start" />
     </div>
   );
 }

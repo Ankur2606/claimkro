@@ -31,7 +31,6 @@
    "shortfall_rupees": 291538.63,
    "shortfall_pct": 26.71,
    "merchant_borne_rupees": 150362.16,
-   "proposed_rupees": 1420000.0,
    "basis": "highest value in the month, at cost, error band from line confidence",
    "abstained": false,
    "abstain_reason": ""
@@ -1062,16 +1061,6 @@
     "tool": "average_clause",
     "input": "register 109153863, stated 80000000",
     "output": "under-insured by 26.7% of stock value: the merchant carries the excess himself",
-    "ms": 0,
-    "blocked": false
-   },
-   {
-    "seq": 53,
-    "actor": "agent",
-    "decision": "proposed a sum insured on the highest value the register supports",
-    "tool": null,
-    "input": "",
-    "output": "142000000 paise, from a band of 86971910-120244817",
     "ms": 0,
     "blocked": false
    }
@@ -1800,19 +1789,6 @@
      "tokens": 0,
      "cost_paise": 0,
      "blocked": false
-    },
-    {
-     "run_id": "ad878a7767dd",
-     "seq": 53,
-     "actor": "agent",
-     "decision": "proposed a sum insured on the highest value the register supports",
-     "tool": null,
-     "input_summary": "",
-     "output_summary": "142000000 paise, from a band of 86971910-120244817",
-     "latency_ms": 0,
-     "tokens": 0,
-     "cost_paise": 0,
-     "blocked": false
     }
    ],
    "summary": {
@@ -2249,7 +2225,6 @@
     "shortfall_paise": 29153863,
     "shortfall_pct": 0.2671,
     "total_loss_borne_paise": 15036216,
-    "proposed_sum_insured_paise": 142000000,
     "verdict": "under-insured by 26.7% of stock value: the merchant carries the excess himself",
     "abstained": false,
     "abstain_reason": ""
@@ -2542,7 +2517,6 @@
    "shortfall_rupees": 291538.63,
    "shortfall_pct": 26.71,
    "merchant_borne_rupees": 150362.16,
-   "proposed_rupees": 1420000.0,
    "basis": "highest value in the month, at cost, error band from line confidence",
    "abstained": false,
    "abstain_reason": ""
@@ -3573,16 +3547,6 @@
     "tool": "average_clause",
     "input": "register 109153863, stated 80000000",
     "output": "under-insured by 26.7% of stock value: the merchant carries the excess himself",
-    "ms": 0,
-    "blocked": false
-   },
-   {
-    "seq": 53,
-    "actor": "agent",
-    "decision": "proposed a sum insured on the highest value the register supports",
-    "tool": null,
-    "input": "",
-    "output": "142000000 paise, from a band of 86971910-120244817",
     "ms": 0,
     "blocked": false
    }
