@@ -1,0 +1,173 @@
+// ClaimKro data model. One merchant, their policy, their weekly sweep,
+// the register it produces, and the claim pack built from it.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Local dev runs SQLite so the app boots with no services. Production sets
+// provider to postgresql and DATABASE_URL to the Neon or Supabase string.
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// The account is an email address and a sign in link. There is no password, so
+// there is nothing to hash, nothing to reset and nothing to leak.
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String
+  createdAt DateTime  @default(now())
+  merchants Merchant[]
+}
+
+model Merchant {
+  id        String   @id @default(cuid())
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  name      String
+  city      String
+  paytmMid  String?
+  createdAt DateTime @default(now())
+
+  policies Policy[]
+  scans    Scan[]
+  payments SupplierPayment[]
+  settlements Settlement[]
+  claims   Claim[]
+}
+
+model Policy {
+  id            String   @id @default(cuid())
+  merchantId    String
+  merchant      Merchant @relation(fields: [merchantId], references: [id])
+  insurer       String
+  policyNo      String
+  product       String   @default("Fire, shop and stock")
+  sumInsured    Int      // paise
+  forgiveness   Float    @default(0.15)
+  startsOn      DateTime
+  endsOn        DateTime
+  raisedSumInsured Int?
+  raiseRequestedAt DateTime?
+  raiseSignedAt DateTime?
+  createdAt     DateTime @default(now())
+}
+
+model SupplierPayment {
+  id        String   @id @default(cuid())
+  merchantId String
+  merchant  Merchant @relation(fields: [merchantId], references: [id])
+  supplier  String
+  amount    Int
+  utr       String   @unique
+  paidAt    DateTime
+  note      String?
+  lines     PurchaseLine[]
+}
+
+model PurchaseLine {
+  id        String   @id @default(cuid())
+  paymentId String
+  payment   SupplierPayment @relation(fields: [paymentId], references: [id])
+  skuCode   String
+  qty       Int      // cartons
+  unitCost  Int      // paise per carton
+}
+
+model Settlement {
+  id         String   @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id])
+  settledAt  DateTime
+  amount     Int
+  bankRef    String   @unique
+}
+
+model Scan {
+  id         String   @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id])
+  runId      String
+  photos     Int      @default(0)
+  capturedAt DateTime @default(now())
+  status     String   @default("pending")
+  lines      StockLine[]
+  valuation  Valuation?
+}
+
+model StockLine {
+  id         String  @id @default(cuid())
+  scanId     String
+  scan       Scan    @relation(fields: [scanId], references: [id])
+  skuCode    String
+  shelf      String  @default("S")
+  qty        Int
+  unitCost   Int
+  confidence Float
+  held       Boolean @default(false)
+}
+
+model Valuation {
+  id             String @id @default(cuid())
+  scanId         String @unique
+  scan           Scan   @relation(fields: [scanId], references: [id])
+  registerValue  Int
+  bandLow        Int
+  bandHigh       Int
+  statedCover    Int
+  shortfallPct   Float
+  merchantBorne  Int
+  proposedCover  Int
+  abstained      Boolean @default(false)
+  abstainReason  String?
+  createdAt      DateTime @default(now())
+}
+
+model Claim {
+  id         String   @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id])
+  lossAt     DateTime @default(now())
+  lossType   String
+  status     String   @default("draft")
+  sealedAt   DateTime?
+  routedAt   DateTime?
+  evidence   EvidenceItem[]
+  checks     CheckResult[]
+}
+
+model EvidenceItem {
+  id      String @id @default(cuid())
+  claimId String
+  claim   Claim  @relation(fields: [claimId], references: [id])
+  kind    String
+  file    String
+  sha256  String?
+  outcome String?
+  addedAt DateTime @default(now())
+}
+
+model CheckResult {
+  id      String @id @default(cuid())
+  claimId String
+  claim   Claim  @relation(fields: [claimId], references: [id])
+  name    String
+  result  String
+  reason  String
+}
+
+model TraceEvent {
+  id       String   @id @default(cuid())
+  runId    String
+  seq      Int
+  actor    String
+  decision String
+  tool     String?
+  output   String?
+  ms       Int      @default(0)
+  provider String?
+  tokens   Int      @default(0)
+  createdAt DateTime @default(now())
+}

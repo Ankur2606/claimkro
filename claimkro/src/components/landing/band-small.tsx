@@ -60,7 +60,7 @@ export function BandSmall({
         </span>
       </div>
       <div className="bv-range">
-        range {rupees(lowPaise)} to {rupees(highPaise)}
+        Range {rupees(lowPaise)} to {rupees(highPaise)}
       </div>
 
       {line && (
