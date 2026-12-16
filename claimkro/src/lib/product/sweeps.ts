@@ -197,16 +197,3 @@ export async function saveSweep({db,shop}:Access,id:string){
    return {scanId:scan.id};
  },serial);
 }
-
-
-/**
- * A decision on a disagreement the loop could not settle. It goes on the trace
- * with the item and the reading that was kept, never as a silent rewrite of a
- * quantity: the harness keeps both readings and a person picks.
- */
-export async function recordDecision({db,shop}:Access,id:string,frameId:string|null,item:string,choice:'reader'|'critic'){
- const run=await db.productSweep.findFirst({where:{id,merchantId:shop.id},select:{id:true}});
- if(!run)throw new ProductError('That sweep is not in your workspace.',404);
- await event(db,id,'Owner decision','done',`${choice==='critic'?'Took the critic\u2019s reading':'Kept the reader\u2019s reading'} for ${item}. Both readings stay on the record.`,frameId??undefined);
- return {recorded:true};
-}
