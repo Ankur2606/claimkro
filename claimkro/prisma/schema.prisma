@@ -184,3 +184,25 @@ model TraceEvent {
   tokens   Int      @default(0)
   createdAt DateTime @default(now())
 }
+
+// One frame on its way through the reader.
+//
+// The photograph is stored here so the request that took it can return before
+// anything has read it: submit stores the frame and answers with an id, and each
+// poll advances the read by one bounded attempt. A read that runs past the
+// function limit leaves the frame in the queue for the next poll instead of
+// dying with the tap. Rows are deleted once the register is on a scan.
+model ReadJob {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  shelf     String
+  sample    String?
+  image     String
+  state     String   @default("queued")
+  attempts  Int      @default(0)
+  reader    String?
+  note      String?
+  result    String?
+  error     String?
+}

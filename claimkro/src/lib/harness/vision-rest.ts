@@ -1,0 +1,102 @@
+/**
+ * The vision step over the provider's own HTTP endpoint.
+ *
+ * The LangChain wrapper around this model holds the socket open well past the
+ * point where a serverless function has given up, so a read that takes twelve
+ * seconds on the API arrives as a dead request. One fetch, one abort, one JSON
+ * body: the read either comes back inside the window or it fails and says so,
+ * and the caller can try again with the frame it still holds.
+ *
+ * What comes back is placements, not product names. See placements.ts for why.
+ */
+import type { PackFamily, Placement } from './placements';
+import { PACK_FAMILIES } from './placements';
+
+export const DEFAULT_VISION_MODEL = 'gemini-2.5-flash';
+
+export const PLACE_PROMPT = `You are looking at one photograph of a kirana shop shelf, taken on a phone.
+
+Do not try to read brand names or small print. The label is too small to read at this size, and a guess at a name is worse than no name. Your job is to place the packs: what shape each one is, what colour it is, which shelf row it stands on, how far along that row, and how many identical packs stand together.
+
+Return JSON only, in exactly this shape:
+{"packs":[{"pack":"bag","colour":"#RRGGBB","row":1,"pos":1,"qty":1}]}
+
+- pack: one of bag, bottle, pouch, carton, bar, jar, tin. A bag is a tied polythene bag of loose grain or flour. A pouch is a sealed branded snack packet. A carton is a printed cardboard box of biscuits or tea. A bar is a wrapped soap or detergent bar. A bottle is rigid plastic or glass with a neck.
+- colour: the dominant colour of the pack body, read off the pixels, as #RRGGBB.
+- row: 1 for the top shelf in the photograph, counting down.
+- pos: 1 for the leftmost pack on that row, counting right.
+- qty: how many identical packs stand together in that spot. Merge identical packs into one entry with a count. Never list the same pack twice.
+
+One entry per group of identical packs. Do not include the shelf board or the background. If the photograph does not show packs on a shelf, return {"packs":[]}.`;
+
+type RawPack = { pack?: unknown; colour?: unknown; row?: unknown; pos?: unknown; qty?: unknown };
+
+function family(value: unknown): PackFamily | 'unknown' {
+  const text = String(value ?? '').toLowerCase().trim();
+  return (PACK_FAMILIES as string[]).includes(text) ? (text as PackFamily) : 'unknown';
+}
+
+function colour(value: unknown): string | null {
+  const text = String(value ?? '').trim();
+  return /^#[0-9a-fA-F]{6}$/.test(text) ? text.toUpperCase() : null;
+}
+
+function whole(value: unknown, min: number, max: number): number {
+  const n = Math.round(Number(value));
+  if (!Number.isFinite(n)) return min;
+  return Math.min(max, Math.max(min, n));
+}
+
+export type PlacementReading = { placements: Placement[]; ms: number; model: string };
+
+/**
+ * One frame, one call. The abort is shorter than any function limit worth
+ * having, so the failure arrives as an error the caller can retry rather than
+ * as a request that hangs until the platform kills it.
+ */
+export async function placePacks(bytes: Buffer, mime: string, opts: { model?: string; timeoutMs?: number } = {}): Promise<PlacementReading> {
+  const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  if (!key) throw new Error('no vision model key is set on this deployment');
+  const model = opts.model || process.env.HARNESS_VISION_MODEL || DEFAULT_VISION_MODEL;
+  const started = Date.now();
+
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`,
+    {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 22_000),
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: PLACE_PROMPT }, { inline_data: { mime_type: mime, data: bytes.toString('base64') } }] }],
+        generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new Error(`the vision model answered ${response.status}${detail ? `: ${detail.slice(0, 160)}` : ''}`);
+  }
+
+  const payload = (await response.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+  const text = payload.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
+  const open = text.indexOf('{');
+  const close = text.lastIndexOf('}');
+  if (open < 0 || close <= open) throw new Error('the vision model returned no JSON body');
+
+  let parsed: { packs?: RawPack[] };
+  try {
+    parsed = JSON.parse(text.slice(open, close + 1)) as { packs?: RawPack[] };
+  } catch {
+    throw new Error('the vision model returned JSON that does not parse');
+  }
+
+  const placements: Placement[] = (parsed.packs ?? []).flatMap((raw) => {
+    const hex = colour(raw.colour);
+    if (!hex) return [];
+    const qty = whole(raw.qty, 1, 500);
+    return [{ pack: family(raw.pack), colour: hex, row: whole(raw.row, 0, 40), pos: whole(raw.pos, 0, 200), qty }];
+  });
+
+  return { placements, ms: Date.now() - started, model };
+}

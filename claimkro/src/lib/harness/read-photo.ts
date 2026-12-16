@@ -1,61 +1,68 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { CATALOG } from '@/lib/domain/catalog';
-import { readShelf, type BaselineReading } from '@/lib/harness/baseline';
-import { modelVision } from '@/lib/harness/vision';
+import { readShelf } from '@/lib/harness/baseline';
+import { groupPlacements, type PackFamily, type Placement, type PlacementGroup } from '@/lib/harness/placements';
+import { placePacks } from '@/lib/harness/vision-rest';
 
 /**
- * One photograph in, the lines on the shelf out, whichever reader is available.
+ * One photograph in, the groups of packs on the shelf out.
  *
- * With a key on the deployment the photograph goes to the vision model, which is
- * the loop the eval measures and the loop the demo should show. With no key the
- * offline colour and blob detector reads it instead, so a clone still runs and
- * still refuses a frame that is not a shelf. The response always says which one
- * ran, because a number from one reader and a demo from the other is how two
- * systems and two numbers happen.
+ * With a key on the deployment the frame goes to the vision model, which places
+ * each group of identical packs: shape, colour, row, how many stand together.
+ * With no key the offline colour and blob detector reads the pixels instead, and
+ * its blobs are grouped the same way, so a clone still runs and still refuses a
+ * frame that is not a shelf. The response always says which one ran, because a
+ * number from one reader and a demo from the other is how two systems and two
+ * numbers happen.
+ *
+ * Neither reader names a product. Naming happens in the match against the
+ * catalogue, in register.ts, and that is the only place a confidence comes from.
  */
-export type ReaderResult = { readings: BaselineReading[]; reader: 'model' | 'baseline'; note: string };
+export type ReadGroup = { pack: PackFamily | 'unknown'; colour: string; qty: number; rows: number[]; spots: number };
 
-export async function readPhoto(bytes: Buffer, shelf: string): Promise<ReaderResult> {
+export type ReaderResult = {
+  groups: ReadGroup[];
+  reader: 'model' | 'baseline';
+  note: string;
+  ms: number;
+};
+
+function toReadGroups(groups: PlacementGroup[]): ReadGroup[] {
+  return groups.map((g) => ({ pack: g.pack, colour: g.colour, qty: g.qty, rows: g.rows, spots: g.spots }));
+}
+
+function detectorPlacements(bytes: Buffer): Placement[] {
+  return readShelf(bytes, CATALOG).map((r, i) => ({ pack: 'unknown' as const, colour: r.labelRgb, row: 0, pos: i + 1, qty: r.qty }));
+}
+
+export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?: number } = {}): Promise<ReaderResult> {
   const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  const started = Date.now();
 
   if (key) {
-    const file = path.join(os.tmpdir(), `claimkro-frame-${Date.now()}-${Math.round(Math.random() * 1e6)}.png`);
     try {
-      fs.writeFileSync(file, bytes);
-      const reading = await modelVision().extract({ path: file, shelf }, 0);
-      const readings: BaselineReading[] = reading.lines.map((l) => ({
-        code: '',
-        labelRgb: l.labelRgb,
-        qty: l.qty,
-        confidence: l.confidence,
-        sizeClass: (l.sizeClass ?? 'M') as 'S' | 'M' | 'L',
-        medianBlobPx: 0,
-        areaSpread: 0,
-      }));
+      const reading = await placePacks(bytes, 'image/png', { timeoutMs: opts.timeoutMs });
+      const groups = toReadGroups(groupPlacements(reading.placements));
       return {
-        readings,
+        groups,
         reader: 'model',
-        note: 'Read by the vision model. The matcher placed each line on a SKU, and the confidence floor decided what to accept.',
+        note: `The vision model placed ${reading.placements.length} packs in ${(reading.ms / 1000).toFixed(1)} s, and identical packs grouped into ${groups.length} lines. Each line is placed on a catalogue item, and the confidence you see is that match, not the model's opinion of itself.`,
+        ms: Date.now() - started,
       };
     } catch (error) {
-      // A model that cannot answer is a failed capture, not a reason to invent a
-      // register. Fall back to the detector and say so.
-      const readings = readShelf(bytes, CATALOG);
+      const groups = toReadGroups(groupPlacements(detectorPlacements(bytes)));
       return {
-        readings,
+        groups,
         reader: 'baseline',
-        note: `The model could not read this frame (${(error as Error).message.slice(0, 120)}), so the offline detector read it instead.`,
+        note: `The model could not read this frame (${(error as Error).message.slice(0, 140)}), so the offline detector read it instead.`,
+        ms: Date.now() - started,
       };
-    } finally {
-      fs.rmSync(file, { force: true });
     }
   }
 
   return {
-    readings: readShelf(bytes, CATALOG),
+    groups: toReadGroups(groupPlacements(detectorPlacements(bytes))),
     reader: 'baseline',
     note: 'No vision model is configured on this deployment, so the offline detector read the pixels.',
+    ms: Date.now() - started,
   };
 }

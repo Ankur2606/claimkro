@@ -157,36 +157,63 @@ function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash
     }
   };
 
+  /**
+   * Take the frame off the phone and get the tap over with.
+   *
+   * The frame is queued first, so the request that carries it answers in a few
+   * hundred milliseconds and the photograph is on the server even if the read is
+   * slow. Then the screen polls: each poll advances one bounded read attempt and
+   * reports which pass it is on. A read that runs long costs another pass, not
+   * the whole capture, and nothing is lost when the phone's connection stalls.
+   */
   const runSweep = async () => {
     setBusy(true);
     setNote(null);
     setRefused(null);
+    setSteps([]);
     try {
       const image = sample ? await frameAsPng(sample.url) : await frameAsPng(frames[0].url);
-      const response = await fetch('/api/harness/read', {
+      const queued = await fetch('/api/harness/submit', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ image, shelf: sample ? 'storeroom' : frames[0].key, sample: sample?.name ?? null }),
       });
-      const body = (await response.json()) as RunResult & {
-        error?: string;
-        refused?: boolean;
-        reason?: string;
-        step?: string;
-        steps?: StepState[];
-      };
-      setSteps(body.steps ?? []);
-      if (response.status === 422 && body.refused) {
-        setRefused({ reason: body.reason ?? 'The detector refused this frame.', step: body.step ?? 'detect' });
-        setRun(null);
+      const ticket = (await queued.json()) as { id?: string; error?: string };
+      if (!queued.ok || !ticket.id) {
+        setNote(ticket.error ?? 'The frame did not reach the server. It is still on this phone.');
         return;
       }
-      if (!response.ok) {
-        setNote(body.error ?? 'The sweep did not run.');
-        return;
+
+      for (let pass = 0; pass < 40; pass += 1) {
+        await new Promise((resolve) => setTimeout(resolve, pass === 0 ? 800 : 2500));
+        const poll = await fetch(`/api/harness/jobs/${ticket.id}`, { cache: 'no-store' });
+        const body = (await poll.json()) as RunResult & {
+          state?: string;
+          attempts?: number;
+          error?: string;
+          refused?: boolean;
+          reason?: string;
+          step?: string;
+          steps?: StepState[];
+        };
+        if (body.state === 'done') {
+          setSteps(body.steps ?? []);
+          if (body.refused) {
+            setRefused({ reason: body.reason ?? 'The reader refused this frame.', step: body.step ?? 'detect' });
+            setRun(null);
+            return;
+          }
+          setRun(body);
+          onRead();
+          return;
+        }
+        if (body.state === 'failed') {
+          setNote(body.error ?? 'The reader could not finish this frame.');
+          return;
+        }
+        setNote(`The reader is working on the frame. Pass ${body.attempts ?? pass + 1} of 4.`);
       }
-      setRun(body);
-      onRead();
+      setNote('The read is taking longer than the queue allows. The frame is on the server, so try again.');
     } catch {
       setNote('The frame did not reach the server. It is still on this phone.');
     } finally {
