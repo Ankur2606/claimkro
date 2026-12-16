@@ -4,11 +4,23 @@ import { buildDemoRun, demoDetail } from '@/lib/demo/run';
 import { IRDAI_CIRCULAR, TIMELINES } from '@/lib/domain/timelines';
 import { rupees } from '@/lib/money';
 import { DISCLAIMER } from '@/lib/copy';
+import { getAccount } from '@/lib/auth/account';
+import { database } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 /** The policy the demo shop holds, and the clocks that apply to a claim on it. */
-export default function PolicyPage() {
+export default async function PolicyPage() {
+  const account = await getAccount();
+  const db = database();
+  const own =
+    account && db
+      ? await db.policy.findFirst({
+          where: { merchantId: account.merchantId },
+          orderBy: { createdAt: 'desc' },
+          select: { insurer: true, policyNo: true, product: true, sumInsured: true, forgiveness: true, startsOn: true, endsOn: true },
+        })
+      : null;
   const run = buildDemoRun();
   const d = demoDetail();
   const policy = d.policy as {
@@ -32,7 +44,7 @@ export default function PolicyPage() {
       </header>
 
       <section className="shell demo-head">
-        <p className="eyebrow">The policy · demo shop</p>
+        <p className="eyebrow">{own ? 'The policy · your shop' : 'The policy · demo shop'}</p>
         <h1>The cover on this shop, and the clocks on a claim</h1>
         <p className="demo-lede">
           The policy is the insurer&apos;s. ClaimKro reads it, prices the gap against the register
@@ -41,7 +53,17 @@ export default function PolicyPage() {
       </section>
 
       <section className="shell demo-block">
-        <h2>The schedule</h2>
+        <h2>{own ? 'Your policy' : 'The schedule'}</h2>
+        {own ? (
+          <dl className="demo-figures">
+            <div><dt>Insurer</dt><dd>{own.insurer}</dd></div>
+            <div><dt>Policy number</dt><dd>{own.policyNo}</dd></div>
+            <div><dt>Sum insured</dt><dd>{rupees(own.sumInsured)}</dd></div>
+            <div><dt>Cover</dt><dd>{own.startsOn.toISOString().slice(0, 10)} to {own.endsOn.toISOString().slice(0, 10)}</dd></div>
+            <div><dt>Basis</dt><dd>{own.product}</dd></div>
+            <div><dt>Band</dt><dd>{Math.round(own.forgiveness * 100)} percent</dd></div>
+          </dl>
+        ) : (
         <dl className="demo-figures">
           <div><dt>Insurer</dt><dd>{policy.insurer}</dd></div>
           <div><dt>Policy number</dt><dd>{policy.policy_no}</dd></div>
@@ -52,6 +74,10 @@ export default function PolicyPage() {
           <div><dt>Register value at the last sweep</dt><dd>{rupees(run.register.value_paise)}</dd></div>
           <div><dt>Carried on a total loss</dt><dd className="deficit">{rupees(run.cover.carried_paise)}</dd></div>
         </dl>
+        )}
+        <p className="demo-note" style={{ marginBottom: 12 }}>
+          <Link href="/pay" className="pay-link">What cover costs</Link>
+        </p>
       </section>
 
       <section className="shell demo-block">

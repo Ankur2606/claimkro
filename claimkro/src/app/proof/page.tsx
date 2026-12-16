@@ -92,13 +92,13 @@ export default function ProofPage() {
         {/* A count of questions is a statistic. One question, with what it could
             not choose between and what the owner answered, is the product. It
             renders only when the stored run carries an answered question. */}
-        {asked && (
+        {answered && (
           <section className="asked">
             <h2>One question it stopped on</h2>
-            <p className="asked-q">{asked.question}</p>
-            {asked.reason && <p className="asked-why">{asked.reason}</p>}
+            <p className="asked-q">{answered.question}</p>
+            {answered.reason && <p className="asked-why">{answered.reason}</p>}
             <p className="asked-a">
-              The owner answered: <b>{asked.answer}</b>
+              The owner answered: <b>{answered.answer}</b>
             </p>
           </section>
         )}

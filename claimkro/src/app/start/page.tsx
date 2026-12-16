@@ -6,6 +6,7 @@ import { getAccount } from '@/lib/auth/account';
 import { TopBar, TabBar } from '@/components/k/chrome';
 import { AccountActions } from '@/components/k/account-actions';
 import { InstallHint } from '@/components/pwa/register';
+import { SignOut } from '@/components/k/sign-out';
 
 export const dynamic = 'force-dynamic';
 
@@ -58,6 +59,31 @@ export default async function You() {
 
       <div className="k-block" style={{ marginTop: 24 }}>
         <AccountActions signedIn={Boolean(account)} />
+      </div>
+
+      <div style={{ marginTop: 22 }}>
+        <Link className="k-rowlink" href="/profile">
+          <span>Profile</span>
+          <span className="k-chev">Open</span>
+        </Link>
+        <Link className="k-rowlink" href="/transactions">
+          <span>Transactions</span>
+          <span className="k-chev">Open</span>
+        </Link>
+        <Link className="k-rowlink" href="/claims">
+          <span>Your claim</span>
+          <span className="k-chev">Open</span>
+        </Link>
+      </div>
+
+      <div className="k-block" style={{ marginTop: 22, paddingBottom: 18 }}>
+        {account ? (
+          <SignOut />
+        ) : (
+          <Link className="k-btn" href="/signin" style={{ marginTop: 16 }}>
+            Sign in
+          </Link>
+        )}
       </div>
 
       <InstallHint />

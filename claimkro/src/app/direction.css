@@ -269,3 +269,23 @@ div.cine.k-legal td{padding:12px 0;border-bottom:1px solid var(--line);color:var
   .live{padding:24px}
   .live button{white-space:nowrap;text-align:center}
 }
+
+/* the install button, in the app's own language: a surface with an edge, and the
+   one accent word. It only ever renders when the browser offers the prompt. */
+.install-hint{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 20px;border-radius:14px;border:1px solid var(--line-strong);background:var(--glass, rgb(255 255 255 / 5%));color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.install-hint:hover{border-color:var(--accent)}
+.install-hint-note{margin-top:18px;font-size:14px;line-height:22px;color:var(--ink2);max-width:52ch}
+.install-hint-note strong{color:var(--ink);font-weight:600}
+
+/* forms on the ink ground: a field is a surface with an edge, never a glow */
+.k-field{display:block;margin-top:22px}
+.k-field > span{display:block;font-size:11px;line-height:14px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+.k-input{display:block;width:100%;min-height:54px;margin-top:8px;padding:0 16px;border-radius:16px;border:1px solid var(--line-strong);background:rgb(255 255 255 / 4%);color:var(--ink);font:inherit;font-size:16px}
+.k-input::placeholder{color:var(--ink3)}
+.k-input:focus{outline:none;border-color:var(--accent)}
+.k-hint{margin:10px 0 0;font-size:13px;line-height:19px;color:var(--ink3)}
+.k-err{margin:14px 0 0;font-size:14px;line-height:21px;color:var(--signal)}
+.k-ok{margin:14px 0 0;font-size:14px;line-height:21px;color:var(--ink)}
+.k-note{margin:18px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgb(255 255 255 / 3%);font-size:14px;line-height:21px;color:var(--ink2)}
+.k-note b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.k-amount{font-variant-numeric:tabular-nums}

@@ -102,3 +102,12 @@
   .inner { grid-area: nav; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .figure { font-size: clamp(40px, 4.4vw, 56px); }
 }
+/* the one way out of the gap: the premium screen, reached from the figure the
+   merchant is looking at rather than from a typed URL */
+.payLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--g-text); text-decoration: none; border-bottom: 1px solid var(--g-glass-edge); }
+/* the shop before its first sweep: no figure, and no shape that suggests one */
+.wait { font-size: 13px; color: var(--g-text-3); }
+.emptyLead { margin: 18px 0 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; color: var(--g-text); }
+.emptyBody { margin: 12px 0 0; font-size: 15px; line-height: 23px; color: var(--g-text-2); max-width: 44ch; }
+.emptyFine { margin: 18px 0 0; font-size: 14px; line-height: 21px; color: var(--g-text-2); }
+.emptyLink { color: var(--g-text); border-bottom: 1px solid var(--g-glass-edge); text-decoration: none; }
