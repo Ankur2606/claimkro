@@ -37,8 +37,13 @@ export async function GET(_request: Request, { params }: { params: { id: string 
   const attempts = job.attempts + 1;
   // The stage is written before the work it names begins, so a screen that reads
   // it is showing what is happening now and not what has already finished.
-  const stage = async (name: string) =>
-    db.readJob.update({ where: { id: job.id }, data: { stage: name, stageAt: new Date() } });
+  // `reached` tracks what this attempt actually got to, so a failure names the
+  // stage it died in rather than the one it started from.
+  let reached = job.stage ?? 'queued';
+  const stage = async (name: string) => {
+    reached = name;
+    await db.readJob.update({ where: { id: job.id }, data: { stage: name, stageAt: new Date() } });
+  };
 
   await db.readJob.update({ where: { id: job.id }, data: { attempts, state: 'reading' } });
   await stage('model reading');
@@ -95,7 +100,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
     const message = (error as Error).message.slice(0, 200);
     const failed = attempts >= MAX_ATTEMPTS;
     // A failed attempt says which stage it failed at rather than going quiet.
-    const at = job.stage ? `failed at ${job.stage}` : 'failed';
+    const at = `failed at ${reached}`;
     await db.readJob.update({
       where: { id: job.id },
       data: { state: failed ? 'failed' : 'queued', stage: at, stageAt: new Date(), error: message },
