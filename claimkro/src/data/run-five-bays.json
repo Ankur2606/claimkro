@@ -7,23 +7,33 @@
   "photos": [
     {
       "shelf": "Bay 01",
-      "path": "harness/photos/shelf-bay-01-626084d6.jpg"
+      "path": "harness/photos/bays/bay-01.jpg",
+      "sha256": "ccf1e0de80354ebd66e66c05c6bbdc43a3534cd9308a2a2e7936a25c38749c78",
+      "original": "shelf-bay-01-626084d6.jpg"
     },
     {
       "shelf": "Bay 02",
-      "path": "harness/photos/shelf-bay-02-d7560588.jpg"
+      "path": "harness/photos/bays/bay-02.jpg",
+      "sha256": "a5e2c5a622070ae42fb9c9a545e895eb6c5e614647e8f3452c4fc016deecbd34",
+      "original": "shelf-bay-02-d7560588.jpg"
     },
     {
       "shelf": "Bay 03",
-      "path": "harness/photos/shelf-bay-03-2a190fc6.jpg"
+      "path": "harness/photos/bays/bay-03.jpg",
+      "sha256": "1728fd29e2f95cce90c120f7972ecdc76160706d8e98821e077bfbfa1a145535",
+      "original": "shelf-bay-03-2a190fc6.jpg"
     },
     {
       "shelf": "Bay 04",
-      "path": "harness/photos/shelf-bay-04-0ba09117.jpg"
+      "path": "harness/photos/bays/bay-04.jpg",
+      "sha256": "97e34961e6e490ad6c0ddb22dd0ed6e25e522d7d1fba6930315d40c48517a5c7",
+      "original": "shelf-bay-04-0ba09117.jpg"
     },
     {
       "shelf": "Bay 05",
-      "path": "harness/photos/shelf-bay-05-93c22974.jpg"
+      "path": "harness/photos/bays/bay-05.jpg",
+      "sha256": "0fdec05e13287009180a34119adc6825d6806b8c0dfdf4715162347aa7f6da39",
+      "original": "shelf-bay-05-93c22974.jpg"
     }
   ],
   "captures": [
