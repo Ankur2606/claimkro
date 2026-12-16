@@ -40,9 +40,31 @@ export async function GET(_request: Request, { params }: { params: { id: string 
   // `reached` tracks what this attempt actually got to, so a failure names the
   // stage it died in rather than the one it started from.
   let reached = job.stage ?? 'queued';
+  // Every stage is a row that names the frame it belongs to, so a screen can put
+  // the photograph beside the stage it is on instead of showing a spinner with
+  // words. `found` is filled when the stage has a result to report.
+  let seq = await db.traceEvent.count({ where: { runId: job.id } });
+  const traceStage = async (name: string, found: string | null = null) => {
+    seq += 1;
+    await db.traceEvent.create({
+      data: {
+        runId: job.id,
+        seq,
+        actor: 'tool',
+        decision: `reading the ${job.shelf} frame`,
+        tool: 'read_shelf_photo',
+        shelf: job.shelf,
+        frame: 0,
+        stage: name,
+        found,
+        output: found,
+      },
+    });
+  };
   const stage = async (name: string) => {
     reached = name;
     await db.readJob.update({ where: { id: job.id }, data: { stage: name, stageAt: new Date() } });
+    await traceStage(name);
   };
 
   await db.readJob.update({ where: { id: job.id }, data: { attempts, state: 'reading' } });
@@ -50,6 +72,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
 
   try {
     const read = await readPhoto(Buffer.from(job.image, 'base64'), job.shelf);
+    await traceStage('packs placed', `${read.groups.length} groups of packs, read in ${(read.ms / 1000).toFixed(1)} s`);
     await stage('packs placed');
     if (read.groups.length > 0) await stage('priced and matched');
     const policy = await currentPolicy();
@@ -90,6 +113,10 @@ export async function GET(_request: Request, { params }: { params: { id: string 
           frame: { bytes: Buffer.byteLength(job.image, 'base64') },
         };
 
+    await traceStage(
+      'register ready',
+      `${register.accepted} lines accepted, ${register.asked} asked, Rs ${((register.valuation?.registerValuePaise ?? 0) / 100).toLocaleString('en-IN')}`,
+    );
     await stage('register ready');
     await db.readJob.update({
       where: { id: job.id },
