@@ -35,7 +35,6 @@ export default function Landing() {
               Live for one shop
             </p>
             <h1 className={s.h1}>Your shop, counted and covered.</h1>
-            <p className={s.lede}>Three photos a week. We price the stock and show what the cover does not pay for.</p>
             <div className={s.actions}>
               <Link href="/demo" className={s.clay}>
                 Try it

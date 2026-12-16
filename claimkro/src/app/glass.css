@@ -42,14 +42,17 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(38vw 38vw at 18% 22%, rgba(59, 245, 164, 0.1), transparent 62%),
-    radial-gradient(30vw 30vw at 78% 68%, rgba(59, 245, 164, 0.07), transparent 60%);
+    radial-gradient(46vw 30vw at 14% 18%, rgba(59, 245, 164, 0.34), rgba(59, 245, 164, 0.08) 46%, transparent 70%),
+    radial-gradient(38vw 24vw at 82% 62%, rgba(59, 245, 164, 0.24), rgba(59, 245, 164, 0.06) 48%, transparent 72%),
+    radial-gradient(60vw 20vw at 50% 96%, rgba(59, 245, 164, 0.16), transparent 70%);
+  filter: blur(6px) saturate(120%);
   animation: g-wave 26s var(--g-ease) infinite alternate;
 }
 
 @keyframes g-wave {
-  from { transform: translate3d(-4%, 2%, 0) scale(1); }
-  to { transform: translate3d(6%, -3%, 0) scale(1.08); }
+  0% { transform: translate3d(-8%, 4%, 0) scale(1.02) rotate(-2deg); opacity: 0.75; }
+  50% { transform: translate3d(4%, -6%, 0) scale(1.12) rotate(1deg); opacity: 1; }
+  100% { transform: translate3d(10%, 2%, 0) scale(1.06) rotate(3deg); opacity: 0.8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
