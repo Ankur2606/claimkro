@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import { WorkspaceShell } from '@/components/product/shell';
 import { RowSparkline, StatusBadge } from '@/components/product/row-signals';
-import { MoneyChart } from '@/components/product/charts';
+import { MoneyChartLazy } from '@/components/product/money-chart-lazy';
 import { PurchaseImport } from '@/components/product/purchases';
 import { workspacePage } from '@/lib/product/page-access';
 import { loadMoneyTrail,trendLabels } from '@/lib/product/money-trail';
@@ -27,5 +27,5 @@ export default async function Transactions({searchParams}:{searchParams:{kind?:s
  <div className={s.sweepGrid}><section className={`${s.card} ${s.tableCard}`}><h2>Recent records</h2><nav aria-label="Transaction filters" className={s.filterChips}>{filters.map(f=><Link className={s.filterChip} data-state={filter===f.key?'active':'inactive'} key={f.key} href={f.key==='all'?'/transactions':`/transactions?kind=${f.key}`} aria-current={filter===f.key?'page':undefined}>{f.name}</Link>)}</nav>
  <p className={s.note}>Showing up to 60 recent records. All-time totals are shown above.</p>
  {shown.length===0?<p className={s.note}>No records in this view.</p>:shown.map(r=><details key={r.id}><summary><span className={s.transactionRow}><span>{r.kind==='in'?<ArrowDownLeft size={16}/>:<ArrowUpRight size={16}/>} <span><b>{r.name}</b><small>{r.date}</small></span></span><span className={s.transactionSignals}><RowSparkline values={history.get(r.id)??[]} tone={r.kind} label="Net of shown records through this transaction"/><b>{r.kind==='out'?'−':'+'}{rupees(r.amount)}</b><StatusBadge state={r.kind==='in'?'settled':'paid'}/></span></span></summary><p className={s.note}>Reference: {r.reference}</p>{r.lines.map((l,i)=><div className={s.row} key={i}><span>{l.name} · {l.qty} {sample?'packs':'cartons'}</span><b>{rupees(l.unitCost)} per pack</b></div>)}</details>)}
- </section><div className={s.sweepCards}><section className={s.card}><h2>Net movement</h2><p className={s.note}>Running total across the records shown in this view.</p><MoneyChart rows={curve}/><p className={s.note}>{rupees(net)} net across this view</p></section>{!sample&&<section className={s.card}><h2>Import supplier payments</h2><PurchaseImport refreshAfterImport/></section>}</div></div></WorkspaceShell>;
+ </section><div className={s.sweepCards}><section className={s.card}><h2>Net movement</h2><p className={s.note}>Running total across the records shown in this view.</p><MoneyChartLazy rows={curve}/><p className={s.note}>{rupees(net)} net across this view</p></section>{!sample&&<section className={s.card}><h2>Import supplier payments</h2><PurchaseImport refreshAfterImport/></section>}</div></div></WorkspaceShell>;
 }

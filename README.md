@@ -78,3 +78,26 @@ documents around it.
   them. The page says so rather than filling them with stock images.
 - ClaimKro is a technology layer. The policy is the insurer's, the decision on a claim is the
   insurer's, and the signature on the sum insured is the merchant's.
+
+## Running it locally
+
+1. `cp .env.example .env.local` and fill it in. Nothing in the example file has a value.
+2. `npm install` (this also generates the Prisma client), then `npm run dev`.
+
+What is required and what happens when it is missing:
+
+- `DATABASE_URL` and `AUTH_SECRET` are required. Without a database every screen that reads
+  a figure answers "The database is not available", and without a secret of at least 32
+  characters no session can be signed, so every route stays closed rather than falling back
+  to a guessable default.
+- `GEMINI_API_KEY` is required to read a photograph. Without it the sweep opens and the
+  reader fails on the frame; nothing else in the app needs it.
+- `GMAIL_SMTP_USER` and `GMAIL_SMTP_PASS` are required for the email sign-in link only.
+  Without them the link cannot be sent, but the demo door at `/api/auth/demo?next=/app`
+  still opens a working sample shop with no email at all.
+- Everything else is optional: Sarvam voice, the Paytm simulator values, and the script
+  only variables at the end of the example file. The screens that use them say so when the
+  value is absent; nothing else degrades.
+
+So with just a database and a secret you get a running app with the demo shop and the email
+sign-in disabled. With the Gemini key you get the reader as well.

@@ -3,7 +3,18 @@ import Link from 'next/link';
 import { Camera, ClipboardList, FolderClosed, ShieldCheck, Wallet } from 'lucide-react';
 import * as Tabs from '@radix-ui/react-tabs';
 import { RowSparkline, StatusBadge } from './row-signals';
-import { StockTrend } from './charts';
+import dynamic from 'next/dynamic';
+
+/**
+ * The chart is the heaviest thing on this screen and it sits inside a tab most
+ * visitors never open, so it is fetched when the tab renders rather than with the
+ * first bundle. The placeholder holds the chart's exact height so the card does
+ * not resize when it arrives.
+ */
+const StockTrend = dynamic(() => import('./charts').then((m) => m.StockTrend), {
+  ssr: false,
+  loading: () => <div style={{ height: 240 }} aria-hidden="true" />,
+});
 import { rupees } from '@/lib/money';
 import s from './product.module.css';
 
