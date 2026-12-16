@@ -162,7 +162,7 @@ export function Landing(p: Props) {
         <Link href="/" className={s.mark} aria-label="ClaimKro">
           <Wordmark size={26} />
         </Link>
-        <Link href="/app" className={s.ghost}>
+        <Link href="/walkthrough" className={s.ghost}>
           Open the app
         </Link>
       </header>
@@ -177,7 +177,7 @@ export function Landing(p: Props) {
             </h1>
             <p className={s.lede}>Three photos of the shelf. The stock at cost, and what your cover pays.</p>
             <div className={s.actions}>
-              <Link href="/app" className={s.clay}>
+              <Link href="/api/auth/demo?next=/app" className={s.clay}>
                 Try it
               </Link>
               <Link href="/proof" className={s.quiet}>
