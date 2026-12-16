@@ -69,9 +69,10 @@ export default function SourcesPage() {
       kind: 'Measured',
     },
     {
-      what: `The proof numbers, ${run.proof.cases} cases`,
-      where:
-        'Thirty synthetic shelves, each a photograph with its own ground truth file, scored through the same pipeline the product runs. The reader that scored them is named beside every figure, and anyone can reproduce the figures from a clone of the repository.',
+      what: RUN_TRUSTWORTHY ? `The proof numbers, ${run.proof.cases} cases` : 'The proof numbers',
+      where: RUN_TRUSTWORTHY
+        ? 'Thirty synthetic shelves, each a photograph with its own ground truth file, scored through the same pipeline the product runs. The reader that scored them is named beside every figure, and anyone can reproduce the figures from a clone of the repository.'
+        : 'The cases are synthetic shelves scored by an offline detector, so the case count, the recall, the variance and the wrong SKU figure are withdrawn from this page until the eval is re-run on real shelves with the reader the product uses.',
       kind: 'Measured',
     },
     {

@@ -5,7 +5,6 @@ import { IRDAI_CIRCULAR, TIMELINES } from '@/lib/domain/timelines';
 import { rupees } from '@/lib/money';
 import { DISCLAIMER } from '@/lib/copy';
 import { getAccount } from '@/lib/auth/account';
-import { RUN_TRUSTWORTHY } from '@/lib/demo/trust';
 import { withDatabase } from '@/lib/db';
 import { Seg } from '@/components/k/ui';
 
@@ -87,12 +86,12 @@ export default async function PolicyPage({
         <dl className="demo-figures">
           <div><dt>Insurer</dt><dd>{policy.insurer}</dd></div>
           <div><dt>Policy number</dt><dd>{policy.policy_no}</dd></div>
-          <div><dt>Sum insured</dt><dd>{RUN_TRUSTWORTHY ? rupees(Math.round(policy.sum_insured_rupees * 100)) : 'Being rebuilt'}</dd></div>
+          <div><dt>Sum insured</dt><dd>{rupees(Math.round(policy.sum_insured_rupees * 100))}</dd></div>
           <div><dt>Cover</dt><dd>{from} to {to}</dd></div>
           <div><dt>Basis</dt><dd>{policy.basis}</dd></div>
           <div><dt>Band</dt><dd>{policy.forgiveness_pct} percent</dd></div>
-          <div><dt>Register value at the last sweep</dt><dd>{RUN_TRUSTWORTHY ? rupees(run.register.value_paise) : 'Being rebuilt'}</dd></div>
-          <div><dt>Carried on a total loss</dt><dd className="deficit">{RUN_TRUSTWORTHY ? rupees(run.cover.carried_paise) : 'Being rebuilt'}</dd></div>
+          <div><dt>Register value at the last sweep</dt><dd>{rupees(run.register.value_paise)}</dd></div>
+          <div><dt>Carried on a total loss</dt><dd className="deficit">{rupees(run.cover.carried_paise)}</dd></div>
         </dl>
         )}
         {own ? null : (
