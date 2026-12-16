@@ -19,8 +19,8 @@ export default async function Dashboard(){
    const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true}}):null;
    // The stock list under the tabs: what the last sweep counted, with the packet's
    // own colour from the catalogue so the row has a thumbnail that is not a photo.
-   const stockRows=last?await db.stockLine.findMany({where:{scanId:last.id},orderBy:[{qty:'desc'},{id:'asc'}],take:40,select:{skuCode:true,qty:true,unitCost:true,held:true}}):[];
-   const items=stockRows.map(row=>{const sku=BY_CODE[row.skuCode];return {code:row.skuCode,name:sku?.name??row.skuCode,pack:sku?.pack??'',colour:sku?.labelRgb??'var(--ck-border)',qty:row.qty,unitCost:row.unitCost,held:row.held};});
+   const stockRows=last?await db.stockLine.findMany({where:{scanId:last.id},orderBy:[{qty:'desc'},{id:'asc'}],take:40,select:{id:true,skuCode:true,qty:true,unitCost:true,held:true}}):[];
+   const items=stockRows.map(row=>{const sku=BY_CODE[row.skuCode];return {id:row.id,code:row.skuCode,name:sku?.name??row.skuCode,pack:sku?.pack??'',colour:sku?.labelRgb??'var(--ck-border)',qty:row.qty,unitCost:row.unitCost,held:row.held};});
    const sweep=last?.valuation?{id:last.id,runId:saved?.id??null,reference:saved?.status==='reference',date:dateLong(last.capturedAt),at:last.capturedAt.toISOString(),register:last.valuation.registerValue,photos:last.photos,lines:last._count.lines,cover:last.valuation.statedCover||null}:null;
    // Two sweeps can land on the same day, and a bare "16 Dec" twice on the axis
    // reads as a mistake. trendLabels keeps every point's label distinct.

@@ -18,7 +18,7 @@ const StockTrend = dynamic(() => import('./charts').then((m) => m.StockTrend), {
 import { rupees } from '@/lib/money';
 import s from './product.module.css';
 
-export type StockItem={code:string;name:string;pack:string;colour:string;qty:number;unitCost:number;held:boolean};
+export type StockItem={id:string;code:string;name:string;pack:string;colour:string;qty:number;unitCost:number;held:boolean};
 export type DashboardProps={
  shopName:string;
  items:StockItem[];
@@ -108,7 +108,7 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
   </section>
  </div>
  <div className={s.filterChips} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.filterChip} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div>
- {items.length?<ul className={s.items}>{shown.map(item=><li key={item.code} className={s.item}>
+ {items.length?<ul className={s.items}>{shown.map(item=><li key={item.id} className={s.item}>
   <span className={s.thumb} style={{background:item.colour,color:tileInk(item.colour)}} aria-hidden="true">{item.name.slice(0,1)}</span>
   <span className={s.itemText}><b>{item.name}</b><small>{item.pack} · {rupees(item.unitCost)} per pack · {item.qty} counted</small></span>
   <span className={s.itemEnd}><b>{rupees(item.qty*item.unitCost)}</b><StatusBadge state={needsReview(item)?'not_counted':'complete'}/></span>
