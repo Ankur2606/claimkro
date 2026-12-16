@@ -1,19 +1,60 @@
 /**
- * The band's own scale, kept here because the fold draws its hatch from the same
- * two percentages rather than approximating them. The band itself is drawn in
- * band-small.tsx.
+ * The figure: the register drawn to scale, the cover laid over it, and the
+ * rupees that fall outside both. It is the whole argument of the product in one
+ * bar, so it is drawn from the run's own paise and the gap is hatched rather
+ * than filled, because a hatch is what a printer uses for what is missing.
+ *
+ * The bar is drawn at its real width from the first paint. It sits under the
+ * hero, so it is already on screen when the page opens: a bar that fills as you
+ * scroll would open as an empty rectangle, which reads as a broken element
+ * rather than as a reveal. The page's scroll driven work is the loop, below.
  */
 import { rupees } from '@/lib/money';
+import { LANDING } from '@/lib/landing-copy';
+import styles from './landing.module.css';
 
-/** The band's own scale, so anything else that marks the gap can use the same
- *  two percentages instead of approximating them. */
-export function bandScale(valuePaise: number, lowPaise: number, highPaise: number, statedPaise: number) {
-  const max = Math.max(highPaise, valuePaise, statedPaise) * 1.06;
-  return {
-    cover: (statedPaise / max) * 100,
-    stock: (valuePaise / max) * 100,
-    low: (lowPaise / max) * 100,
-    high: (highPaise / max) * 100,
-  };
+type Props = {
+  registerPaise: number;
+  coverPaise: number;
+  gapPaise: number;
+  sharePct: number;
+  runId: string;
+};
+
+export function Band({ registerPaise, coverPaise, gapPaise, sharePct, runId }: Props) {
+  const gapPct = 100 - sharePct;
+
+  return (
+    <div className={styles.band}>
+      <div className={styles.bandHead}>
+        <span>{LANDING.band.head}</span>
+        <span>{runId}</span>
+      </div>
+
+      <div
+        className={styles.track}
+        data-mechanism="band"
+        role="img"
+        aria-label={`${rupees(coverPaise)} of cover against ${rupees(registerPaise)} of stock, leaving ${rupees(gapPaise)} uncovered`}
+      >
+        <div className={styles.covered} data-band="covered" style={{ width: `${sharePct}%` }} />
+        <div className={styles.gap} data-band="gap" style={{ width: `${gapPct}%` }} />
+      </div>
+
+      <dl className={styles.bandFoot} data-band="foot">
+        <div>
+          <dt>{LANDING.band.coverK}</dt>
+          <dd>{rupees(coverPaise)}</dd>
+        </div>
+        <div>
+          <dt>{LANDING.band.stockK}</dt>
+          <dd>{rupees(registerPaise)}</dd>
+        </div>
+        <div>
+          <dt>{LANDING.band.gapK}</dt>
+          <dd className={styles.gapValue}>{rupees(gapPaise)}</dd>
+        </div>
+      </dl>
+    </div>
+  );
 }
-
