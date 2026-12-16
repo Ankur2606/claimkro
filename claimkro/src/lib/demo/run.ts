@@ -1,16 +1,22 @@
 /**
  * The demo run.
  *
- * The sweep fixture holds what the offline detector saw on three shelf photos
- * and the merchant's own ledger, produced by the same Python service that runs
- * live at stock-register-q6t9.onrender.com. Everything downstream of detection
- * is recomputed here in TypeScript on every request, so no figure on the page
- * is typed into markup: the register value, its band, the average clause and
- * the check counts are all derived. There is no second proposed cover: the
- * raise a merchant can ask for is the top of the band the register emits.
+ * The sweep itself is a real harness run: the graph in `src/lib/harness` read the
+ * three shelf photographs, held what it could not place, reconciled the result
+ * against the merchant's Paytm ledger and priced the register. Its output is
+ * stored in `src/data/harness-run.json` and re-read here, so a page render does
+ * not re-run a model; `scripts/harness-sweep.ts` regenerates it.
+ *
+ * Everything below the register — the average clause, the proposed cover, the
+ * check counts — is recomputed on every request from the run's own figures, so
+ * no number on the page is typed into markup. The eval block and the claim pack
+ * are the evidence behind the detector and the surveyor handoff, and are read
+ * from the fixture the eval writes.
  */
 import fixture from '@/data/demo-fixture.json';
+import storedRun from '@/data/harness-run.json';
 import { evaluate, FORGIVENESS } from '@/lib/domain/averageClause';
+import { unitCost } from '@/lib/harness/ledger';
 
 export type SweepLine = {
   raw: string;
@@ -54,12 +60,7 @@ const f = fixture as unknown as {
     merchant: { name: string; city: string; mid: string };
     policy: Record<string, unknown>;
     scan: { photos: number; captured_at: string; provider: string; run_id: string };
-    lines: SweepLine[];
-    reconciliation: ReconRow[];
-    trace: TraceRow[];
     questions: string[];
-    security: { pattern: string; action: string; at: string }[];
-    valuation: Record<string, number | string | boolean>;
     cover: { sum_insured_rupees: number; raise_signed_rupees: number; raise_signed_at: string | null };
     cost: { runs: number; latency_ms_per_run: number; tokens_per_run: number; rupees_per_run: number };
   };
@@ -73,35 +74,18 @@ const f = fixture as unknown as {
   injection: { refused: boolean; register_value_rupees: number; security_events: { pattern: string; action: string }[]; value_the_injection_asked_for_rupees: number };
 };
 
+type Run = typeof storedRun;
+
+const run = storedRun as unknown as Run;
+
 export function buildDemoRun() {
   const s = f.state;
-  const lines = s.lines;
-
-  // register value and band, recomputed from the sweep's own line confidences
-  let valuePaise = 0;
-  let lowPaiseSum = 0;
-  let highPaiseSum = 0;
-  let priced = 0;
-  let held = 0;
-  for (const line of lines) {
-    if (line.review || line.sku === null) {
-      held += 1;
-      continue;
-    }
-    // the band is built line by line in paise, the way the service does it:
-    // an unsure line widens the range instead of being counted at face value
-    const v = Math.round(line.value_rupees * 100);
-    valuePaise += v;
-    lowPaiseSum += Math.trunc(v * Math.min(1, Math.max(0, line.confidence)));
-    highPaiseSum += Math.trunc(v * (1 + (1 - line.confidence) * 0.5));
-    priced += 1;
-  }
-
-  const statedPaise = Math.round(s.cover.sum_insured_rupees * 100);
-  const registerPaise = valuePaise;
-  const lowPaise = lowPaiseSum;
-  const highPaise = highPaiseSum;
-  const ac = evaluate(registerPaise, statedPaise, FORGIVENESS);
+  const valuation = run.valuation;
+  const registerPaise = valuation?.registerValuePaise ?? 0;
+  const lowPaise = valuation?.bandLowPaise ?? 0;
+  const highPaise = valuation?.bandHighPaise ?? 0;
+  const statedPaise = valuation?.statedSumInsuredPaise ?? Math.round(s.cover.sum_insured_rupees * 100);
+  const ac = registerPaise > 0 ? evaluate(registerPaise, statedPaise, FORGIVENESS) : null;
 
   const checks = f.claim.pack.checks;
   const flagged = checks.filter((c) => c.result === 'FLAG').length;
@@ -110,18 +94,34 @@ export function buildDemoRun() {
   return {
     shop: s.merchant,
     run_at: isoWithOffset(s.scan.captured_at),
+    harness: {
+      run_id: run.runId,
+      provider: run.provider,
+      model: run.model,
+      steps: run.trace.length,
+      checkpoints: run.checkpoints.length,
+      duration_ms: run.durationMs,
+      tokens: run.usage.inputTokens + run.usage.outputTokens,
+      verdict: run.verdict,
+    },
     register: { value_paise: registerPaise, band_low_paise: lowPaise, band_high_paise: highPaise },
     cover: {
       stated_paise: statedPaise,
-      shortfall_pct: Number((ac.shortfallPct * 100).toFixed(2)),
+      shortfall_pct: Number(((ac?.shortfallPct ?? 0) * 100).toFixed(2)),
       // On a total loss the sum insured is the ceiling, so he carries the whole
       // gap between the register and the cover. The average clause deduction is a
       // different number, for a claim at full register value, and is labelled as
       // such wherever it is shown.
       carried_paise: Math.max(0, registerPaise - statedPaise),
-      average_clause_deduction_paise: ac.totalLossBornePaise,
+      average_clause_deduction_paise: ac?.totalLossBornePaise ?? 0,
     },
-    sweep: { captures: s.scan.photos, shelves: ['Storeroom', 'Counter', 'Back shelf'], lines: lines.length, priced, held },
+    sweep: {
+      captures: run.captures.length || s.scan.photos,
+      shelves: ['Storeroom', 'Counter', 'Back shelf'],
+      lines: run.lines.length,
+      priced: run.judgments.filter((j) => j.decision === 'accept').length,
+      held: run.judgments.filter((j) => j.decision === 'ask').length,
+    },
     checks: { total: checks.length, flagged, sampled },
     proof: {
       cases: f.eval.aggregate.cases,
@@ -134,31 +134,88 @@ export function buildDemoRun() {
       tests: 13,
     },
     detector: {
-      mode: s.scan.provider === 'baseline' ? 'offline' : s.scan.provider,
-      note: 'no model tokens are spent in this build',
+      mode: run.provider === 'baseline' ? 'offline' : run.provider,
+      note: 'the sweep was read by the offline detector; a new capture is read by the vision model',
     },
   };
 }
 
 export type DemoRun = ReturnType<typeof buildDemoRun>;
 
+/** The run's own record, in the shapes the screens already read. */
 export function demoDetail() {
   const s = f.state;
+  const valuation = run.valuation;
+  const reconciliation: ReconRow[] = (
+    ((run.reconciliation as unknown as { rows?: Record<string, unknown>[] })?.rows ?? []) as Record<string, unknown>[]
+  ).map((r) => ({
+    sku: String(r.skuCode),
+    shelf: Number(r.shelfQty),
+    expected: Number(r.expectedQty),
+    variance: Number(r.varianceQty),
+    variance_rupees: Number(r.variancePaise) / 100,
+    verdict: String(r.verdict),
+    reason: String(r.reason),
+  }));
+
+  const lines: SweepLine[] = run.lines.map((line) => {
+    const match = run.matches.find((m) => m.lineId === line.id);
+    const judgment = run.judgments.find((j) => j.lineId === line.id);
+    const accepted = judgment?.decision === 'accept';
+    const costRupees = match?.skuCode ? unitCost(match.skuCode).costPaise / 100 : 0;
+    return {
+      raw: line.rawText,
+      qty: line.qty,
+      confidence: Math.min(line.confidence, match?.score ?? line.confidence),
+      method: match?.method ?? 'no_match',
+      sku: match?.skuCode ?? null,
+      review: judgment?.decision !== 'accept',
+      shelf: line.shelf.slice(0, 1).toUpperCase(),
+      cost_rupees: costRupees,
+      value_rupees: accepted ? (line.qty * costRupees) : 0,
+    };
+  });
+
+  const trace: TraceRow[] = run.trace.map((t) => ({
+    seq: t.step,
+    actor: t.actor,
+    decision: t.decision,
+    tool: t.tool,
+    input: t.input,
+    output: t.output,
+    ms: t.ms,
+    blocked: t.blocked,
+  }));
+
   return {
     policy: s.policy,
-    lines: s.lines,
-    reconciliation: s.reconciliation,
-    trace: s.trace,
-    questions: s.questions,
-    security: s.security,
-    // The raise comes from the band the register already emits (band_rupees[1])
-    // and nowhere else, so no second proposed figure leaves the server.
-    valuation: (({ proposed_rupees, ...rest }) => rest)(s.valuation),
+    lines,
+    reconciliation,
+    trace,
+    questions: run.questions.map((q) => q.question),
+    security: (run.quarantine as unknown as { pattern: string; action: string }[]).map((q) => ({
+      pattern: q.pattern,
+      action: q.action,
+      at: run.startedAt,
+    })),
+    valuation: {
+      value_rupees: (valuation?.registerValuePaise ?? 0) / 100,
+      band_rupees: [(valuation?.bandLowPaise ?? 0) / 100, (valuation?.bandHighPaise ?? 0) / 100],
+      stated_rupees: (valuation?.statedSumInsuredPaise ?? 0) / 100,
+      shortfall_rupees: (valuation?.shortfallPaise ?? 0) / 100,
+      shortfall_pct: Number(((valuation?.shortfallPct ?? 0) * 100).toFixed(2)),
+      merchant_borne_rupees: (valuation?.totalLossBornePaise ?? 0) / 100,
+      proposed_rupees: (valuation?.proposedSumInsuredPaise ?? 0) / 100,
+      basis: valuation?.basis ?? '',
+      abstained: run.verdict === 'abstained',
+      abstain_reason: run.abstainReason,
+    },
     cover: s.cover,
     cost: s.cost,
     claim: f.claim.pack,
     eval: f.eval,
     injection: f.injection,
+    harness: run,
   };
 }
 
