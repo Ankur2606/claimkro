@@ -39,23 +39,23 @@ export default function Clause() {
       <ul className="k-rows" style={{ marginTop: 32 }}>
         <li className="k-row">
           <span className="k-rl">Claim for the full register</span>
-          <span className="k-rv">{rupees(register, { paise: true })}</span>
+          <span className="k-rv">{rupees(register)}</span>
         </li>
         <li className="k-row">
           <span className="k-rl">Deducted by the clause</span>
-          <span className="k-rv">{rupees(deduction, { paise: true })}</span>
+          <span className="k-rv">{rupees(deduction)}</span>
         </li>
         <li className="k-row">
           <span className="k-rl">Leaves</span>
-          <span className="k-rv">{rupees(register - deduction, { paise: true })}</span>
+          <span className="k-rv">{rupees(register - deduction)}</span>
         </li>
         <li className="k-row">
           <span className="k-rl">Capped at the sum insured</span>
-          <span className="k-rv">{rupees(Math.max(0, register - deduction - cover), { paise: true })}</span>
+          <span className="k-rv">{rupees(Math.max(0, register - deduction - cover))}</span>
         </li>
         <li className="k-row">
           <span className="k-rl">Paid</span>
-          <span className="k-rv">{rupees(cover, { paise: true })}</span>
+          <span className="k-rv">{rupees(cover)}</span>
         </li>
       </ul>
       <p className="k-sec" style={{ marginTop: 14 }}>
