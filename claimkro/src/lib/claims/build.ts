@@ -131,6 +131,8 @@ export function buildClaim(draft: ClaimDraft): ClaimFile {
     : `Every claimed quantity is covered by what sweep ${sweep.id} recorded, plus anything bought since.`;
 
   const checks = runChecks({
+    claimPaise,
+    findings: [...(reused ? ['reused_photo'] : []), ...(unsupported.length ? ['unexplained_line'] : [])],
     // Only the lines the shop stands behind. A line that went back as a question
     // is not stock the claim is asking to be paid for, and counting it made every
     // honest claim fail the trail on its own open questions.

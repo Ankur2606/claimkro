@@ -24,6 +24,10 @@ export type CheckInput = {
   raisedPaise?: number | null;
   lossAt?: string | null;
   smallClaimLimitPaise?: number;
+  /** This claim's own value. Without it the cap check quotes the register. */
+  claimPaise?: number;
+  /** Findings the ten checks do not look for, such as a reused frame. */
+  findings?: string[];
 };
 
 const PASS: CheckResult = 'PASS';
@@ -52,7 +56,7 @@ export function runChecks(input: CheckInput): Check[] {
       name: 'money_trail',
       label: 'Money trail: stock value backed by Paytm payments',
       result: covered / withSku.length >= 0.8 ? PASS : FLAG,
-      reason: `${covered} of ${withSku.length} SKUs are covered by a supplier payment on file, across ${ledger.size} SKUs in the ledger`,
+      reason: `${covered} of ${withSku.length} lines on the sweep are covered by a supplier payment on file, across ${ledger.size} SKUs in the ledger. This compares stock to payments and does not judge the quantity on a claim.`,
     });
   } else {
     const backed = rows.filter((r) => r.expectedQty > 0).length;
@@ -105,12 +109,15 @@ export function runChecks(input: CheckInput): Check[] {
   // Corrected rule: the claim is capped at the register value, the sum insured
   // may sit above it. Under-insurance still flags, because a claim is paid only
   // up to the cover.
-  const claimPaise = registerPaise; // a total loss is the whole register
+  const claimPaise = input.claimPaise ?? registerPaise;
   const insideRegister = claimPaise <= registerPaise;
   // Being over the cover is a payout rule, not a suspicion. A shop that declared
   // less cover than it holds is the ordinary case this product exists to price,
   // so the claim is not failed for it: it is paid up to the cover and the rest
   // is the merchant's, said in rupees on the same line.
+  // What the insurer pays is this claim capped at the cover, so what the merchant
+  // carries is the part of this claim above it, not the whole gap between stock
+  // and cover.
   const overCover = Math.max(0, claimPaise - coverPaise);
   let waitOk = true;
   if (input.raisedSignedAt && input.raisedPaise) {
@@ -135,12 +142,19 @@ export function runChecks(input: CheckInput): Check[] {
     reason: `${photoHashes.length} loss photos, each hashed into the manifest`,
   });
 
+  // A finding that lives outside the ten checks still routes the claim, so it has
+  // to appear here too. Ten green rows and then a surveyor is the page telling a
+  // judge that the checks do not decide anything.
+  const findings = input.findings ?? [];
   const flagged = out.filter((c) => c.result === FLAG);
   out.push({
     name: 'surveyor_on_flags',
     label: 'Surveyor only where a flag is raised',
-    result: flagged.length > 0 ? FLAG : PASS,
-    reason: flagged.length > 0 ? `flagged: ${flagged.map((c) => c.name).join(', ')}` : 'no flag, so no surveyor: this claim can be settled on the pack',
+    result: flagged.length > 0 || findings.length > 0 ? FLAG : PASS,
+    reason:
+      flagged.length > 0 || findings.length > 0
+        ? `flagged: ${[...flagged.map((c) => c.name), ...findings].join(', ')}`
+        : 'no flag, so no surveyor: this claim can be settled on the pack',
   });
 
   const small = registerPaise <= (input.smallClaimLimitPaise ?? 5_000_000);
