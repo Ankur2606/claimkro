@@ -17,6 +17,9 @@ export function Dashboard({
   sharePct,
   packets,
   captures,
+  ledger,
+  ledgerTotal,
+  ledgerAgree,
 }: {
   register: string;
   cover: string;
@@ -24,6 +27,9 @@ export function Dashboard({
   sharePct: number;
   packets: number;
   captures: number;
+  ledger: { sku: string; amount: string; state: string }[];
+  ledgerTotal: number;
+  ledgerAgree: number;
 }) {
   const [beat, setBeat] = useState(0);
   const [claim, setClaim] = useState<number | null>(null);
@@ -83,7 +89,7 @@ export function Dashboard({
           </div>
         </section>
 
-        <section className={s.panel} aria-label="How the number was made">
+        <section className={`${s.panel} ${s.seq}`} aria-label="How the number was made">
           <p className={s.panelK}>How we got the number</p>
           <ol className={s.steps}>
             {txn.map((say, i) => (
@@ -104,11 +110,13 @@ export function Dashboard({
           </p>
         </section>
 
-        <section className={s.panel} aria-label="File a claim">
+        <section className={`${s.panel} ${s.claimPanel}`} aria-label="File a claim">
           {claim === null ? (
-            <button type="button" className={s.clay} onClick={() => setClaim(0)}>
-              File a claim
-            </button>
+            <>
+              <button type="button" className={s.clay} onClick={() => setClaim(0)}>
+                File a claim
+              </button>
+            </>
           ) : (
             <>
               <ol className={s.steps}>
@@ -135,6 +143,25 @@ export function Dashboard({
               ) : null}
             </>
           )}
+        </section>
+
+        <section className={`${s.panel} ${s.ledger}`} aria-label="What the ledger says">
+          <div className={s.ledgerTop}>
+            <p className={s.panelK}>What the ledger says</p>
+            <p className={s.ledgerSum}>
+              {ledgerAgree} of {ledgerTotal} agree
+            </p>
+          </div>
+          <ul className={s.rows}>
+            {ledger.map((r) => (
+              <li key={r.sku} className={s.row}>
+                <span className={s.rowK}>{r.sku}</span>
+                <span className={r.state === 'agrees' ? s.rowOk : r.state === 'short' ? s.rowLoss : s.rowWait}>
+                  {r.state === 'agrees' ? 'agrees' : `${r.amount} ${r.state}`}
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <nav className={s.inner} aria-label="Inside the app">
