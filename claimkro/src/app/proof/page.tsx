@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { demoDetail } from '@/lib/demo/run';
+import { runChecks } from '@/lib/domain/checks';
+import ledger from '@/data/ledger.json';
 import { LiveRunButton } from './live';
 
 export const dynamic = 'force-dynamic';
@@ -28,6 +30,23 @@ export default function ProofPage() {
   const accepted = run.judgments.filter((j) => j.decision === 'accept').length;
   const asked = run.judgments.filter((j) => j.decision === 'ask').length;
   const rejected = run.judgments.filter((j) => j.decision === 'reject').length;
+
+  // The ten checks, computed from the run's own lines against the ledger's
+  // purchase quantities. Nothing here is a stored verdict: a check that cannot
+  // be computed from what the pack holds returns SAMPLE rather than passing.
+  const ledgerQty = new Map((ledger.purchaseLines as { skuCode: string; qty: number }[]).map((l) => [l.skuCode, l.qty]));
+  const checkRows = (run.lines as { id: string }[]).map((line) => {
+    const match = (run.matches as { lineId: string; skuCode: string | null }[]).find((m) => m.lineId === line.id);
+    return { expectedQty: match?.skuCode ? ledgerQty.get(match.skuCode) ?? 0 : 0 };
+  });
+  const valuation = run.valuation as { registerValuePaise: number; statedSumInsuredPaise: number } | null;
+  const checks = runChecks({
+    rows: checkRows,
+    registerPaise: valuation?.registerValuePaise ?? 0,
+    coverPaise: valuation?.statedSumInsuredPaise ?? 0,
+    payments: (ledger.payments as { supplier: string; amountPaise: number }[]).map((p) => ({ note: null })),
+    photoHashes: (run.photos as { shelf: string }[]).map(() => null),
+  });
 
   return (
     <main className="proof">
@@ -143,6 +162,14 @@ export default function ProofPage() {
         .questions { margin: 0; padding: 0; list-style: none; }
         .questions li { padding: 10px 0; border-bottom: 1px solid #e6e6e6; font-size: 14px; line-height: 1.5; }
         .q-state { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #b3402f; margin-top: 4px; }
+        .checks { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e6e6e6; }
+        .checks li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid #e6e6e6; }
+        .c-result { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; padding-top: 3px; }
+        .checks li[data-result='PASS'] .c-result { color: #1F5340; }
+        .checks li[data-result='FLAG'] .c-result { color: #A32A18; }
+        .checks li[data-result='SAMPLE'] .c-result { color: #8C5800; }
+        .c-label { font-size: 14px; line-height: 1.45; color: #111; }
+        .c-reason { grid-column: 2; font-size: 12px; line-height: 1.5; color: #666; }
         .live { margin-top: 48px; border: 1px solid #e6e6e6; border-radius: 4px; padding: 24px; }
         .live-head { display: flex; gap: 24px; align-items: flex-start; justify-content: space-between; }
         .live h2 { margin: 0 0 8px; }
