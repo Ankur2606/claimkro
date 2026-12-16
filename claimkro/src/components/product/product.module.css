@@ -25,11 +25,12 @@
    on the way in and a tab bar that sits like a tab bar. No route, figure or
    query changes here: this block only paints what was already built. */
 .shell{position:relative;isolation:isolate;background:#070a0d;color:#eef4f2}
-.shell:before{content:'';position:fixed;inset:-30vh -20vw auto -20vw;height:130vh;z-index:-1;pointer-events:none;
+.shell:before{content:'';position:fixed;inset:0;height:100vh;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(46vw 46vw at 6% 0%,rgba(53,201,127,.34),transparent 60%),
-    radial-gradient(42vw 42vw at 98% 14%,rgba(64,140,255,.30),transparent 58%),
-    radial-gradient(52vw 44vw at 56% 100%,rgba(150,86,255,.22),transparent 64%);
+    radial-gradient(70vw 60vh at 4% 2%,rgba(53,201,127,.40),transparent 62%),
+    radial-gradient(64vw 56vh at 100% 22%,rgba(64,140,255,.34),transparent 60%),
+    radial-gradient(60vw 50vh at 14% 72%,rgba(40,180,190,.20),transparent 62%),
+    radial-gradient(72vw 60vh at 62% 104%,rgba(150,86,255,.26),transparent 66%);
   filter:blur(8px)}
 .card,.metric,.option,.installOverlay .card{
   background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 46%,rgba(255,255,255,.08));
