@@ -1,7 +1,7 @@
 {
   "generatedBy": "scripts/asset-manifest.mjs",
   "rule": "Nothing stock that is not used ships. A row with no usedIn is a candidate for deletion.",
-  "count": 46,
+  "count": 72,
   "assets": [
     {
       "path": "/_headers",
@@ -12,6 +12,12 @@
     {
       "path": "/fonts/OFL-Archivo.txt",
       "bytes": 4388,
+      "kb": 4.3,
+      "usedIn": []
+    },
+    {
+      "path": "/fonts/OFL-Fraunces.txt",
+      "bytes": 4391,
       "kb": 4.3,
       "usedIn": []
     },
@@ -38,9 +44,9 @@
       ]
     },
     {
-      "path": "/fonts/archivo-latin.woff2",
-      "bytes": 34928,
-      "kb": 34.1,
+      "path": "/fonts/archivo-var-latin.woff2",
+      "bytes": 85856,
+      "kb": 83.8,
       "usedIn": [
         "public/fonts/fonts.css"
       ]
@@ -79,13 +85,21 @@
     },
     {
       "path": "/fonts/fonts.css",
-      "bytes": 3945,
-      "kb": 3.9,
+      "bytes": 4621,
+      "kb": 4.5,
       "usedIn": [
         "app/direction.css",
         "app/globals.css",
         "public/sw.js",
         "public/offline.html"
+      ]
+    },
+    {
+      "path": "/fonts/fraunces-var-latin.woff2",
+      "bytes": 120800,
+      "kb": 118,
+      "usedIn": [
+        "public/fonts/fonts.css"
       ]
     },
     {
@@ -318,6 +332,28 @@
       ]
     },
     {
+      "path": "/plates/plate-shelf-band.webp",
+      "bytes": 131148,
+      "kb": 128.1,
+      "usedIn": [
+        "app/page.tsx"
+      ]
+    },
+    {
+      "path": "/plates/plate-shelf.webp",
+      "bytes": 243428,
+      "kb": 237.7,
+      "usedIn": []
+    },
+    {
+      "path": "/plates/plate-shop.webp",
+      "bytes": 221518,
+      "kb": 216.3,
+      "usedIn": [
+        "app/page.tsx"
+      ]
+    },
+    {
       "path": "/register.png",
       "bytes": 166290,
       "kb": 162.4,
@@ -328,6 +364,140 @@
       "bytes": 449991,
       "kb": 439.4,
       "usedIn": []
+    },
+    {
+      "path": "/shots/clause-1440.webp",
+      "bytes": 31228,
+      "kb": 30.5,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/clause-390.webp",
+      "bytes": 61552,
+      "kb": 60.1,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/clause-crop.webp",
+      "bytes": 32474,
+      "kb": 31.7,
+      "usedIn": [
+        "app/page.tsx"
+      ]
+    },
+    {
+      "path": "/shots/pack-1440.webp",
+      "bytes": 25340,
+      "kb": 24.7,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/pack-390.webp",
+      "bytes": 56496,
+      "kb": 55.2,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/pack-crop.webp",
+      "bytes": 25984,
+      "kb": 25.4,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/proof-1440.webp",
+      "bytes": 41510,
+      "kb": 40.5,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/proof-390.webp",
+      "bytes": 65622,
+      "kb": 64.1,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/proof-crop.webp",
+      "bytes": 42774,
+      "kb": 41.8,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/register-1440.webp",
+      "bytes": 19216,
+      "kb": 18.8,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/register-390.webp",
+      "bytes": 42058,
+      "kb": 41.1,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/register-crop.webp",
+      "bytes": 19834,
+      "kb": 19.4,
+      "usedIn": [
+        "app/page.tsx"
+      ]
+    },
+    {
+      "path": "/shots/setup-1440.webp",
+      "bytes": 29062,
+      "kb": 28.4,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/setup-390.webp",
+      "bytes": 53436,
+      "kb": 52.2,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/sources-1440.webp",
+      "bytes": 42888,
+      "kb": 41.9,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/sources-390.webp",
+      "bytes": 60628,
+      "kb": 59.2,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/sources-crop.webp",
+      "bytes": 33660,
+      "kb": 32.9,
+      "usedIn": [
+        "app/page.tsx"
+      ]
+    },
+    {
+      "path": "/shots/start-1440.webp",
+      "bytes": 28294,
+      "kb": 27.6,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/start-390.webp",
+      "bytes": 62684,
+      "kb": 61.2,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/sweep-1440.webp",
+      "bytes": 8984,
+      "kb": 8.8,
+      "usedIn": []
+    },
+    {
+      "path": "/shots/sweep-390.webp",
+      "bytes": 20294,
+      "kb": 19.8,
+      "usedIn": [
+        "app/page.tsx"
+      ]
     },
     {
       "path": "/sw.js",
@@ -344,6 +514,7 @@
       "kb": 40.4,
       "usedIn": [
         "app/start/setup/page.tsx",
+        "components/landing/proof.tsx",
         "components/landing/sections.tsx"
       ]
     },
@@ -353,6 +524,7 @@
       "kb": 40.4,
       "usedIn": [
         "app/start/setup/page.tsx",
+        "components/landing/proof.tsx",
         "components/landing/sections.tsx"
       ]
     },
@@ -362,6 +534,7 @@
       "kb": 37.2,
       "usedIn": [
         "app/start/setup/page.tsx",
+        "components/landing/proof.tsx",
         "components/landing/sections.tsx"
       ]
     }

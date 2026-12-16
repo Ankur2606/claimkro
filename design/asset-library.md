@@ -11,15 +11,17 @@ deletion, not a spare.
 | --- | --- | --- |
 | `/_headers` | 0.2 KB | **unused** |
 | `/fonts/OFL-Archivo.txt` | 4.3 KB | **unused** |
+| `/fonts/OFL-Fraunces.txt` | 4.3 KB | **unused** |
 | `/fonts/OFL-Newsreader.txt` | 4.3 KB | **unused** |
 | `/fonts/anek-devanagari-500.woff2` | 55.4 KB | public/fonts/fonts.css |
 | `/fonts/anek-latin.woff2` | 43.7 KB | public/fonts/fonts.css |
-| `/fonts/archivo-latin.woff2` | 34.1 KB | public/fonts/fonts.css |
+| `/fonts/archivo-var-latin.woff2` | 83.8 KB | public/fonts/fonts.css |
 | `/fonts/devanagari-14078023.woff2` | 13.3 KB | public/fonts/fonts.css |
 | `/fonts/devanagari-5c5b6b8f.woff2` | 24.5 KB | public/fonts/fonts.css |
 | `/fonts/devanagari-c33d2510.woff2` | 117.2 KB | public/fonts/fonts.css |
 | `/fonts/direction-fonts.css` | 1 KB | app/direction.css |
-| `/fonts/fonts.css` | 3.9 KB | app/direction.css, app/globals.css, public/sw.js, public/offline.html |
+| `/fonts/fonts.css` | 4.5 KB | app/direction.css, app/globals.css, public/sw.js, public/offline.html |
+| `/fonts/fraunces-var-latin.woff2` | 118 KB | public/fonts/fonts.css |
 | `/fonts/geist-04ce1a61.woff2` | 28.7 KB | public/fonts/fonts.css |
 | `/fonts/geist-57c9311b.woff2` | 14.7 KB | public/fonts/fonts.css |
 | `/fonts/geist-5ca352fa.woff2` | 7.8 KB | public/fonts/fonts.css |
@@ -49,9 +51,33 @@ deletion, not a spare.
 | `/icon-maskable-512.png` | 1.9 KB | public/manifest.webmanifest |
 | `/manifest.webmanifest` | 0.6 KB | app/layout.tsx, public/sw.js |
 | `/offline.html` | 2.1 KB | public/sw.js |
+| `/plates/plate-shelf-band.webp` | 128.1 KB | app/page.tsx |
+| `/plates/plate-shelf.webp` | 237.7 KB | **unused** |
+| `/plates/plate-shop.webp` | 216.3 KB | app/page.tsx |
 | `/register.png` | 162.4 KB | **unused** |
 | `/shelf.png` | 439.4 KB | **unused** |
+| `/shots/clause-1440.webp` | 30.5 KB | **unused** |
+| `/shots/clause-390.webp` | 60.1 KB | **unused** |
+| `/shots/clause-crop.webp` | 31.7 KB | app/page.tsx |
+| `/shots/pack-1440.webp` | 24.7 KB | **unused** |
+| `/shots/pack-390.webp` | 55.2 KB | **unused** |
+| `/shots/pack-crop.webp` | 25.4 KB | **unused** |
+| `/shots/proof-1440.webp` | 40.5 KB | **unused** |
+| `/shots/proof-390.webp` | 64.1 KB | **unused** |
+| `/shots/proof-crop.webp` | 41.8 KB | **unused** |
+| `/shots/register-1440.webp` | 18.8 KB | **unused** |
+| `/shots/register-390.webp` | 41.1 KB | **unused** |
+| `/shots/register-crop.webp` | 19.4 KB | app/page.tsx |
+| `/shots/setup-1440.webp` | 28.4 KB | **unused** |
+| `/shots/setup-390.webp` | 52.2 KB | **unused** |
+| `/shots/sources-1440.webp` | 41.9 KB | **unused** |
+| `/shots/sources-390.webp` | 59.2 KB | **unused** |
+| `/shots/sources-crop.webp` | 32.9 KB | app/page.tsx |
+| `/shots/start-1440.webp` | 27.6 KB | **unused** |
+| `/shots/start-390.webp` | 61.2 KB | **unused** |
+| `/shots/sweep-1440.webp` | 8.8 KB | **unused** |
+| `/shots/sweep-390.webp` | 19.8 KB | app/page.tsx |
 | `/sw.js` | 3.2 KB | components/k/install.tsx, components/pwa/register.tsx |
-| `/sweep-backshelf.jpg` | 40.4 KB | app/start/setup/page.tsx, components/landing/sections.tsx |
-| `/sweep-counter.jpg` | 40.4 KB | app/start/setup/page.tsx, components/landing/sections.tsx |
-| `/sweep-storeroom.jpg` | 37.2 KB | app/start/setup/page.tsx, components/landing/sections.tsx |
+| `/sweep-backshelf.jpg` | 40.4 KB | app/start/setup/page.tsx, components/landing/proof.tsx, components/landing/sections.tsx |
+| `/sweep-counter.jpg` | 40.4 KB | app/start/setup/page.tsx, components/landing/proof.tsx, components/landing/sections.tsx |
+| `/sweep-storeroom.jpg` | 37.2 KB | app/start/setup/page.tsx, components/landing/proof.tsx, components/landing/sections.tsx |
