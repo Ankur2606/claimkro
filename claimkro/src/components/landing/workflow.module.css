@@ -110,3 +110,13 @@
   .beat{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 0 12px}
   .art{max-width:100%}
 }
+
+/* The art was drawn for the night ground, where a wash of white reads. On paper
+   the same wash is invisible, so the drawing is set in solid ink. */
+.art{color:#121212}
+.art rect{fill:#121212;fill-opacity:.18;stroke:none}
+.art .fill,.art rect.fill{fill:#121212;fill-opacity:.42}
+.draw path{stroke:#121212;stroke-opacity:.5}
+.bracket path{stroke:#121212;stroke-opacity:.85}
+.link path{stroke:#121212;stroke-opacity:.55}
+.shutter{stroke:#121212;stroke-opacity:.6}
