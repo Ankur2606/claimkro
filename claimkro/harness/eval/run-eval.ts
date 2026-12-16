@@ -53,7 +53,10 @@ const index = JSON.parse(fs.readFileSync(path.join(casesDir, 'index.json'), 'utf
   items: { code: string; qty: number }[];
 }[];
 
-const pending = index.filter((c) => !fs.existsSync(path.join(outDir, `${c.case_id}.json`)));
+// --fresh ignores the cache, so a change to the loop is actually re-measured
+// rather than answered from the previous run's numbers
+const fresh = args.includes('--fresh');
+const pending = index.filter((c) => fresh || !fs.existsSync(path.join(outDir, `${c.case_id}.json`)));
 const todo = limit > 0 ? pending.slice(0, limit) : pending;
 
 for (const entry of todo) {

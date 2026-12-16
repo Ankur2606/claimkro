@@ -288,6 +288,16 @@ export function buildHarness(opts: HarnessOptions) {
             problems.push(`${d.lineId} was read at confidence ${line.confidence}, under the ${LINE_CONFIDENCE_FLOOR} floor: it must be ask, not ${d.decision}`);
           }
         }
+        // The evidence floor is the last gate, and the one that decides whether the
+        // run may declare a number at all. It is enforced here rather than trusted
+        // to the judge: an abstain path that cannot fire is worse than none.
+        const placeable = input.decisions.filter((d) => d.decision === 'accept').length;
+        const share = ctx.state.lines.length ? placeable / ctx.state.lines.length : 0;
+        if (share < MIN_MATCHED_LINE_SHARE && input.evidenceSufficient) {
+          problems.push(
+            `only ${Math.round(share * 100)}% of the ${ctx.state.lines.length} detected lines can be placed, under the ${Math.round(MIN_MATCHED_LINE_SHARE * 100)}% floor: either place more of them, or set evidenceSufficient false and say in abstainReason what the evidence cannot support`,
+          );
+        }
         if (problems.length) {
           return JSON.stringify({
             recorded: false,
