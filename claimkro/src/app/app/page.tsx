@@ -8,10 +8,10 @@ import { InstallHint } from '@/components/pwa/register';
 import { InstallGate } from '@/components/pwa/install-gate';
 import { EmptyShop } from '@/components/app/empty-shop';
 import { DEMO_EMAIL } from '@/lib/auth/demo';
-import { getAccount } from '@/lib/auth/account';
+import { withDatabase } from '@/lib/db';
 import { database } from '@/lib/db';
-import { loadDashboard } from '@/lib/account/dashboard';
-import { loadLatestClaim, loadSweepHistory, type ClaimRow } from '@/lib/account/sweep-history';
+import { loadShopPage } from '@/lib/account/dashboard';
+import type { ClaimRow } from '@/lib/account/sweep-history';
 
 /* The rebuilt run is in the tree: five bays read by the model, priced through
    the same functions the app uses, reconciled against the sample ledger. This
@@ -64,17 +64,19 @@ export default async function AppHome() {
   // The rebuilt run belongs to the sample shop. A real merchant whose own shelf
   // has not been scanned must never be shown these figures as if they were his,
   // so the dashboard below is drawn from the sample run only for the sample shop.
-  let isSampleShop = false;
-  let account: { email: string; merchantId: string } | null = null;
   const session = readAnySession(cookies());
   // No shop yet: the first screen is the two doors, not a dashboard with
   // nothing behind it and not a sign up form for someone who only wants to look.
   if (!session) redirect('/welcome');
-  if (session) {
-    account = await getAccount();
-    if (!account) redirect('/welcome');
-    isSampleShop = account.email === DEMO_EMAIL;
-  }
+
+  // One read for the whole screen. The shop, its money trail, its sweeps and its
+  // claim are all independent of each other once the merchant is known, so they
+  // travel together rather than as six round trips one after another.
+  const db = database();
+  const page = db ? await withDatabase((client) => loadShopPage(client, session.userId)) : null;
+  const account = page?.account ?? null;
+  if (!account) redirect('/welcome');
+  const isSampleShop = account.email === DEMO_EMAIL;
 
   const run = buildDemoRun();
   const register = run.register.value_paise;
@@ -115,14 +117,9 @@ export default async function AppHome() {
 
   // The shop's own rows, beside the run: the money trail with the API's totals,
   // the policy on file, the latest claim and the sweeps before this one.
-  const db = database();
-  const [shop, history, claim] = db && account && session
-    ? await Promise.all([
-        loadDashboard(db, session.userId, account.merchantId),
-        loadSweepHistory(db, account.merchantId),
-        loadLatestClaim(db, account.merchantId),
-      ])
-    : [null, [], null];
+  const shop = page?.dashboard ?? null;
+  const history = page?.history ?? [];
+  const claim = page?.claim ?? null;
 
   const money = shop
     ? {

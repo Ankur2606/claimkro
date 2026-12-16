@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { TopBar } from '@/components/k/chrome';
+import { DemoDoor } from './demo-door';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,13 +22,7 @@ export default function Welcome() {
       </p>
 
       <div style={{ display: 'grid', gap: 12, marginTop: 28 }}>
-        <Link
-          href="/api/auth/demo?next=/app"
-          className="k-btn"
-          style={{ textDecoration: 'none' }}
-        >
-          Look around with sample data
-        </Link>
+        <DemoDoor />
 
         <Link
           href="/signin"
