@@ -1,0 +1,15 @@
+{
+ "case": "case-29-ambiguous",
+ "family": "ambiguous",
+ "gtItems": 7,
+ "hit": 5,
+ "recall": 0.7143,
+ "precision": 1,
+ "trueValueRupees": 12391.2,
+ "registerValueRupees": 9507.94,
+ "variance": 0.2327,
+ "abstained": false,
+ "questions": 2,
+ "steps": 25,
+ "verdict": "valued"
+}
