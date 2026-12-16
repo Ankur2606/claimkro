@@ -126,9 +126,9 @@ export function buildClaimLocation(frames:MeasuredFrame[],loss:MeasuredFrame|nul
  const radius=shop?.radiusM??DEFAULT_RADIUS_M;
  const why=frames.find(f=>!f.measured)?.reason??'no-fix';
  const statement=
-   verdict==='inside'?`${inside} of ${total} sweep frames were recorded within ${metres(maxDistanceM)} of the insured address.`
-   :verdict==='mixed'?`${inside} of ${total} sweep frames were recorded within ${radius} m of the insured address; ${outside} were outside, the furthest ${metres(maxDistanceM)}.`
-   :verdict==='outside'?`All ${outside} measured sweep frames were outside ${radius} m of the insured address, the furthest ${metres(maxDistanceM)}.`
+   verdict==='inside'?(total===1?`The sweep frame was recorded ${metres(maxDistanceM)} from the insured address.`:`${inside} of ${total} sweep frames were recorded within ${metres(maxDistanceM)} of the insured address.`)
+   :verdict==='mixed'?`${inside} of ${total} sweep frames were recorded within ${radius} m of the insured address; ${outside} ${outside===1?'was':'were'} outside, the furthest ${metres(maxDistanceM)}.`
+   :verdict==='outside'?(total===1?`The sweep frame was recorded ${metres(maxDistanceM)} from the insured address, outside the ${radius} m radius.`:`All ${outside} measured sweep frames were outside ${radius} m of the insured address, the furthest ${metres(maxDistanceM)}.`)
    :total?`No sweep location was measured: ${reasonLine(why,frames[0]?.permissionState??'unavailable').replace(/\.$/,'').toLowerCase()}. Nothing was measured, so this is not a failure.`
    :'No sweep frames were recorded, so the sweep location was not measured.';
  return {
