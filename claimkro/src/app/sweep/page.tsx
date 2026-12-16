@@ -1,5 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { SweepCapture } from '@/components/sweep/capture';
+
+export const viewport: Viewport = { themeColor: '#0D0D0D' };
 
 export const metadata: Metadata = {
   title: 'Sweep a shelf · ClaimKro',

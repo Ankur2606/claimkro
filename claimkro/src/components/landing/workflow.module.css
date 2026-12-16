@@ -1,0 +1,91 @@
+/* The loop strip. The night ground is the page's, this only draws the beats. */
+
+.wrap{position:relative;margin-top:var(--s-7)}
+
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-4);border-bottom:1px solid var(--ink-rule);padding-bottom:var(--s-2)}
+.count{margin:0;font-family:var(--mono);font-size:var(--t-11);letter-spacing:.08em;color:var(--ink-label)}
+.count span{color:var(--ink-text)}
+
+.rail{display:flex;gap:var(--s-4);flex-wrap:wrap}
+.dot{background:none;border:0;padding:6px 0;cursor:pointer;font-family:var(--mono);font-size:var(--t-11);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-label);display:inline-flex;align-items:center;gap:7px;transition:color var(--d-fast) var(--ease)}
+.dot:hover{color:var(--ink-text-2)}
+.dot[aria-selected="true"]{color:var(--ink-text)}
+.dotLabel{display:inline}
+.dotMark{width:5px;height:5px;border-radius:var(--r-pill);background:currentColor;opacity:.35;transition:opacity var(--d-fast) var(--ease)}
+.dot[aria-selected="true"] .dotMark{opacity:1}
+
+.playhead{position:relative;height:1px;background:var(--ink-rule);margin-top:0;overflow:hidden}
+.playheadBar{position:absolute;inset:0;background:var(--ink-text);opacity:.6;transform:scaleX(var(--progress, 0));transform-origin:left center;transition:transform 90ms linear}
+
+.strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none}
+.strip::-webkit-scrollbar{display:none}
+.strip:focus-visible{outline:1px solid var(--ink-rule-strong);outline-offset:6px}
+
+.beat{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:center;padding:var(--s-6) 0 var(--s-5)}
+@media(max-width:900px){.beat{grid-template-columns:1fr;gap:var(--s-4);padding:var(--s-5) 0 var(--s-4)}}
+
+.artWrap{min-width:0}
+.art{display:block;width:100%;max-width:440px;height:auto;color:var(--ink-text)}
+@media(max-width:900px){.art{max-width:340px}}
+
+.body{min-width:0;max-width:44ch}
+.label{margin:0;font-family:var(--mono);font-size:var(--t-11);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-label);display:flex;gap:10px;align-items:baseline}
+.n{color:var(--ink-text-2)}
+.line{margin:10px 0 0;font-family:var(--voice);font-size:var(--t-18);line-height:var(--lh-18);color:var(--ink-text);letter-spacing:-.01em}
+.figure{margin:var(--s-4) 0 0;font-family:var(--figure);font-size:var(--t-34);line-height:var(--lh-34);letter-spacing:-.02em;color:var(--ink-text)}
+.caption{margin:6px 0 0;font-size:var(--t-13);line-height:var(--lh-13);color:var(--ink-label)}
+
+/* ---- the drawings ---- */
+.art path,.art line,.art rect{vector-effect:non-scaling-stroke}
+/* every drawn object inherits the beat's ink; nothing is left at the SVG
+   default fill, which paints black on the night ground */
+.art rect{fill:currentColor;fill-opacity:.13;stroke:none}
+.art rect.outline,.art .outline{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:1}
+.art .fill{fill:currentColor;fill-opacity:.26}
+.draw path{fill:none;stroke:currentColor;stroke-opacity:.4;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1}
+.fade>*{opacity:0;transform:translateY(4px)}
+.bracket path{fill:none;stroke:currentColor;stroke-opacity:.75;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
+.shutter{stroke:currentColor;stroke-opacity:.5;stroke-width:1;transform:translateX(0)}
+.link path{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1}
+.gap rect,.gap path{fill:var(--deficit, #E0685A);stroke:var(--deficit, #E0685A);stroke-width:1;opacity:0}
+.hatch rect{fill:var(--deficit, #E0685A);fill-opacity:.1;stroke:var(--deficit, #E0685A);stroke-opacity:.5;stroke-width:1;opacity:0}
+.hatch line{stroke:var(--deficit, #E0685A);stroke-opacity:.55;stroke-width:1;opacity:0}
+
+.beat[data-active="true"] .draw path{animation:draw var(--d-beat) var(--ease) forwards}
+.beat[data-active="true"] .bracket path{animation:draw var(--d-beat) var(--ease) 120ms forwards}
+.beat[data-active="true"] .link path{animation:draw var(--d-beat) var(--ease) 220ms forwards}
+.beat[data-active="true"] .fade>*{animation:rise 420ms var(--ease) forwards}
+.beat[data-active="true"] .fade>:nth-child(2){animation-delay:60ms}
+.beat[data-active="true"] .fade>:nth-child(3){animation-delay:110ms}
+.beat[data-active="true"] .fade>:nth-child(4){animation-delay:160ms}
+.beat[data-active="true"] .fade>:nth-child(5){animation-delay:210ms}
+.beat[data-active="true"] .fade>:nth-child(6){animation-delay:260ms}
+.beat[data-active="true"] .fade>:nth-child(7){animation-delay:310ms}
+.beat[data-active="true"] .fade>:nth-child(8){animation-delay:360ms}
+.beat[data-active="true"] .gap rect,.beat[data-active="true"] .gap path{animation:show 420ms var(--ease) 380ms forwards}
+.beat[data-active="true"] .hatch rect{animation:show 420ms var(--ease) 360ms forwards}
+.beat[data-active="true"] .hatch line{animation:show 460ms var(--ease) 400ms forwards}
+.beat[data-active="true"] .shutter{animation:sweep var(--d-snap) var(--ease) forwards}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@keyframes show{to{opacity:1}}
+@keyframes sweep{0%{transform:translateX(0);opacity:0}20%{opacity:.5}100%{transform:translateX(252px);opacity:0}}
+
+
+@media (prefers-reduced-motion: reduce){
+  .strip{scroll-behavior:auto}
+  .playheadBar{transition:none}
+  .draw path,.bracket path,.link path{stroke-dashoffset:0;animation:none}
+  .fade>*{opacity:1;transform:none;animation:none}
+  .gap rect,.gap path,.hatch rect,.hatch line{opacity:1;animation:none}
+  .shutter{display:none}
+}
+
+@media(max-width:640px){
+  .head{gap:var(--s-3)}
+  .rail{gap:var(--s-3)}
+  .dotLabel{display:none}
+  .dot{padding:8px 2px}
+  .dotMark{width:6px;height:6px}
+}

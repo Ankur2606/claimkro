@@ -3,6 +3,7 @@ import { buildDemoRun } from '@/lib/demo/run';
 import { rupees } from '@/lib/money';
 import { COPY } from '@/lib/copy';
 import { TopBar, SiteFooter } from '@/components/k/chrome';
+import { Workflow } from '@/components/landing/workflow';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,8 @@ export default function Landing() {
   const cover = run.cover.stated_paise;
   const register = run.register.value_paise;
   const carried = run.cover.carried_paise;
+  const low = run.register.band_low_paise;
+  const high = run.register.band_high_paise;
 
   return (
     <div className="k-page">
@@ -33,27 +36,14 @@ export default function Landing() {
         <Link className="k-btn" href="/demo">See the product</Link>
       </p>
 
-      <div className="k-diagram" style={{ marginTop: 44 }} aria-hidden="true">
-        <div className="k-frame">
-          <div className="k-cam" />
-          <div className="k-grid">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <i key={i} className={i === 6 ? 'p1' : i === 9 ? 'p2' : i === 13 ? 'p3' : undefined} />
-            ))}
-          </div>
-        </div>
-        <div className="k-track">
-          <span className="cov" />
-          <span className="gapbar" />
-        </div>
-        <div className="k-cap">
-          <span className="c1">Photograph the shelf</span>
-          <span className="c2">Reconcile the payments</span>
-          <span className="c3">The register appears</span>
-          <span className="c4">The gap opens</span>
-        </div>
-        <div className="k-rail"><b className="r1" /><b className="r2" /><b className="r3" /><b className="r4" /></div>
-      </div>
+      <Workflow
+        beats={[
+          { label: 'Photograph the shelf', line: 'Three photos a week on the phone he already has.', figure: '3 shelves', caption: 'The camera opens with no permission prompt.' },
+          { label: 'Reconcile the payments', line: 'Ninety days of supplier payments and settlements, out of the Paytm account the shop already holds.', figure: '90 days', caption: 'A line that shrank against the ledger is shrinkage.' },
+          { label: 'The register appears', line: 'One register at cost, with a band around it taken from how sure each line is.', figure: rupees(register), caption: `Range ${rupees(low)} to ${rupees(high)}.` },
+          { label: 'The gap opens', line: 'The cover he bought against the register he can prove.', figure: rupees(carried), caption: 'That is what he carries himself on a total loss.' },
+        ]}
+      />
 
       <ol className="k-rows" style={{ marginTop: 40, listStyle: 'none', counterReset: 'step' }}>
         <li className="k-row" style={{ alignItems: 'flex-start' }}>
