@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1336" height="470" viewBox="0 0 1336 470" fill="none" style="color:#141312;--deficit:#B03A2E"><g stroke-width="1.5">
+<defs><pattern id="gap" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--deficit)" stroke-opacity=".26"/></pattern></defs>
+<rect x="96.0" y="170.6" width="1084.0" height="129.4" fill="currentColor" fill-opacity=".028"/>
+<rect x="96.0" y="123.5" width="1084.0" height="47.1" fill="url(#gap)"/>
+<rect x="96.0" y="123.5" width="1084.0" height="47.1" stroke="var(--deficit)" stroke-opacity=".5"/>
+<path d="M96.0 170.6 H1180.0" stroke="currentColor" stroke-opacity=".75"/>
+<path d="M96.0 123.5 H1180.0" stroke="currentColor" stroke-opacity=".75"/>
+<path d="M96 330 H1180" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M96.0 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M216.4 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M336.9 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M457.3 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M577.8 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M698.2 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M818.7 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M939.1 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M1059.6 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M1180.0 330 v-5" stroke="currentColor" stroke-opacity=".4"/>
+<text x="82" y="334" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".5" text-anchor="end">WEEK</text>
+<path d="M1180.0 123.5 V70.4 H1324.0" stroke="currentColor" stroke-opacity=".55"/>
+<text x="1324" y="50.4" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".45" text-anchor="end">starts after 15 days</text>
+<text x="1324" y="63.4" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".85" text-anchor="end">Raised to Rs 14,20,000</text>
+<text x="104" y="114.5" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".85">Rs 10,91,539, the register at the loss</text>
+<text x="104" y="162.6" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".8">Cover bought, Rs 8,00,000</text>
+<text x="104" y="239.3" font-family="Geist Mono,monospace" font-size="10" fill="currentColor" fill-opacity=".45">Rs 8,00,000 covered</text>
+<text x="638.0" y="151.1" font-family="Geist Mono,monospace" font-size="10" fill="var(--deficit)" text-anchor="middle">Rs 2,91,539 carried</text>
+<text x="1172.0" y="114.5" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".5" text-anchor="end">range Rs 8,69,719 to Rs 12,02,448</text>
+<path d="M1180.0 330 V170.6" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<text x="1180.0" y="348" font-family="Geist Mono,monospace" font-size="8" fill="currentColor" fill-opacity=".75" text-anchor="end">LOSS, 16 Dec</text>
+<rect x="1076.0" y="366.0" width="104" height="40" fill="currentColor" fill-opacity=".045" stroke="currentColor" stroke-opacity=".45"/>
+<path d="M1084.0 375.0 H1170.0" stroke="currentColor" stroke-opacity=".3"/>
+<path d="M1084.0 383.0 H1170.0" stroke="currentColor" stroke-opacity=".3"/>
+<path d="M1084.0 391.0 H1170.0" stroke="currentColor" stroke-opacity=".3"/>
+<rect x="1158.0" y="370.0" width="11" height="11" stroke="var(--deficit)" stroke-opacity=".85" transform="rotate(-4 1163.5 375.5)"/>
+<text x="1062.0" y="380.0" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".8" text-anchor="end">Evidence pack, sealed 03:15 IST</text>
+<text x="1062.0" y="394.0" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".5" text-anchor="end">to the surveyor, and the insurer decides</text>
+<path d="M1076.0 442 H96" stroke="currentColor" stroke-opacity=".35"/>
+<path d="M96 442 v-9" stroke="currentColor" stroke-opacity=".35"/>
+<text x="586.0" y="434" font-family="Geist Mono,monospace" font-size="9" fill="currentColor" fill-opacity=".5" text-anchor="middle">the register continues. Next sweep in 7 days</text>
+</g></svg>

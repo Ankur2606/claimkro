@@ -1,7 +1,7 @@
 import '@/app/cine.css';
 import Link from 'next/link';
-import { createHash } from 'node:crypto';
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
+import { packHash, packId as packIdOf, hashShort as shortOf } from '@/lib/pack/hash';
 import { rupees } from '@/lib/money';
 import { DOCUMENT_PAGES } from '@/lib/document';
 import { RegisterSheet } from '@/components/landing/register-sheet';
@@ -12,9 +12,9 @@ export const dynamic = 'force-dynamic';
 export default function DemoPage() {
   const run = buildDemoRun();
   const d = demoDetail();
-  const hash = createHash('sha256').update(JSON.stringify(run)).digest('hex');
-  const hashShort = `${hash.slice(0, 4)}…${hash.slice(-4)}`.toUpperCase();
-  const packId = `PACK-${hash.slice(0, 8).toUpperCase()}`;
+  const hash = packHash(run);
+  const hashShort = shortOf(hash);
+  const packId = packIdOf(hash);
   const policy = d.policy as { policy_no: string; cover: string };
   const [coverFrom, coverTo] = policy.cover.split(' to ');
   const share = Math.round((run.cover.stated_paise / run.register.value_paise) * 1000) / 10;

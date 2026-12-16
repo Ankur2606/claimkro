@@ -11,7 +11,16 @@
 .wrap svg path[stroke-opacity=".4"]{stroke-opacity:.55}
 .wrap svg path[stroke-opacity=".75"]{stroke-opacity:.85}
 .tall{display:none}
-.tall svg{display:block;width:100%;height:auto}
+/* the vertical cut is drawn at 358 wide with an 11px type floor, so it is never
+   stretched: at its drawn size the floor holds, at any other size it does not */
+.tall svg{display:block;width:358px;max-width:100%;height:auto;margin:0 auto}
+.print{display:none}
+.print svg{display:block;width:100%;height:auto}
+@media print{
+  .wrap{margin:0 0 18px;padding:0;border:0;background:none}
+  .wide,.tall{display:none}
+  .print{display:block;color:#141312;--deficit:#B03A2E}
+}
 .cap{font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2);margin:12px 0 0;max-width:620px}
 @media(max-width:720px){
   .wide{display:none}

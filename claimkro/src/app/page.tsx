@@ -1,7 +1,7 @@
 import '@/app/cine.css';
 import Link from 'next/link';
-import { createHash } from 'node:crypto';
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
+import { packHash, hashShort as shortOf } from '@/lib/pack/hash';
 import { FORGIVENESS } from '@/lib/domain/averageClause';
 import { COPY } from '@/lib/copy';
 import { rupees } from '@/lib/money';
@@ -30,8 +30,8 @@ export default function LandingPage() {
     hour: '2-digit', minute: '2-digit', hour12: false,
   }).replace(',', '').toUpperCase() + ' IST';
 
-  const hash = createHash('sha256').update(JSON.stringify(run)).digest('hex');
-  const hashShort = `${hash.slice(0, 4)}…${hash.slice(-4)}`.toUpperCase();
+  const hash = packHash(run);
+  const hashShort = shortOf(hash);
 
   const cover = run.cover.stated_paise;
   const register = run.register.value_paise;
