@@ -82,3 +82,32 @@ export async function saveShop(db: PrismaClient, userId: string, input: ShopInpu
     data: { ownerId: userId, name: input.name, city: input.city, paytmMid: input.paytmMid },
   });
 }
+
+export type PolicyInput = {
+  insurer: string;
+  policyNo: string;
+  sumInsuredPaise: number;
+  startsOn: Date;
+  endsOn: Date;
+};
+
+/**
+ * The policy the owner already holds. One per shop in this build, so a second
+ * save corrects the first rather than stacking a second cover on the register.
+ */
+export async function savePolicy(db: PrismaClient, merchantId: string, input: PolicyInput) {
+  const existing = await db.policy.findFirst({
+    where: { merchantId },
+    orderBy: { createdAt: 'asc' },
+    select: { id: true },
+  });
+  const data = {
+    insurer: input.insurer,
+    policyNo: input.policyNo,
+    sumInsured: input.sumInsuredPaise,
+    startsOn: input.startsOn,
+    endsOn: input.endsOn,
+  };
+  if (existing) return db.policy.update({ where: { id: existing.id }, data });
+  return db.policy.create({ data: { merchantId, ...data } });
+}

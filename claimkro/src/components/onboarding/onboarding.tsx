@@ -7,6 +7,7 @@
  */
 import { useMemo, useState } from 'react';
 import { COPY } from '@/lib/copy';
+import { rupees } from '@/lib/money';
 import styles from './onboarding.module.css';
 
 export type OnboardingFacts = {
@@ -26,6 +27,8 @@ export type OnboardingFacts = {
   policyNo: string;
   coverFrom: string;
   coverTo: string;
+  registerRupees: number;
+  coverRupees: number;
 };
 
 type Step = {
@@ -160,6 +163,13 @@ export function Onboarding({
   const [accountNote, setAccountNote] = useState('');
   const [fixtureNote, setFixtureNote] = useState('');
   const [saving, setSaving] = useState(false);
+  const [insurer, setInsurer] = useState(facts.insurer);
+  const [policyNo, setPolicyNo] = useState(facts.policyNo);
+  const [sumInsured, setSumInsured] = useState(String(facts.coverRupees));
+  const [startsOn, setStartsOn] = useState(facts.coverFrom);
+  const [endsOn, setEndsOn] = useState(facts.coverTo);
+  const [policySaved, setPolicySaved] = useState(false);
+  const [savedCoverPaise, setSavedCoverPaise] = useState(0);
   const [shopSaved, setShopSaved] = useState(false);
 
   const current = STEPS[step];
@@ -230,6 +240,42 @@ export function Onboarding({
     }
   }
 
+  async function savePolicy() {
+    setError('');
+    setFixtureNote('');
+    setSaving(true);
+    try {
+      const response = await fetch('/api/policy', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          insurer: insurer.trim(),
+          policyNo: policyNo.trim(),
+          sumInsuredRupees: Number(sumInsured),
+          startsOn,
+          endsOn,
+        }),
+      });
+      const body = (await response.json().catch(() => ({}))) as { error?: string; sumInsuredPaise?: number };
+      if (!response.ok) {
+        if (response.status === 503 || response.status === 401) {
+          setFixtureNote('There is no database behind this demo, so the policy is not saved. The rest of the screens are still walkable.');
+          go(10);
+          return;
+        }
+        setError(body.error ?? 'The policy could not be saved.');
+        return;
+      }
+      setSavedCoverPaise(body.sumInsuredPaise ?? Math.round(Number(sumInsured) * 100));
+      setPolicySaved(true);
+      go(10);
+    } catch {
+      setError('The policy could not be saved. Check the connection and try again.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function deleteAccount() {
     setError('');
     setDeleting(true);
@@ -266,6 +312,21 @@ export function Onboarding({
         if (!mid.trim()) return setError('The merchant id is on your Paytm statement.');
         if (!/^[A-Za-z0-9]{6,20}$/.test(mid.trim())) return setError('A merchant id is letters and digits, six to twenty of them.');
         void saveShop();
+        return;
+      }
+      if (step === 9) {
+        if (!insurer.trim()) return setError('The insurer is on the schedule.');
+        if (!policyNo.trim()) return setError('The policy number is on the schedule.');
+        const figure = Number(sumInsured);
+        if (!Number.isFinite(figure) || figure <= 0) return setError('The sum insured is a figure in rupees, above zero.');
+        if (figure > facts.registerRupees) {
+          return setError(
+            `The cover is above the ${facts.register} of stock this shop carries. That is over insurance, a different problem from the one this page solves, and the register has no gap to show for it.`,
+          );
+        }
+        if (!startsOn || !endsOn) return setError('The term needs a start and an end date.');
+        if (!(startsOn < endsOn)) return setError('The term has to end after it starts.');
+        void savePolicy();
         return;
       }
     }
@@ -356,6 +417,31 @@ export function Onboarding({
             </div>
           )}
 
+          {step === 9 && (
+            <div className={styles.fields}>
+              <label className={styles.field}>
+                <span>Insurer</span>
+                <input value={insurer} onChange={(e) => setInsurer(e.target.value)} placeholder="ICICI Lombard" />
+              </label>
+              <label className={styles.field}>
+                <span>Policy number</span>
+                <input value={policyNo} onChange={(e) => setPolicyNo(e.target.value)} placeholder="IL-SHOP-4417-2026" />
+              </label>
+              <label className={styles.field}>
+                <span>Sum insured, in rupees</span>
+                <input inputMode="numeric" value={sumInsured} onChange={(e) => setSumInsured(e.target.value.replace(/[^0-9]/g, ''))} placeholder="800000" />
+              </label>
+              <label className={styles.field}>
+                <span>Cover starts</span>
+                <input type="date" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} />
+              </label>
+              <label className={styles.field}>
+                <span>Cover ends</span>
+                <input type="date" value={endsOn} onChange={(e) => setEndsOn(e.target.value)} />
+              </label>
+            </div>
+          )}
+
           {step === 10 && (
             <div className={styles.consent}>
               <p className={styles.small}>
@@ -380,10 +466,19 @@ export function Onboarding({
 
           {step === 11 && (
             <div className={styles.consent}>
+              {policySaved && (
+                <dl className={styles.pairs}>
+                  <div><dt>Cover saved</dt><dd>{rupees(savedCoverPaise)}</dd></div>
+                  <div><dt>Stock at the loss</dt><dd>{facts.register}</dd></div>
+                  <div><dt>Gap</dt><dd>{rupees(Math.max(0, Math.round(facts.registerRupees * 100) - savedCoverPaise))}</dd></div>
+                </dl>
+              )}
               <p className={styles.small}>
-                {shopSaved
-                  ? 'The shop is saved to this account. Export takes a copy of it as a JSON file, and delete removes it and ends the session.'
-                  : 'Your data is yours. Export takes a copy of the shop, the policy and the register as a JSON file. Delete removes them from this account and ends the session with it.'}
+                {policySaved
+                  ? 'The shop and the policy are saved to this account. Export takes a copy of both as a JSON file, and delete removes them and ends the session.'
+                  : shopSaved
+                    ? 'The shop is saved to this account. Export takes a copy of it as a JSON file, and delete removes it and ends the session.'
+                    : 'Your data is yours. Export takes a copy of the shop, the policy and the register as a JSON file. Delete removes them from this account and ends the session with it.'}
               </p>
               <p style={{ display: 'flex', gap: 18, flexWrap: 'wrap', margin: '10px 0 0' }}>
                 <a className={styles.resend} href="/api/shop/export" download>

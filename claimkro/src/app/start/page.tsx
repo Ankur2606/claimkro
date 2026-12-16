@@ -66,6 +66,8 @@ export default async function StartPage({ searchParams }: { searchParams: { in?:
             policyNo: policy.policy_no,
             coverFrom,
             coverTo,
+            registerRupees: Math.round(run.register.value_paise / 100),
+            coverRupees: Math.round(run.cover.stated_paise / 100),
           }}
         />
       </div>
