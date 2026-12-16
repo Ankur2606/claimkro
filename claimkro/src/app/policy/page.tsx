@@ -6,22 +6,22 @@ import { rupees } from '@/lib/money';
 import { DISCLAIMER } from '@/lib/copy';
 import { getAccount } from '@/lib/auth/account';
 import { RUN_TRUSTWORTHY } from '@/lib/demo/trust';
-import { database } from '@/lib/db';
+import { withDatabase } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
 /** The policy the demo shop holds, and the clocks that apply to a claim on it. */
 export default async function PolicyPage() {
   const account = await getAccount();
-  const db = database();
-  const own =
-    account && db
-      ? await db.policy.findFirst({
+  const own = account
+    ? await withDatabase((db) =>
+        db.policy.findFirst({
           where: { merchantId: account.merchantId },
           orderBy: { createdAt: 'desc' },
           select: { insurer: true, policyNo: true, product: true, sumInsured: true, forgiveness: true, startsOn: true, endsOn: true },
-        })
-      : null;
+        }),
+      )
+    : null;
   const run = buildDemoRun();
   const d = demoDetail();
   const policy = d.policy as {

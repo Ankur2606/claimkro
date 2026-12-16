@@ -182,6 +182,13 @@ model TraceEvent {
   ms       Int      @default(0)
   provider String?
   tokens   Int      @default(0)
+  // Which photograph this row is about, and which stage of the read it records.
+  // A trace that does not name the frame it is reading is a progress bar with
+  // words: the screen has to show the frame beside the stage it is on.
+  shelf    String?
+  frame    Int?
+  stage    String?
+  found    String?
   createdAt DateTime @default(now())
 }
 
