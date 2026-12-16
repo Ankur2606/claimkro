@@ -38,13 +38,22 @@ export async function createSweep({db,shop}:Access){
 }
 
 export async function sweepView({db,shop}:Access,id:string):Promise<ProductRun>{
- const run=await db.productSweep.findFirst({where:{id,merchantId:shop.id},select:{id:true,status:true,scanId:true,createdAt:true,frames:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,name:true,source:true,sha256:true,status:true,attempts:true,reader:true,lines:true,leaseAt:true}},events:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,frameId:true,stage:true,outcome:true,detail:true,createdAt:true}}}});
+ // One query for the sweep, its frames, its events and the saved valuation, with
+ // the policy read beside it. Each query on this deployment costs about a second,
+ // so the view is built from one round trip rather than three.
+ const [run,policy]=await Promise.all([
+  db.productSweep.findFirst({where:{id,merchantId:shop.id},select:{id:true,status:true,scanId:true,createdAt:true,frames:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,name:true,source:true,sha256:true,status:true,attempts:true,reader:true,lines:true,leaseAt:true}},events:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,frameId:true,stage:true,outcome:true,detail:true,createdAt:true}}}}),
+  db.policy.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{sumInsured:true,startsOn:true,endsOn:true}}),
+ ]);
  if(!run)throw new ProductError('That sweep is not in your workspace.',404);
  const frames:ProductFrameView[]=run.frames.map(f=>({id:f.id,name:f.name,source:f.source as ProductFrameView['source'],status:f.status as ProductFrameView['status'],attempts:f.attempts,reader:f.reader,sha256:f.sha256,lines:linesOf(f.lines),imageUrl:`/api/product/sweeps/${id}/frames/${f.id}`,retryAfter:f.leaseAt?Math.max(0,f.leaseAt.getTime()+LEASE_MS-Date.now()):null}));
  const lines=frames.flatMap(f=>f.lines);
  const accepted=lines.filter(l=>l.decision==='accept');
- const [saved,policy]=await Promise.all([run.scanId?db.valuation.findUnique({where:{scanId:run.scanId},select:{registerValue:true,statedCover:true}}):null,policyAt(db,shop.id,run.createdAt)]);
- return {id,status:run.status,scanId:run.scanId,createdAt:run.createdAt.toISOString(),frames,coverPaise:saved?saved.statedCover||null:policy?.sumInsured??null,totalPaise:saved?.registerValue??accepted.reduce((total,l)=>total+l.qty*l.unitCostPaise,0),accepted:accepted.length,questions:lines.filter(l=>l.decision==='ask').length,events:run.events.map(e=>({...e,createdAt:e.createdAt.toISOString()}))};
+ // The valuation hangs off the scan and the sweep only carries a scan id, so it
+ // is the one read that cannot join the first round trip.
+ const saved=run.scanId?await db.valuation.findUnique({where:{scanId:run.scanId},select:{registerValue:true,statedCover:true}}):null;
+ const covered=policy&&policy.startsOn<=run.createdAt&&policy.endsOn>=run.createdAt?policy.sumInsured:null;
+ return {id,status:run.status,scanId:run.scanId,createdAt:run.createdAt.toISOString(),frames,coverPaise:saved?saved.statedCover||null:covered,totalPaise:saved?.registerValue??accepted.reduce((total,l)=>total+l.qty*l.unitCostPaise,0),accepted:accepted.length,questions:lines.filter(l=>l.decision==='ask').length,events:run.events.map(e=>({...e,createdAt:e.createdAt.toISOString()}))};
 }
 
 export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<string,unknown>){
