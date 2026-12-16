@@ -3,8 +3,25 @@ import type { Access } from './access';
 
 const istShort=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short'});
 const istLong=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium'});
+const istTime=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false});
+const istSecond=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 export const dateShort=(date:Date)=>istShort.format(date);
 export const dateLong=(date:Date)=>istLong.format(date);
+export const timeShort=(date:Date)=>istTime.format(date);
+
+/**
+ * Axis labels that never print the same thing twice. Two sweeps on one day would
+ * both read "16 Dec", so a day that repeats gains its time; a time that repeats
+ * gains its seconds. Distinct points always get distinct labels.
+ */
+export function trendLabels(dates:Date[]):string[]{
+ const day=dates.map(dateShort);
+ const minute=dates.map((date,index)=>`${day[index]} ${timeShort(date)}`);
+ const second=dates.map((date,index)=>`${day[index]} ${istSecond.format(date)}`);
+ const count=(list:string[])=>{const seen=new Map<string,number>();for(const value of list)seen.set(value,(seen.get(value)??0)+1);return seen;};
+ const days=count(day),minutes=count(minute);
+ return dates.map((_,index)=>days.get(day[index])!>1?(minutes.get(minute[index])!>1?second[index]:minute[index]):day[index]);
+}
 
 export async function loadMoneyTrail({db,shop}:Access,limit=30){
  const [payments,settlements,paid,settled]=await Promise.all([

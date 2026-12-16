@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { productAccess, ProductError } from '@/lib/product/access';
-import { dateLong,dateShort,loadMoneyTrail } from '@/lib/product/money-trail';
+import { dateLong,loadMoneyTrail,trendLabels } from '@/lib/product/money-trail';
 import { WorkspaceShell } from '@/components/product/shell';
 import { ProductDashboard } from '@/components/product/dashboard';
 export const dynamic='force-dynamic';
@@ -17,7 +17,11 @@ export default async function Dashboard(){
    const last=rows[0];
    const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true}}):null;
    const sweep=last?.valuation?{id:last.id,runId:saved?.id??null,reference:saved?.status==='reference',date:dateLong(last.capturedAt),register:last.valuation.registerValue,photos:last.photos,lines:last._count.lines,cover:last.valuation.statedCover||null}:null;
-   const trend=rows.reverse().flatMap(r=>r.valuation?[{date:dateShort(r.capturedAt),register:r.valuation.registerValue,cover:r.valuation.statedCover||null}]:[]);
+   // Two sweeps can land on the same day, and a bare "16 Dec" twice on the axis
+   // reads as a mistake. trendLabels keeps every point's label distinct.
+   const points=rows.reverse().flatMap(r=>r.valuation?[{at:r.capturedAt,register:r.valuation.registerValue,cover:r.valuation.statedCover||null}]:[]);
+   const labels=trendLabels(points.map(point=>point.at));
+   const trend=points.map((point,index)=>({date:labels[index],register:point.register,cover:point.cover}));
    const cumulative=(kind:'out'|'in')=>{let subtotal=0;return [...money.rows].reverse().filter(r=>r.kind===kind).map(r=>(subtotal+=kind==='out'?-r.amount:r.amount));};
    return <WorkspaceShell active="/app" title={shop.name} label={sample?'Sample workspace':'Shop dashboard'} detail={sample?'Sample supplier and settlement records. Your sweeps and claim files here are private tests.':shop.city}>
     <ProductDashboard sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state}:null} money={{paid:money.paid,in:money.in,payments:money.payments,settlements:money.settlements,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
