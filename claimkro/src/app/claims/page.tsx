@@ -3,11 +3,13 @@
 /**
  * The claim, walked in one place.
  *
- * One sweep is the basis for three claims, so the difference between them is
- * the only thing that changes on screen: an honest flood claim, the same claim
- * with the shop's own control frame filed as loss evidence, and a claim with a
- * line no purchase explains. Every number on this screen comes from the sweep
- * that was actually read, and the checks are runChecks run on the server.
+ * One stored sweep is the basis for three claims, so the difference between
+ * them is the only thing that changes on screen: an honest flood claim, the
+ * same claim with the shop's own control frame filed as loss evidence, and a
+ * claim with a line no purchase explains. The sweep is read back from the
+ * database, not handed over by the browser, so the register on this screen is
+ * the register the shop kept. Every number comes from that row and the checks
+ * are runChecks run on the server.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -17,11 +19,12 @@ type SweepLine = { skuCode: string; skuName: string; qty: number; valuePaise: nu
 
 type Sweep = {
   id: string;
+  label: string;
   capturedAt: string;
   registerPaise: number;
   coverPaise: number;
+  hashes: number;
   lines: SweepLine[];
-  photoHashes: string[];
 };
 
 type ClaimLine = {
@@ -61,6 +64,8 @@ type Preset = {
   damaged: { skuCode: string; qty: number }[];
 };
 
+type State = 'loading' | 'anon' | 'nosweep' | 'nopolicy' | 'ready' | 'error';
+
 const rupees = (paise: number) => `Rs ${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
 
 const day = (iso: string) => {
@@ -69,15 +74,16 @@ const day = (iso: string) => {
 };
 
 function presetsFor(sweep: Sweep): Preset[] {
-  const accepted = sweep.lines.filter((l) => l.decision === undefined || l.decision === 'accept');
-  const top = [...accepted].sort((a, b) => b.valuePaise - a.valuePaise).slice(0, 4);
+  const accepted = sweep.lines.filter((l) => l.decision === 'accept');
+  const pool = accepted.length ? accepted : sweep.lines;
+  const top = [...pool].sort((a, b) => b.valuePaise - a.valuePaise).slice(0, 4);
   const honest = top.map((l) => ({ skuCode: l.skuCode, qty: l.qty }));
   const inflated = honest.map((l, i) => (i === 0 ? { ...l, qty: l.qty * 2 + 5 } : l));
   return [
     {
       key: 'honest',
       label: 'Honest claim',
-      blurb: 'The flood, photographed, against the frame this shop swept before it.',
+      blurb: 'The flood, photographed, on the register this shop kept.',
       photos: [
         { name: 'Flooded aisle', file: 'flood.jpg' },
         { name: 'Storeroom after the fire', file: 'fire.jpg' },
@@ -87,7 +93,7 @@ function presetsFor(sweep: Sweep): Preset[] {
     {
       key: 'reused',
       label: 'Reused frame',
-      blurb: 'The same four lines, but the undamaged control frame is filed as loss evidence.',
+      blurb: 'The same lines, but the undamaged control frame is filed as loss evidence.',
       photos: [
         { name: 'Flooded aisle', file: 'flood.jpg' },
         { name: 'The same aisle, undamaged', file: 'control.jpg' },
@@ -108,8 +114,8 @@ function presetsFor(sweep: Sweep): Preset[] {
 }
 
 export default function ClaimsPage() {
+  const [state, setState] = useState<State>('loading');
   const [sweep, setSweep] = useState<Sweep | null>(null);
-  const [read, setRead] = useState<'idle' | 'none' | 'ready'>('idle');
   const [picked, setPicked] = useState<Preset['key']>('honest');
   const [claim, setClaim] = useState<ClaimFile | null>(null);
   const [ledger, setLedger] = useState<string | null>(null);
@@ -117,22 +123,24 @@ export default function ClaimsPage() {
   const [note, setNote] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem('claimkro.sweep');
-      if (!raw) {
-        setRead('none');
-        return;
-      }
-      const parsed = JSON.parse(raw) as Sweep;
-      if (!parsed?.id || !Array.isArray(parsed.lines) || !parsed.lines.length) {
-        setRead('none');
-        return;
-      }
-      setSweep(parsed);
-      setRead('ready');
-    } catch {
-      setRead('none');
-    }
+    let alive = true;
+    fetch('/api/claims/build', { cache: 'no-store' })
+      .then(async (r) => ({ status: r.status, body: (await r.json()) as { sweep?: Sweep; needs?: string | null; error?: string } }))
+      .then(({ status, body }) => {
+        if (!alive) return;
+        if (status === 401) return setState('anon');
+        if (status === 404) return setState('nosweep');
+        if (status !== 200 || !body.sweep) {
+          setNote(body.error ?? 'The sweep did not load.');
+          return setState('error');
+        }
+        setSweep(body.sweep);
+        setState(body.needs === 'policy' ? 'nopolicy' : 'ready');
+      })
+      .catch(() => alive && setState('error'));
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const presets = useMemo(() => (sweep ? presetsFor(sweep) : []), [sweep]);
@@ -150,14 +158,18 @@ export default function ClaimsPage() {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            sweep,
+            sweepId: sweep.id,
             lossType: 'Flood',
             lossAt: new Date().toISOString(),
             photos: preset.photos,
             damaged: preset.damaged,
           }),
         });
-        const body = (await response.json()) as { claim?: ClaimFile; ledger?: { note: string }; error?: string };
+        const body = (await response.json()) as { claim?: ClaimFile; ledger?: { note: string }; error?: string; needs?: string };
+        if (response.status === 409 && body.needs === 'policy') {
+          setState('nopolicy');
+          return;
+        }
         if (!response.ok || !body.claim) {
           setNote(body.error ?? 'The claim file did not build.');
           return;
@@ -174,20 +186,53 @@ export default function ClaimsPage() {
   );
 
   useEffect(() => {
-    if (read === 'ready' && sweep && !claim && !busy) void build('honest');
-  }, [build, claim, busy, read, sweep]);
+    if (state === 'ready' && sweep && !claim && !busy) void build('honest');
+  }, [build, busy, claim, state, sweep]);
 
-  if (read === 'none') {
+  if (state === 'anon') {
+    return (
+      <main className={styles.wrap}>
+        <p className={styles.eyebrow}>Claim</p>
+        <h1 className={styles.title}>Sign in to file a claim.</h1>
+        <p className={styles.lede}>
+          A claim hangs off the sweep your shop kept, so it needs the shop. Sign in and the claim will be built on your
+          latest sweep.
+        </p>
+        <Link className={styles.primary} href="/start">
+          Sign in
+        </Link>
+      </main>
+    );
+  }
+
+  if (state === 'nosweep') {
     return (
       <main className={styles.wrap}>
         <p className={styles.eyebrow}>Claim</p>
         <h1 className={styles.title}>A claim is built on a sweep.</h1>
         <p className={styles.lede}>
-          Nothing here will quote a number it did not read off a shelf. Read a shelf first, then come back and the claim
-          will be built from that register.
+          Nothing here will quote a number it did not read off a shelf and keep. Read a shelf first, then come back and
+          the claim will be built from that register.
         </p>
         <Link className={styles.primary} href="/sweep">
           Read a shelf
+        </Link>
+      </main>
+    );
+  }
+
+  if (state === 'nopolicy') {
+    return (
+      <main className={styles.wrap}>
+        <p className={styles.eyebrow}>Claim</p>
+        <h1 className={styles.title}>This shop has no policy.</h1>
+        <p className={styles.lede}>
+          A claim is filed against cover, so without a policy every check would be measured against zero and the cap
+          check would flag for the wrong reason. Add the policy first, then the claim will be built on the sweep you
+          already kept.
+        </p>
+        <Link className={styles.primary} href="/start/setup">
+          Add the policy
         </Link>
       </main>
     );
@@ -207,9 +252,9 @@ export default function ClaimsPage() {
 
       {sweep && (
         <p className={styles.basis}>
-          Built on {sweep.id} captured {day(sweep.capturedAt)}. Register {rupees(sweep.registerPaise)}, cover{' '}
-          {rupees(sweep.coverPaise)}. {sweep.lines.length} lines, {sweep.photoHashes.length} frame
-          {sweep.photoHashes.length === 1 ? '' : 's'} on the sweep.
+          Built on {sweep.label}, captured {day(sweep.capturedAt)}. Register {rupees(sweep.registerPaise)}, cover{' '}
+          {rupees(sweep.coverPaise)}. {sweep.lines.length} lines kept, {sweep.hashes} frame
+          {sweep.hashes === 1 ? '' : 's'} on the sweep.
         </p>
       )}
 
@@ -230,6 +275,7 @@ export default function ClaimsPage() {
       </div>
 
       {note && <p className={styles.error}>{note}</p>}
+      {state === 'loading' && <p className={styles.basis}>Reading the sweep this shop kept.</p>}
 
       {claim && (
         <section className={styles.file}>

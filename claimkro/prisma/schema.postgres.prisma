@@ -108,6 +108,8 @@ model Scan {
   photos     Int      @default(0)
   capturedAt DateTime @default(now())
   status     String   @default("pending")
+  label      String?
+  photoHashes String[] @default([])
   lines      StockLine[]
   valuation  Valuation?
 }
@@ -121,6 +123,7 @@ model StockLine {
   qty        Int
   unitCost   Int
   confidence Float
+  decision   String  @default("accept")
   held       Boolean @default(false)
 }
 

@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { buildClaim, type ClaimDraft, type ClaimPhoto, type Payment, type SweepSummary } from '@/lib/claims/build';
+import { buildClaim, type ClaimPhoto, type Payment, type SweepSummary } from '@/lib/claims/build';
 import { CATALOG } from '@/lib/domain/catalog';
 import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
@@ -17,25 +17,110 @@ const KNOWN: Record<string, string> = {
 };
 
 /**
- * Build a claim file from the sweep the merchant took and the frames he filed.
+ * Build a claim file on a sweep that is already stored against the shop.
  *
- * The frames are hashed here, from the bytes the server will hand back, so the
- * hash is of the photograph and not of a claim about the photograph. The
- * payments come from the shop's own ledger. Nothing about the money is taken
- * from the phone.
+ * The sweep is read from the database by its id and the shop on the session,
+ * never from the request, so the register, the cover and the lines on the claim
+ * are the ones the merchant actually kept. The frames are hashed here, from the
+ * bytes the server serves, so a hash is of the photograph and not of a claim
+ * about it.
+ *
+ * No policy, no claim: a cap check against zero cover is a false flag, and a
+ * false flag teaches a judge that the checks are broken.
  */
+export async function GET() {
+  const db = database();
+  if (!db) return NextResponse.json({ error: 'this deployment has no database' }, { status: 503 });
+
+  const account = await getAccount();
+  if (!account) {
+    return NextResponse.json({ error: 'sign in to file a claim on your shop' }, { status: 401 });
+  }
+
+  const scan = await db.scan.findFirst({
+    where: { merchantId: account.merchantId },
+    orderBy: { capturedAt: 'desc' },
+    select: {
+      id: true,
+      label: true,
+      capturedAt: true,
+      photoHashes: true,
+      lines: { select: { skuCode: true, qty: true, unitCost: true, decision: true } },
+      valuation: { select: { registerValue: true, statedCover: true } },
+    },
+  });
+  if (!scan) return NextResponse.json({ error: 'no sweep on this shop yet' }, { status: 404 });
+
+  const byCode = new Map(CATALOG.map((s) => [s.code, s]));
+  return NextResponse.json(
+    {
+      sweep: {
+        id: scan.id,
+        label: scan.label ?? `sweep-${scan.id.slice(-8)}`,
+        capturedAt: scan.capturedAt.toISOString(),
+        registerPaise: scan.valuation?.registerValue ?? 0,
+        coverPaise: scan.valuation?.statedCover ?? 0,
+        hashes: scan.photoHashes.length,
+        lines: scan.lines.map((l) => ({
+          skuCode: l.skuCode,
+          skuName: byCode.get(l.skuCode)?.name ?? l.skuCode,
+          qty: l.qty,
+          valuePaise: l.unitCost * l.qty,
+          decision: l.decision,
+        })),
+      },
+      needs: scan.valuation && scan.valuation.statedCover > 0 ? null : 'policy',
+      known: KNOWN,
+    },
+    { headers: { 'cache-control': 'no-store' } },
+  );
+}
+
 export async function POST(request: Request) {
+  const db = database();
+  if (!db) return NextResponse.json({ error: 'this deployment has no database' }, { status: 503 });
+
+  const account = await getAccount();
+  if (!account) {
+    return NextResponse.json({ error: 'sign in to file a claim on your shop' }, { status: 401 });
+  }
+  const byCode = new Map(CATALOG.map((s) => [s.code, s]));
+
   const body = (await request.json().catch(() => ({}))) as {
-    sweep?: SweepSummary;
+    sweepId?: string;
     lossType?: string;
     lossAt?: string;
     photos?: { name?: string; file?: string }[];
     damaged?: { skuCode?: string; qty?: number }[];
   };
 
-  const sweep = body.sweep;
-  if (!sweep || !Array.isArray(sweep.lines) || !sweep.lines.length || !sweep.id) {
-    return NextResponse.json({ error: 'a claim is built on a sweep, and no sweep was sent' }, { status: 400 });
+  const sweepId = typeof body.sweepId === 'string' ? body.sweepId : '';
+  if (!sweepId) {
+    return NextResponse.json({ error: 'a claim is built on a stored sweep, and none was named' }, { status: 400 });
+  }
+
+  const scan = await db.scan.findFirst({
+    where: { id: sweepId, merchantId: account.merchantId },
+    select: {
+      id: true,
+      label: true,
+      capturedAt: true,
+      photoHashes: true,
+      lines: { select: { skuCode: true, qty: true, unitCost: true, decision: true } },
+      valuation: { select: { registerValue: true, statedCover: true } },
+    },
+  });
+  if (!scan) {
+    return NextResponse.json({ error: 'that sweep is not on this shop' }, { status: 404 });
+  }
+  if (!scan.valuation) {
+    return NextResponse.json({ error: 'that sweep has no register, so nothing can be claimed on it' }, { status: 409 });
+  }
+  if (scan.valuation.statedCover <= 0) {
+    return NextResponse.json(
+      { error: 'this shop has no policy, so there is nothing to claim against', needs: 'policy' },
+      { status: 409 },
+    );
   }
 
   const wanted = Array.isArray(body.photos) ? body.photos.slice(0, 6) : [];
@@ -69,40 +154,53 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'nothing is claimed as damaged' }, { status: 400 });
   }
 
-  const db = database();
-  const account = db ? await getAccount() : null;
-  let payments: Payment[] = [];
-  if (db && account) {
-    const rows = await db.supplierPayment.findMany({
-      where: { merchantId: account.merchantId },
-      orderBy: { paidAt: 'desc' },
-      take: 40,
-      select: { supplier: true, utr: true, paidAt: true, note: true, lines: { select: { skuCode: true, qty: true } } },
-    });
-    const perCarton = new Map(CATALOG.map((s) => [s.code, s.unitsPerCarton]));
-    payments = rows.map((r) => ({
-      supplier: r.supplier,
-      utr: r.utr,
-      paidAt: r.paidAt.toISOString(),
-      note: r.note,
-      lines: r.lines.map((l) => ({ skuCode: l.skuCode, qty: l.qty * (perCarton.get(l.skuCode) ?? 1) })),
-    }));
-  }
+  const payments = await db.supplierPayment.findMany({
+    where: { merchantId: account.merchantId },
+    orderBy: { paidAt: 'desc' },
+    take: 40,
+    select: { supplier: true, utr: true, paidAt: true, note: true, lines: { select: { skuCode: true, qty: true } } },
+  });
+  const perCarton = new Map(CATALOG.map((s) => [s.code, s.unitsPerCarton]));
+  const ledger: Payment[] = payments.map((r) => ({
+    supplier: r.supplier,
+    utr: r.utr,
+    paidAt: r.paidAt.toISOString(),
+    note: r.note,
+    lines: r.lines.map((l) => ({ skuCode: l.skuCode, qty: l.qty * (perCarton.get(l.skuCode) ?? 1) })),
+  }));
 
-  const draft: ClaimDraft = {
+  const sweep: SweepSummary = {
+    id: scan.label ?? `sweep-${scan.id.slice(-8)}`,
+    capturedAt: scan.capturedAt.toISOString(),
+    registerPaise: scan.valuation.registerValue,
+    coverPaise: scan.valuation.statedCover,
+    lines: scan.lines.map((l) => ({
+      skuCode: l.skuCode,
+      skuName: byCode.get(l.skuCode)?.name ?? l.skuCode,
+      qty: l.qty,
+      valuePaise: l.unitCost * l.qty,
+      decision: l.decision,
+    })),
+    photoHashes: scan.photoHashes,
+  };
+
+  const claim = buildClaim({
     sweep,
     lossType: typeof body.lossType === 'string' && body.lossType.trim() ? body.lossType : 'Flood',
     lossAt: typeof body.lossAt === 'string' && body.lossAt ? body.lossAt : new Date().toISOString(),
     photos,
     damaged,
-    payments,
-  };
+    payments: ledger,
+  });
 
-  const claim = buildClaim(draft);
   return NextResponse.json(
     {
       claim,
-      ledger: { payments: payments.length, note: payments.length ? 'payments read from this shop ledger' : 'no supplier payments on file for this shop' },
+      stored: { sweepId: scan.id, label: scan.label, lines: scan.lines.length, hashes: scan.photoHashes.length },
+      ledger: {
+        payments: ledger.length,
+        note: ledger.length ? 'payments read from this shop ledger' : 'no supplier payments on file for this shop',
+      },
       known: KNOWN,
     },
     { headers: { 'cache-control': 'no-store' } },

@@ -15,7 +15,7 @@
  */
 import { headline, runChecks, type Check } from '@/lib/domain/checks';
 
-export type SweepLine = { skuCode: string; skuName: string; qty: number; valuePaise: number };
+export type SweepLine = { skuCode: string; skuName: string; qty: number; valuePaise: number; decision?: string };
 
 export type SweepSummary = {
   id: string;
