@@ -84,30 +84,53 @@ export function Sources({ paidPaise, bankedPaise, rows, lines, held }: { paidPai
           </div>
         </div>
 
-        <table className={styles.recon}>
-          <thead>
-            <tr>
-              <th scope="col">{c.sku}</th>
-              <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.shelf}</th>
-              <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.ledger}</th>
-              <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.variance}</th>
-              <th scope="col" className={styles.num}>{c.rupees}</th>
-              <th scope="col">{c.verdict}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 6).map((r) => (
-              <tr key={`${r.sku}-${r.shelf}`}>
-                <th scope="row">{r.sku}</th>
-                <td className={`${styles.num} ${styles.hideSm}`}>{r.shelf || 'none'}</td>
-                <td className={`${styles.num} ${styles.hideSm}`}>{r.expected || 'none'}</td>
-                <td className={`${styles.num} ${styles.hideSm}`}>{r.variance ? r.variance : 'none'}</td>
-                <td className={styles.num}>{r.variance_rupees ? rupees(Math.round(r.variance_rupees * 100)) : 'none'}</td>
-                <td><VerdictChip verdict={r.verdict} /></td>
+        <div className="recon-table">
+          <table className={styles.recon}>
+            <thead>
+              <tr>
+                <th scope="col">{c.sku}</th>
+                <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.shelf}</th>
+                <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.ledger}</th>
+                <th scope="col" className={`${styles.num} ${styles.hideSm}`}>{c.variance}</th>
+                <th scope="col" className={styles.num}>{c.rupees}</th>
+                <th scope="col">{c.verdict}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={`${r.sku}-${r.shelf}`}>
+                  <th scope="row">{r.sku}</th>
+                  <td className={`${styles.num} ${styles.hideSm}`}>{r.shelf || 'none'}</td>
+                  <td className={`${styles.num} ${styles.hideSm}`}>{r.expected || 'none'}</td>
+                  <td className={`${styles.num} ${styles.hideSm}`}>{r.variance}</td>
+                  <td className={styles.num}>{rupees(Math.round(r.variance_rupees * 100))}</td>
+                  <td><VerdictChip verdict={r.verdict} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* below 600 the same rows read as two lines each, because six columns on
+            a phone is what pushes the sheet past the screen */}
+        <div className="recon-rows">
+          {rows.map((r) => {
+            const variancePaise = Math.round(r.variance_rupees * 100);
+            const detail = [r.shelf ? `shelf ${r.shelf}` : 'no shelf', r.expected ? `ledger ${r.expected}` : 'no ledger', String(r.variance)];
+            return (
+              <div className="rv" key={`rv-${r.sku}-${r.shelf}`}>
+                <div className="rv-l1">
+                  <span className="rv-lab">{r.sku}</span>
+                  <VerdictChip verdict={r.verdict} />
+                </div>
+                <div className="rv-l2">
+                  <span className="rv-detail">{detail.join(' · ')}</span>
+                  <span className={`rv-money${variancePaise < 0 ? ' neg' : ''}`}>{rupees(variancePaise)}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

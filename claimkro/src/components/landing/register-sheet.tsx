@@ -6,6 +6,7 @@
 import { COPY } from '@/lib/copy';
 import { rupees } from '@/lib/money';
 import { Band } from './band';
+import { BandSmall } from './band-small';
 import { Stamp } from './stamp';
 import styles from './register-sheet.module.css';
 
@@ -64,6 +65,15 @@ export function RegisterSheet(p: Props) {
       <div className={styles.bandBox}>
         <Band tone="paper" compact valuePaise={p.valuePaise} lowPaise={p.lowPaise} highPaise={p.highPaise} statedPaise={p.statedPaise} />
       </div>
+
+      <BandSmall
+        valuePaise={p.valuePaise}
+        lowPaise={p.lowPaise}
+        highPaise={p.highPaise}
+        statedPaise={p.statedPaise}
+        carriedPaise={p.carriedPaise}
+        deductionPaise={p.deductionPaise}
+      />
 
       <dl className={styles.rows}>
         {rows.map(([k, v, isGap]) => (

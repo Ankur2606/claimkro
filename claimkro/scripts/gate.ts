@@ -169,6 +169,7 @@ const ROUTES: { path: string; status: 'built' | 'queued' }[] = [
   { path: '/demo', status: 'built' },
   { path: '/policy', status: 'built' },
   { path: '/api/demo-run', status: 'built' },
+  { path: '/start', status: 'built' },
   { path: '/sources', status: 'built' },
   { path: '/privacy', status: 'built' },
   { path: '/terms', status: 'built' },
@@ -336,6 +337,55 @@ try {
       return 'disclaimer present, no long dash, no placeholder';
     });
   }
+
+  await checkAsync('the twelve onboarding screens advance to the end', async () => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(`${URL_BASE}/start`, { waitUntil: 'domcontentloaded' });
+    const seen: string[] = [];
+    for (let i = 0; i < 12; i++) {
+      seen.push(await page.evaluate(() => document.querySelector('h1')?.textContent ?? ''));
+      const inputs = await page.$$('input');
+      if (inputs.length === 1) await inputs[0].type('owner@shop.in');
+      if (inputs.length === 3) {
+        await inputs[0].type('Sharma Kirana Store');
+        await inputs[1].type('Bhopal');
+        await inputs[2].type('MID1234567');
+      }
+      const button = await page.$('button.btn.btn-ink');
+      if (!button) break;
+      await button.click();
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    const dashes = await page.evaluate(() => /[—–]/.test(document.body.innerText));
+    await page.close();
+    assert(seen.length === 12, `the flow reached ${seen.length} screens`);
+    assert(new Set(seen).size === 12, 'two screens carry the same heading');
+    assert(seen[11] === 'You are set.', `the flow ended on "${seen[11]}"`);
+    assert(!dashes, 'a screen prints an em dash or an en dash');
+    return `twelve screens, ending on ${seen[11]}`;
+  });
+
+  await checkAsync('the email screen refuses an empty address and says why', async () => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(`${URL_BASE}/start`, { waitUntil: 'domcontentloaded' });
+    for (let i = 0; i < 6; i++) {
+      const next = await page.$('button.btn.btn-ink');
+      if (!next) break;
+      await next.click();
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    const button = await page.$('button.btn.btn-ink');
+    await button!.click();
+    await new Promise((r) => setTimeout(r, 120));
+    const state = await page.evaluate(() => ({
+      heading: document.querySelector('h1')?.textContent ?? '',
+      message: [...document.querySelectorAll('p')].map((p) => p.textContent ?? '').find((t) => /email address/i.test(t) && t.length < 60) ?? '',
+    }));
+    await page.close();
+    assert(/email address/i.test(state.heading), `the flow moved on to "${state.heading}" with an empty field`);
+    assert(state.message.length > 0, 'the screen refused but said nothing');
+    return `stayed on the screen and said "${state.message}"`;
+  });
 
   await checkAsync('the pack id on the demo page is the hash of the run', async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
