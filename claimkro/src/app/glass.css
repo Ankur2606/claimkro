@@ -1,0 +1,59 @@
+/* Glass and clay on a dark base, one neon green accent. Tokens only. */
+:root {
+  --g-void: #050807;
+  --g-base: #0a0f0d;
+  --g-rise: #101815;
+  --g-glass: rgba(255, 255, 255, 0.06);
+  --g-glass-strong: rgba(255, 255, 255, 0.1);
+  --g-edge: rgba(255, 255, 255, 0.14);
+  --g-edge-soft: rgba(255, 255, 255, 0.08);
+  --g-blur: 22px;
+  --g-clay: #12352a;
+  --g-clay-hi: #1b4a38;
+  --g-clay-lo: #0b241c;
+  --g-neon: #3bf5a4;
+  --g-neon-soft: rgba(59, 245, 164, 0.18);
+  --g-neon-line: rgba(59, 245, 164, 0.5);
+  --g-text: #f1f6f3;
+  --g-text-2: #a6b3ac;
+  --g-text-3: #6f7d76;
+  --g-loss: #ff7a68;
+  --g-r-sm: 14px;
+  --g-r: 20px;
+  --g-r-lg: 28px;
+  --g-r-pill: 999px;
+  --g-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --g-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.g {
+  background: var(--g-base);
+  color: var(--g-text);
+  font-family: var(--g-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* one slow green light that travels across the page rather than sitting in a
+   section, so the surface never looks printed */
+.g::before {
+  content: '';
+  position: fixed;
+  inset: -20vh -20vw;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38vw 38vw at 18% 22%, rgba(59, 245, 164, 0.1), transparent 62%),
+    radial-gradient(30vw 30vw at 78% 68%, rgba(59, 245, 164, 0.07), transparent 60%);
+  animation: g-wave 26s var(--g-ease) infinite alternate;
+}
+
+@keyframes g-wave {
+  from { transform: translate3d(-4%, 2%, 0) scale(1); }
+  to { transform: translate3d(6%, -3%, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g::before { animation: none; }
+}
+
+.g-num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
