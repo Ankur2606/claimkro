@@ -1,14 +1,15 @@
+import { randomUUID } from 'node:crypto';
 import { database } from '@/lib/db';
-import { openDemoShop } from '@/lib/auth/demo';
-import { DEMO_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
+import { createWorkspace } from '@/lib/shop/workspace';
+import { SESSION_COOKIE, SESSION_DAYS, signSession } from '@/lib/auth/session';
 
 /**
- * The door with no email in it.
+ * The door with no email in it: one tap, and a working shop.
  *
- * A judge, or a merchant whose sign-in mail went to spam, taps one link and is
- * inside a working shop: the demo shop is built once (or reused), the session is
- * signed, and the browser is sent to the app. The email link still exists and
- * still works; it is just never the only way in.
+ * A visitor gets a fresh session and a fresh sample workspace built from the
+ * reconciled five-bay reference, so two people never share a shop and nobody
+ * sees a form. The email link still exists and still works; it is never the only
+ * way in, which matters because the sign-in mail lands in spam.
  */
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -21,11 +22,13 @@ export async function GET(request: Request) {
   const db = database();
   if (!db) return new Response(null, { status: 303, headers: { ...headers, location: '/walkthrough' } });
   try {
-    const userId = await openDemoShop(db);
-    const token = signSession(userId, Date.now() + SESSION_DAYS * 86_400_000);
+    const email = `sample-${randomUUID().replace(/-/g, '').slice(0, 14)}@claimkro.demo`;
+    const user = await db.user.create({ data: { email, name: 'Sample shop' }, select: { id: true } });
+    await createWorkspace(db, user.id, { mode: 'sample', name: '', city: '' });
+    const token = signSession(user.id, Date.now() + SESSION_DAYS * 86_400_000);
     if (!token) return new Response(null, { status: 303, headers: { ...headers, location: '/signin' } });
     const maxAge = SESSION_DAYS * 86_400;
-    const cookie = `${DEMO_COOKIE}=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
+    const cookie = `${SESSION_COOKIE}=${token}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`;
     return new Response(null, { status: 303, headers: { ...headers, 'set-cookie': cookie, location: safe } });
   } catch (error) {
     console.error('demo door failed', error instanceof Error ? error.name : 'unknown');
