@@ -79,7 +79,9 @@ export const COPY = {
     precision: 'SKU match precision',
     variance: 'Median rupee variance',
     abstain: 'Abstain rate',
-    foot: 'Worst case of the thirty sits in the table with its rupee error, not in a footnote.',
+    // the sentence the product owner wrote for this claim; it is deliberate and
+    // must not be replaced by a copy pass
+    foot: 'On 30 test shelves it named no wrong SKU, read 86.9 percent of line items, and its median value error was 12.5 percent.',
   },
 
   refuses: {

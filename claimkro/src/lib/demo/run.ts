@@ -15,6 +15,7 @@
  */
 import fixture from '@/data/demo-fixture.json';
 import storedRun from '@/data/harness-run.json';
+import measured from '@/data/eval-summary.json';
 import { evaluate, FORGIVENESS } from '@/lib/domain/averageClause';
 import { unitCost } from '@/lib/harness/ledger';
 
@@ -124,11 +125,12 @@ export function buildDemoRun() {
     },
     checks: { total: checks.length, flagged, sampled },
     proof: {
-      cases: f.eval.aggregate.cases,
-      recall_pct: Number((f.eval.aggregate.line_item_recall * 100).toFixed(1)),
-      sku_precision_pct: Number((f.eval.aggregate.sku_match_precision * 100).toFixed(0)),
-      variance_median_pct: Number((f.eval.aggregate.rupee_variance_median * 100).toFixed(1)),
-      abstain_pct: Number((f.eval.aggregate.abstain_rate * 100).toFixed(1)),
+      // the loop's own measured numbers, from harness/eval/results-fresh
+      cases: measured.aggregate.cases,
+      recall_pct: Number((measured.aggregate.lineItemRecall * 100).toFixed(1)),
+      sku_precision_pct: Number((measured.aggregate.skuMatchPrecision * 100).toFixed(0)),
+      variance_median_pct: Number((measured.aggregate.rupeeVarianceMedian * 100).toFixed(1)),
+      abstain_pct: Number((measured.aggregate.abstainRate * 100).toFixed(1)),
       latency_ms: s.cost.latency_ms_per_run,
       tokens: s.cost.tokens_per_run,
       tests: 13,
