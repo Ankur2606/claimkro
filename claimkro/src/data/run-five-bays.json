@@ -1,0 +1,2794 @@
+{
+  "runId": "five-bays-20261216133928",
+  "startedAt": "2026-12-16T13:39:28.108Z",
+  "durationMs": 0,
+  "provider": "model:gemini-2.5-flash",
+  "model": "gemini-2.5-flash",
+  "photos": [
+    {
+      "shelf": "Bay 01",
+      "path": "harness/photos/shelf-bay-01-626084d6.jpg"
+    },
+    {
+      "shelf": "Bay 02",
+      "path": "harness/photos/shelf-bay-02-d7560588.jpg"
+    },
+    {
+      "shelf": "Bay 03",
+      "path": "harness/photos/shelf-bay-03-2a190fc6.jpg"
+    },
+    {
+      "shelf": "Bay 04",
+      "path": "harness/photos/shelf-bay-04-0ba09117.jpg"
+    },
+    {
+      "shelf": "Bay 05",
+      "path": "harness/photos/shelf-bay-05-93c22974.jpg"
+    }
+  ],
+  "captures": [
+    {
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "provider": "model:gemini-2.5-flash",
+      "lines": 37,
+      "ms": 0,
+      "error": null
+    },
+    {
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "provider": "model:gemini-2.5-flash",
+      "lines": 19,
+      "ms": 0,
+      "error": null
+    },
+    {
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "provider": "model:gemini-2.5-flash",
+      "lines": 18,
+      "ms": 0,
+      "error": null
+    },
+    {
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "provider": "model:gemini-2.5-flash",
+      "lines": 16,
+      "ms": 0,
+      "error": null
+    },
+    {
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "provider": "model:gemini-2.5-flash",
+      "lines": 10,
+      "ms": 0,
+      "error": null
+    }
+  ],
+  "lines": [
+    {
+      "id": "p1-l1",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Red Label tea carton Tata Tea",
+      "labelRgb": "#C8102E",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Red Label tea carton Tata Tea"
+    },
+    {
+      "id": "p1-l2",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Brooke Bond tea carton Brooke Bond",
+      "labelRgb": "#B71C1C",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Brooke Bond tea carton Brooke Bond"
+    },
+    {
+      "id": "p1-l3",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Green Tea carton Lipton | loose green tea pouch | Tetley green tea box Tetley",
+      "labelRgb": "#3E8E41",
+      "qty": 3,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Green Tea carton Lipton | loose green tea pouch | Tetley green tea box Tetley"
+    },
+    {
+      "id": "p1-l4",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Horlicks bottle Horlicks | Horlicks jar Horlicks",
+      "labelRgb": "#1B5FA8",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Horlicks bottle Horlicks | Horlicks jar Horlicks"
+    },
+    {
+      "id": "p1-l5",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Bournvita bottle Bournvita",
+      "labelRgb": "#8B2C1F",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Bournvita bottle Bournvita"
+    },
+    {
+      "id": "p1-l6",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Complan carton Complan",
+      "labelRgb": "#E3B23C",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Complan carton Complan"
+    },
+    {
+      "id": "p1-l7",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Good Day biscuit carton Good Day | Britannia biscuit pouch Britannia",
+      "labelRgb": "#F2C230",
+      "qty": 4,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Good Day biscuit carton Good Day | Britannia biscuit pouch Britannia"
+    },
+    {
+      "id": "p1-l8",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Parle-G biscuit carton Parle-G",
+      "labelRgb": "#F5D33D",
+      "qty": 2,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Parle-G biscuit carton Parle-G"
+    },
+    {
+      "id": "p1-l9",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Marie Gold biscuit pouch Marie Gold",
+      "labelRgb": "#E8D06A",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Marie Gold biscuit pouch Marie Gold"
+    },
+    {
+      "id": "p1-l10",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Treat biscuit pouch Treat | Sunfeast biscuit pouch Sunfeast",
+      "labelRgb": "#B71C1C",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Treat biscuit pouch Treat | Sunfeast biscuit pouch Sunfeast"
+    },
+    {
+      "id": "p1-l11",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Hide & Seek biscuit pouch Hide & Seek",
+      "labelRgb": "#2C3E8C",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Hide & Seek biscuit pouch Hide & Seek"
+    },
+    {
+      "id": "p1-l12",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Dove soap box Dove | Lux soap box Lux | Lifebuoy soap box Lifebuoy",
+      "labelRgb": "#F5F1E8",
+      "qty": 12,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Dove soap box Dove | Lux soap box Lux | Lifebuoy soap box Lifebuoy"
+    },
+    {
+      "id": "p1-l13",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Dettol soap box Dettol",
+      "labelRgb": "#E8EDE3",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Dettol soap box Dettol"
+    },
+    {
+      "id": "p1-l14",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Cinthol soap box Cinthol",
+      "labelRgb": "#E8C33D",
+      "qty": 4,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Cinthol soap box Cinthol"
+    },
+    {
+      "id": "p1-l15",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "MDH Garam Masala box MDH | MDH Chana Masala box MDH | Catch Kitchen King masala box Catch",
+      "labelRgb": "#7A2E1F",
+      "qty": 3,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "MDH Garam Masala box MDH | MDH Chana Masala box MDH | Catch Kitchen King masala box Catch"
+    },
+    {
+      "id": "p1-l16",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Everest Turmeric Powder box Everest | Everest Red Chilli Powder box Everest",
+      "labelRgb": "#7A2E1F",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Everest Turmeric Powder box Everest | Everest Red Chilli Powder box Everest"
+    },
+    {
+      "id": "p1-l17",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Tata Salt pouch Tata Salt",
+      "labelRgb": "#EDEDED",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Tata Salt pouch Tata Salt"
+    },
+    {
+      "id": "p1-l18",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Aashirvaad atta bag Aashirvaad | loose red chilli powder bag",
+      "labelRgb": "#C8102E",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "L",
+      "printed": "Aashirvaad atta bag Aashirvaad | loose red chilli powder bag"
+    },
+    {
+      "id": "p1-l19",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Fortune rice bag Fortune",
+      "labelRgb": "#E8C33D",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Fortune rice bag Fortune"
+    },
+    {
+      "id": "p1-l20",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Tata Sampann toor dal bag Tata Sampann",
+      "labelRgb": "#2E7D32",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Tata Sampann toor dal bag Tata Sampann"
+    },
+    {
+      "id": "p1-l21",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "loose yellow dal bag",
+      "labelRgb": "#E0B84A",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose yellow dal bag"
+    },
+    {
+      "id": "p1-l22",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "loose green moong bag",
+      "labelRgb": "#B0AB56",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose green moong bag"
+    },
+    {
+      "id": "p1-l23",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "loose masoor dal bag",
+      "labelRgb": "#D05C2E",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose masoor dal bag"
+    },
+    {
+      "id": "p1-l24",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "loose yellow dal bag",
+      "labelRgb": "#E0B84A",
+      "qty": 2,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose yellow dal bag"
+    },
+    {
+      "id": "p1-l25",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "loose puffed rice bag",
+      "labelRgb": "#EFE7D2",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose puffed rice bag"
+    },
+    {
+      "id": "p1-l26",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "loose white grain bag",
+      "labelRgb": "#F5F3EC",
+      "qty": 2,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose white grain bag"
+    },
+    {
+      "id": "p1-l27",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Maggi noodles pouch Maggi",
+      "labelRgb": "#E8C33D",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Maggi noodles pouch Maggi"
+    },
+    {
+      "id": "p1-l28",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Kurkure pouch Kurkure",
+      "labelRgb": "#E8791F",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Kurkure pouch Kurkure"
+    },
+    {
+      "id": "p1-l29",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Lays chips pouch Lays",
+      "labelRgb": "#3E8E41",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Lays chips pouch Lays"
+    },
+    {
+      "id": "p1-l30",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Taj Mahal tea box Taj Mahal",
+      "labelRgb": "#1B3A6B",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Taj Mahal tea box Taj Mahal"
+    },
+    {
+      "id": "p1-l31",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Nescafe coffee jar Nescafe",
+      "labelRgb": "#3B2A20",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Nescafe coffee jar Nescafe"
+    },
+    {
+      "id": "p1-l32",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Surf Excel detergent powder pouch Surf Excel",
+      "labelRgb": "#1B4FA8",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Surf Excel detergent powder pouch Surf Excel"
+    },
+    {
+      "id": "p1-l33",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Vim dishwash bar carton Vim",
+      "labelRgb": "#3E8E41",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Vim dishwash bar carton Vim"
+    },
+    {
+      "id": "p1-l34",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Blue liquid bottle | Lizol surface cleaner bottle Lizol",
+      "labelRgb": "#2C6BB0",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Blue liquid bottle | Lizol surface cleaner bottle Lizol"
+    },
+    {
+      "id": "p1-l35",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Pink liquid bottle",
+      "labelRgb": "#CFE3F0",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "Pink liquid bottle"
+    },
+    {
+      "id": "p1-l36",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Colgate toothpaste box Colgate",
+      "labelRgb": "#C8102E",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Colgate toothpaste box Colgate"
+    },
+    {
+      "id": "p1-l37",
+      "photoIndex": 0,
+      "shelf": "Bay 01",
+      "rawText": "Harpic toilet cleaner bottle Harpic",
+      "labelRgb": "#1B4FA8",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Harpic toilet cleaner bottle Harpic"
+    },
+    {
+      "id": "p2-l1",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "small item carton",
+      "labelRgb": "#E3B23C",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "small item carton"
+    },
+    {
+      "id": "p2-l2",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "small item carton",
+      "labelRgb": "#1B3A6B",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "small item carton"
+    },
+    {
+      "id": "p2-l3",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "small item carton",
+      "labelRgb": "#2E7D32",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "small item carton"
+    },
+    {
+      "id": "p2-l4",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "soap bar Pears | pears soap carton Pears",
+      "labelRgb": "#E8B85A",
+      "qty": 4,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "soap bar Pears | pears soap carton Pears"
+    },
+    {
+      "id": "p2-l5",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "clinic plus sachet strip Clinic Plus",
+      "labelRgb": "#1B4FA8",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "clinic plus sachet strip Clinic Plus"
+    },
+    {
+      "id": "p2-l6",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "sunsilk sachet strip Sunsilk",
+      "labelRgb": "#8E2C6B",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "sunsilk sachet strip Sunsilk"
+    },
+    {
+      "id": "p2-l7",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "vatika sachet strip Vatika",
+      "labelRgb": "#2E7D32",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "vatika sachet strip Vatika"
+    },
+    {
+      "id": "p2-l8",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "nescafe sachet strip Nescafe",
+      "labelRgb": "#3B2A20",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "nescafe sachet strip Nescafe"
+    },
+    {
+      "id": "p2-l9",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "eno sachet strip Eno",
+      "labelRgb": "#3E8E41",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "eno sachet strip Eno"
+    },
+    {
+      "id": "p2-l10",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "soap bar Dove | soap carton",
+      "labelRgb": "#F5F1E8",
+      "qty": 6,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "soap bar Dove | soap carton"
+    },
+    {
+      "id": "p2-l11",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "colgate toothpaste carton Colgate",
+      "labelRgb": "#C8102E",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "colgate toothpaste carton Colgate"
+    },
+    {
+      "id": "p2-l12",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "center fresh sachet strip Center Fresh",
+      "labelRgb": "#1B7FC4",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "center fresh sachet strip Center Fresh"
+    },
+    {
+      "id": "p2-l13",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "dal jar",
+      "labelRgb": "#D8A93A",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "dal jar"
+    },
+    {
+      "id": "p2-l14",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "herb jar",
+      "labelRgb": "#5A3A22",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "herb jar"
+    },
+    {
+      "id": "p2-l15",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "herb jar",
+      "labelRgb": "#5A3A22",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "herb jar"
+    },
+    {
+      "id": "p2-l16",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "loose grain bag",
+      "labelRgb": "#C9A96A",
+      "qty": 3,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose grain bag"
+    },
+    {
+      "id": "p2-l17",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "loose grain bag",
+      "labelRgb": "#C9A96A",
+      "qty": 2,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose grain bag"
+    },
+    {
+      "id": "p2-l18",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "loose grain bag",
+      "labelRgb": "#B47A52",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose grain bag"
+    },
+    {
+      "id": "p2-l19",
+      "photoIndex": 1,
+      "shelf": "Bay 02",
+      "rawText": "open rice sack",
+      "labelRgb": "#F2F0E4",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "L",
+      "printed": "open rice sack"
+    },
+    {
+      "id": "p3-l1",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Amul ghee tin Amul",
+      "labelRgb": "#8C1F1F",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Amul ghee tin Amul"
+    },
+    {
+      "id": "p3-l2",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Nestle Milkmaid tin Nestle",
+      "labelRgb": "#2C6BB0",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Nestle Milkmaid tin Nestle"
+    },
+    {
+      "id": "p3-l3",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Saffola Gold oil tin Saffola",
+      "labelRgb": "#C9A227",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Saffola Gold oil tin Saffola"
+    },
+    {
+      "id": "p3-l4",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Tata Tea Agni tin Tata Tea",
+      "labelRgb": "#C8102E",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Tata Tea Agni tin Tata Tea"
+    },
+    {
+      "id": "p3-l5",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "BRU instant coffee tin BRU | gulab jamun glass jar | sev glass jar",
+      "labelRgb": "#5A3A22",
+      "qty": 4,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "BRU instant coffee tin BRU | gulab jamun glass jar | sev glass jar"
+    },
+    {
+      "id": "p3-l6",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "fried gram pouch",
+      "labelRgb": "#E8A33D",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "fried gram pouch"
+    },
+    {
+      "id": "p3-l7",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Aashirvaad atta pouch Aashirvaad",
+      "labelRgb": "#C8102E",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "L",
+      "printed": "Aashirvaad atta pouch Aashirvaad"
+    },
+    {
+      "id": "p3-l8",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Tata salt pouch Tata",
+      "labelRgb": "#EDEDED",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Tata salt pouch Tata"
+    },
+    {
+      "id": "p3-l9",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Sundrop oil pouch Sundrop",
+      "labelRgb": "#E8A33D",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Sundrop oil pouch Sundrop"
+    },
+    {
+      "id": "p3-l10",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Tata Sampann toor dal pouch Tata Sampann",
+      "labelRgb": "#2E7D32",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Tata Sampann toor dal pouch Tata Sampann"
+    },
+    {
+      "id": "p3-l11",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Fortune besan pouch Fortune",
+      "labelRgb": "#E8C33D",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Fortune besan pouch Fortune"
+    },
+    {
+      "id": "p3-l12",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "MTR Rava Idli pouch MTR",
+      "labelRgb": "#C8102E",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "MTR Rava Idli pouch MTR"
+    },
+    {
+      "id": "p3-l13",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Tide detergent pouch Tide",
+      "labelRgb": "#1B4FA8",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Tide detergent pouch Tide"
+    },
+    {
+      "id": "p3-l14",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "green masala pouch",
+      "labelRgb": "#7A2E1F",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "green masala pouch"
+    },
+    {
+      "id": "p3-l15",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Everest Ghot Masala pouch Everest",
+      "labelRgb": "#7A2E1F",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Everest Ghot Masala pouch Everest"
+    },
+    {
+      "id": "p3-l16",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "Maggi noodles packet Maggi",
+      "labelRgb": "#E8C33D",
+      "qty": 5,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Maggi noodles packet Maggi"
+    },
+    {
+      "id": "p3-l17",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "white sweets glass jar",
+      "labelRgb": "#A6402A",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "white sweets glass jar"
+    },
+    {
+      "id": "p3-l18",
+      "photoIndex": 2,
+      "shelf": "Bay 03",
+      "rawText": "grain glass jar",
+      "labelRgb": "#D8A93A",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "grain glass jar"
+    },
+    {
+      "id": "p4-l1",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "hanging masala pouch strip",
+      "labelRgb": "#7A2E1F",
+      "qty": 2,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "hanging masala pouch strip"
+    },
+    {
+      "id": "p4-l2",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "hanging spice pouch strip",
+      "labelRgb": "#2C3E8C",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "hanging spice pouch strip"
+    },
+    {
+      "id": "p4-l3",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose yellow dal bag | loose yellow split dal bag",
+      "labelRgb": "#D9A93A",
+      "qty": 2,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose yellow dal bag | loose yellow split dal bag"
+    },
+    {
+      "id": "p4-l4",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose masoor dal bag",
+      "labelRgb": "#D05C2E",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose masoor dal bag"
+    },
+    {
+      "id": "p4-l5",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose green moong bag",
+      "labelRgb": "#B0AB56",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose green moong bag"
+    },
+    {
+      "id": "p4-l6",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose white beans bag",
+      "labelRgb": "#E8E2CE",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose white beans bag"
+    },
+    {
+      "id": "p4-l7",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose black beans bag",
+      "labelRgb": "#4A4038",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose black beans bag"
+    },
+    {
+      "id": "p4-l8",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose grain bag",
+      "labelRgb": "#E3D6B4",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose grain bag"
+    },
+    {
+      "id": "p4-l9",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose white rice bag | white rice bag stack",
+      "labelRgb": "#F2F0E4",
+      "qty": 7,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "loose white rice bag | white rice bag stack"
+    },
+    {
+      "id": "p4-l10",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "atta bag | yellow dal bag | white atta bag",
+      "labelRgb": "#C8102E",
+      "qty": 4,
+      "confidence": 0.95,
+      "sizeClass": "L",
+      "printed": "atta bag | yellow dal bag | white atta bag"
+    },
+    {
+      "id": "p4-l11",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "grocery jars",
+      "labelRgb": "#D8A93A",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "grocery jars"
+    },
+    {
+      "id": "p4-l12",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "loose grain bag",
+      "labelRgb": "#C9AE86",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "loose grain bag"
+    },
+    {
+      "id": "p4-l13",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "open rice sack with scoop",
+      "labelRgb": "#F2F0E4",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "L",
+      "printed": "open rice sack with scoop"
+    },
+    {
+      "id": "p4-l14",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "open grain sack",
+      "labelRgb": "#E8E2CE",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "open grain sack"
+    },
+    {
+      "id": "p4-l15",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "open grain sack",
+      "labelRgb": "#E3D6B4",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "open grain sack"
+    },
+    {
+      "id": "p4-l16",
+      "photoIndex": 3,
+      "shelf": "Bay 04",
+      "rawText": "open grain sack",
+      "labelRgb": "#EFE7D2",
+      "qty": 1,
+      "confidence": 0.5,
+      "sizeClass": "M",
+      "printed": "open grain sack"
+    },
+    {
+      "id": "p5-l1",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Good Day biscuit Good Day",
+      "labelRgb": "#F2C230",
+      "qty": 5,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Good Day biscuit Good Day"
+    },
+    {
+      "id": "p5-l2",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Marie Gold biscuit Marie Gold",
+      "labelRgb": "#E8D06A",
+      "qty": 7,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Marie Gold biscuit Marie Gold"
+    },
+    {
+      "id": "p5-l3",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Bourbon biscuit Bourbon",
+      "labelRgb": "#7A3B22",
+      "qty": 7,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Bourbon biscuit Bourbon"
+    },
+    {
+      "id": "p5-l4",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Oreo biscuit Oreo | Tiger biscuit Tiger",
+      "labelRgb": "#B71C1C",
+      "qty": 15,
+      "confidence": 0.95,
+      "sizeClass": "S",
+      "printed": "Oreo biscuit Oreo | Tiger biscuit Tiger"
+    },
+    {
+      "id": "p5-l5",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Parle-G biscuit Parle-G",
+      "labelRgb": "#F5D33D",
+      "qty": 9,
+      "confidence": 0.5,
+      "sizeClass": "S",
+      "printed": "Parle-G biscuit Parle-G"
+    },
+    {
+      "id": "p5-l6",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Pepsi bottle Pepsi",
+      "labelRgb": "#1B3A6B",
+      "qty": 4,
+      "confidence": 0.95,
+      "sizeClass": "L",
+      "printed": "Pepsi bottle Pepsi"
+    },
+    {
+      "id": "p5-l7",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Sprite bottle Sprite",
+      "labelRgb": "#2E7D32",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "L",
+      "printed": "Sprite bottle Sprite"
+    },
+    {
+      "id": "p5-l8",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Fanta bottle Fanta",
+      "labelRgb": "#E8791F",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "L",
+      "printed": "Fanta bottle Fanta"
+    },
+    {
+      "id": "p5-l9",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Limca bottle Limca",
+      "labelRgb": "#3E8E41",
+      "qty": 1,
+      "confidence": 0.95,
+      "sizeClass": "L",
+      "printed": "Limca bottle Limca"
+    },
+    {
+      "id": "p5-l10",
+      "photoIndex": 4,
+      "shelf": "Bay 05",
+      "rawText": "Kinley water bottle Kinley",
+      "labelRgb": "#CFE3F0",
+      "qty": 2,
+      "confidence": 0.95,
+      "sizeClass": "M",
+      "printed": "Kinley water bottle Kinley"
+    }
+  ],
+  "quarantine": [],
+  "matches": [
+    {
+      "lineId": "p1-l1",
+      "skuCode": "TATA-RED-500",
+      "skuName": "Red Label Tea 500g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Red Label tea carton Tata Tea\" names TATA-RED-500"
+    },
+    {
+      "lineId": "p1-l2",
+      "skuCode": "BROOKE-500",
+      "skuName": "Brooke Bond 500g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Brooke Bond tea carton Brooke Bond\" names BROOKE-500"
+    },
+    {
+      "lineId": "p1-l3",
+      "skuCode": "LIPTON-GREEN",
+      "skuName": "Lipton Green Tea 25 bags",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Green Tea carton Lipton | loose green tea pouch | Tetley green tea box Tetley\" names LIPTON-GREEN"
+    },
+    {
+      "lineId": "p1-l4",
+      "skuCode": "HORLICKS-500",
+      "skuName": "Horlicks 500g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Horlicks bottle Horlicks | Horlicks jar Horlicks\" names HORLICKS-500"
+    },
+    {
+      "lineId": "p1-l5",
+      "skuCode": "BOURNVITA-500",
+      "skuName": "Bournvita 500g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Bournvita bottle Bournvita\" names BOURNVITA-500"
+    },
+    {
+      "lineId": "p1-l6",
+      "skuCode": "COMPLAN-500",
+      "skuName": "Complan 500g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Complan carton Complan\" names COMPLAN-500"
+    },
+    {
+      "lineId": "p1-l7",
+      "skuCode": "GOLD-DAY-120",
+      "skuName": "Good Day Cashew 120g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Good Day biscuit carton Good Day | Britannia biscuit pouch Britannia\" names GOLD-DAY-120"
+    },
+    {
+      "lineId": "p1-l8",
+      "skuCode": "PARLEG-100",
+      "skuName": "Parle-G 100g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Parle-G biscuit carton Parle-G\" names PARLEG-100"
+    },
+    {
+      "lineId": "p1-l9",
+      "skuCode": "MARIE-250",
+      "skuName": "Marie Gold 250g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Marie Gold biscuit pouch Marie Gold\" names MARIE-250"
+    },
+    {
+      "lineId": "p1-l10",
+      "skuCode": "TIGER-100",
+      "skuName": "Tiger Biscuit 100g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Treat biscuit pouch Treat | Sunfeast biscuit pouch Sunfeast\" names TIGER-100"
+    },
+    {
+      "lineId": "p1-l11",
+      "skuCode": "HIDE-SEEK-100",
+      "skuName": "Hide and Seek 100g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Hide & Seek biscuit pouch Hide & Seek\" names HIDE-SEEK-100"
+    },
+    {
+      "lineId": "p1-l12",
+      "skuCode": "DOVE-100",
+      "skuName": "Dove Soap 100g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Dove soap box Dove | Lux soap box Lux | Lifebuoy soap box Lifebuoy\" names DOVE-100"
+    },
+    {
+      "lineId": "p1-l13",
+      "skuCode": "DETTOL-125",
+      "skuName": "Dettol Soap 125g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Dettol soap box Dettol\" names DETTOL-125"
+    },
+    {
+      "lineId": "p1-l14",
+      "skuCode": "CINTHOL-100",
+      "skuName": "Cinthol Soap 100g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Cinthol soap box Cinthol\" names CINTHOL-100"
+    },
+    {
+      "lineId": "p1-l15",
+      "skuCode": "EVEREST-CHHOLE",
+      "skuName": "Everest Chhole Masala 100g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"MDH Garam Masala box MDH | MDH Chana Masala box MDH | Catch Kitchen King masala box Catch\" names EVEREST-CHHOLE"
+    },
+    {
+      "lineId": "p1-l16",
+      "skuCode": "EVEREST-CHHOLE",
+      "skuName": "Everest Chhole Masala 100g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Everest Turmeric Powder box Everest | Everest Red Chilli Powder box Everest\" names EVEREST-CHHOLE"
+    },
+    {
+      "lineId": "p1-l17",
+      "skuCode": "TATA-SALT-1K",
+      "skuName": "Tata Salt 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Tata Salt pouch Tata Salt\" names TATA-SALT-1K"
+    },
+    {
+      "lineId": "p1-l18",
+      "skuCode": "AASH-ATTA-5K",
+      "skuName": "Aashirvaad Atta 5kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Aashirvaad atta bag Aashirvaad | loose red chilli powder bag\" names AASH-ATTA-5K"
+    },
+    {
+      "lineId": "p1-l19",
+      "skuCode": "FORTUNE-OIL-1L",
+      "skuName": "Fortune Oil 1L",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Fortune rice bag Fortune\" names FORTUNE-OIL-1L"
+    },
+    {
+      "lineId": "p1-l20",
+      "skuCode": "SAMPANN-TOOR-1K",
+      "skuName": "Tata Sampann Toor Dal 1kg",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Tata Sampann toor dal bag Tata Sampann\" names SAMPANN-TOOR-1K"
+    },
+    {
+      "lineId": "p1-l21",
+      "skuCode": "CHANA-DAL-1K",
+      "skuName": "Chana Dal loose 1kg",
+      "method": "colour",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose yellow dal bag\" is placed by shape and colour as CHANA-DAL-1K"
+    },
+    {
+      "lineId": "p1-l22",
+      "skuCode": "MOONG-1K",
+      "skuName": "Sabut Moong 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose green moong bag\" names MOONG-1K"
+    },
+    {
+      "lineId": "p1-l23",
+      "skuCode": "MASOOR-1K",
+      "skuName": "Masoor Dal 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose masoor dal bag\" names MASOOR-1K"
+    },
+    {
+      "lineId": "p1-l24",
+      "skuCode": "CHANA-DAL-1K",
+      "skuName": "Chana Dal loose 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose yellow dal bag\" is placed by shape and colour as CHANA-DAL-1K"
+    },
+    {
+      "lineId": "p1-l25",
+      "skuCode": "POHA-1K",
+      "skuName": "Poha 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose puffed rice bag\" names POHA-1K"
+    },
+    {
+      "lineId": "p1-l26",
+      "skuCode": "SUGAR-1K",
+      "skuName": "Sugar 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose white grain bag\" is placed by shape and colour as SUGAR-1K"
+    },
+    {
+      "lineId": "p1-l27",
+      "skuCode": "MAGGI-70",
+      "skuName": "Maggi 70g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Maggi noodles pouch Maggi\" names MAGGI-70"
+    },
+    {
+      "lineId": "p1-l28",
+      "skuCode": "KURKURE-90",
+      "skuName": "Kurkure 90g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Kurkure pouch Kurkure\" names KURKURE-90"
+    },
+    {
+      "lineId": "p1-l29",
+      "skuCode": "LAYS-52",
+      "skuName": "Lay's 52g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Lays chips pouch Lays\" names LAYS-52"
+    },
+    {
+      "lineId": "p1-l30",
+      "skuCode": "TAJ-500",
+      "skuName": "Taj Mahal Tea 500g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Taj Mahal tea box Taj Mahal\" names TAJ-500"
+    },
+    {
+      "lineId": "p1-l31",
+      "skuCode": "NESCAFE-200",
+      "skuName": "Nescafe Classic 200g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Nescafe coffee jar Nescafe\" names NESCAFE-200"
+    },
+    {
+      "lineId": "p1-l32",
+      "skuCode": "SURF-1K",
+      "skuName": "Surf Excel 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Surf Excel detergent powder pouch Surf Excel\" names SURF-1K"
+    },
+    {
+      "lineId": "p1-l33",
+      "skuCode": "VIM-BAR-300",
+      "skuName": "Vim Bar 300g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Vim dishwash bar carton Vim\" names VIM-BAR-300"
+    },
+    {
+      "lineId": "p1-l34",
+      "skuCode": "LIZOL-1L",
+      "skuName": "Lizol 1L",
+      "method": "colour",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Blue liquid bottle | Lizol surface cleaner bottle Lizol\" is placed by shape and colour as LIZOL-1L"
+    },
+    {
+      "lineId": "p1-l35",
+      "skuCode": "KINLEY-1L",
+      "skuName": "Kinley Water 1L",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Pink liquid bottle\" is placed by shape and colour as KINLEY-1L"
+    },
+    {
+      "lineId": "p1-l36",
+      "skuCode": "COLGATE-200",
+      "skuName": "Colgate Strong 200g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Colgate toothpaste box Colgate\" names COLGATE-200"
+    },
+    {
+      "lineId": "p1-l37",
+      "skuCode": "HARPIC-1L",
+      "skuName": "Harpic 1L",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Harpic toilet cleaner bottle Harpic\" names HARPIC-1L"
+    },
+    {
+      "lineId": "p2-l1",
+      "skuCode": "COMPLAN-500",
+      "skuName": "Complan 500g",
+      "method": "colour",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"small item carton\" is placed by shape and colour as COMPLAN-500"
+    },
+    {
+      "lineId": "p2-l2",
+      "skuCode": "TAJ-500",
+      "skuName": "Taj Mahal Tea 500g",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"small item carton\" is placed by shape and colour as TAJ-500"
+    },
+    {
+      "lineId": "p2-l3",
+      "skuCode": "TETLEY-GREEN",
+      "skuName": "Tetley Green Tea 25 bags",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"small item carton\" is placed by shape and colour as TETLEY-GREEN"
+    },
+    {
+      "lineId": "p2-l4",
+      "skuCode": "PEARS-125",
+      "skuName": "Pears Soap 125g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"soap bar Pears | pears soap carton Pears\" names PEARS-125"
+    },
+    {
+      "lineId": "p2-l5",
+      "skuCode": "CLINIC-STRIP",
+      "skuName": "Clinic Plus sachets",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"clinic plus sachet strip Clinic Plus\" names CLINIC-STRIP"
+    },
+    {
+      "lineId": "p2-l6",
+      "skuCode": "SUNSILK-STRIP",
+      "skuName": "Sunsilk sachets",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"sunsilk sachet strip Sunsilk\" names SUNSILK-STRIP"
+    },
+    {
+      "lineId": "p2-l7",
+      "skuCode": "VATIKA-STRIP",
+      "skuName": "Vatika sachets",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"vatika sachet strip Vatika\" names VATIKA-STRIP"
+    },
+    {
+      "lineId": "p2-l8",
+      "skuCode": "NESCAFE-200",
+      "skuName": "Nescafe Classic 200g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"nescafe sachet strip Nescafe\" names NESCAFE-200"
+    },
+    {
+      "lineId": "p2-l9",
+      "skuCode": "ENO-STRIP",
+      "skuName": "Eno sachets",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"eno sachet strip Eno\" names ENO-STRIP"
+    },
+    {
+      "lineId": "p2-l10",
+      "skuCode": "DOVE-100",
+      "skuName": "Dove Soap 100g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"soap bar Dove | soap carton\" names DOVE-100"
+    },
+    {
+      "lineId": "p2-l11",
+      "skuCode": "COLGATE-200",
+      "skuName": "Colgate Strong 200g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"colgate toothpaste carton Colgate\" names COLGATE-200"
+    },
+    {
+      "lineId": "p2-l12",
+      "skuCode": "CENTRE-STRIP",
+      "skuName": "Center Fresh strips",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"center fresh sachet strip Center Fresh\" names CENTRE-STRIP"
+    },
+    {
+      "lineId": "p2-l13",
+      "skuCode": "PICKLE-LEMON-500",
+      "skuName": "Lemon Pickle 500g",
+      "method": "colour",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"dal jar\" is placed by shape and colour as PICKLE-LEMON-500"
+    },
+    {
+      "lineId": "p2-l14",
+      "skuCode": "BRU-500",
+      "skuName": "Bru Instant Coffee 500g",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"herb jar\" is placed by shape and colour as BRU-500"
+    },
+    {
+      "lineId": "p2-l15",
+      "skuCode": "BRU-500",
+      "skuName": "Bru Instant Coffee 500g",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"herb jar\" is placed by shape and colour as BRU-500"
+    },
+    {
+      "lineId": "p2-l16",
+      "skuCode": "WHEAT-1K",
+      "skuName": "Gehu 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose grain bag\" is placed by shape and colour as WHEAT-1K"
+    },
+    {
+      "lineId": "p2-l17",
+      "skuCode": "WHEAT-1K",
+      "skuName": "Gehu 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose grain bag\" is placed by shape and colour as WHEAT-1K"
+    },
+    {
+      "lineId": "p2-l18",
+      "skuCode": "PEANUT-1K",
+      "skuName": "Moongphali 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose grain bag\" is placed by shape and colour as PEANUT-1K"
+    },
+    {
+      "lineId": "p2-l19",
+      "skuCode": "RICE-SACK-25",
+      "skuName": "Rice sack 25kg",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"open rice sack\" names RICE-SACK-25"
+    },
+    {
+      "lineId": "p3-l1",
+      "skuCode": "AMUL-GHEE-1L",
+      "skuName": "Amul Pure Ghee 1L",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Amul ghee tin Amul\" names AMUL-GHEE-1L"
+    },
+    {
+      "lineId": "p3-l2",
+      "skuCode": "MILKMAID-400",
+      "skuName": "Milkmaid 400g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Nestle Milkmaid tin Nestle\" names MILKMAID-400"
+    },
+    {
+      "lineId": "p3-l3",
+      "skuCode": "SAFFOLA-1L",
+      "skuName": "Saffola Gold Oil 1L",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Saffola Gold oil tin Saffola\" names SAFFOLA-1L"
+    },
+    {
+      "lineId": "p3-l4",
+      "skuCode": "TATA-RED-500",
+      "skuName": "Red Label Tea 500g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Tata Tea Agni tin Tata Tea\" names TATA-RED-500"
+    },
+    {
+      "lineId": "p3-l5",
+      "skuCode": "BRU-500",
+      "skuName": "Bru Instant Coffee 500g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"BRU instant coffee tin BRU | gulab jamun glass jar | sev glass jar\" names BRU-500"
+    },
+    {
+      "lineId": "p3-l6",
+      "skuCode": "SUNDROP-1L",
+      "skuName": "Sundrop Oil 1L",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"fried gram pouch\" is placed by shape and colour as SUNDROP-1L"
+    },
+    {
+      "lineId": "p3-l7",
+      "skuCode": "AASH-ATTA-5K",
+      "skuName": "Aashirvaad Atta 5kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Aashirvaad atta pouch Aashirvaad\" names AASH-ATTA-5K"
+    },
+    {
+      "lineId": "p3-l8",
+      "skuCode": "TATA-SALT-1K",
+      "skuName": "Tata Salt 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Tata salt pouch Tata\" names TATA-SALT-1K"
+    },
+    {
+      "lineId": "p3-l9",
+      "skuCode": "SUNDROP-1L",
+      "skuName": "Sundrop Oil 1L",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Sundrop oil pouch Sundrop\" names SUNDROP-1L"
+    },
+    {
+      "lineId": "p3-l10",
+      "skuCode": "SAMPANN-TOOR-1K",
+      "skuName": "Tata Sampann Toor Dal 1kg",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Tata Sampann toor dal pouch Tata Sampann\" names SAMPANN-TOOR-1K"
+    },
+    {
+      "lineId": "p3-l11",
+      "skuCode": "FORTUNE-OIL-1L",
+      "skuName": "Fortune Oil 1L",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Fortune besan pouch Fortune\" names FORTUNE-OIL-1L"
+    },
+    {
+      "lineId": "p3-l12",
+      "skuCode": "MTR-RAVA",
+      "skuName": "MTR Rava Idli 200g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"MTR Rava Idli pouch MTR\" names MTR-RAVA"
+    },
+    {
+      "lineId": "p3-l13",
+      "skuCode": "SURF-1K",
+      "skuName": "Surf Excel 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Tide detergent pouch Tide\" names SURF-1K"
+    },
+    {
+      "lineId": "p3-l14",
+      "skuCode": "EVEREST-CHHOLE",
+      "skuName": "Everest Chhole Masala 100g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"green masala pouch\" names EVEREST-CHHOLE"
+    },
+    {
+      "lineId": "p3-l15",
+      "skuCode": "EVEREST-CHHOLE",
+      "skuName": "Everest Chhole Masala 100g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Everest Ghot Masala pouch Everest\" names EVEREST-CHHOLE"
+    },
+    {
+      "lineId": "p3-l16",
+      "skuCode": "MAGGI-70",
+      "skuName": "Maggi 70g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Maggi noodles packet Maggi\" names MAGGI-70"
+    },
+    {
+      "lineId": "p3-l17",
+      "skuCode": "PICKLE-MIX-500",
+      "skuName": "Mixed Pickle 500g",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"white sweets glass jar\" is placed by shape and colour as PICKLE-MIX-500"
+    },
+    {
+      "lineId": "p3-l18",
+      "skuCode": "PICKLE-LEMON-500",
+      "skuName": "Lemon Pickle 500g",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"grain glass jar\" is placed by shape and colour as PICKLE-LEMON-500"
+    },
+    {
+      "lineId": "p4-l1",
+      "skuCode": "EVEREST-CHHOLE",
+      "skuName": "Everest Chhole Masala 100g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"hanging masala pouch strip\" names EVEREST-CHHOLE"
+    },
+    {
+      "lineId": "p4-l2",
+      "skuCode": "HIDE-SEEK-100",
+      "skuName": "Hide and Seek 100g",
+      "method": "colour",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"hanging spice pouch strip\" is placed by shape and colour as HIDE-SEEK-100"
+    },
+    {
+      "lineId": "p4-l3",
+      "skuCode": "TOOR-LOOSE-1K",
+      "skuName": "Toor Dal loose 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose yellow dal bag | loose yellow split dal bag\" is placed by shape and colour as TOOR-LOOSE-1K"
+    },
+    {
+      "lineId": "p4-l4",
+      "skuCode": "MASOOR-1K",
+      "skuName": "Masoor Dal 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose masoor dal bag\" names MASOOR-1K"
+    },
+    {
+      "lineId": "p4-l5",
+      "skuCode": "MOONG-1K",
+      "skuName": "Sabut Moong 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose green moong bag\" names MOONG-1K"
+    },
+    {
+      "lineId": "p4-l6",
+      "skuCode": "WHITE-PEAS-1K",
+      "skuName": "Safed Matar 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose white beans bag\" is placed by shape and colour as WHITE-PEAS-1K"
+    },
+    {
+      "lineId": "p4-l7",
+      "skuCode": "URAD-1K",
+      "skuName": "Urad Dal 1kg",
+      "method": "colour",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose black beans bag\" is placed by shape and colour as URAD-1K"
+    },
+    {
+      "lineId": "p4-l8",
+      "skuCode": "CHANA-WHOLE-1K",
+      "skuName": "Kabuli Chana 1kg",
+      "method": "colour",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose grain bag\" is placed by shape and colour as CHANA-WHOLE-1K"
+    },
+    {
+      "lineId": "p4-l9",
+      "skuCode": "RICE-LOOSE-1K",
+      "skuName": "Rice loose 1kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"loose white rice bag | white rice bag stack\" names RICE-LOOSE-1K"
+    },
+    {
+      "lineId": "p4-l10",
+      "skuCode": "AASH-ATTA-5K",
+      "skuName": "Aashirvaad Atta 5kg",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"atta bag | yellow dal bag | white atta bag\" names AASH-ATTA-5K"
+    },
+    {
+      "lineId": "p4-l11",
+      "skuCode": "PICKLE-LEMON-500",
+      "skuName": "Lemon Pickle 500g",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"grocery jars\" is placed by shape and colour as PICKLE-LEMON-500"
+    },
+    {
+      "lineId": "p4-l12",
+      "skuCode": "SATTU-1K",
+      "skuName": "Sattu 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"loose grain bag\" is placed by shape and colour as SATTU-1K"
+    },
+    {
+      "lineId": "p4-l13",
+      "skuCode": "RICE-SACK-25",
+      "skuName": "Rice sack 25kg",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"open rice sack with scoop\" names RICE-SACK-25"
+    },
+    {
+      "lineId": "p4-l14",
+      "skuCode": "WHITE-PEAS-1K",
+      "skuName": "Safed Matar 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"open grain sack\" is placed by shape and colour as WHITE-PEAS-1K"
+    },
+    {
+      "lineId": "p4-l15",
+      "skuCode": "CHANA-WHOLE-1K",
+      "skuName": "Kabuli Chana 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"open grain sack\" is placed by shape and colour as CHANA-WHOLE-1K"
+    },
+    {
+      "lineId": "p4-l16",
+      "skuCode": "POHA-1K",
+      "skuName": "Poha 1kg",
+      "method": "colour",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"open grain sack\" is placed by shape and colour as POHA-1K"
+    },
+    {
+      "lineId": "p5-l1",
+      "skuCode": "GOLD-DAY-120",
+      "skuName": "Good Day Cashew 120g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Good Day biscuit Good Day\" names GOLD-DAY-120"
+    },
+    {
+      "lineId": "p5-l2",
+      "skuCode": "MARIE-250",
+      "skuName": "Marie Gold 250g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Marie Gold biscuit Marie Gold\" names MARIE-250"
+    },
+    {
+      "lineId": "p5-l3",
+      "skuCode": "BOURBON-150",
+      "skuName": "Bourbon 150g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Bourbon biscuit Bourbon\" names BOURBON-150"
+    },
+    {
+      "lineId": "p5-l4",
+      "skuCode": "TIGER-100",
+      "skuName": "Tiger Biscuit 100g",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Oreo biscuit Oreo | Tiger biscuit Tiger\" names TIGER-100"
+    },
+    {
+      "lineId": "p5-l5",
+      "skuCode": "PARLEG-100",
+      "skuName": "Parle-G 100g",
+      "method": "named",
+      "score": 0.5,
+      "ambiguousWith": [],
+      "reason": "\"Parle-G biscuit Parle-G\" names PARLEG-100"
+    },
+    {
+      "lineId": "p5-l6",
+      "skuCode": "PEPSI-750",
+      "skuName": "Pepsi 750ml",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Pepsi bottle Pepsi\" names PEPSI-750"
+    },
+    {
+      "lineId": "p5-l7",
+      "skuCode": "SPRITE-750",
+      "skuName": "Sprite 750ml",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Sprite bottle Sprite\" names SPRITE-750"
+    },
+    {
+      "lineId": "p5-l8",
+      "skuCode": "FANTA-750",
+      "skuName": "Fanta 750ml",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Fanta bottle Fanta\" names FANTA-750"
+    },
+    {
+      "lineId": "p5-l9",
+      "skuCode": "LIMCA-750",
+      "skuName": "Limca 750ml",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Limca bottle Limca\" names LIMCA-750"
+    },
+    {
+      "lineId": "p5-l10",
+      "skuCode": "KINLEY-1L",
+      "skuName": "Kinley Water 1L",
+      "method": "named",
+      "score": 0.95,
+      "ambiguousWith": [],
+      "reason": "\"Kinley water bottle Kinley\" names KINLEY-1L"
+    }
+  ],
+  "judgments": [
+    {
+      "lineId": "p1-l1",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l2",
+      "decision": "accept",
+      "reason": "accepted at 238 rupees a unit"
+    },
+    {
+      "lineId": "p1-l3",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l4",
+      "decision": "accept",
+      "reason": "accepted at 256 rupees a unit"
+    },
+    {
+      "lineId": "p1-l5",
+      "decision": "accept",
+      "reason": "accepted at 243 rupees a unit"
+    },
+    {
+      "lineId": "p1-l6",
+      "decision": "accept",
+      "reason": "accepted at 279 rupees a unit"
+    },
+    {
+      "lineId": "p1-l7",
+      "decision": "accept",
+      "reason": "accepted at 27 rupees a unit"
+    },
+    {
+      "lineId": "p1-l8",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l9",
+      "decision": "accept",
+      "reason": "accepted at 36 rupees a unit"
+    },
+    {
+      "lineId": "p1-l10",
+      "decision": "accept",
+      "reason": "accepted at 18 rupees a unit"
+    },
+    {
+      "lineId": "p1-l11",
+      "decision": "accept",
+      "reason": "accepted at 27 rupees a unit"
+    },
+    {
+      "lineId": "p1-l12",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l13",
+      "decision": "accept",
+      "reason": "accepted at 50 rupees a unit"
+    },
+    {
+      "lineId": "p1-l14",
+      "decision": "accept",
+      "reason": "accepted at 45 rupees a unit"
+    },
+    {
+      "lineId": "p1-l15",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l16",
+      "decision": "accept",
+      "reason": "accepted at 72 rupees a unit"
+    },
+    {
+      "lineId": "p1-l17",
+      "decision": "accept",
+      "reason": "accepted at 25 rupees a unit"
+    },
+    {
+      "lineId": "p1-l18",
+      "decision": "accept",
+      "reason": "accepted at 251 rupees a unit"
+    },
+    {
+      "lineId": "p1-l19",
+      "decision": "accept",
+      "reason": "accepted at 148 rupees a unit"
+    },
+    {
+      "lineId": "p1-l20",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l21",
+      "decision": "accept",
+      "reason": "accepted at 88 rupees a unit"
+    },
+    {
+      "lineId": "p1-l22",
+      "decision": "accept",
+      "reason": "accepted at 112 rupees a unit"
+    },
+    {
+      "lineId": "p1-l23",
+      "decision": "accept",
+      "reason": "accepted at 98 rupees a unit"
+    },
+    {
+      "lineId": "p1-l24",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l25",
+      "decision": "accept",
+      "reason": "accepted at 55 rupees a unit"
+    },
+    {
+      "lineId": "p1-l26",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l27",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l28",
+      "decision": "accept",
+      "reason": "accepted at 18 rupees a unit"
+    },
+    {
+      "lineId": "p1-l29",
+      "decision": "accept",
+      "reason": "accepted at 18 rupees a unit"
+    },
+    {
+      "lineId": "p1-l30",
+      "decision": "accept",
+      "reason": "accepted at 297 rupees a unit"
+    },
+    {
+      "lineId": "p1-l31",
+      "decision": "accept",
+      "reason": "accepted at 324 rupees a unit"
+    },
+    {
+      "lineId": "p1-l32",
+      "decision": "accept",
+      "reason": "accepted at 198 rupees a unit"
+    },
+    {
+      "lineId": "p1-l33",
+      "decision": "accept",
+      "reason": "accepted at 27 rupees a unit"
+    },
+    {
+      "lineId": "p1-l34",
+      "decision": "accept",
+      "reason": "accepted at 189 rupees a unit"
+    },
+    {
+      "lineId": "p1-l35",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p1-l36",
+      "decision": "accept",
+      "reason": "accepted at 104 rupees a unit"
+    },
+    {
+      "lineId": "p1-l37",
+      "decision": "accept",
+      "reason": "accepted at 167 rupees a unit"
+    },
+    {
+      "lineId": "p2-l1",
+      "decision": "accept",
+      "reason": "accepted at 279 rupees a unit"
+    },
+    {
+      "lineId": "p2-l2",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l3",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l4",
+      "decision": "accept",
+      "reason": "accepted at 63 rupees a unit"
+    },
+    {
+      "lineId": "p2-l5",
+      "decision": "accept",
+      "reason": "accepted at 9 rupees a unit"
+    },
+    {
+      "lineId": "p2-l6",
+      "decision": "accept",
+      "reason": "accepted at 9 rupees a unit"
+    },
+    {
+      "lineId": "p2-l7",
+      "decision": "accept",
+      "reason": "accepted at 9 rupees a unit"
+    },
+    {
+      "lineId": "p2-l8",
+      "decision": "accept",
+      "reason": "accepted at 324 rupees a unit"
+    },
+    {
+      "lineId": "p2-l9",
+      "decision": "accept",
+      "reason": "accepted at 9 rupees a unit"
+    },
+    {
+      "lineId": "p2-l10",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l11",
+      "decision": "accept",
+      "reason": "accepted at 104 rupees a unit"
+    },
+    {
+      "lineId": "p2-l12",
+      "decision": "accept",
+      "reason": "accepted at 9 rupees a unit"
+    },
+    {
+      "lineId": "p2-l13",
+      "decision": "accept",
+      "reason": "accepted at 82 rupees a unit"
+    },
+    {
+      "lineId": "p2-l14",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l15",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l16",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l17",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l18",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p2-l19",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p3-l1",
+      "decision": "accept",
+      "reason": "accepted at 576 rupees a unit"
+    },
+    {
+      "lineId": "p3-l2",
+      "decision": "accept",
+      "reason": "accepted at 171 rupees a unit"
+    },
+    {
+      "lineId": "p3-l3",
+      "decision": "accept",
+      "reason": "accepted at 171 rupees a unit"
+    },
+    {
+      "lineId": "p3-l4",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p3-l5",
+      "decision": "accept",
+      "reason": "accepted at 432 rupees a unit"
+    },
+    {
+      "lineId": "p3-l6",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p3-l7",
+      "decision": "accept",
+      "reason": "accepted at 251 rupees a unit"
+    },
+    {
+      "lineId": "p3-l8",
+      "decision": "accept",
+      "reason": "accepted at 25 rupees a unit"
+    },
+    {
+      "lineId": "p3-l9",
+      "decision": "accept",
+      "reason": "accepted at 148 rupees a unit"
+    },
+    {
+      "lineId": "p3-l10",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p3-l11",
+      "decision": "accept",
+      "reason": "accepted at 148 rupees a unit"
+    },
+    {
+      "lineId": "p3-l12",
+      "decision": "accept",
+      "reason": "accepted at 59 rupees a unit"
+    },
+    {
+      "lineId": "p3-l13",
+      "decision": "accept",
+      "reason": "accepted at 198 rupees a unit"
+    },
+    {
+      "lineId": "p3-l14",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p3-l15",
+      "decision": "accept",
+      "reason": "accepted at 72 rupees a unit"
+    },
+    {
+      "lineId": "p3-l16",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p3-l17",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p3-l18",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l1",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l2",
+      "decision": "accept",
+      "reason": "accepted at 27 rupees a unit"
+    },
+    {
+      "lineId": "p4-l3",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l4",
+      "decision": "accept",
+      "reason": "accepted at 98 rupees a unit"
+    },
+    {
+      "lineId": "p4-l5",
+      "decision": "accept",
+      "reason": "accepted at 112 rupees a unit"
+    },
+    {
+      "lineId": "p4-l6",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l7",
+      "decision": "accept",
+      "reason": "accepted at 124 rupees a unit"
+    },
+    {
+      "lineId": "p4-l8",
+      "decision": "accept",
+      "reason": "accepted at 105 rupees a unit"
+    },
+    {
+      "lineId": "p4-l9",
+      "decision": "accept",
+      "reason": "accepted at 52 rupees a unit"
+    },
+    {
+      "lineId": "p4-l10",
+      "decision": "accept",
+      "reason": "accepted at 251 rupees a unit"
+    },
+    {
+      "lineId": "p4-l11",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l12",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l13",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l14",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l15",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p4-l16",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p5-l1",
+      "decision": "accept",
+      "reason": "accepted at 27 rupees a unit"
+    },
+    {
+      "lineId": "p5-l2",
+      "decision": "accept",
+      "reason": "accepted at 36 rupees a unit"
+    },
+    {
+      "lineId": "p5-l3",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p5-l4",
+      "decision": "accept",
+      "reason": "accepted at 18 rupees a unit"
+    },
+    {
+      "lineId": "p5-l5",
+      "decision": "ask",
+      "reason": "went back to the merchant as a question"
+    },
+    {
+      "lineId": "p5-l6",
+      "decision": "accept",
+      "reason": "accepted at 34 rupees a unit"
+    },
+    {
+      "lineId": "p5-l7",
+      "decision": "accept",
+      "reason": "accepted at 34 rupees a unit"
+    },
+    {
+      "lineId": "p5-l8",
+      "decision": "accept",
+      "reason": "accepted at 34 rupees a unit"
+    },
+    {
+      "lineId": "p5-l9",
+      "decision": "accept",
+      "reason": "accepted at 34 rupees a unit"
+    },
+    {
+      "lineId": "p5-l10",
+      "decision": "accept",
+      "reason": "accepted at 17 rupees a unit"
+    }
+  ],
+  "questions": [
+    {
+      "lineId": "p1-l1",
+      "shelf": "Bay 01",
+      "asked": "1 Red Label tea carton Tata Tea hai?"
+    },
+    {
+      "lineId": "p1-l3",
+      "shelf": "Bay 01",
+      "asked": "3 Green Tea carton Lipton | loose green tea pouch | Tetley green tea box Tetley hai?"
+    },
+    {
+      "lineId": "p1-l8",
+      "shelf": "Bay 01",
+      "asked": "2 Parle-G biscuit carton Parle-G hai?"
+    },
+    {
+      "lineId": "p1-l12",
+      "shelf": "Bay 01",
+      "asked": "12 Dove soap box Dove | Lux soap box Lux | Lifebuoy soap box Lifebuoy hai?"
+    },
+    {
+      "lineId": "p1-l15",
+      "shelf": "Bay 01",
+      "asked": "3 MDH Garam Masala box MDH | MDH Chana Masala box MDH | Catch Kitchen King masala box Catch hai?"
+    },
+    {
+      "lineId": "p1-l20",
+      "shelf": "Bay 01",
+      "asked": "1 Tata Sampann toor dal bag Tata Sampann hai?"
+    },
+    {
+      "lineId": "p1-l24",
+      "shelf": "Bay 01",
+      "asked": "2 loose yellow dal bag hai?"
+    },
+    {
+      "lineId": "p1-l26",
+      "shelf": "Bay 01",
+      "asked": "2 loose white grain bag hai?"
+    },
+    {
+      "lineId": "p1-l27",
+      "shelf": "Bay 01",
+      "asked": "1 Maggi noodles pouch Maggi hai?"
+    },
+    {
+      "lineId": "p1-l35",
+      "shelf": "Bay 01",
+      "asked": "1 Pink liquid bottle hai?"
+    },
+    {
+      "lineId": "p2-l2",
+      "shelf": "Bay 02",
+      "asked": "1 small item carton hai?"
+    },
+    {
+      "lineId": "p2-l3",
+      "shelf": "Bay 02",
+      "asked": "1 small item carton hai?"
+    },
+    {
+      "lineId": "p2-l10",
+      "shelf": "Bay 02",
+      "asked": "6 soap bar Dove | soap carton hai?"
+    },
+    {
+      "lineId": "p2-l14",
+      "shelf": "Bay 02",
+      "asked": "1 herb jar hai?"
+    },
+    {
+      "lineId": "p2-l15",
+      "shelf": "Bay 02",
+      "asked": "1 herb jar hai?"
+    },
+    {
+      "lineId": "p2-l16",
+      "shelf": "Bay 02",
+      "asked": "3 loose grain bag hai?"
+    },
+    {
+      "lineId": "p2-l17",
+      "shelf": "Bay 02",
+      "asked": "2 loose grain bag hai?"
+    },
+    {
+      "lineId": "p2-l18",
+      "shelf": "Bay 02",
+      "asked": "1 loose grain bag hai?"
+    },
+    {
+      "lineId": "p2-l19",
+      "shelf": "Bay 02",
+      "asked": "1 open rice sack hai?"
+    },
+    {
+      "lineId": "p3-l4",
+      "shelf": "Bay 03",
+      "asked": "1 Tata Tea Agni tin Tata Tea hai?"
+    },
+    {
+      "lineId": "p3-l6",
+      "shelf": "Bay 03",
+      "asked": "1 fried gram pouch hai?"
+    },
+    {
+      "lineId": "p3-l10",
+      "shelf": "Bay 03",
+      "asked": "1 Tata Sampann toor dal pouch Tata Sampann hai?"
+    },
+    {
+      "lineId": "p3-l14",
+      "shelf": "Bay 03",
+      "asked": "1 green masala pouch hai?"
+    },
+    {
+      "lineId": "p3-l16",
+      "shelf": "Bay 03",
+      "asked": "5 Maggi noodles packet Maggi hai?"
+    },
+    {
+      "lineId": "p3-l17",
+      "shelf": "Bay 03",
+      "asked": "1 white sweets glass jar hai?"
+    },
+    {
+      "lineId": "p3-l18",
+      "shelf": "Bay 03",
+      "asked": "1 grain glass jar hai?"
+    },
+    {
+      "lineId": "p4-l1",
+      "shelf": "Bay 04",
+      "asked": "2 hanging masala pouch strip hai?"
+    },
+    {
+      "lineId": "p4-l3",
+      "shelf": "Bay 04",
+      "asked": "2 loose yellow dal bag | loose yellow split dal bag hai?"
+    },
+    {
+      "lineId": "p4-l6",
+      "shelf": "Bay 04",
+      "asked": "1 loose white beans bag hai?"
+    },
+    {
+      "lineId": "p4-l11",
+      "shelf": "Bay 04",
+      "asked": "1 grocery jars hai?"
+    },
+    {
+      "lineId": "p4-l12",
+      "shelf": "Bay 04",
+      "asked": "1 loose grain bag hai?"
+    },
+    {
+      "lineId": "p4-l13",
+      "shelf": "Bay 04",
+      "asked": "1 open rice sack with scoop hai?"
+    },
+    {
+      "lineId": "p4-l14",
+      "shelf": "Bay 04",
+      "asked": "1 open grain sack hai?"
+    },
+    {
+      "lineId": "p4-l15",
+      "shelf": "Bay 04",
+      "asked": "1 open grain sack hai?"
+    },
+    {
+      "lineId": "p4-l16",
+      "shelf": "Bay 04",
+      "asked": "1 open grain sack hai?"
+    },
+    {
+      "lineId": "p5-l3",
+      "shelf": "Bay 05",
+      "asked": "7 Bourbon biscuit Bourbon hai?"
+    },
+    {
+      "lineId": "p5-l5",
+      "shelf": "Bay 05",
+      "asked": "9 Parle-G biscuit Parle-G hai?"
+    }
+  ],
+  "reconciliation": {
+    "rows": [],
+    "note": "these five bays have no purchase ledger, so nothing is reconciled against purchases"
+  },
+  "valuation": {
+    "registerValuePaise": 1222800,
+    "bandLowPaise": 1186116,
+    "bandHighPaise": 1259484,
+    "statedSumInsuredPaise": 800000,
+    "shortfallPct": 34.58,
+    "totalLossBornePaise": 422800,
+    "proposedSumInsuredPaise": 1259484,
+    "basis": "accepted lines only, at cost, five bays, read by the model with the sampler pinned",
+    "shortfallPaise": 422800,
+    "forgiveness": 0.15,
+    "coveredShare": 0.6542,
+    "ratio": 0.6542,
+    "verdict": "under-insured by 34.6% of stock value: the merchant carries the excess himself"
+  },
+  "verdict": "valued",
+  "abstainReason": null,
+  "declaredBasis": "the merchant declared the sum insured. It is a statement, not a measurement, and the register is what we counted.",
+  "usage": {
+    "bays": 5,
+    "accepted": 63
+  },
+  "trace": [],
+  "checkpoints": [],
+  "interrupts": []
+}
