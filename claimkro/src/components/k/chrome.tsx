@@ -24,14 +24,19 @@ const TABS = [
 /** Four screens, one bar. Fixed on a phone, a row of links on a desk. */
 export function TabBar({ active }: { active: string }) {
   return (
-    <nav className="k-tabs" aria-label="Screens">
+    <>
+      {/* the bar is fixed, so the page reserves its height here rather than each
+          screen guessing a bottom padding and the last line hiding behind it */}
+      <div className="k-tabspad" aria-hidden="true" />
+      <nav className="k-tabs" aria-label="Screens">
       {TABS.map((t) => (
         <Link key={t.href} href={t.href} aria-current={t.href === active ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
           {t.label}
         </Link>
       ))}
-    </nav>
+      </nav>
+    </>
   );
 }
 

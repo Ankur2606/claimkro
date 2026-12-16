@@ -66,7 +66,8 @@ export default function SourcesPage() {
     },
     {
       what: `The proof numbers, ${run.proof.cases} cases`,
-      where: 'Synthetic shelves with known ground truth, run twice with a prompt change so the regression shows. The worst case sits in the table with its rupee error.',
+      where:
+        'Thirty synthetic shelves, each a photograph with its own ground truth file, scored through the same pipeline the product runs. The reader that scored them is named beside every figure, and anyone can reproduce the figures from a clone of the repository.',
       kind: 'Measured',
     },
     {

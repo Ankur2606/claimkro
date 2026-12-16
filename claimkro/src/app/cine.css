@@ -61,7 +61,7 @@
 .cine .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:3px;background:var(--ink-text);color:var(--ink-ground);font-family:var(--voice);font-weight:500;font-size:14px;font-weight:500;text-decoration:none;border:0;transition:background 160ms var(--ease)}
 .cine .btn:hover{background:#fff}
 .cine .btn-sm{height:34px;padding:0 14px;font-size:13px}
-.cine .btn-ink{background:var(--ink-0);color:var(--paper-0)}
+.cine .btn-ink{background:#42F58D;color:#090D10;border-radius:16px;font-weight:700;box-shadow:inset 0 1px 0 rgb(255 255 255 / 34%),inset 0 -2px 0 rgb(0 0 0 / 18%),0 3px 0 rgb(0 0 0 / 45%)}
 .cine .btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink-text);font-family:var(--voice);font-weight:500;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink-rule-strong);padding-bottom:3px}
 .cine .btn-ghost.on-paper{color:var(--ink-0);border-color:var(--rule-strong)}
 .cine .arrow{width:14px;height:10px;flex:0 0 auto}
@@ -281,3 +281,37 @@
   .cine .recon-table{display:none}
   .cine .recon-rows{display:block}
 }
+
+/* ---- the document pages on the flat ink ground ---------------------------
+   These five routes still imported the paper palette through this sheet, which
+   is why they were the last ones wearing the old design. The palette is
+   remapped here, inside the wrappers that use it, so every rule above lands on
+   ink without a second copy of the page styles. */
+.cine.demo,.cine.policy,.cine.legal,.cine.onboard{
+  --paper-0:#090D10; --paper-1:rgb(32 42 47 / 54%);
+  --ink-0:#F2F6F4; --ink-1:#A9B6B4; --ink-2:#71807F;
+  --rule:rgb(255 255 255 / 10%); --rule-strong:rgb(255 255 255 / 18%);
+  --cover:#42F58D; --cover-tint:rgba(66,245,141,.14);
+  --gap:#A05C55; --gap-tint:rgba(160,92,85,.16);
+  --ask:#A9B6B4; --ask-tint:rgba(255,255,255,.08); --ask-text:#F2F6F4;
+  background:#090D10; color:#F2F6F4;
+}
+.cine.demo .wordmark,.cine.policy .wordmark,.cine.legal .wordmark,.cine.onboard .wordmark{color:#F2F6F4}
+.cine .demo-head h1,.cine .paper-sec h2,.cine .demo-block h2{color:#F2F6F4;letter-spacing:-.03em}
+.cine .demo-lede,.cine .paper-sec p{color:#A9B6B4}
+/* the band: the covered rupees in the accent, the gap in the loss tone, no
+   hatch and no stamp, because a stamp is a costume for a number */
+.cine .bv-a .bv-val{color:#42F58D}
+.cine .bv-bar{border-color:rgb(255 255 255 / 18%);background:rgba(160,92,85,.16);border-radius:999px;height:12px}
+.cine .bv-fill{background:#42F58D}
+.cine .bv-gap{border-left:0;background:#A05C55}
+.cine .bv-stamp{display:none}
+.cine .demo-table th,.cine .demo-table td{color:#A9B6B4;border-bottom:1px solid rgb(255 255 255 / 10%)}
+.cine .demo-table thead th{color:#71807F;border-bottom:1px solid rgb(255 255 255 / 18%)}
+.cine .demo-flag.PASS{background:rgba(66,245,141,.12);color:#42F58D}
+.cine .demo-flag.FLAG{background:rgba(160,92,85,.18);color:#C4817A}
+.cine .demo-flag.SAMPLE{background:rgba(255,255,255,.08);color:#A9B6B4}
+.cine .demo-check-name,.cine .src-what,.cine .demo-figures dd,.cine .demo-seal dd{color:#F2F6F4}
+.cine .demo-check-reason,.cine .src-where,.cine .legal-two dd{color:#A9B6B4}
+.cine .src-how,.cine .demo-figures dt,.cine .demo-seal dt{color:#71807F}
+.cine .foot,.cine .foot-banner{background:transparent;border-top:1px solid rgb(255 255 255 / 10%)}

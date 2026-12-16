@@ -137,7 +137,7 @@ export function buildDemoRun() {
     },
     detector: {
       mode: run.provider === 'baseline' ? 'offline' : run.provider,
-      note: 'the sweep was read by the offline detector; a new capture is read by the vision model',
+      note: 'the stored sweep was read by the model, and a new capture is read by the same reader',
     },
   };
 }

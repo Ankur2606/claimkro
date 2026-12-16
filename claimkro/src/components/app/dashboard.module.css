@@ -1,0 +1,104 @@
+.wrap { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
+.mark { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--g-text); text-decoration: none; }
+.mark span { color: var(--g-text); }
+.ghost { font-size: 14px; font-weight: 500; color: var(--g-text-2); text-decoration: none; }
+.main { flex: 1; display: grid; gap: 14px; padding: 8px 20px 40px; max-width: 1360px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.card, .panel {
+  background: var(--g-glass);
+  border: 1px solid var(--g-glass-edge);
+  border-top-color: var(--g-glass-edge-top);
+  border-radius: var(--g-r-glass);
+  backdrop-filter: blur(var(--g-glass-blur)) saturate(var(--g-glass-sat));
+  -webkit-backdrop-filter: blur(var(--g-glass-blur)) saturate(var(--g-glass-sat));
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.08), inset 0 -8px 20px rgba(0,0,0,0.1), 0 12px 32px rgba(0,0,0,0.28);
+}
+.card { padding: 20px; }
+.cardTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kicker { font-size: 13px; font-weight: 500; color: var(--g-text-2); }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--g-accent); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--g-accent); }
+.figure { margin: 10px 0 0; font-size: clamp(24px, 7.4vw, 46px); line-height: 1.04; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.track { display: flex; height: 12px; margin: 18px 0 0; border-radius: 999px; overflow: hidden; background: rgb(255 255 255 / 10%); }
+.covered { background: var(--g-accent); }
+.gap { background: var(--g-loss); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.pair > div { display: flex; flex-direction: column; gap: 4px; }
+.pairK { font-size: 13px; color: var(--g-text-3); }
+.pairV { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.loss { color: var(--g-loss); }
+.panel { padding: 18px 20px 20px; }
+.panelK { margin: 0; font-size: 13px; font-weight: 600; color: var(--g-text-2); }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.step { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 22px; color: var(--g-text-3); opacity: 0.45; transform: translateY(4px); transition: opacity 260ms var(--g-ease), transform 260ms var(--g-ease), color 260ms var(--g-ease); }
+.stepOn { opacity: 1; transform: none; color: var(--g-text); }
+.tick { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: transparent; border: 1px solid rgb(255 255 255 / 26%); transition: background 260ms var(--g-ease), border-color 260ms var(--g-ease); }
+/* done is grey. The one green tick is the step the run is on, so a list of
+   green ticks never stands in for state. */
+.stepOn .tick { background: var(--g-text-3); border-color: transparent; }
+.stepNow .tick { background: var(--g-accent); border-color: transparent; }
+.em { font-family: var(--g-serif); font-style: italic; font-weight: 400; font-size: 1.28em; line-height: 1; letter-spacing: 0.01em; }
+.closing { margin: 16px 0 0; font-size: 15px; line-height: 22px; font-weight: 600; color: var(--g-text); min-height: 22px; }
+.clay { margin-top: 14px; min-height: 56px; padding: 0 26px; border: 0; border-radius: var(--g-r-clay); background: var(--g-accent); color: var(--g-ink); font: inherit; font-size: 16px; font-weight: 700; box-shadow: inset 0 1px 0 rgb(255 255 255 / 34%), inset 0 -2px 0 rgb(0 0 0 / 18%), 0 3px 0 rgb(0 0 0 / 45%); transition: transform 140ms var(--g-ease); }
+.clay:active { transform: translateY(3px); }
+.ghostBtn { margin-top: 12px; min-height: 48px; padding: 0 18px; border-radius: var(--g-r-clay); border: 1px solid var(--g-glass-edge); background: transparent; color: var(--g-text-2); font: inherit; font-size: 14px; font-weight: 600; }
+.inner { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.inner a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: var(--g-r-clay); background: rgb(255 255 255 / 6%); border: 1px solid var(--g-glass-edge); color: var(--g-text); font-size: 15px; font-weight: 600; text-decoration: none; }
+/* the ledger: the proof the stock figure reconciles, so the five rows that need
+   explaining are the five shown, with the amount attached to each. */
+.ledgerTop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ledgerSum { margin: 0; font-size: 13px; font-weight: 600; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
+.rows { list-style: none; margin: 12px 0 0; padding: 0; display: grid; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-top: 1px solid rgb(255 255 255 / 7%); font-size: 14px; }
+.row:first-child { border-top: 0; }
+.rowK { font-weight: 600; color: var(--g-text); letter-spacing: 0.01em; }
+.rowOk { color: var(--g-text); font-weight: 600; }
+.rowLoss { color: var(--g-loss); font-weight: 600; font-variant-numeric: tabular-nums; }
+.rowWait { color: var(--g-text-3); font-weight: 500; font-variant-numeric: tabular-nums; }
+.stateTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pillWait, .pillOk { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; padding: 4px 10px; border-radius: var(--g-r-pill); }
+.pillWait { color: var(--g-text-2); background: rgb(255 255 255 / 7%); border: 1px solid var(--g-glass-edge); }
+.pillOk { color: var(--g-text-2); border: 1px solid rgb(255 255 255 / 18%); }
+.stateLine { margin: 12px 0 0; font-size: 16px; line-height: 23px; font-weight: 600; color: var(--g-text); }
+/* the coverage band: the run's own error band drawn on one line, with the cover
+   stopping well before it. The shape says what the two figures cannot. */
+.band { margin-top: 18px; }
+.bandTrack { position: relative; height: 26px; border-radius: 8px; background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 7%); }
+.bandCover { position: absolute; inset: 0 auto 0 0; border-radius: 8px 0 0 8px; background: rgba(66,245,141,0.55); }
+.bandKeys { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--g-text-3); }
+/* the claim card carries the state in figures, so it is not a panel holding one
+   button */
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; }
+.facts div { padding: 12px 14px; border-radius: 12px; background: rgb(255 255 255 / 4%); border: 1px solid var(--g-glass-edge); }
+.facts dt { font-size: 12px; color: var(--g-text-3); }
+.facts dd { margin: 6px 0 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* the ledger is the wide layout's evidence, so the phone keeps the screen that
+   was signed off */
+.ledger { display: none; }
+
+@media (min-width: 900px) {
+  .bar { padding: 22px 48px; }
+  .main {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+    grid-template-areas:
+      'stock claim'
+      'ledger seq'
+      'nav nav';
+    align-items: start;
+    align-content: start;
+    gap: 18px;
+    padding: 16px 48px 56px;
+  }
+  .main { min-height: calc(100dvh - 76px); grid-template-rows: auto auto 1fr; }
+  .ledger { display: block; height: 100%; }
+  .ledger .rows { flex: 1; align-content: start; }
+  .card { grid-area: stock; }
+  /* the sequence fills the same height as the ledger beside it, so the two
+     columns end together and the closing line sits at the foot of the panel */
+  .seq { grid-area: seq; align-self: stretch; display: flex; flex-direction: column; }
+  .seq .closing { margin-top: auto; }
+  .claimPanel { grid-area: claim; }
+  .ledger { grid-area: ledger; }
+  .inner { grid-area: nav; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .figure { font-size: clamp(40px, 4.4vw, 56px); }
+}

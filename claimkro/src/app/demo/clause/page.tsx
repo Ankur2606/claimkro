@@ -66,9 +66,8 @@ export default function Clause() {
 
       <div className="k-block">
         <Link className="k-btn" href="/start">Raise cover to {rupees(high)}</Link>
-        <p className="k-sec" style={{ marginTop: 12 }}>
-          The top of the register range, {rupees(low)} to {rupees(high)}. Nothing is added on top of it. This
-          merchant is a demo with nothing to sign, so the button opens shop setup.
+        <p className="k-sec">
+          The top of the register range, {rupees(low)} to {rupees(high)}. Nothing is added on top of it.
         </p>
       </div>
 

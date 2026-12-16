@@ -84,9 +84,9 @@ export default function TermsPage() {
         <p className="demo-note">
           The merchant, the shelves and the ninety days of payments are synthetic, built to exercise
           the product. The register value of {run.shop.name} is computed from those synthetic shelves
-          and is not a real shop&apos;s stock. The sweep in this demo is a real harness run read by a vision
-          model, and the accuracy figures come from thirty test shelves measured on the offline detector.
-          Nothing here is submitted to Paytm.
+          and is not a real shop&apos;s stock. The accuracy figures come from thirty synthetic shelf cases
+          committed to the repository, scored by the same reader this product runs. Nothing here is
+          submitted to Paytm.
         </p>
       </section>
 

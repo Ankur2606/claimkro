@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 780" width="1240" height="780" role="img" aria-labelledby="archTitle archDesc">
+<title id="archTitle">How ClaimKro turns photographs into a claim pack</title>
+<desc id="archDesc">Three photographs are hashed on the phone, read, scanned for instructions, placed against the shop catalogue, reconciled against the supplier ledger, priced into a register, checked against the cover, and sealed into a pack a surveyor reads. Where the evidence cannot settle a line, the merchant is asked.</desc>
+<defs>
+  <style>
+    @font-face { font-family: 'Archivo'; src: url('/fonts/archivo-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+    .t { font-family: 'Archivo', system-ui, sans-serif; font-size: 17px; font-weight: 600; fill: #F2F6F4; letter-spacing: -0.01em; }
+    .s { font-family: 'Archivo', system-ui, sans-serif; font-size: 12.5px; font-weight: 400; fill: #9FB0AE; }
+    .k { font-family: 'Archivo', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #71807F; letter-spacing: 0.08em; }
+    .h { font-family: 'Archivo', system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #F2F6F4; letter-spacing: -0.02em; }
+    .e { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 26px; fill: #F2F6F4; }
+    .n { font-family: 'Archivo', system-ui, sans-serif; font-size: 12.5px; fill: #71807F; }
+  </style>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" fill="#42F58D" fill-opacity="0.75"/>
+  </marker>
+  <filter id="glow" x="-30%" y="-60%" width="160%" height="220%">
+    <feGaussianBlur stdDeviation="18" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.26  0 0 0 0 0.96  0 0 0 0 0.55  0 0 0 0.30 0"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1240" height="780" fill="#090D10"/>
+<ellipse cx="1120" cy="60" rx="320" ry="150" fill="#42F58D" opacity="0.055"/>
+<ellipse cx="120" cy="740" rx="300" ry="140" fill="#42F58D" opacity="0.035"/>
+<text class="h" x="40" y="62">How a photograph becomes a pack</text>
+<text class="s" x="40" y="88">Every box is a step the code runs. Where it cannot decide, it asks the shop.</text>
+<g><rect x="40" y="150" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="58" y="188">Photos</text><text class="s" x="58" y="212">three frames, hashed on the phone</text></g>
+<g><rect x="268" y="150" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="286" y="188">Read the shelf</text><text class="s" x="286" y="212">a vision read of each frame</text></g>
+<g><rect x="496" y="150" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="514" y="188">Guardrail</text><text class="s" x="514" y="212">the read text is scanned</text></g>
+<g><rect x="724" y="150" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="742" y="188">Place it</text><text class="s" x="742" y="212">each line to the catalogue</text></g>
+<g><rect x="952" y="150" width="196" height="96" rx="16" fill="rgba(66,245,141,0.07)" stroke="#42F58D" stroke-opacity="0.55"/><text class="t" x="970" y="188">Ask the merchant</text><text class="s" x="970" y="212">what the evidence cannot settle</text><circle cx="974" cy="230" r="3" fill="#42F58D"/><text class="n" x="982" y="234">the shop decides here</text></g>
+<g><rect x="952" y="370" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="970" y="408">Reconcile</text><text class="s" x="970" y="432">the shelf against the ledger</text></g>
+<g><rect x="724" y="370" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="742" y="408">The register</text><text class="s" x="742" y="432">every line priced at cost</text></g>
+<g><rect x="496" y="370" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="514" y="408">Cover check</text><text class="s" x="514" y="432">cover against the register</text></g>
+<g><rect x="268" y="370" width="196" height="96" rx="16" fill="rgba(66,245,141,0.07)" stroke="#42F58D" stroke-opacity="0.55"/><text class="t" x="286" y="408">The pack</text><text class="s" x="286" y="432">checks, hashes, sealed</text><circle cx="290" cy="450" r="3" fill="#42F58D"/><text class="n" x="298" y="454">sealed to one hash</text></g>
+<g><rect x="40" y="370" width="196" height="96" rx="16" fill="rgba(32,42,47,0.92)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="58" y="408">Surveyor</text><text class="s" x="58" y="432">reads the pack, not an account</text></g>
+<line x1="240" y1="198.0" x2="262" y2="198.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="468" y1="198.0" x2="490" y2="198.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="696" y1="198.0" x2="718" y2="198.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="924" y1="198.0" x2="946" y2="198.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 1050.0 246 V 330 H 1050.0 V 362" fill="none" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="948" y1="418.0" x2="926" y2="418.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="720" y1="418.0" x2="698" y2="418.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="492" y1="418.0" x2="470" y2="418.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="264" y1="418.0" x2="242" y2="418.0" stroke="#42F58D" stroke-opacity="0.6" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="40" y="560" width="560" height="104" rx="16" fill="none" stroke="#9FB0AE" stroke-opacity="0.45" stroke-dasharray="6 6"/>
+<text class="t" x="66" y="600">Insurer decides</text>
+<text class="s" x="66" y="624">The build stops at the surveyor handoff. Nothing here pays out.</text>
+<line x1="138.0" y1="466" x2="138.0" y2="560" stroke="#9FB0AE" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text class="e" x="700" y="600">Nobody types the number.</text>
+<text class="n" x="700" y="628">The register is read, matched, reconciled and sealed.</text>
+</svg>

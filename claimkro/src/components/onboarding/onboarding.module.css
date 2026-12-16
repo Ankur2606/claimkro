@@ -33,7 +33,9 @@
 .panel{min-width:0;position:sticky;top:32px}
 .card{border:1px solid var(--rule);background:var(--paper-1);padding:26px 26px 24px}
 .k{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0}
-.figure{font-family:var(--figure);font-weight:500;font-size:64px;line-height:1;letter-spacing:-.03em;color:var(--ink-0);margin:14px 0 0;font-variant-numeric:tabular-nums}
+/* the carried figure is the widest number on these screens, so it is sized by
+   the screen rather than fixed: a rupee figure must never cross the panel edge */
+.figure{font-family:var(--figure);font-weight:500;font-size:clamp(30px,9.4vw,64px);line-height:1;letter-spacing:-.03em;color:var(--ink-0);margin:14px 0 0;font-variant-numeric:tabular-nums}
 .range{font-family:var(--mono);font-size:13px;color:var(--ink-1);margin:14px 0 0}
 .pairs{display:grid;gap:12px;margin:22px 0 0;border-top:1px solid var(--rule);padding-top:18px}
 .pairs div{display:flex;justify-content:space-between;gap:18px;align-items:baseline}
@@ -62,7 +64,7 @@
   .h1{font-size:30px;line-height:36px}
   .body{font-size:16px;line-height:26px}
   .panel{position:static}
-  .figure{font-size:52px}
+  .figure{font-size:clamp(28px,9vw,52px)}
   .bar{flex-wrap:wrap;gap:10px}
   .track{order:3;flex-basis:100%}
 }
