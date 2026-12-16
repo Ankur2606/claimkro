@@ -29,7 +29,7 @@ export async function GET(request: Request) {
   const response = new Response(null, {
     status: 303,
     headers: {
-      location: new URL('/start?in=1', url.origin).toString(),
+      location: new URL('/app', url.origin).toString(),
       'set-cookie': `${SESSION_COOKIE}=${session}; Path=${o.path}; Max-Age=${maxAge}; HttpOnly; SameSite=Lax${o.secure ? '; Secure' : ''}`,
     },
   });

@@ -473,6 +473,12 @@ export function Onboarding({
                   <div><dt>Gap</dt><dd>{rupees(Math.max(0, Math.round(facts.registerRupees * 100) - savedCoverPaise))}</dd></div>
                 </dl>
               )}
+              {policySaved && (
+                <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '14px 0 0' }}>
+                  <a className={styles.resend} href="/sweep">Take your first sweep</a>
+                  <a className={styles.resend} href="/app">Open your dashboard</a>
+                </p>
+              )}
               <p className={styles.small}>
                 {policySaved
                   ? 'The shop and the policy are saved to this account. Export takes a copy of both as a JSON file, and delete removes them and ends the session.'

@@ -48,6 +48,158 @@ async function size(url: string): Promise<{ width: number; height: number }> {
   return { width: img.naturalWidth || 0, height: img.naturalHeight || 0 };
 }
 
+/**
+ * The sweep, read by the harness and then saved to the account that took it.
+ *
+ * The frame the phone just took is sent to /api/harness/run as a PNG data URL
+ * and the detector reads those pixels. What comes back is drawn here: each line
+ * with its quantity, its rupee value and the confidence it was read at, plus
+ * the register the accepted lines add up to. Nothing on this screen is a stored
+ * answer, and the response says which provider actually ran.
+ */
+type RunLine = {
+  lineId: string;
+  skuCode: string;
+  skuName: string | null;
+  qty: number;
+  valuePaise: number;
+  confidence: number;
+  decision: string | null;
+  question: string | null;
+};
+
+type RunResult = {
+  provider: string;
+  shelf: string;
+  verdict: string;
+  lines: RunLine[];
+  valuation: { registerValuePaise: number; bandLowPaise: number; bandHighPaise: number; shortfallPct: number; totalLossBornePaise: number; proposedSumInsuredPaise: number } | null;
+  asked: number;
+  accepted: number;
+  note: string;
+};
+
+function rupeesFromPaise(paise: number): string {
+  return `Rs ${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+}
+
+/** The captured frame at a size the detector reads quickly, as PNG bytes. */
+async function frameAsPng(url: string): Promise<string> {
+  const blob = await (await fetch(url)).blob();
+  const bitmap = await createImageBitmap(blob);
+  const scale = Math.min(1, 900 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL('image/png');
+}
+
+function RunSweep({ frames, onRead }: { frames: { key: string; url: string; hash: string }[]; onRead: () => void }) {
+  const [run, setRun] = useState<RunResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  const runSweep = async () => {
+    setBusy(true);
+    setNote(null);
+    try {
+      const image = await frameAsPng(frames[0].url);
+      const response = await fetch('/api/harness/read', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ image, shelf: frames[0].key }),
+      });
+      const body = (await response.json()) as RunResult & { error?: string };
+      if (!response.ok) {
+        setNote(body.error ?? 'The sweep did not run.');
+        return;
+      }
+      setRun(body);
+      onRead();
+    } catch {
+      setNote('The frame did not reach the server. It is still on this phone.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const save = async () => {
+    if (!run?.valuation) return;
+    setBusy(true);
+    setNote(null);
+    try {
+      const response = await fetch('/api/scans', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          registerRupees: run.valuation.registerValuePaise / 100,
+          photos: frames.length,
+          frames: frames.map((f) => ({ key: f.key, hash: f.hash })),
+        }),
+      });
+      if (response.status === 401) {
+        setNote('Sign in to keep this sweep on your shop.');
+        return;
+      }
+      const body = (await response.json()) as { error?: string };
+      if (!response.ok) {
+        setNote(body.error ?? 'That did not save.');
+        return;
+      }
+      setSaved(true);
+      window.location.href = '/app';
+    } catch {
+      setNote('The sweep did not save.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (!run) {
+    return (
+      <span className={styles.saveWrap}>
+        <button type="button" className={styles.under} onClick={() => void runSweep()} disabled={busy}>
+          {busy ? 'Reading the shelf…' : 'Read this shelf'}
+        </button>
+        {note && <span className={styles.error}>{note}</span>}
+      </span>
+    );
+  }
+
+  return (
+    <div className={styles.result}>
+      <p className={styles.resultHead}>
+        {run.shelf} · {run.lines.length} {run.lines.length === 1 ? 'line' : 'lines'} · read by {run.provider}
+      </p>
+      <ul className={styles.lines}>
+        {run.lines.map((l) => (
+          <li key={l.lineId} className={styles.line}>
+            <span className={styles.lineName}>{l.skuName ?? l.skuCode}</span>
+            <span className={styles.lineMeta}>x{l.qty} · {rupeesFromPaise(l.valuePaise)}</span>
+            <span className={styles.lineConf} data-low={l.decision === 'ask' ? 'yes' : 'no'}>
+              {l.confidence.toFixed(2)}{l.decision === 'ask' ? ' ask' : ''}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {run.valuation && (
+        <p className={styles.register}>
+          Register {rupeesFromPaise(run.valuation.registerValuePaise)} · band {rupeesFromPaise(run.valuation.bandLowPaise)} to {rupeesFromPaise(run.valuation.bandHighPaise)}
+        </p>
+      )}
+      {run.lines.filter((l) => l.decision === 'ask' && l.question).slice(0, 1).map((l) => (
+        <p key={`q-${l.lineId}`} className={styles.question}>{l.question}</p>
+      ))}
+      <button type="button" className={styles.under} onClick={() => void save()} disabled={busy || saved || !run.valuation}>
+        {saved ? 'Saved' : busy ? 'Saving…' : 'Keep this sweep'}
+      </button>
+      {note && <span className={styles.error}>{note}</span>}
+    </div>
+  );
+}
+
 export function SweepCapture() {
   const [captures, setCaptures] = useState<Record<string, Capture>>({});
   const [index, setIndex] = useState(0);
@@ -183,10 +335,8 @@ export function SweepCapture() {
             {index < SLOTS.length - 1 && (
               <button type="button" className={styles.under} onClick={() => setIndex(index + 1)}>Next shelf</button>
             )}
-            {done === SLOTS.length && (
-              <Link className={styles.under} href="/demo/pack">Seal the pack</Link>
-            )}
           </div>
+          {done === SLOTS.length && <RunSweep onRead={() => setIndex(0)} frames={SLOTS.map((slotDef) => ({ key: slotDef.key, url: captures[slotDef.key].url, hash: captures[slotDef.key].hash }))} />}
         </div>
       ) : (
         <>

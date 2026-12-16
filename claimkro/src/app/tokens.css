@@ -88,6 +88,23 @@
   --d-beat: 520ms;
   --d-snap: 640ms;
 
+
+  /* ---- names the design branch uses ----
+     The landing rebuild names a few tokens this file did not carry yet. They
+     are defined here against the values above so a screen can be written once
+     and re-skinned by swapping this file, not by editing components. */
+  --paper-2: var(--paper-1);
+  --display: var(--serif);
+  --text: var(--voice);
+  --deva: var(--merchant);
+  --signal: var(--deficit-paper);
+  --signal-text: var(--deficit-paper);
+  --signal-night: var(--deficit);
+  --gap: var(--deficit-paper);
+  --gap-tint: var(--paper-1);
+  --t-76: 76px;  --lh-76: 72px;
+  --t-104: 104px; --lh-104: 96px;
+
   /* ---- measure ---- */
   --measure: 1240px;
   --gutter: 48px;
