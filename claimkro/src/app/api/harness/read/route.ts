@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { readShelf } from '@/lib/harness/baseline';
+import { readPhoto } from '@/lib/harness/read-photo';
 import { matchLine } from '@/lib/harness/match';
 import { CATALOG } from '@/lib/domain/catalog';
 import { FLOOR, valueRegister } from '@/lib/harness/valuation';
@@ -44,9 +44,14 @@ export async function POST(request: Request) {
   const steps: { key: string; state: 'pass' | 'ask' | 'refused' | 'skipped'; reason: string; ms: number }[] = [];
 
   let readings;
+  let reader: 'model' | 'baseline' = 'baseline';
+  let readerNote = '';
   const detectAt = Date.now();
   try {
-    readings = readShelf(bytes, CATALOG);
+    const read = await readPhoto(bytes, shelf);
+    readings = read.readings;
+    reader = read.reader;
+    readerNote = read.note;
   } catch {
     return NextResponse.json({ error: 'that frame could not be decoded as a PNG' }, { status: 400 });
   }
@@ -54,7 +59,7 @@ export async function POST(request: Request) {
     key: 'detect',
     state: readings.length ? 'pass' : 'refused',
     reason: readings.length
-      ? `${readings.length} product rows found in the frame`
+      ? `${readings.length} product rows found in the frame by the ${reader} reader`
       : 'no shelf-like content: the frame reads as a flat surface with no product rows, so nothing was counted',
     ms: Date.now() - detectAt,
   });
@@ -68,8 +73,8 @@ export async function POST(request: Request) {
         reason:
           'The detector refused this frame at the detect step: it found no product rows, no shelf edges and no repeated package shapes. Nothing was counted and no register was produced.',
         steps,
-        provider: 'baseline',
-        note: 'No model ran on this frame. The refusal is the detector own, not a staged failure.',
+        provider: reader,
+        note: readerNote || 'The refusal is the reader own, not a staged failure.',
       },
       { status: 422, headers: { 'cache-control': 'no-store' } },
     );
@@ -159,8 +164,9 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     {
-      provider: 'baseline',
-      judge: 'rules',
+      provider: reader,
+      judge: reader === 'model' ? 'model' : 'rules',
+      readerNote,
       sample: typeof body.sample === 'string' ? body.sample : null,
       steps,
       note: 'No vision model and no judge ran on this frame. The detector read the pixels, the confidence floor decided what to accept, and lines under it came back as questions.',
