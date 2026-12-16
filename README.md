@@ -101,3 +101,19 @@ What is required and what happens when it is missing:
 
 So with just a database and a secret you get a running app with the demo shop and the email
 sign-in disabled. With the Gemini key you get the reader as well.
+
+## What breaks without a key
+
+`.env.example` is reconciled against the code: every variable in it is read
+somewhere in this repository. The production deployment sets `DATABASE_URL`,
+`AUTH_SECRET`, `GMAIL_SMTP_USER`, `GMAIL_SMTP_PASS` and `GEMINI_API_KEY`.
+
+- No `DATABASE_URL`: nothing starts; every page that reads the register fails.
+- No `AUTH_SECRET`: the session cookie cannot be signed, so nobody signs in. The
+  sample workspace still opens through the demo door.
+- No `GMAIL_SMTP_*`: the email sign-in code cannot be sent; only the sample
+  workspace is reachable.
+- No `GEMINI_API_KEY`: a sweep still saves the photo and the frame digest, but no
+  stock lines are read from it, so the register is empty until it is typed in.
+- No `SARVAM_API_KEY`: voice transcription answers "not configured". Nothing else
+  is affected. Paytm is a simulator and is not configured in production at all.
