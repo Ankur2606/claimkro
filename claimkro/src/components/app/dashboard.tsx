@@ -1,206 +1,363 @@
 'use client';
 
 /**
- * The dashboard at /app. What the stock is worth, what the cover pays, what is
- * not covered. The transaction plays on load because it is what makes the stock
- * figure true; the claim waits for a tap because filing is the thing they came
- * to do. Each ends on one plain sentence saying what changed.
+ * The dashboard at /app: what the stock is worth, what the cover pays, what the
+ * shop carries itself, where the claim is, and the money trail the register
+ * rests on.
+ *
+ * Every figure on this screen arrives in `view`. The only arithmetic here is
+ * drawing: the width of the bar and the two lines of the trend, both from the
+ * same numbers printed beside them.
  */
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useState } from 'react';
 import s from './dashboard.module.css';
+import { rupees } from '@/lib/money';
 
-export function Dashboard({
-  register,
-  cover,
-  gap,
-  sharePct,
-  packets,
-  captures,
-  ledger,
-  ledgerTotal,
-  ledgerAgree,
-  band,
-  checks,
-}: {
+export type DashboardView = {
+  shop: { name: string; city: string } | null;
+  email: string;
+  sweptAt: string | null;
   register: string;
   cover: string;
   gap: string;
   sharePct: number;
   packets: number;
   captures: number;
+  band: { coverPct: number; lowPct: number; registerPct: number };
   ledger: { sku: string; amount: string; state: string }[];
   ledgerTotal: number;
   ledgerAgree: number;
-  band: { coverPct: number; lowPct: number; registerPct: number };
-  checks: { total: number; flagged: number; sampled: number };
-}) {
-  const [beat, setBeat] = useState(0);
-  const [claim, setClaim] = useState<number | null>(null);
+  trend: { points: { at: string; register: number; cover: number }[] } | null;
+  trendNote: string;
+  policy: { insurer: string; policyNo: string; product: string; sumInsured: string; renews: string } | null;
+  claim: { stage: string; filed: boolean; waiting: string; checks: number; flagged: number; evidence: number };
+  money: {
+    rows: { id: string; at: string; who: string; ref: string; amount: string; dir: 'out' | 'in'; balance: string; seeded: boolean }[];
+    totals: { paid: string; settled: string; net: string; closing: string; payments: number; settlements: number };
+    seededShop: boolean;
+  } | null;
+};
 
-  const txn = [
-    `${captures} photos saved on the phone.`,
-    `${packets} packets read on the shelf.`,
-    'Checked against the policy on file.',
-    `Stock is worth ${register}.`,
-  ];
+/** Two lines on one scale, drawn only when there is more than one sweep. */
+function Trend({ points }: { points: { at: string; register: number; cover: number }[] }) {
+  const values = points.flatMap((p) => [p.register, p.cover]);
+  const max = Math.max(...values);
+  const min = Math.min(...values);
+  const floor = min - (max - min || max * 0.1) * 0.2;
+  const span = max - floor || 1;
 
-  const claimSteps = [
-    `Pack built from the ${captures} photos.`,
-    'Surveyor has it, with every photo.',
-    'Insurer decides. You do nothing.',
-  ];
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setBeat((b) => (b <= txn.length ? b + 1 : b)), 900);
-    return () => window.clearTimeout(t);
-  }, [beat, txn.length]);
+  const x = (i: number) => (points.length < 2 ? 50 : (i / (points.length - 1)) * 100);
+  const y = (v: number) => 100 - ((v - floor) / span) * 100;
+  const line = (key: 'register' | 'cover') =>
+    points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(2)} ${y(p[key]).toFixed(2)}`).join(' ');
 
   return (
-    <div className={s.wrap}>
-      <header className={s.bar}>
+    <>
+      <svg className={s.chart} viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Register against cover, sweep by sweep">
+        <path className={s.lineRegister} d={line('register')} vectorEffect="non-scaling-stroke" />
+        <path className={s.lineCover} d={line('cover')} vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div className={s.legend}>
+        <span className={s.legendKey}>
+          <i className={s.swatchRegister} aria-hidden="true" />
+          Register {rupees(points[points.length - 1].register)}
+        </span>
+        <span className={s.legendKey}>
+          <i className={s.swatchCover} aria-hidden="true" />
+          Cover {rupees(points[points.length - 1].cover)}
+        </span>
+      </div>
+      <div className={s.axis}>
+        <span>{points[0].at}</span>
+        <span>{points[points.length - 1].at}</span>
+      </div>
+    </>
+  );
+}
+
+export function Dashboard({ view }: { view: DashboardView }) {
+  const [leaving, setLeaving] = useState(false);
+  const { band, claim, policy, money, trend } = view;
+  const uncoveredShare = Math.round((1 - view.sharePct / 100) * 1000) / 10;
+
+  async function signOut() {
+    setLeaving(true);
+    await fetch('/api/auth/leave', { method: 'POST' });
+    window.location.assign('/');
+  }
+
+  return (
+    <div className={s.shell}>
+      <aside className={s.rail} aria-label="Inside the app">
         <Link href="/" className={s.mark}>
           Claim<span>Kro</span>
         </Link>
-        <Link href="/sweep" className={s.ghost}>
+        {view.shop ? (
+          <div className={s.shop}>
+            <span className={s.shopName}>{view.shop.name}</span>
+            <span className={s.shopCity}>{view.shop.city}</span>
+          </div>
+        ) : null}
+        <nav className={s.railNav}>
+          <a href="#cover">Cover and exposure</a>
+          <a href="#trend">Register against cover</a>
+          <a href="#claim">Your claim</a>
+          <a href="#policy">Your policy</a>
+          <a href="#money">Money trail</a>
+          <a href="#ledger">What the ledger says</a>
+          <a href="#documents">Documents</a>
+          <a href="#profile">Your profile</a>
+        </nav>
+        <Link href="/sweep" className={s.action}>
           Add photos
         </Link>
-      </header>
+      </aside>
 
-      <main className={s.main}>
-        <section className={s.card} aria-label="Stock and cover">
-          <div className={s.cardTop}>
-            <span className={s.kicker}>Stock in the shop</span>
-          </div>
-          <p className={s.figure}>{register}</p>
-          <div className={s.track} role="img" aria-label={`${cover} covered, ${gap} not covered`}>
-            <span className={s.covered} style={{ width: `${sharePct}%` }} />
-            <span className={s.gap} style={{ width: `${100 - sharePct}%` }} />
-          </div>
-          <div className={s.pair}>
-            <div>
-              <span className={s.pairK}>Cover pays</span>
-              <span className={s.pairV}>{cover}</span>
-            </div>
-            <div>
-              <span className={s.pairK}>You pay</span>
-              <span className={`${s.pairV} ${s.loss}`}>{gap}</span>
-            </div>
-          </div>
-          <Link href="/pay" className={s.payLink}>
-            What cover costs
+      <div className={s.page}>
+        <header className={s.top}>
+          <Link href="/" className={s.markTop}>
+            Claim<span>Kro</span>
           </Link>
-        </section>
-
-        <section className={`${s.panel} ${s.seq}`} aria-label="How the number was made">
-          <p className={s.panelK}>How we got the number</p>
-          <ol className={s.steps}>
-            {txn.map((say, i) => (
-              <li key={say} className={`${s.step} ${beat > i ? s.stepOn : ''} ${i === Math.min(beat, txn.length) - 1 ? s.stepNow : ''}`}>
-                <span className={s.tick} aria-hidden="true" />
-                {say}
-              </li>
-            ))}
-          </ol>
-          <div className={s.band} aria-hidden="true">
-            <div className={s.bandTrack}>
-              <span className={s.bandCover} style={{ width: `${band.coverPct}%` }} />
-            </div>
-            <div className={s.bandKeys}>
-              <span>Cover ends here</span>
-              <span>Stock is worth this</span>
-            </div>
+          <div className={s.topRight}>
+            {view.sweptAt ? <span className={s.swept}>Swept {view.sweptAt}</span> : null}
+            <Link href="/sweep" className={s.actionTop}>
+              Add photos
+            </Link>
           </div>
-          <p className={s.closing} aria-live="polite">
-            {beat > txn.length ? (
+        </header>
+
+        <main className={s.board}>
+          <section className={`${s.card} ${s.cover}`} id="cover" aria-label="Cover and exposure">
+            <div className={s.cardHead}>
+              <p className={s.kicker}>Not covered</p>
+              <span className={s.note}>{view.captures} photos</span>
+            </div>
+            <p className={`${s.big} ${s.loss}`}>{view.gap}</p>
+            <p className={s.under}>What the shop carries itself if the stock is lost.</p>
+
+            <div className={s.track} role="img" aria-label={`${view.cover} covered, ${view.gap} not covered`}>
+              <span className={s.coveredBar} style={{ width: `${view.sharePct}%` }} />
+              <span className={s.gapBar} style={{ width: `${100 - view.sharePct}%` }} />
+            </div>
+            <div className={s.trackKeys}>
+              <span>
+                <i className={s.swatchCover} aria-hidden="true" />
+                Cover pays {view.cover}
+              </span>
+              <span>
+                <i className={s.swatchLoss} aria-hidden="true" />
+                You carry {view.gap}
+              </span>
+            </div>
+
+            <div className={s.bandWrap}>
+              <div className={s.band} aria-hidden="true">
+                <span className={s.bandCover} style={{ width: `${band.coverPct}%` }} />
+                <span className={s.bandRegister} style={{ left: `${band.registerPct}%` }} />
+              </div>
+              <div className={s.bandKeys}>
+                <span>Cover ends here</span>
+                <span>Stock is worth this</span>
+              </div>
+            </div>
+
+            <dl className={s.facts}>
+              <div>
+                <dt>Stock is worth</dt>
+                <dd>{view.register}</dd>
+              </div>
+              <div>
+                <dt>Not covered</dt>
+                <dd className={s.loss}>{uncoveredShare}%</dd>
+              </div>
+              <div>
+                <dt>Packets read</dt>
+                <dd>{view.packets}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section className={s.card} id="trend" aria-label="Register against cover">
+            <div className={s.cardHead}>
+              <p className={s.kicker}>Register against cover</p>
+              <span className={s.note}>{view.trendNote}</span>
+            </div>
+            {trend ? (
+              <Trend points={trend.points} />
+            ) : (
+              <p className={s.empty}>One sweep so far. A trend needs a second sweep, so there is nothing to draw yet.</p>
+            )}
+          </section>
+
+          <section className={s.card} id="claim" aria-label="Your claim">
+            <div className={s.cardHead}>
+              <p className={s.kicker}>Your claim</p>
+              <span className={claim.filed ? s.pillOn : s.pillOff}>{claim.stage}</span>
+            </div>
+            <p className={s.claimWait}>{claim.waiting}</p>
+            <dl className={s.facts}>
+              <div>
+                <dt>Checks in the file</dt>
+                <dd>{claim.checks}</dd>
+              </div>
+              <div>
+                <dt>Need your answer</dt>
+                <dd className={claim.flagged > 0 ? s.loss : undefined}>{claim.flagged}</dd>
+              </div>
+              <div>
+                <dt>Evidence held</dt>
+                <dd>{claim.evidence}</dd>
+              </div>
+            </dl>
+            <Link href="/claims" className={s.link}>
+              Open the claim file
+            </Link>
+          </section>
+
+          <section className={s.card} id="policy" aria-label="Your policy">
+            <div className={s.cardHead}>
+              <p className={s.kicker}>Your policy</p>
+            </div>
+            {policy ? (
               <>
-                That is the whole number. <em className={s.em}>No one typed it in.</em>
+                <p className={s.mid}>{policy.sumInsured}</p>
+                <p className={s.under}>Sum insured</p>
+                <dl className={s.facts}>
+                  <div>
+                    <dt>Insurer</dt>
+                    <dd>{policy.insurer}</dd>
+                  </div>
+                  <div>
+                    <dt>Policy number</dt>
+                    <dd>{policy.policyNo}</dd>
+                  </div>
+                  <div>
+                    <dt>Renews on</dt>
+                    <dd>{policy.renews}</dd>
+                  </div>
+                </dl>
+                <Link href="/policy" className={s.link}>
+                  Read the policy
+                </Link>
               </>
             ) : (
-              'Working it out from the photos.'
+              <p className={s.empty}>No policy on file yet.</p>
             )}
-          </p>
-        </section>
+          </section>
 
-        <section className={`${s.panel} ${s.claimPanel}`} aria-label="Your claim">
-          <div className={s.stateTop}>
-            <p className={s.panelK}>Your claim</p>
-            <span className={claim === null ? s.pillWait : s.pillOk}>{claim === null ? 'Not filed' : 'Filed'}</span>
-          </div>
-          <dl className={s.facts}>
-            <div>
-              <dt>Checks in the file</dt>
-              <dd>{checks.total}</dd>
+          <section className={s.card} id="ledger" aria-label="What the ledger says about the stock">
+            <div className={s.cardHead}>
+              <p className={s.kicker}>What the ledger says</p>
+              <span className={s.note}>
+                {view.ledgerAgree} of {view.ledgerTotal} agree
+              </span>
             </div>
-            <div>
-              <dt>Need a surveyor</dt>
-              <dd className={checks.flagged > 0 ? s.loss : undefined}>{checks.flagged}</dd>
-            </div>
-          </dl>
-          {claim === null ? (
-            <>
-              <p className={s.stateLine}>Nothing claimed yet.</p>
-              <button type="button" className={s.clay} onClick={() => setClaim(0)}>
-                File a claim
-              </button>
-            </>
-          ) : (
-            <>
-              <p className={s.stateLine}>
-                With the surveyor. <em className={s.em}>You do nothing.</em>
-              </p>
-              <ol className={s.steps}>
-                {claimSteps.map((say, i) => (
-                  <li key={say} className={`${s.step} ${claim > i ? s.stepOn : ''} ${i === Math.min(claim, claimSteps.length) - 1 ? s.stepNow : ''}`}>
-                    <span className={s.tick} aria-hidden="true" />
-                    {say}
-                  </li>
-                ))}
-              </ol>
-              <p className={s.closing} aria-live="polite">
-                {claim >= claimSteps.length ? (
-                  <>
-                    Filed. <em className={s.em}>We tell you when the insurer answers.</em>
-                  </>
-                ) : (
-                  'Sending it now.'
-                )}
-              </p>
-              {claim < claimSteps.length ? (
-                <button type="button" className={s.ghostBtn} onClick={() => setClaim((c) => (c ?? 0) + 1)}>
-                  Next
-                </button>
-              ) : null}
-            </>
-          )}
-        </section>
+            <ul className={s.rows}>
+              {view.ledger.map((r) => (
+                <li key={r.sku} className={s.rowSimple}>
+                  <span className={s.rowWho}>{r.sku}</span>
+                  <span className={r.state === 'agrees' ? s.rowOk : r.state === 'short' ? s.rowLoss : s.rowWait}>
+                    {r.state === 'agrees' ? 'agrees' : `${r.amount} ${r.state}`}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <section className={`${s.panel} ${s.ledger}`} aria-label="What the ledger says">
-          <div className={s.ledgerTop}>
-            <p className={s.panelK}>What the ledger says</p>
-            <p className={s.ledgerSum}>
-              {ledger.length} of {ledgerTotal} products
-            </p>
-          </div>
-          <ul className={s.rows}>
-            {ledger.map((r) => (
-              <li key={r.sku} className={s.row}>
-                <span className={s.rowK}>{r.sku}</span>
-                <span className={r.state === 'agrees' ? s.rowOk : r.state === 'short' ? s.rowLoss : s.rowWait}>
-                  {r.state === 'agrees' ? 'agrees' : `${r.amount} ${r.state}`}
+          <section className={`${s.card} ${s.wide}`} id="money" aria-label="Money trail">
+            <div className={s.cardHead}>
+              <p className={s.kicker}>Money trail</p>
+              {money ? (
+                <span className={s.note}>
+                  {money.totals.payments} paid, {money.totals.settlements} settled
                 </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+              ) : null}
+            </div>
+            {money ? (
+              <>
+                <dl className={s.totals}>
+                  <div>
+                    <dt>Paid to suppliers</dt>
+                    <dd>{money.totals.paid}</dd>
+                  </div>
+                  <div>
+                    <dt>Settled in</dt>
+                    <dd>{money.totals.settled}</dd>
+                  </div>
+                  <div>
+                    <dt>Net</dt>
+                    <dd>{money.totals.net}</dd>
+                  </div>
+                  <div>
+                    <dt>Closing balance</dt>
+                    <dd>{money.totals.closing}</dd>
+                  </div>
+                </dl>
+                {money.seededShop ? (
+                  <p className={s.footNote}>Rows marked seed were written for the sample shop, not paid by it.</p>
+                ) : null}
+                <ul className={s.rows}>
+                  {money.rows.map((r) => (
+                    <li key={r.id} className={s.row}>
+                      <span className={s.rowAt}>{r.at}</span>
+                      <span className={s.rowWho}>
+                        {r.who}
+                        {r.seeded ? <span className={s.seed}>seed</span> : null}
+                      </span>
+                      <span className={s.rowRef}>{r.ref}</span>
+                      <span className={r.dir === 'in' ? s.rowIn : s.rowOut}>{r.amount}</span>
+                      <span className={s.rowBal}>{r.balance}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/transactions" className={s.link}>
+                  Every row
+                </Link>
+              </>
+            ) : (
+              <p className={s.empty}>This shop has no rows to trail yet.</p>
+            )}
+          </section>
 
-        <nav className={s.inner} aria-label="Inside the app">
-          <Link href="/app">Your stock</Link>
-          <Link href="/demo/clause">Your policy</Link>
-          <Link href="/claims">Your claim file</Link>
-          <Link href="/proof">The evidence</Link>
-        </nav>
-      </main>
+          <section className={s.card} id="documents" aria-label="Documents">
+            <div className={s.cardHead}>
+              <p className={s.kicker}>Documents</p>
+            </div>
+            <ul className={s.docs}>
+              <li>
+                <a href="/api/shop/export" className={s.docLink}>
+                  The evidence pack
+                </a>
+                <span className={s.docNote}>Every row about this shop, as one file.</span>
+              </li>
+              <li>
+                <Link href="/policy" className={s.docLink}>
+                  The policy read
+                </Link>
+                <span className={s.docNote}>What the policy pays and what it does not.</span>
+              </li>
+              <li>
+                <Link href="/claims" className={s.docLink}>
+                  The claim file
+                </Link>
+                <span className={s.docNote}>The frames and the checks on them.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section className={`${s.card} ${s.profile}`} id="profile" aria-label="Your profile">
+            <div>
+              <p className={s.kicker}>Your profile</p>
+              <p className={s.mid}>{view.shop?.name ?? 'This shop'}</p>
+              <p className={s.under}>{view.email}</p>
+            </div>
+            <button type="button" className={s.quiet} onClick={signOut} disabled={leaving}>
+              {leaving ? 'Signing out' : 'Sign out'}
+            </button>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }

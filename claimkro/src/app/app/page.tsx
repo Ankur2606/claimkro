@@ -3,10 +3,14 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { readAnySession } from '@/lib/auth/session';
 import { rupees, toPaise } from '@/lib/money';
-import { Dashboard } from '@/components/app/dashboard';
+import { Dashboard, type DashboardView } from '@/components/app/dashboard';
 import { InstallHint } from '@/components/pwa/register';
 import { EmptyShop } from '@/components/app/empty-shop';
 import { DEMO_EMAIL } from '@/lib/auth/demo';
+import { getAccount } from '@/lib/auth/account';
+import { database } from '@/lib/db';
+import { loadDashboard } from '@/lib/account/dashboard';
+import { loadLatestClaim, loadSweepHistory, type ClaimRow } from '@/lib/account/sweep-history';
 
 /* The rebuilt run is in the tree: five bays read by the model, priced through
    the same functions the app uses, reconciled against the sample ledger. This
@@ -15,6 +19,38 @@ import { DEMO_EMAIL } from '@/lib/auth/demo';
 const REGISTER_READY = true;
 
 export const dynamic = 'force-dynamic';
+
+/** The shop's own clock: every date on this screen is a date in Bhopal. */
+const WHEN = (iso: string) =>
+  new Date(iso).toLocaleString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'Asia/Kolkata',
+  });
+const DAY = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const SHORT_DAY = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
+
+/** Where the claim is, in the merchant's terms, and what is waiting on them. */
+function claimView(claim: ClaimRow | null): DashboardView['claim'] {
+  if (!claim) {
+    return { stage: 'Not filed', filed: false, waiting: 'No claim on this shop yet.', checks: 0, flagged: 0, evidence: 0 };
+  }
+  const filed = claim.status !== 'draft' || claim.sealedAt !== null || claim.routedAt !== null;
+  const stage = claim.routedAt ? 'With the surveyor' : claim.sealedAt ? 'Sealed, ready to send' : 'Draft, not filed';
+  const waiting =
+    claim.flagged > 0
+      ? `${claim.flagged} of ${claim.checks} checks need an answer from you.`
+      : claim.routedAt
+        ? 'Nothing. The surveyor is reading it.'
+        : claim.sealedAt
+          ? 'Send it when you are ready.'
+          : 'Nothing yet. It has not been filed.';
+  return { stage, filed, waiting, checks: claim.checks, flagged: claim.flagged, evidence: claim.evidence };
+}
 
 /**
  * The app, at /app, which is also the manifest start_url so an installed app
@@ -28,9 +64,10 @@ export default async function AppHome() {
   // has not been scanned must never be shown these figures as if they were his,
   // so the dashboard below is drawn from the sample run only for the sample shop.
   let isSampleShop = false;
-  if (readAnySession(cookies())) {
-    const { getAccount } = await import('@/lib/auth/account');
-    const account = await getAccount();
+  let account: { email: string; merchantId: string } | null = null;
+  const session = readAnySession(cookies());
+  if (session) {
+    account = await getAccount();
     if (!account) redirect('/start');
     isSampleShop = account.email === DEMO_EMAIL;
   }
@@ -72,21 +109,78 @@ export default async function AppHome() {
 
   if (!REGISTER_READY || !isSampleShop) return <div className="g"><EmptyShop /></div>;
 
+  // The shop's own rows, beside the run: the money trail with the API's totals,
+  // the policy on file, the latest claim and the sweeps before this one.
+  const db = database();
+  const [shop, history, claim] = db && account && session
+    ? await Promise.all([
+        loadDashboard(db, session.userId, account.merchantId),
+        loadSweepHistory(db, account.merchantId),
+        loadLatestClaim(db, account.merchantId),
+      ])
+    : [null, [], null];
+
+  const money = shop
+    ? {
+        rows: shop.transactions.slice(0, 12).map((t) => ({
+          id: t.id,
+          at: SHORT_DAY(t.at),
+          who: t.counterparty,
+          ref: t.reference,
+          amount: rupees(t.amountPaise),
+          dir: t.direction,
+          balance: rupees(t.balancePaise),
+          seeded: t.seeded,
+        })),
+        totals: {
+          paid: rupees(shop.totals.paidOutPaise),
+          settled: rupees(shop.totals.settledInPaise),
+          net: rupees(shop.totals.netPaise),
+          closing: rupees(shop.totals.closingBalancePaise),
+          payments: shop.totals.payments,
+          settlements: shop.totals.settlements,
+        },
+        seededShop: shop.seededShop,
+      }
+    : null;
+
+  const view: DashboardView = {
+    shop: shop?.shop ? { name: shop.shop.name, city: shop.shop.city } : null,
+    email: shop?.email ?? account?.email ?? '',
+    sweptAt: shop?.sweep ? WHEN(shop.sweep.capturedAt) : null,
+    register: rupees(register),
+    cover: rupees(cover),
+    gap: rupees(gap),
+    sharePct,
+    packets: run.sweep.lines,
+    captures: run.sweep.captures,
+    band,
+    ledger,
+    ledgerTotal: rows.length,
+    ledgerAgree: agrees,
+    trend:
+      history.length >= 2
+        ? {
+            points: history.map((p) => ({ at: SHORT_DAY(p.capturedAt), register: p.registerPaise, cover: p.coverPaise })),
+          }
+        : null,
+    trendNote: history.length >= 2 ? `${history.length} sweeps` : 'One sweep so far.',
+    policy: shop?.policy
+      ? {
+          insurer: shop.policy.insurer,
+          policyNo: shop.policy.policyNo,
+          product: shop.policy.product,
+          sumInsured: rupees(shop.policy.sumInsuredPaise),
+          renews: DAY(shop.policy.endsOn),
+        }
+      : null,
+    claim: claimView(claim),
+    money,
+  };
+
   return (
     <div className="g">
-      <Dashboard
-        register={rupees(register)}
-        cover={rupees(cover)}
-        gap={rupees(gap)}
-        sharePct={sharePct}
-        packets={run.sweep.lines}
-        captures={run.sweep.captures}
-        ledger={ledger}
-        ledgerTotal={rows.length}
-        ledgerAgree={agrees}
-        band={band}
-        checks={run.checks}
-      />
+      <Dashboard view={view} />
       <InstallHint />
     </div>
   );
