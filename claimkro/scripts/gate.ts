@@ -253,40 +253,62 @@ try {
       return `scroll width matches the column${report.wide.length ? `, past the edge: ${report.wide.join(', ')}` : ''}`;
     });
 
-    await checkAsync(`the hero, the clause table and the figure carry one number at ${width}`, async () => {
-      const found = await page.evaluate(() => {
-        const hero = document.querySelector('#number p[aria-label]')?.getAttribute('aria-label') ?? '';
-        const clause = document.querySelector('#clause tbody tr:last-child td:last-child')?.textContent ?? '';
-        const drawn = [...document.querySelectorAll('#clause figure svg text')]
-          .filter((el) => el.getBoundingClientRect().width > 0)
-          .map((el) => el.textContent ?? '')
-          .filter((text) => /carried/.test(text));
-        return { hero, clause, drawn };
+    await checkAsync(`the register, its bar and the clause agree at ${width}`, async () => {
+      const page2 = await browser.newPage({ viewport: { width, height: 900 } });
+      await page2.goto(`${URL_BASE}/demo`, { waitUntil: 'domcontentloaded' });
+      const reg = await page2.evaluate(() => {
+        const figure = document.querySelector('.k-d1')?.textContent ?? '';
+        const rows = [...document.querySelectorAll('.k-row')].map((r) => ({
+          label: r.querySelector('.k-rl')?.textContent ?? '',
+          value: r.querySelector('.k-rv')?.textContent ?? '',
+        }));
+        const bar = [...document.querySelectorAll('.k-bar2 > span')].map((s) => s.getBoundingClientRect().width);
+        const range = document.querySelector('.k-range')?.textContent ?? '';
+        return { figure, rows, bar, range };
       });
-      const numbers = [found.hero, found.clause, ...found.drawn].map(digits).filter(Boolean);
-      assert(numbers.length >= 3, `only found ${numbers.length} of the three places (hero "${found.hero}", clause "${found.clause}", figure "${found.drawn.join(' / ')}")`);
-      const unique = [...new Set(numbers)];
-      assert(unique.length === 1, `the three places disagree: ${numbers.join(' / ')}`);
-      return `${unique[0]} in all ${numbers.length} places`;
+      await page2.goto(`${URL_BASE}/demo/clause`, { waitUntil: 'domcontentloaded' });
+      const clause = await page2.evaluate(() => ({
+        line: document.querySelector('.k-d1')?.textContent ?? '',
+        ratio: document.querySelector('.k-d2')?.textContent ?? '',
+      }));
+      await page2.close();
+
+      assert(digits(reg.figure) === digits(rupees(register)), `the register prints ${reg.figure} rather than ${rupees(register)}`);
+      const coverRow = reg.rows.find((r) => /cover you bought/i.test(r.label));
+      const carriedRow = reg.rows.find((r) => /not covered/i.test(r.label));
+      assert(!!coverRow && digits(coverRow.value) === digits(rupees(cover)), `the cover row reads ${coverRow?.value}`);
+      assert(!!carriedRow && digits(carriedRow.value) === digits(rupees(run.cover.carried_paise)), `the not covered row reads ${carriedRow?.value}`);
+      const total = reg.bar[0] + reg.bar[1];
+      const drawnShare = reg.bar[0] / total;
+      assert(Math.abs(drawnShare - share) < 0.005, `the bar draws ${(drawnShare * 100).toFixed(2)} percent against a share of ${(share * 100).toFixed(2)}`);
+      assert(digits(reg.range).includes(digits(rupees(run.register.band_low_paise))) && digits(reg.range).includes(digits(rupees(run.register.band_high_paise))), `the range line reads ${reg.range}`);
+      assert(digits(clause.line).includes(digits(rupees(cover))) && digits(clause.line).includes(digits(rupees(register))), `the clause line reads ${clause.line}`);
+      assert(clause.ratio.includes(share.toFixed(4)), `the clause prints ${clause.ratio} rather than ${share.toFixed(4)}`);
+      return `${rupees(register)}, bar at ${(drawnShare * 100).toFixed(2)} percent, clause at ${share.toFixed(4)}`;
     });
 
-    if (width === 390) {
-      await checkAsync('the vertical cut renders at the width it was drawn', async () => {
-        const drawn = await page.evaluate(() => {
-          const visible = [...document.querySelectorAll('#clause figure svg')].filter((el) => el.getBoundingClientRect().width > 0);
-          return visible.map((el) => ({
-            box: Math.round(el.getBoundingClientRect().width),
-            viewBox: Number((el.getAttribute('viewBox') ?? '0 0 0 0').split(' ')[2]),
-            floor: Math.min(...[...el.querySelectorAll('text')].map((t) => parseFloat(getComputedStyle(t).fontSize) || 99)),
-          }));
-        });
-        assert(drawn.length === 1, `${drawn.length} figures are visible at 390`);
-        const cut = drawn[0];
-        assert(cut.box === cut.viewBox, `the cut is drawn at ${cut.viewBox} and rendered at ${cut.box}`);
-        assert(cut.floor >= 11, `the smallest type in the cut is ${cut.floor}px`);
-        return `${cut.box} wide, smallest type ${cut.floor}px`;
+    await checkAsync(`the landing draws the mechanism once, inside the column at ${width}`, async () => {
+      const page2 = await browser.newPage({ viewport: { width, height: 900 } });
+      await page2.goto(`${URL_BASE}/`, { waitUntil: 'domcontentloaded' });
+      const drawn = await page2.evaluate(() => {
+        const diagrams = [...document.querySelectorAll('.k-diagram')];
+        const caps = [...document.querySelectorAll('.k-cap span')].map((s) => s.textContent ?? '');
+        const rail = document.querySelectorAll('.k-rail b').length;
+        const segs = [...document.querySelectorAll('.k-track > span')].map((s) => s.getBoundingClientRect().width);
+        const box = diagrams[0]?.getBoundingClientRect();
+        const gapEl = document.querySelector('.k-track .gapbar');
+        const red = gapEl ? getComputedStyle(gapEl).backgroundColor : '';
+        return { count: diagrams.length, caps, rail, segs, right: box ? Math.round(box.right) : 0, red };
       });
-    }
+      await page2.close();
+      assert(drawn.count === 1, `${drawn.count} diagrams on the landing`);
+      assert(drawn.caps.length === 4, `${drawn.caps.length} captions rather than four`);
+      assert(drawn.rail === 4, `${drawn.rail} rail steps rather than four`);
+      assert(drawn.segs.length === 2, `${drawn.segs.length} bar segments rather than two`);
+      assert(drawn.right <= width, `the diagram ends at ${drawn.right} in a ${width} column`);
+      assert(/166, 43, 31/.test(drawn.red), `the uncovered segment is ${drawn.red}, not the one red`);
+      return `one diagram, four captions, four steps, inside ${width}`;
+    });
 
     await checkAsync(`no long dashes in what ${width} renders`, async () => {
       const body = await page.evaluate(() => document.body.innerText);
@@ -294,73 +316,67 @@ try {
       return 'none';
     });
 
-    await checkAsync(`the clause table pays to the cover and stops at ${width}`, async () => {
-      const rows = await page.evaluate(() => {
-        return [...document.querySelectorAll('#clause tbody tr')].map((tr) => {
-          const cells = [...tr.querySelectorAll('td')];
-          const paidText = cells[0]?.textContent ?? '';
-          const carriesText = cells[1]?.textContent ?? '';
-          return {
-            loss: Number((tr.querySelector('th')?.textContent ?? '').replace(/[^\d]/g, '')),
-            paid: Number(paidText.replace(/[^\d]/g, '')),
-            paidText,
-            carries: Number(carriesText.replace(/[^\d]/g, '')),
-          };
-        });
-      });
+    await checkAsync(`the clause pays to the cover and stops at ${width}`, async () => {
+      const page2 = await browser.newPage({ viewport: { width, height: 900 } });
+      await page2.goto(`${URL_BASE}/demo/clause`, { waitUntil: 'domcontentloaded' });
+      const rows = await page2.evaluate(() => [...document.querySelectorAll('.k-row')].map((r) => ({
+        label: r.querySelector('.k-rl')?.textContent ?? '',
+        value: r.querySelector('.k-rv')?.textContent ?? '',
+      })));
+      await page2.close();
       const coverRupees = Math.round(cover / 100);
       const carriedRupees = Math.round(run.cover.carried_paise / 100);
-      assert(rows.length === 3, `the table has ${rows.length} rows`);
-      for (const row of rows) assert(row.paid <= coverRupees, `a row pays ${row.paid} against a cover of ${coverRupees}`);
-      const last = rows[rows.length - 1];
-      assert(last.paid === coverRupees, `the total loss row pays ${last.paid} rather than the cover ${coverRupees}`);
-      assert(/ceiling/.test(last.paidText), 'the total loss row does not say the cover is the ceiling');
-      assert(last.carries === carriedRupees, `the total loss row carries ${last.carries} rather than ${carriedRupees}`);
-      return `three rows, the last paid to ${rupees(cover)} and carried ${rupees(run.cover.carried_paise)}`;
+      const deductionRupees = Math.round(run.cover.average_clause_deduction_paise / 100);
+      const carriedRow = rows.find((r) => /total loss, he carries/i.test(r.label));
+      const paidRow = rows.find((r) => /most the policy can pay/i.test(r.label));
+      assert(!!carriedRow && Number(digits(carriedRow.value)) === carriedRupees, `the carried row reads ${carriedRow?.value}`);
+      assert(!!paidRow && Number(digits(paidRow.value)) === coverRupees, `the ceiling row reads ${paidRow?.value} rather than ${coverRupees}`);
+      assert(deductionRupees < coverRupees, 'the average clause deduction is not below the cover');
+      return `carried ${rupees(run.cover.carried_paise)}, ceiling ${rupees(cover)}, deduction ${rupees(run.cover.average_clause_deduction_paise)}`;
     });
 
     if (width === 1440) {
-      await checkAsync('the average clause deduction has its own line on the register', async () => {
-        const found = await page.evaluate(() => {
-          const sheet = document.querySelector('article[aria-label^="The register"]');
-          if (!sheet) return null;
-          const rows = [...sheet.querySelectorAll('dl > div')].map((row) => ({
-            label: row.querySelector('dt')?.textContent ?? '',
-            value: row.querySelector('dd')?.textContent ?? '',
-            top: Math.round(row.getBoundingClientRect().top),
-          }));
-          const deduction = rows.find((r) => /average clause deduction/i.test(r.label));
-          const carried = rows.find((r) => /carried on a total loss/i.test(r.label));
-          return { deduction, carried };
-        });
-        if (!found) throw new Error('the register sheet is not on the page');
-        const { deduction, carried } = found;
-        if (!deduction) throw new Error('the register has no average clause deduction line');
-        if (!carried) throw new Error('the register has no carried line');
-        assert(
-          deduction.top !== carried.top,
-          'the deduction and the carried figure share a line, so a reader cannot tell them apart',
-        );
-        assert(
-          !deduction.value.includes(carried.value.replace(/[^\d,]/g, '')),
-          'the deduction line repeats the carried figure',
-        );
-        return `${deduction.label.trim()} on its own line: ${deduction.value.trim()}`;
+      await checkAsync('the average clause deduction has its own line', async () => {
+        const page2 = await browser.newPage({ viewport: { width, height: 900 } });
+        await page2.goto(`${URL_BASE}/demo/clause`, { waitUntil: 'domcontentloaded' });
+        const rows = await page2.evaluate(() => [...document.querySelectorAll('.k-row')].map((r) => ({
+          label: r.querySelector('.k-rl')?.textContent ?? '',
+          value: r.querySelector('.k-rv')?.textContent ?? '',
+          top: Math.round(r.getBoundingClientRect().top),
+        })));
+        await page2.close();
+        const deduction = rows.find((r) => /average clause deducts/i.test(r.label));
+        const carried = rows.find((r) => /total loss, he carries/i.test(r.label));
+        assert(!!deduction, 'the clause screen has no average clause deduction line');
+        assert(!!carried, 'the clause screen has no carried line');
+        const d = deduction!;
+        const c = carried!;
+        assert(d.top !== c.top, 'the deduction and the carried figure share a line');
+        assert(digits(d.value) !== digits(c.value), 'the deduction line repeats the carried figure');
+        return `${d.label.trim()} on its own line: ${d.value.trim()}`;
       });
     }
 
     await page.close();
   }
 
-  for (const route of ['/api/shop/export', '/api/shop']) {
-    await checkAsync(`${route} refuses a request with no account`, async () => {
-      const response = await fetch(`${URL_BASE}${route}`, { method: route === '/api/shop' ? 'DELETE' : 'GET' });
-      const body = await response.json().catch(() => ({}));
-      assert(response.status === 401, `${route} answered ${response.status} rather than 401`);
-      assert(typeof body.error === 'string' && body.error.length > 0, `${route} refuses without saying why`);
-      return `401, ${body.error}`;
-    });
-  }
+  await checkAsync('export hands the staged run to a reader with no account', async () => {
+    const response = await fetch(`${URL_BASE}/api/shop/export`);
+    const body = await response.json().catch(() => ({}));
+    assert(response.status === 200, `export answered ${response.status} rather than 200`);
+    assert(body.demo === true, 'the exported file does not say it is the staged run');
+    assert(body.run && body.run.register, 'the exported file carries no register');
+    assert(/attachment/.test(response.headers.get('content-disposition') ?? ''), 'the export is not a download');
+    return '200, the staged run as a download';
+  });
+
+  await checkAsync('/api/shop refuses to delete with no account', async () => {
+    const response = await fetch(`${URL_BASE}/api/shop`, { method: 'DELETE' });
+    const body = await response.json().catch(() => ({}));
+    assert(response.status === 401, `/api/shop answered ${response.status} rather than 401`);
+    assert(typeof body.error === 'string' && body.error.length > 0, 'it refuses without saying why');
+    return `401, ${body.error}`;
+  });
 
   for (const route of ['/sources', '/privacy', '/terms']) {
     await checkAsync(`${route} carries the disclaimer and no long dash`, async () => {
@@ -377,7 +393,7 @@ try {
 
   await checkAsync('the twelve onboarding screens advance to the end', async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(`${URL_BASE}/start`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${URL_BASE}/start/setup`, { waitUntil: 'domcontentloaded' });
     const seen: string[] = [];
     for (let i = 0; i < 12; i++) {
       seen.push(await page.evaluate(() => document.querySelector('h1')?.textContent ?? ''));
@@ -404,7 +420,7 @@ try {
 
   await checkAsync('the email screen refuses an empty address and says why', async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(`${URL_BASE}/start`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${URL_BASE}/start/setup`, { waitUntil: 'domcontentloaded' });
     for (let i = 0; i < 6; i++) {
       const next = await page.$('button.btn.btn-ink');
       if (!next) break;
@@ -424,18 +440,18 @@ try {
     return `stayed on the screen and said "${state.message}"`;
   });
 
-  await checkAsync('the pack id on the demo page is the hash of the run', async () => {
+  await checkAsync('the pack screen prints the hash of the run', async () => {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await page.goto(`${URL_BASE}/demo`, { waitUntil: 'domcontentloaded' });
-    const printed = await page.evaluate(() => {
-      const rows = [...document.querySelectorAll('dt')];
-      const row = rows.find((dt) => /^hash$/i.test(dt.textContent ?? ''));
-      return { hash: row?.nextElementSibling?.textContent ?? '', pack: document.body.innerText.match(/PACK-[0-9A-F]{8}/)?.[0] ?? '' };
+    await page.goto(`${URL_BASE}/demo/pack`, { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => {
+      const button = [...document.querySelectorAll('button')].find((b) => /seal the pack/i.test(b.textContent ?? ''));
+      if (button) (button as HTMLButtonElement).click();
     });
+    await new Promise((r) => setTimeout(r, 200));
+    const printed = (await page.evaluate(() => document.body.innerText)).toLowerCase();
     await page.close();
-    assert(printed.hash.startsWith(hash.slice(0, 16)), `the demo prints ${printed.hash} and the run hashes to ${hash.slice(0, 16)}`);
-    assert(printed.pack === `PACK-${hash.slice(0, 8).toUpperCase()}`, `the pack id reads ${printed.pack}`);
-    return `${printed.pack}, hash ${printed.hash}`;
+    assert(printed.includes(hash.slice(0, 4)) && printed.includes(hash.slice(-4)), `the pack screen does not print ${hash.slice(0, 4)}...${hash.slice(-4)}`);
+    return `${hash.slice(0, 4)}...${hash.slice(-4)}`;
   });
 } finally {
   await browser.close();
