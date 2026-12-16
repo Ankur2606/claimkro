@@ -96,7 +96,7 @@ export async function syncSampleShop(db: PrismaClient, merchantId: string): Prom
       merchantId,
       runId: `five-bays-${new Date().toISOString().slice(0, 10)}`,
       photos: run.captures.length,
-      label: 'five bay sweep',
+      label: 'five-bays',
       photoHashes: [],
       status: 'captured',
       lines: { create: lines },
