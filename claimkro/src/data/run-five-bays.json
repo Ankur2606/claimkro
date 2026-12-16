@@ -1,6 +1,6 @@
 {
-  "runId": "five-bays-20261216134130",
-  "startedAt": "2026-12-16T13:41:30.648Z",
+  "runId": "five-bays-20261216134209",
+  "startedAt": "2026-12-16T13:42:09.735Z",
   "durationMs": 0,
   "provider": "model:gemini-2.5-flash",
   "model": "gemini-2.5-flash",
@@ -3368,6 +3368,12 @@
   "usage": {
     "bays": 5,
     "accepted": 63
+  },
+  "questionSummary": {
+    "total": 37,
+    "namedButAmbiguous": 17,
+    "colourOnly": 20,
+    "note": "a question is a line the reader could not settle: either two catalogue items fit it equally well, or only shape and colour placed it and the price is out of line with its shelf"
   },
   "trace": [],
   "checkpoints": [],

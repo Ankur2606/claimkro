@@ -106,6 +106,13 @@ const run = {
   abstainReason: null,
   declaredBasis: 'the merchant declared the sum insured. It is a statement, not a measurement, and the register is what we counted.',
   usage: { bays: bays.length, accepted: judgments.filter((j) => j.decision === 'accept').length },
+  // What the questions are about, so the next reader fix can be aimed rather than guessed.
+  questionSummary: {
+    total: questions.length,
+    namedButAmbiguous: matches.filter((m) => m.method === 'named' && questions.some((q) => q.lineId === m.lineId)).length,
+    colourOnly: matches.filter((m) => m.method === 'colour' && questions.some((q) => q.lineId === m.lineId)).length,
+    note: 'a question is a line the reader could not settle: either two catalogue items fit it equally well, or only shape and colour placed it and the price is out of line with its shelf',
+  },
   trace: [], checkpoints: [], interrupts: [],
 };
 

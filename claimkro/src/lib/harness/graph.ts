@@ -374,8 +374,51 @@ export function buildHarness(opts: HarnessOptions) {
 
     for (const { photo, i } of todo) {
       const t0 = Date.now();
+      let reading: Awaited<ReturnType<typeof opts.vision.extract>> | null = null;
+      let lastError = '';
+      // Two goes at every photograph. The model returns high demand on roughly one
+      // call in three, and a shop's register should not fail because of that. The
+      // second try is a row in the trace, so a page can show that the reader
+      // struggled and recovered rather than pretending it was a clean read.
+      for (let attempt = 1; attempt <= 2; attempt += 1) {
+        try {
+          reading = await opts.vision.extract(photo, i);
+          if (attempt > 1) {
+            trace.push(
+              row({
+                node: 'extract',
+                actor: 'tool',
+                tool: 'read_shelf_photo',
+                decision: `the ${photo.shelf} capture read on the second try`,
+                input: photo.path,
+                output: `${reading.lines.length} package groups found after the first attempt failed`,
+                reason: `first attempt: ${lastError.slice(0, 120)}`,
+                ms: Date.now() - t0,
+              }),
+            );
+          }
+          break;
+        } catch (err) {
+          lastError = err instanceof Error ? err.message : String(err);
+          if (attempt === 1) {
+            trace.push(
+              row({
+                node: 'extract',
+                actor: 'tool',
+                tool: 'read_shelf_photo',
+                decision: `the ${photo.shelf} capture did not come back, trying it again`,
+                input: photo.path,
+                output: lastError.slice(0, 140),
+                reason: 'the model is busy rather than the photograph being wrong, so the same frame is read again',
+                ms: Date.now() - t0,
+              }),
+            );
+            await new Promise((r) => setTimeout(r, 2500));
+          }
+        }
+      }
       try {
-        const reading = await opts.vision.extract(photo, i);
+        if (!reading) throw new Error(lastError || 'no reading');
         usage = {
           inputTokens: usage.inputTokens + reading.usage.inputTokens,
           outputTokens: usage.outputTokens + reading.usage.outputTokens,
@@ -406,10 +449,10 @@ export function buildHarness(opts: HarnessOptions) {
             node: 'extract',
             actor: 'tool',
             tool: 'read_shelf_photo',
-            decision: `the ${photo.shelf} capture came back unusable`,
+            decision: `the ${photo.shelf} capture could not be read, even on a second try`,
             input: photo.path,
             output: message,
-            reason: 'a capture that fails is retried once, then the run abstains rather than guessing',
+            reason: 'two attempts failed, so this bay has no count and the run will not value the rest',
             ms: Date.now() - t0,
             blocked: true,
           }),
@@ -695,7 +738,15 @@ export function buildHarness(opts: HarnessOptions) {
   };
 
   const abstain = async (state: S) => {
+    const unread = state.captures.filter((c) => c.error);
+    // In the merchant's words, not the engineer's. An abstain that reads as a
+    // considered answer is the product working; one that reads as a stack trace
+    // is the same code path looking broken.
+    const merchantReason = unread.length
+      ? `The photograph of ${unread.map((c) => c.shelf).join(' and ')} could not be read, even on a second try. A count without ${unread.length === 1 ? 'that shelf' : 'those shelves'} would be smaller than the shop, so no number is being claimed here. Take ${unread.length === 1 ? 'that photograph' : 'those photographs'} again and the count will complete.`
+      : '';
     const reason =
+      merchantReason ||
       ctx.abstainReason ||
       (state.lines.length === 0
         ? `no package groups could be read from ${opts.photos.length} capture${opts.photos.length === 1 ? '' : 's'}`
@@ -733,6 +784,9 @@ export function buildHarness(opts: HarnessOptions) {
   const afterExtract = (state: S): 'retry' | 'guardrail' | 'abstain' => {
     if (state.lines.length === 0 && state.attempts < 2) return 'retry';
     if (state.lines.length === 0) return 'abstain';
+    // One bay unread is not a smaller shop, it is an unknown shop. Valuing what
+    // is left would print a confident number for a shelf nobody counted.
+    if (state.captures.some((c) => c.error)) return 'abstain';
     return 'guardrail';
   };
 
