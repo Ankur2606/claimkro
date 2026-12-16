@@ -154,7 +154,10 @@ export function Workflow({ beats }: { beats: Beat[] }) {
         const i = Math.max(0, Math.min(beats.length - 1, Math.round(el.scrollLeft / w)));
         setActive(i);
         const max = Math.max(1, el.scrollWidth - w);
-        el.style.setProperty('--progress', String(Math.min(1, el.scrollLeft / max)));
+        // the playhead is the strip's sibling, not its child, so the property has
+        // to land on their shared parent or the fill reads its fallback forever
+        const host = el.parentElement ?? el;
+        host.style.setProperty('--progress', String(Math.min(1, el.scrollLeft / max)));
       });
     };
     el.addEventListener('scroll', sync, { passive: true });
