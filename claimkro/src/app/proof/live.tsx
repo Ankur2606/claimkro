@@ -43,6 +43,13 @@ export function LiveRunButton({ enabled }: { enabled: boolean }) {
   const [message, setMessage] = useState('');
 
   async function go() {
+    // a run needs the model, and the model needs a connection; say so on the
+    // screen rather than letting the fetch fail into a browser error
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setState('error');
+      setMessage('You are offline. The photograph stays on this phone, and the run needs a connection.');
+      return;
+    }
     setState('running');
     setMessage('');
     try {
@@ -61,7 +68,13 @@ export function LiveRunButton({ enabled }: { enabled: boolean }) {
       setState('done');
     } catch (err) {
       setState('error');
-      setMessage(err instanceof Error ? err.message : String(err));
+      setMessage(
+        typeof navigator !== 'undefined' && navigator.onLine === false
+          ? 'You are offline. The photograph stays on this phone, and the run needs a connection.'
+          : err instanceof Error
+            ? err.message
+            : String(err),
+      );
     }
   }
 

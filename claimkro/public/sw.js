@@ -1,27 +1,30 @@
 /* ClaimKro service worker.
  *
  * Three rules, and the third is the one that matters:
- *   1. the shell is cached, so the app opens with no network
- *   2. static files are cache-first, then network, then cache
- *   3. an API response is NEVER cached. A register value, a policy, a pack hash
- *      and an export are all live answers; serving a stale one from a cache
- *      would price a shop against yesterday's shelf.
+ *   1. the shell is cached, so an installed copy opens with no network and
+ *      shows a ClaimKro screen rather than the browser's offline page
+ *   2. static files are cache-first, then network: fonts, icons, the CSS and
+ *      the JavaScript the shell needs
+ *   3. a page's HTML and an API response are NEVER cached. A register value, a
+ *      policy, a pack hash and an export are live answers, and a page cached at
+ *      nine this morning would show yesterday's rupees as today's.
+ *
+ * So the offline screen is a fixed document with no figures on it, and every
+ * route that carries a number waits for the network.
  */
-const VERSION = 'claimkro-v3';
+const VERSION = 'claimkro-v4';
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
 
 const PRECACHE = [
-  '/',
-  '/start',
-  '/sweep',
-  '/demo',
-  '/demo/pack',
   '/offline.html',
   '/manifest.webmanifest',
   '/fonts/fonts.css',
-  '/icon-192.png',
-  '/icon-512.png',
+  '/fonts/archivo-latin.woff2',
+  '/fonts/geist-04ce1a61.woff2',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/apple-touch-icon-180.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -71,16 +74,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         try {
-          const fresh = await fetch(request);
-          const cache = await caches.open(SHELL);
-          cache.put(request, fresh.clone());
-          return fresh;
+          return await fetch(request);
         } catch {
-          const cached = await caches.match(request);
-          if (cached) return cached;
-          const shell = await caches.match(url.pathname);
-          if (shell) return shell;
-          return (await caches.match('/offline.html')) ?? Response.error();
+          // no network: the shell, not a stale page and not a stale figure
+          const offline = await caches.match('/offline.html');
+          return offline ?? Response.error();
         }
       })(),
     );

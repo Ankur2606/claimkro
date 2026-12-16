@@ -269,3 +269,10 @@ div.cine.k-legal td{padding:12px 0;border-bottom:1px solid var(--line);color:var
   .live{padding:24px}
   .live button{white-space:nowrap;text-align:center}
 }
+
+/* the install button, in the app's own language: a surface with an edge, and the
+   one accent word. It only ever renders when the browser offers the prompt. */
+.install-hint{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 20px;border-radius:14px;border:1px solid var(--line-strong);background:var(--glass, rgb(255 255 255 / 5%));color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.install-hint:hover{border-color:var(--accent)}
+.install-hint-note{margin-top:18px;font-size:14px;line-height:22px;color:var(--ink2);max-width:52ch}
+.install-hint-note strong{color:var(--ink);font-weight:600}

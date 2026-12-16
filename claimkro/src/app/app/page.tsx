@@ -1,6 +1,7 @@
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
 import { rupees, toPaise } from '@/lib/money';
 import { Dashboard } from '@/components/app/dashboard';
+import { InstallHint } from '@/components/pwa/register';
 
 export const dynamic = 'force-dynamic';
 
@@ -59,6 +60,7 @@ export default function AppHome() {
         band={band}
         checks={run.checks}
       />
+      <InstallHint />
     </div>
   );
 }
