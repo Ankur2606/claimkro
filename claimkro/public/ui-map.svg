@@ -1,93 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 860" width="1300" height="860" role="img" aria-labelledby="mT mD">
-<title id="mT">ClaimKro, the two journeys through the pages</title>
-<desc id="mD">The demo path a visitor walks and the merchant path through sign up, onboarding and the premium sheet, with the reference pages as a band at the foot. Sign in, the premium sheet and the about page have no inbound link.</desc>
-<defs>
-  <style>
-    @font-face { font-family: 'Archivo'; src: url('/fonts/archivo-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
-    @font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
-    .t { font-family: 'Archivo', system-ui, sans-serif; font-size: 15px; font-weight: 600; fill: #F2F6F4; }
-    .s { font-family: 'Archivo', system-ui, sans-serif; font-size: 11.5px; fill: #9FB0AE; }
-    .k { font-family: 'Archivo', system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .08em; fill: #71807F; text-transform: uppercase; }
-    .h { font-family: 'Archivo', system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: #F2F6F4; letter-spacing: -.02em; }
-    .e { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 23px; fill: #F2F6F4; }
-    .u { font-family: 'Archivo', system-ui, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; fill: #A05C55; text-transform: uppercase; }
-    .v { font-family: 'Archivo', system-ui, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .06em; fill: #71807F; text-transform: uppercase; }
-  </style>
-  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-    <path d="M0 0 L10 5 L0 10 z" fill="#42F58D" fill-opacity=".75"/>
-  </marker>
-</defs>
-<rect width="1300" height="860" fill="#090D10"/>
-<ellipse cx="1200" cy="60" rx="340" ry="150" fill="#42F58D" opacity="0.05"/>
-<text class="h" x="40" y="56">Two ways through the pages</text>
-<text class="s" x="40" y="82">Read from the rendered pages. Back links are left out: every page links home, which is a footnote, not a journey.</text>
-<text class="k" x="40" y="128">A visitor: the demo path</text>
-<text class="k" x="40" y="428">A merchant: sign up, onboard, pay</text>
-<text class="k" x="40" y="638">Reference, from the footer on every page</text>
-<g><rect x="40" y="150" width="190" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="56" y="184">/</text><text class="s" x="56" y="203">the landing</text>
-<text class="s" x="56" y="222" opacity="0.65">12 in</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1308" width="1240" height="1308" font-family="Archivo, system-ui, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#42F58D"/></marker></defs>
+<rect width="1240" height="1308" fill="#090D10"/>
+<style>.h{fill:#F2F6F4;font-size:26px;font-weight:600;letter-spacing:-0.02em}.s{fill:#A9B6B4;font-size:12px}.k{fill:#71807F;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;font-weight:500}.t{fill:#F2F6F4;font-size:14px;font-weight:600;letter-spacing:-0.01em}.u{fill:#A05C55;font-size:10px;letter-spacing:0.07em;text-transform:uppercase;font-weight:600}.v{fill:#71807F;font-size:9.5px;letter-spacing:0.04em}.e{fill:#F2F6F4;font-size:15px;font-style:italic;font-family:"Instrument Serif",Georgia,serif}</style>
+<text class="h" x="40" y="50">The pages, and the links between them</text>
+<text class="s" x="40" y="74">Drawn from the rendered pages, not from a plan. Each row is one step further from the landing across every measured link. Every arrow is a link in a page body.</text>
+<text class="k" x="40" y="118">THE LANDING</text>
+<text class="k" x="40" y="288">ONE STEP FURTHER</text>
+<text class="k" x="40" y="458">2 STEPS FURTHER</text>
+<text class="k" x="40" y="628">3 STEPS FURTHER</text>
+<text class="k" x="40" y="798">4 STEPS FURTHER</text>
+<text class="k" x="40" y="968">NO WAY IN</text>
+<g><rect x="40" y="132" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="160">/</text><text class="s" x="54" y="178">the landing</text>
+<text class="v" x="54" y="196">5 link in, 11 from the footer</text>
 </g>
-<g><rect x="270" y="150" width="190" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="286" y="184">/app</text><text class="s" x="286" y="203">the dashboard</text>
-<text class="s" x="286" y="222" opacity="0.65">3 in</text>
+<g><rect x="40" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="330">/app</text><text class="s" x="54" y="348">the dashboard</text>
+<text class="v" x="54" y="366">2 link in, 2 from the footer</text>
 </g>
-<g><rect x="500" y="150" width="190" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="516" y="184">/sweep</text><text class="s" x="516" y="203">the camera</text>
-<text class="s" x="516" y="222" opacity="0.65">1 in</text>
+<g><rect x="230" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="244" y="330">/policy</text><text class="s" x="244" y="348">the policy read</text>
+<text class="v" x="244" y="366">0 link in, 5 from the footer</text>
 </g>
-<g><rect x="730" y="150" width="190" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="746" y="184">/demo</text><text class="s" x="746" y="203">the staged shop</text>
-<text class="s" x="746" y="222" opacity="0.65">12 in</text>
+<g><rect x="420" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="434" y="330">/privacy</text><text class="s" x="434" y="348">privacy</text>
+<text class="v" x="434" y="366">0 link in, 4 from the footer</text>
 </g>
-<g><rect x="960" y="150" width="200" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="976" y="184">/demo/pack</text><text class="s" x="976" y="203">the pack</text>
-<text class="s" x="976" y="222" opacity="0.65">9 in</text>
+<g><rect x="610" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="624" y="330">/proof</text><text class="s" x="624" y="348">what was measured</text>
+<text class="v" x="624" y="366">1 link in, 2 from the footer</text>
 </g>
-<g><rect x="960" y="270" width="200" height="80" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="976" y="304">/demo/clause</text><text class="s" x="976" y="323">the clause</text>
-<text class="s" x="976" y="342" opacity="0.65">2 in</text>
+<g><rect x="800" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="814" y="330">/sources</text><text class="s" x="814" y="348">where it comes from</text>
+<text class="v" x="814" y="366">0 link in, 4 from the footer</text>
 </g>
-<g><rect x="40" y="450" width="190" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="#A05C55" stroke-opacity="0.9" stroke-dasharray="6 5"/><text class="t" x="56" y="484">/signin</text><text class="s" x="56" y="503">sign up and sign in</text>
-<text class="u" x="56" y="522">no inbound link</text>
+<g><rect x="990" y="302" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="1004" y="330">/terms</text><text class="s" x="1004" y="348">terms</text>
+<text class="v" x="1004" y="366">0 link in, 4 from the footer</text>
 </g>
-<g><rect x="270" y="450" width="200" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="286" y="484">/start/merchant</text><text class="s" x="286" y="503">onboarding, four steps</text>
-<text class="v" x="286" y="522">only through /signin</text>
+<g><rect x="40" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="500">/demo</text><text class="s" x="54" y="518">the register</text>
+<text class="v" x="54" y="536">6 link in, 9 from the footer</text>
+<text class="v" x="54" y="550">also opens / and 2 more</text>
 </g>
-<g><rect x="500" y="450" width="190" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="#A05C55" stroke-opacity="0.9" stroke-dasharray="6 5"/><text class="t" x="516" y="484">/pay</text><text class="s" x="516" y="503">the premium sheet</text>
-<text class="u" x="516" y="522">no inbound link</text>
+<g><rect x="230" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="244" y="500">/demo/clause</text><text class="s" x="244" y="518">the clause</text>
+<text class="v" x="244" y="536">1 link in, 1 from the footer</text>
+<text class="v" x="244" y="550">also opens / and 1 more</text>
 </g>
-<g><rect x="730" y="450" width="190" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="746" y="484">/start</text><text class="s" x="746" y="503">the account</text>
-<text class="s" x="746" y="522" opacity="0.65">3 in</text>
+<g><rect x="420" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="434" y="500">/demo/pack</text><text class="s" x="434" y="518">the evidence pack</text>
+<text class="v" x="434" y="536">1 link in, 9 from the footer</text>
+<text class="v" x="434" y="550">also opens / and 1 more</text>
 </g>
-<g><rect x="960" y="450" width="200" height="86" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="976" y="484">/start/setup</text><text class="s" x="976" y="503">install the app</text>
-<text class="s" x="976" y="522" opacity="0.65">1 in</text>
+<g><rect x="610" y="472" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="624" y="500">/sweep</text><text class="s" x="624" y="518">the camera</text>
+<text class="v" x="624" y="536">0 link in, 1 from the footer</text>
+<text class="v" x="624" y="550">also opens /demo</text>
 </g>
-<g><rect x="40" y="660" width="180" height="76" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="56" y="694">/proof</text><text class="s" x="56" y="713">what was measured</text>
-<text class="s" x="56" y="732" opacity="0.65">2 in</text>
+<g><rect x="40" y="642" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="670">/start</text><text class="s" x="54" y="688">the account</text>
+<text class="v" x="54" y="706">1 link in, 3 from the footer</text>
+<text class="v" x="54" y="720">also opens / and 1 more</text>
 </g>
-<g><rect x="240" y="660" width="180" height="76" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="256" y="694">/sources</text><text class="s" x="256" y="713">where it comes from</text>
-<text class="s" x="256" y="732" opacity="0.65">4 in</text>
+<g><rect x="40" y="812" width="168" height="96" rx="13" fill="#121A1E" stroke="rgba(255,255,255,0.10)" stroke-opacity="0.9"/><text class="t" x="54" y="840">/start/setup</text><text class="s" x="54" y="858">install and policy</text>
+<text class="v" x="54" y="876">1 link in, 0 from the footer</text>
 </g>
-<g><rect x="440" y="660" width="180" height="76" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="456" y="694">/policy</text><text class="s" x="456" y="713">the policy read</text>
-<text class="s" x="456" y="732" opacity="0.65">5 in</text>
+<g><rect x="40" y="982" width="168" height="96" rx="13" fill="#121A1E" stroke="#A05C55" stroke-opacity="0.9" stroke-dasharray="6 5"/><text class="t" x="54" y="1010">/about</text><text class="s" x="54" y="1028">about</text>
+<text class="v" x="54" y="1046">0 link in, 0 from the footer</text>
+<text class="u" x="54" y="1074">no inbound link</text>
 </g>
-<g><rect x="640" y="660" width="180" height="76" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="656" y="694">/privacy</text><text class="s" x="656" y="713">privacy</text>
-<text class="s" x="656" y="732" opacity="0.65">4 in</text>
+<g><rect x="230" y="982" width="168" height="96" rx="13" fill="#121A1E" stroke="#A05C55" stroke-opacity="0.9" stroke-dasharray="6 5"/><text class="t" x="244" y="1010">/pay</text><text class="s" x="244" y="1028">the premium sheet</text>
+<text class="v" x="244" y="1046">0 link in, 0 from the footer</text>
+<text class="u" x="244" y="1074">no inbound link</text>
 </g>
-<g><rect x="840" y="660" width="180" height="76" rx="14" fill="rgba(32,42,47,0.94)" stroke="rgba(255,255,255,0.13)" stroke-opacity="1"/><text class="t" x="856" y="694">/terms</text><text class="s" x="856" y="713">terms</text>
-<text class="s" x="856" y="732" opacity="0.65">4 in</text>
+<g><rect x="420" y="982" width="168" height="96" rx="13" fill="#121A1E" stroke="#A05C55" stroke-opacity="0.9" stroke-dasharray="6 5"/><text class="t" x="434" y="1010">/start/merchant</text><text class="s" x="434" y="1028">onboarding</text>
+<text class="v" x="434" y="1046">0 link in, 0 from the footer</text>
+<text class="u" x="434" y="1074">no inbound link</text>
 </g>
-<g><rect x="1040" y="660" width="180" height="76" rx="14" fill="rgba(32,42,47,0.94)" stroke="#A05C55" stroke-opacity="0.9" stroke-dasharray="6 5"/><text class="t" x="1056" y="694">/about</text><text class="s" x="1056" y="713">about</text>
-<text class="u" x="1056" y="732">no inbound link</text>
-</g>
-<path d="M 230 193 Q 249.0 193.0, 268 193" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 460 193 Q 479.0 193.0, 498 193" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 690 193 Q 709.0 193.0, 728 193" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 920 193 Q 939.0 193.0, 958 193" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 825 236 Q 912.5 242.0, 1000 268" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 825 236 Q 812.5 342.0, 800 448" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 230 493 Q 249.0 493.0, 268 493" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 370 450 Q 370.0 345.0, 370 240" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 400 236 Q 460.0 352.0, 520 448" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 920 493 Q 939.0 493.0, 958 493" fill="none" stroke="#42F58D" stroke-opacity="0.55" stroke-width="1.6" marker-end="url(#a)"/>
-<path d="M 130 700 C 60 700, 60 700, 40 700" fill="none" stroke="none"/>
-<text class="e" x="40" y="800">Three pages have no way in.</text>
-<text class="s" x="560" y="792">Sign in, the premium sheet and the about page. Nothing links to any of them.</text>
-<text class="s" x="560" y="812">The merchant onboarding is reachable only by typing its URL: the one door to it is /signin, and nothing links to /signin.</text>
-<text class="s" x="560" y="832">A dashed brick box has no inbound link. The count on a box is how many pages link to it.</text>
+<path d="M 124.0 228 Q 124.0 281.0, 124.0 302" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M 124.0 228 Q 409.0 249.0, 694.0 302" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M 314.0 568 Q 219.0 621.0, 124.0 642" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M 124.0 738 Q 124.0 791.0, 124.0 812" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M 694.0 398 Q 409.0 451.0, 124.0 472" fill="none" stroke="#42F58D" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#a)"/>
+<text class="k" x="40" y="1158">WHAT THE MEASUREMENT FOUND</text>
+<text class="e" x="40" y="1184">Pages with no way in, and pages only the footer reaches.</text>
+<text class="s" x="510" y="1178">no inbound link at all: /about, /pay, /start/merchant</text>
+<text class="s" x="510" y="1196">only chrome links in: /policy, /privacy, /sources, /sweep, /terms</text>
+<text class="s" x="510" y="1214">not reachable from the landing: /about, /pay, /start/merchant</text>
 </svg>
