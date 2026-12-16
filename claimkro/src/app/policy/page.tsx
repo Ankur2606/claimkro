@@ -95,6 +95,11 @@ export default async function PolicyPage({
           <div><dt>Carried on a total loss</dt><dd className="deficit">{RUN_TRUSTWORTHY ? rupees(run.cover.carried_paise) : 'Being rebuilt'}</dd></div>
         </dl>
         )}
+        {own ? null : (
+          <p className="demo-note">
+            This is the example shop. Sign in as a merchant to see your own policy and your own register.
+          </p>
+        )}
         <p className="demo-note" style={{ marginBottom: 12 }}>
           <Link href="/pay" className="pay-link">What cover costs</Link>
         </p>

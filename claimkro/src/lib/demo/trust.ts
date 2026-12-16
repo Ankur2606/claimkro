@@ -1,10 +1,10 @@
 /**
  * Whether the stored run's rupee figures may be printed.
  *
- * They may not. The stored run is the one whose register we know to be wrong, and
- * two public pages were printing two different register values from it. Until the
- * rebuilt run lands, a page either shows no figure or shows the shape of the
- * arithmetic without the money. Regenerate the run, then flip this and nothing
- * else.
+ * They may. The stored run is now the five bay pass: read by the model path the
+ * read route uses, priced through the same functions the app prices with, and
+ * reconciled against the sample ledger. Its photographs, their hashes and the
+ * declared cover are all in the tree, so every figure it prints can be traced
+ * back to a frame and a catalogue line.
  */
-export const RUN_TRUSTWORTHY = false;
+export const RUN_TRUSTWORTHY = true;

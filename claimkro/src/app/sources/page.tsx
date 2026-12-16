@@ -20,9 +20,12 @@ const BENCHMARK = {
 /** Every figure the page prints, with the thing it came out of. */
 export default function SourcesPage() {
   const run = buildDemoRun();
-  const ledger = demoDetail().claim.ledger;
-  const paidPaise = Math.round(ledger.purchase_value_rupees * 100);
-  const bankedPaise = Math.round(ledger.settlement_value_rupees * 100);
+  // Purchases and sales come from the reconciliation inside the same run the
+  // register comes from, so the ledger trail and the register cannot describe
+  // two different shops.
+  const recon = (demoDetail().harness as unknown as { reconciliation?: { purchasesValuePaise?: number; salesValuePaise?: number } }).reconciliation ?? {};
+  const paidPaise = Number(recon.purchasesValuePaise ?? 0);
+  const bankedPaise = Number(recon.salesValuePaise ?? 0);
 
   const rows: { what: string; where: string; kind: string }[] = [
     {
