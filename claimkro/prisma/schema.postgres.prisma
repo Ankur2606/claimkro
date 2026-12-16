@@ -46,6 +46,20 @@ model Merchant {
   city      String
   paytmMid  String?
   createdAt DateTime @default(now())
+  // Where the shop is. One point, enrolled by the owner, measured against by
+  // every frame. The typed address is never overwritten by a geocoder.
+  declaredAddress   String?
+  enrolledLat       Float?
+  enrolledLon       Float?
+  enrolledAccuracyM Int?
+  enrolledAt        DateTime?
+  addressLabel      String?
+  labelSource       String?
+  labelFetchedAt    DateTime?
+  // owner_confirmed_on_site | owner_typed_only | unverified
+  verificationMethod String  @default("unverified")
+  radiusM           Int     @default(150)
+  pointVersion      Int     @default(0)
   // The owner's selfie check: when it passed, and the fingerprint of the frame
   // it passed on. Null means not checked yet, which is not the same as failed.
   selfieVerifiedAt DateTime?
@@ -259,6 +273,23 @@ model ProductFrame {
   reader     String?
   lines      Json?
   createdAt  DateTime @default(now())
+  // The one fix taken at capture. Distance and the radius decision are computed
+  // on the server when the frame is written and frozen, so a later radius change
+  // cannot rewrite what an old sweep measured.
+  lat              Float?
+  lon              Float?
+  accuracyM        Int?
+  fixAgeMs         Int?
+  fixSource        String?
+  permissionState  String?
+  measured         Boolean?
+  distanceToShopM  Int?
+  insideRadius     Boolean?
+  shopPointVersion Int?
+  ipCity           String?
+  ipCountry        String?
+  capturedAtClient DateTime?
+  locationRemovedAt DateTime?
   @@unique([sweepId, sha256])
   @@index([sweepId, createdAt])
 }
@@ -291,6 +322,9 @@ model ProductClaim {
   checks         Json
   lines          Json
   summary        Json
+  // The location record and the exact sentence that goes into the pack, frozen
+  // at build time so the card and the pack cannot disagree later.
+  location       Json?
   digest         String?
   createdAt      DateTime @default(now())
   sealedAt       DateTime?
@@ -307,5 +341,12 @@ model ProductClaimPhoto {
   sha256       String
   image        Bytes
   createdAt    DateTime @default(now())
+  lat             Float?
+  lon             Float?
+  accuracyM       Int?
+  fixAgeMs        Int?
+  permissionState String?
+  measured        Boolean?
+  distanceToShopM Int?
   @@index([claimId, createdAt])
 }

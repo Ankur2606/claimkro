@@ -13,7 +13,10 @@ export async function createWorkspace(db:PrismaClient,userId:string,input:{mode:
     const prior=await tx.merchant.findFirst({where:{ownerId:userId},orderBy:{createdAt:'asc'},select:{id:true,paytmMid:true}});
     if(prior) return {id:prior.id,sample:isSampleWorkspace(prior.paytmMid)};
     const sample=input.mode==='sample';
-    const merchant=await tx.merchant.create({data:{ownerId:userId,name:sample?LEDGER.merchant.name:input.name,city:sample?LEDGER.merchant.city:input.city,paytmMid:sample?SAMPLE_MID:null},select:{id:true}});
+    const merchant=await tx.merchant.create({data:{ownerId:userId,name:sample?LEDGER.merchant.name:input.name,city:sample?LEDGER.merchant.city:input.city,paytmMid:sample?SAMPLE_MID:null,
+      // The sample shop is enrolled at a point in the city the ledger names, so a
+      // demo sweep taken on a phone at that point measures rather than guessing.
+      ...(sample?{declaredAddress:`${LEDGER.merchant.name}, ${LEDGER.merchant.city}`,enrolledLat:23.2599,enrolledLon:77.4126,enrolledAccuracyM:12,enrolledAt:new Date(),addressLabel:`${LEDGER.merchant.name}, ${LEDGER.merchant.city}`,labelSource:'Sample workspace',labelFetchedAt:new Date(),verificationMethod:'owner_confirmed_on_site',radiusM:150,pointVersion:1}:{})},select:{id:true}});
     if(sample){
       // This is a copy of the recorded, reconciled five-bay example, never the
       // shared production merchant and never a newly executed model run.

@@ -3,14 +3,15 @@ import { Prisma } from '@prisma/client';
 import { BY_CODE } from '@/lib/domain/catalog';
 import { ProductError,type Access } from './access';
 import { parseEncodedFrame } from './encoded-frame';
+import { buildClaimLocation, locationChecks, measure, parseFix, type ClaimLocation, type MeasuredFrame, type ShopPoint } from './location';
 import type { ClaimSource, ProductCheck, ProductClaimView } from './types';
 
 export const LOSS_TYPES=['Fire','Flood','Other'] as const;
 const isLossType=(x:unknown):x is typeof LOSS_TYPES[number]=>typeof x==='string'&&(LOSS_TYPES as readonly string[]).includes(x);
 const MAX_PAISA=2_000_000_000;
-const claimSelect={id:true,state:true,lossType:true,lossDate:true,estimatePaise:true,coverCeiling:true,createdAt:true,sealedAt:true,digest:true,checks:true,lines:true,summary:true,photos:{orderBy:{id:'asc' as const},select:{id:true,name:true,sha256:true}}} satisfies Prisma.ProductClaimSelect;
+const claimSelect={id:true,state:true,lossType:true,lossDate:true,estimatePaise:true,coverCeiling:true,createdAt:true,sealedAt:true,digest:true,checks:true,lines:true,summary:true,location:true,photos:{orderBy:{id:'asc' as const},select:{id:true,name:true,sha256:true,measured:true,distanceToShopM:true,accuracyM:true,permissionState:true}}} satisfies Prisma.ProductClaimSelect;
 type Stored=Prisma.ProductClaimGetPayload<{select:typeof claimSelect}>;
-const view=(r:Stored):ProductClaimView=>({...r,state:r.state as ProductClaimView['state'],createdAt:r.createdAt.toISOString(),sealedAt:r.sealedAt?.toISOString()??null,checks:r.checks as ProductClaimView['checks'],lines:r.lines as ProductClaimView['lines'],summary:r.summary as ProductClaimView['summary'],photos:r.photos.map(p=>({...p,imageUrl:`/api/product/claims/${r.id}/photos/${p.id}`}))});
+const view=(r:Stored):ProductClaimView=>({...r,state:r.state as ProductClaimView['state'],createdAt:r.createdAt.toISOString(),sealedAt:r.sealedAt?.toISOString()??null,checks:r.checks as ProductClaimView['checks'],lines:r.lines as ProductClaimView['lines'],summary:r.summary as ProductClaimView['summary'],location:(r.location as ClaimLocation|null)??null,photos:r.photos.map(p=>({...p,imageUrl:`/api/product/claims/${r.id}/photos/${p.id}`}))});
 
 const localDay=(d:Date)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const normalDay=(day:unknown):day is string=>{
@@ -49,7 +50,10 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  if(!source)throw new ProductError('That saved register is not in your workspace.',404);
  if(lossDate<source.date)throw new ProductError('Choose a loss date on or after the sweep date.',400);
  if(!Array.isArray(payload.photos)||payload.photos.length<1||payload.photos.length>2)throw new ProductError('Attach one or two photographs of the damage.',400);
+ // The loss photo is taken live, and its fix travels with it. A photo without a
+ // fix is still a photo: it is recorded, and its row reads not measured.
  const photos=payload.photos.map((x,i)=>({...parseEncodedFrame(x),name:`Loss photo ${i+1}`}));
+ const lossFix=parseFix(payload.fix);
  const wanted=payload.damaged;
  if(!Array.isArray(wanted)||wanted.length<1||wanted.length>250)throw new ProductError('Enter damaged quantities for the products involved.',400);
  const registerLines=new Map(source.lines.map(l=>[l.skuCode,l]));
@@ -64,10 +68,12 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  });
  const estimatePaise=lines.reduce((n,l)=>n+l.amountPaise,0);
  if(estimatePaise<=0||estimatePaise>MAX_PAISA)throw new ProductError('The damaged stock cost is outside the range we can record.',400);
- const [scan,policy,recent]=await Promise.all([
+ const [scan,policy,recent,point,sweepFrames]=await Promise.all([
    db.scan.findFirst({where:{id:scanId,merchantId:shop.id},select:{capturedAt:true,photoHashes:true}}),
    db.policy.findFirst({where:{merchantId:shop.id,startsOn:{lte:new Date(`${lossDate}T00:00:00.000Z`)},endsOn:{gte:new Date(`${lossDate}T00:00:00.000Z`)}},orderBy:{createdAt:'desc'},select:{sumInsured:true,policyNo:true}}),
    db.productClaim.count({where:{merchantId:shop.id,createdAt:{gte:new Date(Date.now()-86400000)}}}),
+   db.merchant.findUnique({where:{id:shop.id},select:{enrolledLat:true,enrolledLon:true,radiusM:true,pointVersion:true,verificationMethod:true,addressLabel:true,declaredAddress:true}}),
+   db.productFrame.findMany({where:{sweep:{scanId}},orderBy:{createdAt:'asc'},select:{measured:true,insideRadius:true,distanceToShopM:true,accuracyM:true,permissionState:true,fixAgeMs:true,lat:true,createdAt:true}}),
  ]);
  if(!scan)throw new ProductError('The register is no longer available.',409);
  if(recent>=12)throw new ProductError('You have reached the daily limit for creating claim files.',429);
@@ -82,17 +88,25 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  const bought=new Map<string,number>();for(const p of purchases)bought.set(p.skuCode,(bought.get(p.skuCode)??0)+p.qty*(sample?1:(BY_CODE[p.skuCode]?.unitsPerCarton??1)));
  const excess=lines.filter(l=>l.qty>(registerLines.get(l.skuCode)?.qty??0)+(bought.get(l.skuCode)??0));
  const coverCeiling=policy?Math.min(estimatePaise,policy.sumInsured):null;
+ const shopPoint:ShopPoint|null=point&&point.enrolledLat!==null&&point.enrolledLon!==null?{lat:point.enrolledLat,lon:point.enrolledLon,radiusM:point.radiusM,pointVersion:point.pointVersion,verificationMethod:point.verificationMethod as ShopPoint['verificationMethod'],label:point.addressLabel,declaredAddress:point.declaredAddress}:null;
+ // The sweep's own frames carry what was frozen at capture; nothing is
+ // recomputed against today's radius. The loss photo is measured now.
+ const measuredFrames:MeasuredFrame[]=sweepFrames.map(f=>({measured:Boolean(f.measured),insideRadius:f.insideRadius,distanceToShopM:f.distanceToShopM,accuracyM:f.accuracyM,reason:f.measured?'ok':f.permissionState==='denied'?'permission-denied':(f.permissionState==='approximate'||(f.accuracyM??0)>100)?'approximate':(f.fixAgeMs??0)>60_000?'stale':f.lat===null?'no-fix':'no-shop-point',permissionState:(f.permissionState??'unavailable') as MeasuredFrame['permissionState'],createdAt:f.createdAt}));
+ const lossMeasures=photos.map(()=>measure(lossFix,shopPoint));
+ const lossMeasured=lossMeasures.find(m=>m.measured)??lossMeasures[0]??null;
+ const location=buildClaimLocation(measuredFrames,lossMeasured?{measured:lossMeasured.measured,insideRadius:lossMeasured.insideRadius,distanceToShopM:lossMeasured.distanceToShopM,accuracyM:lossMeasured.accuracyM,reason:lossMeasured.reason,permissionState:lossMeasured.permissionState,createdAt:new Date()}:null,shopPoint);
  const checks:ProductCheck[]=[
   {label:'Recorded quantities',outcome:excess.length?'review':'pass',detail:excess.length?excess.map(l=>`${l.name}: ${l.qty} claimed, ${registerLines.get(l.skuCode)?.qty??0} counted and ${bought.get(l.skuCode)??0} documented since.`).join(' '):'The requested quantities are supported by the saved register and subsequent imported purchase lines.'},
   {label:'Photograph fingerprints',outcome:reused.length||duplicate?'review':'pass',detail:reused.length?`${reused.length} loss photo${reused.length===1?' matches':'s match'} a stored shelf frame exactly.`:duplicate?'The same loss image is attached twice.':'No exact file match among these photos or against stored shelf frames. This does not verify when the loss occurred.'},
   {label:'Damage at supplier cost',outcome:estimatePaise>source.registerPaise?'review':'pass',detail:estimatePaise>source.registerPaise?'The damage estimate exceeds the stock value on the selected sweep. Review it before exporting.':'The estimate is within the selected register. It uses stored supplier unit costs, not prices submitted in the claim.'},
   {label:'Policy on date of loss',outcome:policy?'pass':'review',detail:policy?'A policy entered in this workspace covers the loss date in its recorded term. This is not insurer verification.':'No policy in this workspace covers the recorded date. No cover limit was calculated.'},
+  ...locationChecks(location),
   {label:'Insurer decision',outcome:'not-checked',detail:'This app does not check exclusions, deductibles, policy wording or payout eligibility, and sends nothing to an insurer.'},
  ];
  const state=checks.some(c=>c.outcome==='review')?'needs_review':'draft';
  const summary={scanId,registerPaise:source.registerPaise,coverPaise:policy?.sumInsured??null,policyNo:policy?.policyNo??null};
  try{
-   const created=await db.productClaim.create({data:{merchantId:shop.id,scanId,clientKey,state,lossType,lossDate,estimatePaise,coverCeiling,summary,checks,lines,photos:{create:photos.map(p=>({name:p.name,sha256:p.sha256,image:p.image}))}},select:claimSelect});
+   const created=await db.productClaim.create({data:{merchantId:shop.id,scanId,clientKey,state,lossType,lossDate,estimatePaise,coverCeiling,summary,checks,lines,location:location as unknown as Prisma.InputJsonValue,photos:{create:photos.map((p,i)=>({name:p.name,sha256:p.sha256,image:p.image,lat:lossMeasures[i]?.lat??null,lon:lossMeasures[i]?.lon??null,accuracyM:lossMeasures[i]?.accuracyM??null,fixAgeMs:lossMeasures[i]?.fixAgeMs??null,permissionState:lossMeasures[i]?.permissionState??null,measured:lossMeasures[i]?.measured??false,distanceToShopM:lossMeasures[i]?.distanceToShopM??null}))}},select:claimSelect});
    return view(created);
  }catch(error){
    if(error instanceof Prisma.PrismaClientKnownRequestError&&error.code==='P2002'){
@@ -107,7 +121,7 @@ export async function sealClaim(access:Access,id:string){
  const claim=await claimFile(access,id);
  if(claim.state==='sealed')return claim;
  if(claim.state!=='draft')throw new ProductError('This file needs review. You can download it as a draft but not seal it.',409);
- const digest=createHash('sha256').update(JSON.stringify({lossDate:claim.lossDate,lossType:claim.lossType,lines:claim.lines,summary:claim.summary,checks:claim.checks,photos:claim.photos.map(p=>({name:p.name,sha256:p.sha256}))})).digest('hex');
+ const digest=createHash('sha256').update(JSON.stringify({lossDate:claim.lossDate,lossType:claim.lossType,lines:claim.lines,summary:claim.summary,checks:claim.checks,location:claim.location,photos:claim.photos.map(p=>({name:p.name,sha256:p.sha256,measured:p.measured,distanceToShopM:p.distanceToShopM}))})).digest('hex');
  await access.db.productClaim.updateMany({where:{id,merchantId:access.shop.id,state:'draft'},data:{state:'sealed',sealedAt:new Date(),digest}});
  return claimFile(access,id);
 }

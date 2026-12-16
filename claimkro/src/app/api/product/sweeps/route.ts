@@ -12,10 +12,10 @@ export const maxDuration=60;
 export async function POST(request:Request){
  try{
    const access=await productAccess();
-   const body=await request.json().catch(()=>null) as {image?:unknown;source?:unknown;name?:unknown;sha256?:unknown}|null;
+   const body=await request.json().catch(()=>null) as {image?:unknown;source?:unknown;name?:unknown;sha256?:unknown;fix?:unknown}|null;
    const sweep=await createSweep(access);
    if(body&&typeof body.image==='string'){
-     await addFrame(access,sweep.id,{image:body.image,source:body.source,name:body.name,sha256:body.sha256});
+     await addFrame(access,sweep.id,{image:body.image,source:body.source,name:body.name,sha256:body.sha256,fix:body.fix});
    }
    return json(sweep,201);
  }catch(e){return productError(e);}

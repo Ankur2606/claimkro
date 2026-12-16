@@ -54,6 +54,7 @@
   box-shadow: 0 0 0 3px rgb(255 255 255 / 14%);
 }
 .field input[type='date'] { color-scheme: dark; }
+:global(:root[data-theme='light']) .field input[type='date'] { color-scheme: light; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
 @media (max-width: 430px) { .two { grid-template-columns: minmax(0, 1fr); } }
 

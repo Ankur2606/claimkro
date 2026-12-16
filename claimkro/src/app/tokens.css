@@ -207,3 +207,10 @@
   --ck-bar-covered:#1f8a5c;
   --ck-bar-above:#d08a1e;
 }
+
+/* Native date/time pickers: the calendar glyph follows color-scheme, so it must
+   flip with the theme or it disappears on the cream inputs in light. */
+input[type='date'], input[type='time'], input[type='datetime-local'] { color-scheme: dark; }
+:root[data-theme="light"] input[type='date'],
+:root[data-theme="light"] input[type='time'],
+:root[data-theme="light"] input[type='datetime-local'] { color-scheme: light; }

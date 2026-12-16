@@ -6,6 +6,7 @@ import { scanText } from '@/lib/harness/guardrail';
 import { valueRegister } from '@/lib/harness/valuation';
 import { purchaseCosts } from '@/lib/shop/workspace';
 import { parseEncodedFrame } from './encoded-frame';
+import { measure, parseFix, reasonLine, type FrameMeasure, type ShopPoint } from './location';
 import { ProductError, type Access } from './access';
 import type { Candidate, ProductAnswer, ProductFrameView, ProductLine, ProductRun } from './types';
 
@@ -16,6 +17,21 @@ const MAX_REGISTER=2_000_000_000;
 const sourceOptions=['camera','upload','sample','video'];
 const serial={isolationLevel:Prisma.TransactionIsolationLevel.Serializable,timeout:15_000};
 const numberMoney=(amount:number)=>`₹${(amount/100).toLocaleString('en-IN',{maximumFractionDigits:2})}`;
+/** Why a stored frame was or was not measured, from what was frozen at capture. */
+function storedReason(row:{measured:boolean|null;lat:number|null;accuracyM:number|null;fixAgeMs:number|null;permissionState:string|null}):FrameMeasure['reason']{
+ if(row.measured)return 'ok';
+ if(row.permissionState==='denied')return 'permission-denied';
+ if(row.permissionState==='approximate'||(row.accuracyM??0)>100)return 'approximate';
+ if((row.fixAgeMs??0)>60_000)return 'stale';
+ return row.lat===null?'no-fix':'no-shop-point';
+}
+/** The shop's enrolled point, as the measurement needs it. */
+async function shopPoint(db:Prisma.TransactionClient|Prisma.DefaultPrismaClient,merchantId:string):Promise<{point:ShopPoint|null;enrolled:boolean}>{
+ const m=await db.merchant.findUnique({where:{id:merchantId},select:{enrolledLat:true,enrolledLon:true,radiusM:true,pointVersion:true,verificationMethod:true,addressLabel:true,declaredAddress:true}});
+ if(!m)return {point:null,enrolled:false};
+ const enrolled=m.enrolledLat!==null&&m.enrolledLon!==null;
+ return {point:enrolled?{lat:m.enrolledLat as number,lon:m.enrolledLon as number,radiusM:m.radiusM,pointVersion:m.pointVersion,verificationMethod:m.verificationMethod as ShopPoint['verificationMethod'],label:m.addressLabel,declaredAddress:m.declaredAddress}:null,enrolled};
+}
 
 function linesOf(value:Prisma.JsonValue|null):ProductLine[]{return Array.isArray(value)?value as unknown as ProductLine[]:[];}
 function asJson(lines:ProductLine[]):Prisma.InputJsonValue{return lines as unknown as Prisma.InputJsonValue;}
@@ -41,19 +57,21 @@ export async function sweepView({db,shop}:Access,id:string):Promise<ProductRun>{
  // One query for the sweep, its frames, its events and the saved valuation, with
  // the policy read beside it. Each query on this deployment costs about a second,
  // so the view is built from one round trip rather than three.
- const [run,policy]=await Promise.all([
-  db.productSweep.findFirst({where:{id,merchantId:shop.id},select:{id:true,status:true,scanId:true,createdAt:true,frames:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,name:true,source:true,sha256:true,status:true,attempts:true,reader:true,lines:true,leaseAt:true}},events:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,frameId:true,stage:true,outcome:true,detail:true,createdAt:true}}}}),
+ const [run,policy,point]=await Promise.all([
+  db.productSweep.findFirst({where:{id,merchantId:shop.id},select:{id:true,status:true,scanId:true,createdAt:true,frames:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,name:true,source:true,sha256:true,status:true,attempts:true,reader:true,lines:true,leaseAt:true,measured:true,lat:true,accuracyM:true,fixAgeMs:true,permissionState:true,distanceToShopM:true}},events:{orderBy:[{createdAt:'asc'},{id:'asc'}],select:{id:true,frameId:true,stage:true,outcome:true,detail:true,createdAt:true}}}}),
   db.policy.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{sumInsured:true,startsOn:true,endsOn:true}}),
+  shopPoint(db,shop.id),
  ]);
  if(!run)throw new ProductError('That sweep is not in your workspace.',404);
- const frames:ProductFrameView[]=run.frames.map(f=>({id:f.id,name:f.name,source:f.source as ProductFrameView['source'],status:f.status as ProductFrameView['status'],attempts:f.attempts,reader:f.reader,sha256:f.sha256,lines:linesOf(f.lines),imageUrl:`/api/product/sweeps/${id}/frames/${f.id}`,retryAfter:f.leaseAt?Math.max(0,f.leaseAt.getTime()+LEASE_MS-Date.now()):null}));
+ const frames:ProductFrameView[]=run.frames.map(f=>({id:f.id,name:f.name,source:f.source as ProductFrameView['source'],status:f.status as ProductFrameView['status'],attempts:f.attempts,reader:f.reader,sha256:f.sha256,lines:linesOf(f.lines),imageUrl:`/api/product/sweeps/${id}/frames/${f.id}`,retryAfter:f.leaseAt?Math.max(0,f.leaseAt.getTime()+LEASE_MS-Date.now()):null,
+   location:f.measured===null&&f.permissionState===null?null:{measured:Boolean(f.measured),distanceToShopM:f.distanceToShopM,accuracyM:f.accuracyM,permissionState:f.permissionState,reason:storedReason(f)}}));
  const lines=frames.flatMap(f=>f.lines);
  const accepted=lines.filter(l=>l.decision==='accept');
  // The valuation hangs off the scan and the sweep only carries a scan id, so it
  // is the one read that cannot join the first round trip.
  const saved=run.scanId?await db.valuation.findUnique({where:{scanId:run.scanId},select:{registerValue:true,statedCover:true}}):null;
  const covered=policy&&policy.startsOn<=run.createdAt&&policy.endsOn>=run.createdAt?policy.sumInsured:null;
- return {id,status:run.status,scanId:run.scanId,createdAt:run.createdAt.toISOString(),frames,coverPaise:saved?saved.statedCover||null:covered,totalPaise:saved?.registerValue??accepted.reduce((total,l)=>total+l.qty*l.unitCostPaise,0),accepted:accepted.length,questions:lines.filter(l=>l.decision==='ask').length,events:run.events.map(e=>({...e,createdAt:e.createdAt.toISOString()}))};
+ return {id,status:run.status,scanId:run.scanId,createdAt:run.createdAt.toISOString(),frames,shop:{enrolled:Boolean(point.point),radiusM:point.point?.radiusM??150,label:point.point?.label??null,method:point.point?.verificationMethod??'unverified'},coverPaise:saved?saved.statedCover||null:covered,totalPaise:saved?.registerValue??accepted.reduce((total,l)=>total+l.qty*l.unitCostPaise,0),accepted:accepted.length,questions:lines.filter(l=>l.decision==='ask').length,events:run.events.map(e=>({...e,createdAt:e.createdAt.toISOString()}))};
 }
 
 export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<string,unknown>){
@@ -67,14 +85,23 @@ export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<
  const claimed=typeof payload.sha256==='string'&&/^[a-f0-9]{64}$/.test(payload.sha256)?payload.sha256:null;
  if(claimed&&claimed!==parsed.sha256)throw new ProductError('The frame did not arrive intact. Take the photo again.',400);
  const {image,sha256,w,h}=parsed;
+ // The fix travels with the frame, and the distance is computed here rather than
+ // on the phone: a device cannot decide its own distance from the shop.
+ const fix=parseFix(payload.fix);
  return db.$transaction(async tx=>{
    const run=await tx.productSweep.findFirst({where:{id,merchantId:shop.id,status:'open'},select:{id:true,_count:{select:{frames:true}}}});
    if(!run)throw new ProductError('Open an unsaved sweep before adding a photo.',404);
    const duplicate=await tx.productFrame.findUnique({where:{sweepId_sha256:{sweepId:id,sha256}},select:{id:true}});
    if(duplicate)throw new ProductError('This exact frame is already in the sweep.',409);
    if(run._count.frames>=MAX_FRAMES)throw new ProductError('A sweep holds up to five frames.',400);
-   const frame=await tx.productFrame.create({data:{sweepId:id,name,source,sha256,image},select:{id:true}});
+   const measured=measure(fix,(await shopPoint(tx,shop.id)).point);
+   const frame=await tx.productFrame.create({data:{sweepId:id,name,source,sha256,image,
+     lat:measured.lat,lon:measured.lon,accuracyM:measured.accuracyM,fixAgeMs:measured.fixAgeMs,fixSource:'device',permissionState:measured.permissionState,
+     measured:measured.measured,distanceToShopM:measured.distanceToShopM,insideRadius:measured.insideRadius,shopPointVersion:measured.shopPointVersion,capturedAtClient:measured.capturedAtClient},select:{id:true}});
    await event(tx,id,'Store frame','done',`${w} × ${h} pixels stored. Fingerprint ${sha256.slice(0,12)}.`,frame.id);
+   await event(tx,id,'Read location',measured.measured?'done':'skipped',measured.measured
+     ?`Measured ${measured.distanceToShopM} m from the insured address; the fix was accurate to ${measured.accuracyM} m and ${Math.round((measured.fixAgeMs??0)/1000)}s old.`
+     :`Not measured. ${reasonLine(measured.reason,measured.permissionState)}`,frame.id);
    return frame;
  },serial);
 }
