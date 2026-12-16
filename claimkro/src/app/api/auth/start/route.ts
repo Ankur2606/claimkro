@@ -4,6 +4,9 @@ import { newToken } from '@/lib/auth/session';
 
 export const dynamic = 'force-dynamic';
 
+/** Deployment wide, per day, counted in the database. */
+const DAILY_MAIL_CAP = 20;
+
 /**
  * Ask for a sign in link. The token is stored as a hash and expires in fifteen
  * minutes. This build has no mail server, so the link comes back in the
@@ -26,6 +29,21 @@ export async function POST(request: Request) {
     return Response.json(
       { error: 'this deployment runs on the demo fixture, so there is no account to create' },
       { status: 503 },
+    );
+  }
+
+  // The cap that has to be real is the deployment wide one, so it lives in the
+  // database rather than in a module: one row per link asked for today, counted
+  // before another is made. A fresh serverless instance cannot forget it.
+  const since = new Date();
+  since.setHours(0, 0, 0, 0);
+  const sentToday = await db.loginToken.count({ where: { createdAt: { gte: since } } });
+  if (sentToday >= DAILY_MAIL_CAP) {
+    return Response.json(
+      {
+        error: `This deployment has sent its ${DAILY_MAIL_CAP} sign in links for today. Try again after midnight, or sign in with a password.`,
+      },
+      { status: 429 },
     );
   }
 

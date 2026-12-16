@@ -26,17 +26,38 @@ let sentThisHour: number[] = [];
 
 export type MailResult = { sent: boolean; reason?: string };
 
-function credentials() {
+type Oauth = { kind: 'oauth'; clientId: string; clientSecret: string; refreshToken: string; from: string };
+type Smtp = { kind: 'smtp'; user: string; pass: string; from: string };
+type Transport = Oauth | Smtp;
+
+/**
+ * Which way a mail leaves, decided per request from the variables that are set.
+ *
+ * OAuth against the Gmail API if a refresh token is configured, otherwise SMTP
+ * with an app password. One template above, two transports below, so there is
+ * one thing to change when the provider changes and no chance of the two paths
+ * sending different words.
+ */
+function transport(): Transport | null {
   const clientId = process.env.GMAIL_CLIENT_ID;
   const clientSecret = process.env.GMAIL_CLIENT_SECRET;
   const refreshToken = process.env.GMAIL_REFRESH_TOKEN;
-  const from = process.env.GMAIL_SENDER;
-  if (!clientId || !clientSecret || !refreshToken || !from) return null;
-  return { clientId, clientSecret, refreshToken, from };
+  if (clientId && clientSecret && refreshToken) {
+    return { kind: 'oauth', clientId, clientSecret, refreshToken, from: process.env.GMAIL_SENDER || 'me' };
+  }
+  const user = process.env.GMAIL_SMTP_USER;
+  const pass = process.env.GMAIL_SMTP_PASS;
+  if (user && pass) return { kind: 'smtp', user, pass, from: process.env.GMAIL_SENDER || user };
+  return null;
 }
 
 export function mailConfigured(): boolean {
-  return credentials() !== null;
+  return transport() !== null;
+}
+
+/** Which transport this deployment would use, for a screen that has to say. */
+export function mailTransport(): 'oauth' | 'smtp' | null {
+  return transport()?.kind ?? null;
 }
 
 function b64url(input: string): string {
@@ -55,10 +76,16 @@ function message(from: string, to: string, subject: string, body: string): strin
   return `${headers.join('\r\n')}\r\n\r\n${body}\r\n`;
 }
 
+/**
+ * The one template, used by both transports.
+ *
+ * It goes out from a personal address, so it does not pretend to be a company:
+ * plain words, no logo, no footer, nothing to make it look like a brand mail.
+ */
 export function signInMail(link: string): { subject: string; body: string } {
   return {
-    subject: 'Your ClaimKro sign in link',
-    body: `Tap this link to sign in to ClaimKro.\n\n${link}\n\nThe link works once and expires in fifteen minutes. If you did not ask for it, ignore this mail.`,
+    subject: 'ClaimKro sign in link',
+    body: `Here is the sign in link for ClaimKro.\n\n${link}\n\nIt works once and expires in fifteen minutes. If you did not ask for this, ignore the mail.`,
   };
 }
 
@@ -82,10 +109,12 @@ export async function sendSignInLink(email: string, link: string): Promise<MailR
   const gate = allowed(email);
   if (!gate.sent) return gate;
 
-  const creds = credentials();
-  if (!creds) return { sent: false, reason: 'no sending mailbox is configured on this deployment' };
+  const way = transport();
+  if (!way) return { sent: false, reason: 'no sending mailbox is configured on this deployment' };
 
   const mail = signInMail(link);
+  if (way.kind === 'smtp') return sendOverSmtp(way, email, mail);
+  const creds = way;
   try {
     const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
       method: 'POST',
@@ -115,5 +144,28 @@ export async function sendSignInLink(email: string, link: string): Promise<MailR
     return { sent: true };
   } catch (error) {
     return { sent: false, reason: (error as Error).message };
+  }
+}
+
+/**
+ * The same template over SMTP, for a mailbox that has an app password rather
+ * than an OAuth client. Google requires two step verification before it will
+ * issue an app password, which is the trade: two minutes instead of twenty.
+ */
+async function sendOverSmtp(way: Smtp, to: string, mail: { subject: string; body: string }): Promise<MailResult> {
+  try {
+    const nodemailer = (await import('nodemailer')).default;
+    const post = nodemailer.createTransport({
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
+      auth: { user: way.user, pass: way.pass },
+    });
+    await post.sendMail({ from: way.from, to, subject: mail.subject, text: mail.body });
+    recent.set(to.toLowerCase(), { at: Date.now() });
+    sentThisHour.push(Date.now());
+    return { sent: true };
+  } catch (error) {
+    return { sent: false, reason: `the mailbox refused the message (${(error as Error).message.slice(0, 120)})` };
   }
 }
