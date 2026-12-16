@@ -1,13 +1,45 @@
 {
   "generatedBy": "scripts/asset-manifest.mjs",
   "rule": "Nothing stock that is not used ships. A row with no usedIn is a candidate for deletion.",
-  "count": 46,
+  "count": 56,
   "assets": [
     {
       "path": "/_headers",
       "bytes": 175,
       "kb": 0.2,
       "usedIn": []
+    },
+    {
+      "path": "/architecture.svg",
+      "bytes": 6994,
+      "kb": 6.8,
+      "usedIn": []
+    },
+    {
+      "path": "/astra/phone.jpg",
+      "bytes": 120006,
+      "kb": 117.2,
+      "usedIn": [
+        "components/landing/landing.tsx"
+      ]
+    },
+    {
+      "path": "/astra/shelf.jpg",
+      "bytes": 364585,
+      "kb": 356,
+      "usedIn": [
+        "app/start/setup/page.tsx",
+        "components/landing/landing.tsx",
+        "components/landing/sections.tsx"
+      ]
+    },
+    {
+      "path": "/favicon.svg",
+      "bytes": 198,
+      "kb": 0.2,
+      "usedIn": [
+        "app/layout.tsx"
+      ]
     },
     {
       "path": "/fonts/OFL-Archivo.txt",
@@ -42,7 +74,9 @@
       "bytes": 34928,
       "kb": 34.1,
       "usedIn": [
-        "public/fonts/fonts.css"
+        "app/glass.css",
+        "public/fonts/fonts.css",
+        "public/sw.js"
       ]
     },
     {
@@ -73,16 +107,13 @@
       "path": "/fonts/direction-fonts.css",
       "bytes": 1056,
       "kb": 1,
-      "usedIn": [
-        "app/direction.css"
-      ]
+      "usedIn": []
     },
     {
       "path": "/fonts/fonts.css",
       "bytes": 3945,
       "kb": 3.9,
       "usedIn": [
-        "app/direction.css",
         "app/globals.css",
         "public/sw.js",
         "public/offline.html"
@@ -93,7 +124,8 @@
       "bytes": 29400,
       "kb": 28.7,
       "usedIn": [
-        "public/fonts/fonts.css"
+        "public/fonts/fonts.css",
+        "public/sw.js"
       ]
     },
     {
@@ -231,6 +263,7 @@
       "bytes": 22128,
       "kb": 21.6,
       "usedIn": [
+        "app/glass.css",
         "public/fonts/direction-fonts.css"
       ]
     },
@@ -275,44 +308,75 @@
       ]
     },
     {
-      "path": "/icon-192.png",
-      "bytes": 579,
-      "kb": 0.6,
-      "usedIn": [
-        "public/manifest.webmanifest",
-        "public/sw.js"
-      ]
-    },
-    {
-      "path": "/icon-512.png",
-      "bytes": 1915,
-      "kb": 1.9,
-      "usedIn": [
-        "public/manifest.webmanifest",
-        "public/sw.js"
-      ]
-    },
-    {
-      "path": "/icon-maskable-512.png",
-      "bytes": 1914,
-      "kb": 1.9,
-      "usedIn": [
-        "public/manifest.webmanifest"
-      ]
-    },
-    {
-      "path": "/manifest.webmanifest",
-      "bytes": 618,
-      "kb": 0.6,
+      "path": "/icons/apple-touch-icon-180.png",
+      "bytes": 2173,
+      "kb": 2.1,
       "usedIn": [
         "app/layout.tsx",
         "public/sw.js"
       ]
     },
     {
+      "path": "/icons/favicon-16.png",
+      "bytes": 448,
+      "kb": 0.4,
+      "usedIn": [
+        "app/layout.tsx"
+      ]
+    },
+    {
+      "path": "/icons/favicon-32.png",
+      "bytes": 665,
+      "kb": 0.6,
+      "usedIn": [
+        "app/layout.tsx"
+      ]
+    },
+    {
+      "path": "/icons/icon-192.png",
+      "bytes": 1918,
+      "kb": 1.9,
+      "usedIn": [
+        "public/manifest.webmanifest",
+        "public/sw.js"
+      ]
+    },
+    {
+      "path": "/icons/icon-512.png",
+      "bytes": 2815,
+      "kb": 2.7,
+      "usedIn": [
+        "public/manifest.webmanifest",
+        "public/sw.js"
+      ]
+    },
+    {
+      "path": "/icons/icon-maskable-512.png",
+      "bytes": 3938,
+      "kb": 3.8,
+      "usedIn": [
+        "public/manifest.webmanifest"
+      ]
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "bytes": 711,
+      "kb": 0.7,
+      "usedIn": [
+        "app/layout.tsx",
+        "public/sw.js"
+      ]
+    },
+    {
+      "path": "/mark.svg",
+      "bytes": 355,
+      "kb": 0.3,
+      "usedIn": []
+    },
+    {
       "path": "/offline.html",
-      "bytes": 2147,
-      "kb": 2.1,
+      "bytes": 2671,
+      "kb": 2.6,
       "usedIn": [
         "public/sw.js"
       ]
@@ -324,6 +388,12 @@
       "usedIn": []
     },
     {
+      "path": "/seq/poster.webp",
+      "bytes": 8518,
+      "kb": 8.3,
+      "usedIn": []
+    },
+    {
       "path": "/shelf.png",
       "bytes": 449991,
       "kb": 439.4,
@@ -331,8 +401,8 @@
     },
     {
       "path": "/sw.js",
-      "bytes": 3320,
-      "kb": 3.2,
+      "bytes": 3466,
+      "kb": 3.4,
       "usedIn": [
         "components/k/install.tsx",
         "components/pwa/register.tsx"
@@ -364,6 +434,12 @@
         "app/start/setup/page.tsx",
         "components/landing/sections.tsx"
       ]
+    },
+    {
+      "path": "/ui-map.svg",
+      "bytes": 8621,
+      "kb": 8.4,
+      "usedIn": []
     }
   ]
 }

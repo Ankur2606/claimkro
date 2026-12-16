@@ -2,6 +2,12 @@ import { buildDemoRun, demoDetail } from '@/lib/demo/run';
 import { rupees, toPaise } from '@/lib/money';
 import { Dashboard } from '@/components/app/dashboard';
 import { InstallHint } from '@/components/pwa/register';
+import { EmptyShop } from '@/components/app/empty-shop';
+
+/* The rebuilt run has not landed, so this shop has no register of its own and
+   the screen says so. The stored run stays where it belongs, on the staged demo
+   at /demo. One line to flip when the new run arrives. */
+const REGISTER_READY = false;
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +50,8 @@ export default function AppHome() {
     lowPct: Number(((bandLow / bandHigh) * 100).toFixed(2)),
     registerPct: Number(((register / bandHigh) * 100).toFixed(2)),
   };
+
+  if (!REGISTER_READY) return <div className="g"><EmptyShop /></div>;
 
   return (
     <div className="g">
