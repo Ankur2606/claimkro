@@ -120,7 +120,16 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
  const now=new Date();
  const lease=randomUUID();
  const changed=await db.productFrame.updateMany({where:{id:frameId,sweepId:id,sweep:{merchantId:shop.id,status:'open'},attempts:{lt:MAX_ATTEMPTS},OR:[{status:{in:['queued','failed']}},{status:'reading',leaseAt:{lt:new Date(now.getTime()-LEASE_MS)}}]},data:{status:'reading',lease,leaseAt:now,attempts:{increment:1}}});
- if(!changed.count)throw new ProductError('The frame is not available to read again yet.',409);
+ // A 409 reaches the owner's screen, so it names what to do next instead of
+ // leaving the photo on a reading state that never ends.
+ if(!changed.count){
+   const held=await db.productFrame.findFirst({where:{id:frameId,sweepId:id,sweep:{merchantId:shop.id}},select:{status:true,attempts:true,leaseAt:true}});
+   if(!held)throw new ProductError('That photo is no longer in this sweep. Add it again.',409);
+   if(held.status==='done')throw new ProductError('That photo has already been read. Add another frame to count more of the shelf.',409);
+   if(held.attempts>=MAX_ATTEMPTS)throw new ProductError('That photo has been tried three times without finishing. Remove it and add it again.',409);
+   const wait=held.leaseAt?Math.max(1,Math.ceil((held.leaseAt.getTime()+LEASE_MS-Date.now())/1000)):0;
+   throw new ProductError(wait?`That photo is still being read. Give it ${wait} more second${wait===1?'':'s'}.`:'That photo cannot be read again yet. Remove it and add it again.',409);
+ }
  const frame=await db.productFrame.findFirst({where:{id:frameId,lease,sweep:{merchantId:shop.id}},select:{id:true,image:true,name:true,sha256:true,sweep:{select:{createdAt:true}}}});
  if(!frame)throw new ProductError('That frame is no longer available.',409);
  let stage='Read frame';

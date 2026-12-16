@@ -14,9 +14,15 @@ export async function POST(request:Request){
    const access=await productAccess();
    const body=await request.json().catch(()=>null) as {image?:unknown;source?:unknown;name?:unknown;sha256?:unknown;fix?:unknown}|null;
    const sweep=await createSweep(access);
+   // The frame has its own id, and the screen needs it to ask for the read. The
+   // response used to carry only the sweep id, so a first frame in a new sweep was
+   // asked for under the sweep's id, matched no row and came back as a 409 the
+   // owner could not act on while the photo sat unread.
+   let frameId:string|null=null;
    if(body&&typeof body.image==='string'){
-     await addFrame(access,sweep.id,{image:body.image,source:body.source,name:body.name,sha256:body.sha256,fix:body.fix});
+     const frame=await addFrame(access,sweep.id,{image:body.image,source:body.source,name:body.name,sha256:body.sha256,fix:body.fix});
+     frameId=frame.id;
    }
-   return json(sweep,201);
+   return json(frameId?{...sweep,frameId}:sweep,201);
  }catch(e){return productError(e);}
 }

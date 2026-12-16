@@ -102,10 +102,14 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
        setPending(id?'Storing frame':'Setting up your sweep and storing the first frame');
        // One request for the first frame: opening a sweep and storing a photo in
        // two calls cost the phone two round trips at about four seconds each.
-       const stored=await request<{id:string}>(id?endpoint(id):'/api/product/sweeps',id?{action:'upload',image,sha256,source:frame.source,name:frame.name,fix}:{image,sha256,source:frame.source,name:frame.name,fix});
+       // The first frame of a new sweep answers with the frame's own id beside the
+       // sweep's, because the read is asked for by frame. A sweep opened without
+       // one left the photo unread and the screen on an error.
+       const stored=await request<{id:string;frameId?:string}>(id?endpoint(id):'/api/product/sweeps',id?{action:'upload',image,sha256,source:frame.source,name:frame.name,fix}:{image,sha256,source:frame.source,name:frame.name,fix});
+       const storedFrame=stored.frameId??stored.id;
        if(!id){id=stored.id;history.replaceState(null,'',`/sweep?run=${encodeURIComponent(id)}`);}
-       setActiveId(stored.id);await refresh(id);
-       if(andRead)await process(id,stored.id);
+       setActiveId(storedFrame);await refresh(id);
+       if(andRead)await process(id,storedFrame);
      }
    }finally{frames.filter(f=>f.url.startsWith('blob:')).forEach(f=>URL.revokeObjectURL(f.url));}
   });
