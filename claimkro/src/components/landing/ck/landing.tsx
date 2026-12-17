@@ -267,16 +267,11 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                 </div>
               </div>
 
-              <div className="ckl-strip" style={{ marginTop: 26 }}>
+              <div className="ckl-strip ckl-strip-three" style={{ marginTop: 26 }}>
                 <div className="ckl-strip-cell">
                   <span className="ckl-strip-value ckl-num">13 million</span>
                   <span className="ckl-strip-name">Kirana and neighbourhood stores</span>
                   <span className="ckl-src">Invest India, 2021.</span>
-                </div>
-                <div className="ckl-strip-cell">
-                  <span className="ckl-strip-value ckl-num">6.34 crore</span>
-                  <span className="ckl-strip-name">MSMEs, 630.52 lakh of them micro</span>
-                  <span className="ckl-src">Ministry of MSME Annual Report 2023 to 2024.</span>
                 </div>
                 <div className="ckl-strip-cell">
                   <span className="ckl-strip-value ckl-num">80 to 85%</span>
@@ -587,29 +582,42 @@ export function Landing({ figures }: { figures: LandingFigures }) {
         <div className="ckl-wrap">
           <div className="ckl-foot-grid">
             <div className="ckl-sources">
-              <p className="ckl-label" style={{ marginBottom: 6 }}>
-                Sources for every figure on this page
+              <p className="ckl-label" style={{ marginBottom: 10 }}>
+                Every figure, and where it comes from
               </p>
-              <ul>
-                <li>13 million kirana and neighbourhood stores. Invest India, 2021.</li>
-                <li>6.34 crore MSMEs, of which 630.52 lakh are micro. Ministry of MSME Annual Report 2023 to 2024.</li>
-                <li>
-                  80 to 85 percent of MSMEs uninsured, against about 5 percent insured. A 2026 industry estimate; the
-                  insured share is IRDAI’s.
-                </li>
-                <li>Rs 2 to 3 lakh of stock held by a kirana. Estimate carried in the Paytm Build for India brief.</li>
-                <li>
-                  About Rs 1,500 crore of stock lost by Kerala traders in the 2018 floods. Carried in the same brief.
-                </li>
-                <li>
-                  A retail claim decided within seven days of the surveyor’s report. IRDAI/PP&amp;GR/CIR/MISC/117/9/2024,
-                  5 September 2024.
-                </li>
-                <li>
-                  Register, cover, band, line counts and the percentage above cover. The sample shop’s stored
-                  five-bay run of {figures.runDate}, recomputed on every load.
-                </li>
-              </ul>
+              <dl className="ckl-audit">
+                <div>
+                  <dt>13 million kirana and neighbourhood stores</dt>
+                  <dd>Invest India, 2021</dd>
+                </div>
+                <div>
+                  <dt>80 to 85 percent of MSMEs uninsured</dt>
+                  <dd>2026 industry estimate</dd>
+                </div>
+                <div>
+                  <dt>About 5 percent of MSMEs insured</dt>
+                  <dd>IRDAI</dd>
+                </div>
+                <div>
+                  <dt>Rs 2 to 3 lakh of stock a kirana holds</dt>
+                  <dd>Paytm Build for India brief</dd>
+                </div>
+                <div>
+                  <dt>About Rs 1,500 crore of stock lost by Kerala traders, 2018 floods</dt>
+                  <dd>Paytm Build for India brief</dd>
+                </div>
+                <div>
+                  <dt>A retail claim decided within seven days of the surveyor’s report</dt>
+                  <dd>IRDAI/PP&amp;GR/CIR/MISC/117/9/2024, 5 Sep 2024</dd>
+                </div>
+                <div>
+                  <dt>
+                    Rs 12,228 register, Rs 8,000 cover, Rs 4,228 above cover, 34.6 percent, 5 frames, 100 lines, 63
+                    priced, 37 held
+                  </dt>
+                  <dd>The sample shop’s stored five-bay run of {figures.runDate}, recomputed on every load</dd>
+                </div>
+              </dl>
             </div>
 
             <div className="ckl-foot-links">
