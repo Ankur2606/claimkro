@@ -130,10 +130,12 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
    const src=registerLines.get(l.skuCode)!;
    const claimedQty=l.qty;
    const seen=vision.verdict==='cannot_tell'?null:photoDamagedFor(l,vision);
-   // A line the reader did not identify is not capped by the photo. The reader is
+   // A line the photo did not actually count is not capped by it. The reader is
    // looking at a shelf, not at a stock list: it can see damage without being able
-   // to name which atta is which, and that must never price the line at zero.
-   const photoCap=seen&&seen.matched?seen.damaged:null;
+   // to say which atta is which, and a zero it is not sure about must never price
+   // the line at zero. It counts when it saw one or more damaged, or when it is
+   // sure it saw none.
+   const photoCap=seen&&seen.matched&&(seen.damaged>0||seen.confidence>=0.5)?seen.damaged:null;
    if(photoCap!==null)l.photoDamaged=photoCap;
    const allowed=Math.min(claimedQty,supported(l.skuCode),photoCap===null?Number.MAX_SAFE_INTEGER:photoCap);
    if(allowed<claimedQty){l.claimedQty=claimedQty;l.qty=allowed;}
@@ -154,7 +156,7 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
   {label:'Photograph fingerprints',outcome:reused.length||duplicate?'review':'pass',detail:reused.length?`${reused.length} loss photo${reused.length===1?' matches':'s match'} a stored shelf frame exactly.`:duplicate?'The same loss image is attached twice.':'No exact file match among these photos or against stored shelf frames. This does not verify when the loss occurred.'},
   (()=>{
    const seen=vision.verdict==='cannot_tell'?[]:lines.map(l=>({line:l,seen:photoDamagedFor(l,vision)}));
-   const named=seen.filter(x=>x.seen.matched);
+   const named=seen.filter(x=>x.seen.matched&&(x.seen.damaged>0||x.seen.confidence>=0.5));
    const short=named.filter(x=>x.seen.damaged<(x.line.claimedQty??x.line.qty));
    const counts=lines.map(l=>`${l.name}: ${typeof l.photoDamaged==='number'?l.photoDamaged:'not identified'}${typeof l.photoDamaged==='number'?` of ${l.claimedQty??l.qty}`:''}`).join('; ');
    const outcome=vision.verdict==='cannot_tell'?'not-measured':vision.verdict==='no'?'review':short.length?'review':'pass';
