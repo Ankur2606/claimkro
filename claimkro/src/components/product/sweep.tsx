@@ -23,6 +23,39 @@ async function request<T>(url:string,body?:Record<string,unknown>):Promise<T>{
  return data as T;
 }
 
+// The browser records webm/opus and Sarvam will not take that container: it takes
+// wav and mp3. So the clip is decoded and re-written as 16 bit PCM wav here, on the
+// phone, rather than shipping a format the provider refuses.
+async function toWav(clip: Blob): Promise<Blob> {
+  const ctx = new AudioContext();
+  try {
+    const decoded = await ctx.decodeAudioData(await clip.arrayBuffer());
+    const channels = decoded.numberOfChannels;
+    const frames = decoded.length;
+    const rate = decoded.sampleRate;
+    const buffer = new ArrayBuffer(44 + frames * channels * 2);
+    const view = new DataView(buffer);
+    const text = (offset: number, value: string) => { for (let i = 0; i < value.length; i += 1) view.setUint8(offset + i, value.charCodeAt(i)); };
+    text(0, 'RIFF'); view.setUint32(4, 36 + frames * channels * 2, true); text(8, 'WAVE'); text(12, 'fmt ');
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, channels, true);
+    view.setUint32(24, rate, true); view.setUint32(28, rate * channels * 2, true);
+    view.setUint16(32, channels * 2, true); view.setUint16(34, 16, true);
+    text(36, 'data'); view.setUint32(40, frames * channels * 2, true);
+    const data = Array.from({ length: channels }, (_, i) => decoded.getChannelData(i));
+    let offset = 44;
+    for (let frame = 0; frame < frames; frame += 1) {
+      for (let channel = 0; channel < channels; channel += 1) {
+        const sample = Math.max(-1, Math.min(1, data[channel][frame]));
+        view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+        offset += 2;
+      }
+    }
+    return new Blob([buffer], { type: 'audio/wav' });
+  } finally {
+    await ctx.close();
+  }
+}
+
 // The shop answers out loud in Hinglish, so the number it says arrives as a word
 // ("do pack") rather than a digit. Only an answer it actually said is filled in,
 // and Confirm is still the owner's tap, never the microphone's.
@@ -69,7 +102,8 @@ function Question({frame,line,busy,answer}:{frame:string;line:ProductLine;busy:b
  const submitClip=async(clip:Blob)=>{
   setClipBusy(true); setVoiceNote('');
   try{
-   const form=new FormData(); form.append('audio',clip,'clip.webm'); form.append('keyterms',[...line.options.map(o=>o.name),line.name].join(','));
+   const wav=await toWav(clip);
+   const form=new FormData(); form.append('audio',wav,'clip.wav'); form.append('keyterms',[...line.options.map(o=>o.name),line.name].join(','));
    const res=await fetch('/api/voice/transcribe',{method:'POST',body:form});
    const data=await res.json().catch(()=>null) as {text?:string;provider?:string;error?:string;configured?:boolean}|null;
    const text=(data?.text??'').trim();
