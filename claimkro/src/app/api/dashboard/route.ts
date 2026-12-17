@@ -1,6 +1,5 @@
-import { getAccount } from '@/lib/auth/account';
 import { database } from '@/lib/db';
-import { loadDashboard } from '@/lib/account/dashboard';
+import { loadShopPage } from '@/lib/account/dashboard';
 import { readAnySession } from '@/lib/auth/session';
 import { cookies } from 'next/headers';
 
@@ -14,9 +13,12 @@ export async function GET() {
   const db = database();
   if (!db) return Response.json({ error: 'this deployment has no database' }, { status: 503 });
 
-  const account = await getAccount();
-  if (!account) return Response.json({ error: 'there is no shop on this account yet' }, { status: 404 });
+  // The same one statement the dashboard page reads, so the screen and this
+  // route cannot disagree about a figure and neither pays for ten round trips.
+  const page = await loadShopPage(db, session.userId);
+  if (!page.account || !page.dashboard) {
+    return Response.json({ error: 'there is no shop on this account yet' }, { status: 404 });
+  }
 
-  const dashboard = await loadDashboard(db, session.userId, account.merchantId);
-  return Response.json(dashboard, { headers: { 'cache-control': 'no-store' } });
+  return Response.json(page.dashboard, { headers: { 'cache-control': 'no-store' } });
 }

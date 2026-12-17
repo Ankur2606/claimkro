@@ -1,10 +1,15 @@
 /**
- * Whether the stored run's rupee figures may be printed.
+ * Whether the eval's proof figures may be printed.
  *
- * They may not. The stored run is the one whose register we know to be wrong, and
- * two public pages were printing two different register values from it. Until the
- * rebuilt run lands, a page either shows no figure or shows the shape of the
- * arithmetic without the money. Regenerate the run, then flip this and nothing
- * else.
+ * They may not. The thirty cases behind them are synthetic shelves scored by an
+ * offline detector, so the recall, the variance, the wrong SKU figure and the
+ * case count describe the harness loop rather than the model path the product
+ * reads a shop with. The submission withdraws those four figures, and a site
+ * that prints them contradicts it on the point it is careful about.
+ *
+ * This flag does not gate the register. The register, the cover and the amount
+ * carried on a total loss come from the five bay pass, where every line is
+ * priced from a photograph in the tree and reconciled against the sample
+ * ledger, so those figures print whether or not this is true.
  */
 export const RUN_TRUSTWORTHY = false;

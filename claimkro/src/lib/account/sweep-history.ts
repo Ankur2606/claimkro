@@ -25,6 +25,46 @@ export type ClaimRow = {
   flagged: number;
 };
 
+/** The rows a sweep chart needs, oldest first, so a chart reads left to right. */
+export function mapHistory(
+  rows: { id: string; capturedAt: Date; valuation: { registerValue: number; statedCover: number } | null }[],
+  keep = 12,
+): SweepPoint[] {
+  const points: SweepPoint[] = [];
+  for (const row of rows) {
+    if (!row.valuation) continue;
+    points.push({
+      id: row.id,
+      capturedAt: row.capturedAt.toISOString(),
+      registerPaise: row.valuation.registerValue,
+      coverPaise: row.valuation.statedCover,
+    });
+    if (points.length >= keep) break;
+  }
+  return points.reverse();
+}
+
+/** One claim row in the shape the dashboard draws. */
+export function mapClaim(claim: {
+  status: string;
+  lossType: string;
+  sealedAt: Date | null;
+  routedAt: Date | null;
+  _count: { evidence: number; checks: number };
+  checks: { result: string }[];
+} | null): ClaimRow | null {
+  if (!claim) return null;
+  return {
+    status: claim.status,
+    lossType: claim.lossType,
+    sealedAt: claim.sealedAt ? claim.sealedAt.toISOString() : null,
+    routedAt: claim.routedAt ? claim.routedAt.toISOString() : null,
+    evidence: claim._count.evidence,
+    checks: claim._count.checks,
+    flagged: claim.checks.filter((c) => c.result === 'FLAG').length,
+  };
+}
+
 /** Oldest first, so a chart reads left to right. */
 export async function loadSweepHistory(db: PrismaClient, merchantId: string, keep = 12): Promise<SweepPoint[]> {
   const rows = await db.scan.findMany({
@@ -38,18 +78,7 @@ export async function loadSweepHistory(db: PrismaClient, merchantId: string, kee
     },
   });
 
-  const points: SweepPoint[] = [];
-  for (const row of rows) {
-    if (!row.valuation) continue;
-    points.push({
-      id: row.id,
-      capturedAt: row.capturedAt.toISOString(),
-      registerPaise: row.valuation.registerValue,
-      coverPaise: row.valuation.statedCover,
-    });
-    if (points.length >= keep) break;
-  }
-  return points.reverse();
+  return mapHistory(rows, keep);
 }
 
 export async function loadLatestClaim(db: PrismaClient, merchantId: string): Promise<ClaimRow | null> {
@@ -65,15 +94,5 @@ export async function loadLatestClaim(db: PrismaClient, merchantId: string): Pro
       checks: { select: { result: true } },
     },
   });
-  if (!claim) return null;
-
-  return {
-    status: claim.status,
-    lossType: claim.lossType,
-    sealedAt: claim.sealedAt ? claim.sealedAt.toISOString() : null,
-    routedAt: claim.routedAt ? claim.routedAt.toISOString() : null,
-    evidence: claim._count.evidence,
-    checks: claim._count.checks,
-    flagged: claim.checks.filter((c) => c.result === 'FLAG').length,
-  };
+  return mapClaim(claim);
 }
