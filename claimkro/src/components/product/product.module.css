@@ -342,7 +342,7 @@
 .trailName{display:grid;gap:2px;min-width:0}
 .trailName b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:620;color:var(--ck-text);overflow-wrap:anywhere}
 .trailName b svg{flex:none;color:var(--muted)}
-.trailName small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.trailName small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .trailAmount{font-size:14px;font-weight:640;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ck-text)}
 .trailAmount[data-kind=out]{color:var(--ck-text)}
 .trailAmount[data-kind=in]{color:var(--ck-success)}
@@ -353,3 +353,12 @@
 .trailMasked{display:grid;place-items:center;gap:6px;height:240px;border:1px dashed var(--ck-border);border-radius:12px;color:var(--muted);font-size:13px;font-weight:600}
 .trailImport{margin-top:16px}
 @media(max-width:760px){.trailStrip{padding:12px}.trailStats{grid-template-columns:1fr 1fr;gap:10px 14px}.trailStat:last-child{grid-column:1/-1}.trailStatValue{font-size:18px}.trailRow{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.trailChevron{display:none}.trailDetail{padding-left:54px}.trailMasked{height:185px}}
+
+/* Section labels, not titles: the list is the page, and a heading at title scale
+   above it makes the rows read as the small print. */
+.shell .trailSection{font-family:var(--text);font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+/* One family in the workspace, the same face at a heavier weight for headings,
+   and the width axis pinned so a display size cannot drift wide. */
+.shell h1,.shell h2,.shell h3{font-family:var(--text),system-ui,sans-serif;font-stretch:100%;font-variation-settings:normal}
+.shell .hero{font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.shell .titleCompact{font-size:clamp(28px,4vw,40px);font-weight:660;letter-spacing:-.03em;line-height:1.1}

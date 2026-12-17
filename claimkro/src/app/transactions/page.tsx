@@ -31,7 +31,7 @@ export default async function Transactions() {
     categories: [...new Set(row.lines.map(line => line.category))].sort(),
     lines: row.lines.map(line => ({ name: line.name, qty: line.qty, unitCost: line.unitCost })),
   }));
-  return <WorkspaceShell active="/transactions" title="Money trail" label={sample ? 'Sample records' : 'Supplier and settlement records'} detail={sample ? 'These transactions are sample data for testing the live sweep. No money moves.' : 'This workspace uses records you import. It is not connected to Paytm or your bank.'}>
+  return <WorkspaceShell active="/transactions" compact title="Money trail" label={sample ? 'Sample records' : 'Supplier and settlement records'} detail={sample ? 'These transactions are sample data for testing the live sweep. No money moves.' : 'This workspace uses records you import. It is not connected to Paytm or your bank.'}>
     <MoneyTrail rows={rows} totals={{ paid: data.paid, settled: data.in, net: data.in - data.paid, payments: data.payments, settlements: data.settlements }} sample={sample} />
     {!sample && <section className={`${s.card} ${s.trailImport}`}><h2>Import supplier payments</h2><p className={s.note}>A payment you import is the supplier cost the sweep prices against.</p><PurchaseImport refreshAfterImport /></section>}
   </WorkspaceShell>;

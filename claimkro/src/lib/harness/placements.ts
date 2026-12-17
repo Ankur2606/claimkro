@@ -179,14 +179,22 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
   const confidence = Math.round(Math.max(0.05, 1 - best.d / (ASK_RGB * 2)) * 100) / 100;
 
   if (best.d > ASK_RGB) {
+    // Nothing in the catalogue is close enough to name this from the pixels. That
+    // is not the same as "the shop does not stock it": a close-up of four jars,
+    // read under a shop's own lights, sits further than 150 from every jar in a
+    // short catalogue and still is a jar the shop bought. So the nearest items in
+    // the same pack family go back to the owner as a question, and a frame the
+    // reader could not place still gives them something to answer. Silently
+    // excluding every group left a sweep with no lines and no way to correct it.
+    const nearest = scored.slice(0, 3).map((s) => s.sku);
     return {
       sku: null,
-      candidates: [],
+      candidates: nearest,
       method: 'no_match',
-      band: 'reject',
+      band: nearest.length ? 'ask' : 'reject',
       distance: Math.round(best.d),
-      score: 0,
-      reason: `${group.colour} ${group.pack} is ${Math.round(best.d)} from the nearest item this shop stocks, past the ${ASK_RGB} cut off`,
+      score: Math.min(confidence, 0.3),
+      reason: `${group.colour} ${group.pack} is ${Math.round(best.d)} from the nearest item this shop stocks, past the ${ASK_RGB} cut off, so the owner is asked which product it is`,
     };
   }
 

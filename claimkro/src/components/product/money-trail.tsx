@@ -123,7 +123,7 @@ export function MoneyTrail({ rows, totals, sample }: {
     <div className={s.sweepGrid}>
       <section className={`${s.card} ${s.trailLedger}`}>
         <div className={s.trailHead}>
-          <h2>Records</h2>
+          <h2 className={s.trailSection}>Records</h2>
           <span className={s.trailCount}>{filtered.length} of {rows.length}</span>
         </div>
 
@@ -163,7 +163,7 @@ export function MoneyTrail({ rows, totals, sample }: {
                   <span className={s.trailDate}>{row.short}</span>
                   <span className={s.trailName}>
                     <b>{row.kind === 'in' ? <ArrowDownLeft size={14} aria-hidden="true"/> : <ArrowUpRight size={14} aria-hidden="true"/>}{row.name}</b>
-                    <small>{KIND_LABEL[row.kind]}{row.categories.length ? ` · ${row.categories.slice(0, 2).join(' · ')}` : ''}{row.lines.length ? ` · ${row.lines.length} ${row.lines.length === 1 ? 'line' : 'lines'}` : ''}</small>
+                    <small>{KIND_LABEL[row.kind]}{row.categories.length ? ` · ${row.categories.slice(0, 2).join(' · ')}` : ''}</small>
                   </span>
                   <span className={s.trailAmount} data-kind={row.kind}>{hidden ? '••••' : `${row.kind === 'out' ? '−' : '+'}${rupees(row.amount)}`}</span>
                   <ChevronDown size={15} className={s.trailChevron} data-open={expanded} aria-hidden="true"/>
@@ -183,7 +183,7 @@ export function MoneyTrail({ rows, totals, sample }: {
 
       <div className={s.sweepCards}>
         <section className={s.card}>
-          <h2>Net movement</h2>
+          <h2 className={s.trailSection}>Net movement</h2>
           <p className={s.note}>Running total across the records in this view.</p>
           {hidden ? <div className={s.trailMasked} role="img" aria-label="Amounts hidden"><EyeOff size={18} aria-hidden="true"/><span>Amounts hidden</span></div> : <MoneyChartLazy rows={curve}/>}
           <p className={s.note}>{hidden ? '••••' : rupees(filteredNet)} net across this view</p>
