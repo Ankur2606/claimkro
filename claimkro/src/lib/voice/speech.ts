@@ -31,7 +31,7 @@ export class SarvamProvider implements SpeechProvider {
     if (!this.apiKey) return { text: '', provider: this.name, error: 'no_api_key' };
     const form = new FormData();
     form.append('file', audio, 'clip.webm');
-    form.append('model', 'saarika:v2');
+    form.append('model', 'saaras:v3');
     form.append('mode', 'translit');
     form.append('language_code', opts?.language ?? 'hi-IN');
     if (opts?.keyterms?.length) form.append('prompt', opts.keyterms.slice(0, 40).join(', '));
@@ -60,7 +60,7 @@ export class SarvamProvider implements SpeechProvider {
       const res = await fetch('https://api.sarvam.ai/text-to-speech', {
         method: 'POST',
         headers: { 'api-subscription-key': this.apiKey, 'content-type': 'application/json' },
-        body: JSON.stringify({ inputs: [text], target_language_code: language, speaker: 'meera', model: 'bulbul:v2' }),
+        body: JSON.stringify({ inputs: [text], target_language_code: language, speaker: 'anushka', model: 'bulbul:v2' }),
       });
       if (!res.ok) {
         const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
