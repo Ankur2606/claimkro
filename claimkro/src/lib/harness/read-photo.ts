@@ -129,11 +129,14 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
 
     // Round two runs on the uncertain items only. Latency is the reason, and the
     // trace says so rather than leaving it to be discovered.
-    const uncertain = opts.skipCritic || left() < 8_000 ? [] : uncertainIndexes(placements);
+    const outOfTime = !opts.skipCritic && left() < 8_000;
+    const uncertain = opts.skipCritic || outOfTime ? [] : uncertainIndexes(placements);
     if (placements.length && opts.skipCritic) {
       rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'This frame was already criticised under its fingerprint, so the cached answer stands and no second pass was paid for.' });
-    } else if (placements.length && !uncertain.length) {
+    } else if (placements.length && outOfTime) {
       rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: `No time was left in this call for the critic after the read took ${((Date.now() - started) / 1000).toFixed(1)}s, so this frame stands as round one read it. The frame is finished, not stuck.` });
+    } else if (placements.length && !uncertain.length) {
+      rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: `The first read was sure of all ${placements.length} items, so there was nothing for a second reader to check. The frame is finished.` });
     } else if (placements.length && uncertain.length) {
       try {
         const c = await critique(bytes, 'image/png', placements, { timeoutMs: Math.min(11_000, Math.max(4_000, left() - 6_000)) });

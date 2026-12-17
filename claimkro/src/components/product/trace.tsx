@@ -115,7 +115,7 @@ export function TraceTimeline({ events, frames, sweepId, emptyAction }: { events
           <div className={s.traceHead}>
             <b>{step.stage}</b>
             {step.frame && <span className={s.traceMeta}>· {step.frame}</span>}
-            {step.round !== null && <span className={s.roundTag}>Round {step.round}</span>}
+            {step.round !== null && <span className={s.roundTag}>{step.round === 1 ? 'First read' : 'Second opinion'}</span>}
             {step.cached && <span className={s.roundTag} data-tone="cached">Cached</span>}
           </div>
           {step.provider && <p className={s.traceMeta}>{step.provider} · {step.model}</p>}
