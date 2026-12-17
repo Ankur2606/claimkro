@@ -99,23 +99,23 @@ export function ShopWindow() {
           <div className={s.screenGrid}>
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/landing/dashboard.png" alt="The dashboard, before the first sweep" width={780} height={1688} loading="lazy" />
-              <figcaption>The dashboard, before the first sweep</figcaption>
+              <img src="/landing/sweep.png" alt="The shelf sweep screen, adding a frame for each shelf" width={780} height={1688} loading="lazy" />
+              <figcaption>The sweep, one frame for each shelf</figcaption>
             </figure>
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/landing/scan.png" alt="The scan screen, camera open" width={780} height={1688} loading="lazy" />
-              <figcaption>The scan, hashing on the phone</figcaption>
+              <img src="/landing/stock-lines.png" alt="The stock list, showing lines with no supplier cost on file" width={780} height={1688} loading="lazy" />
+              <figcaption>The lines it will not price without a cost</figcaption>
             </figure>
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/landing/lines.png" alt="The tour, showing the lines it could not place" width={780} height={1688} loading="lazy" />
-              <figcaption>The lines it would not guess at</figcaption>
+              <img src="/landing/money-trail.png" alt="The money trail, supplier payments and Paytm settlements simulated for the demo" width={780} height={1688} loading="lazy" />
+              <figcaption>The money trail, on simulated Paytm records</figcaption>
             </figure>
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/landing/money.png" alt="The money trail, before any rows" width={780} height={1688} loading="lazy" />
-              <figcaption>The money trail, from the shop&rsquo;s own records</figcaption>
+              <img src="/landing/claim-file.png" alt="The claim file, sealed, with its checks" width={780} height={1688} loading="lazy" />
+              <figcaption>The claim file, sealed with its checks</figcaption>
             </figure>
           </div>
         </section>
