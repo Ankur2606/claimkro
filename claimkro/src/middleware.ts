@@ -5,4 +5,7 @@ export function middleware(request:NextRequest){
  if(request.nextUrl.pathname==='/proof')return NextResponse.redirect(new URL('/walkthrough',request.url));
  return NextResponse.json({error:'This route was replaced in the standalone workspace.'},{status:410,headers:{'cache-control':'no-store'}});
 }
-export const config={matcher:['/api/harness/:path*','/api/scans','/api/claims/build','/api/paytm/:path*','/proof']};
+// The paytm order and complete routes are the deployed checkout: the simulator
+// behind the payment sheet runs end to end on this build, so they are not
+// retired and must not be caught here.
+export const config={matcher:['/api/harness/:path*','/api/scans','/api/claims/build','/proof']};
