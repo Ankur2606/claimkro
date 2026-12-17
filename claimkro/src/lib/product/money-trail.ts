@@ -37,5 +37,10 @@ export async function loadMoneyTrail({db,shop}:Access,limit=30){
    ...claims.map(c=>({id:c.id,kind:'in' as const,name:'Claim settlement, as you recorded it',amount:c.outcomePaise??0,at:c.outcomeAt??c.outcomeRecordedAt??new Date(),reference:c.id,lines:[]}))].sort((a,b)=>b.at.getTime()-a.at.getTime()).slice(0,limit);
  // The ledger filters by the day the shopkeeper saw, so the day is the shop's own
  // day in Asia/Kolkata and not the UTC one the timestamp carries.
- return {rows:combined.map(row=>({...row,date:dateLong(row.at),short:dateShort(row.at),at:row.at.toISOString(),day:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(row.at)})),paid:paid._sum.amount??0,in: settled._sum.amount??0,payments:paid._count,settlements:settled._count};
+ // The band is counted off the rows the ledger actually shows, so a settlement the
+ // owner recorded on a claim lands in the totals the moment it lands in the list.
+ const outRows=combined.filter(row=>row.kind==='out');
+ const inRows=combined.filter(row=>row.kind==='in');
+ const total=(list:typeof combined)=>list.reduce((sum,row)=>sum+row.amount,0);
+ return {rows:combined.map(row=>({...row,date:dateLong(row.at),short:dateShort(row.at),at:row.at.toISOString(),day:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(row.at)})),paid:total(outRows),in:total(inRows),payments:outRows.length,settlements:inRows.length};
 }
