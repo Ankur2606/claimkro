@@ -369,8 +369,10 @@
 /* The register band: three figures from the saved register, above the ledger and
    visibly a different kind of number from the transactions under it. */
 .regBand{display:grid;gap:10px;margin:14px 0 0;padding:14px clamp(13px,2.4vw,20px)}
-.regBandCells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px)}
-.regCell{min-width:0}
+.regBandCells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px);align-items:stretch}
+/* The figures sit at the foot of their cells, so a label that wraps to two lines
+   cannot push its figure off the row the other two are on. */
+.regCell{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
 .regCell .eyebrow{margin:0}
 .regValue{display:block;margin-top:4px;font-size:clamp(17px,2vw,22px);font-weight:640;letter-spacing:-.035em;line-height:1.2;color:var(--ck-text);overflow-wrap:anywhere}
 .regValue[data-tone=above]{color:var(--ck-warning)}
