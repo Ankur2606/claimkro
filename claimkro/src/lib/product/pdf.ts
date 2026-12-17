@@ -85,11 +85,22 @@ export function wrap(text: string, size: number, font: Font, maxWidth: number): 
   let line = '';
   for (const word of words) {
     const next = line ? `${line} ${word}` : word;
-    if (measure(next, size, font) <= maxWidth || !line) line = next;
-    else {
-      lines.push(line);
-      line = word;
+    if (measure(next, size, font) <= maxWidth) {
+      line = next;
+      continue;
     }
+    if (line) lines.push(line);
+    line = '';
+    // An identifier is one long token with no space to break at, so a word wider
+    // than the box is cut where it fits. A clipped id is worse than a wrapped one.
+    let rest = word;
+    while (measure(rest, size, font) > maxWidth) {
+      let cut = rest.length - 1;
+      while (cut > 1 && measure(rest.slice(0, cut), size, font) > maxWidth) cut -= 1;
+      lines.push(rest.slice(0, cut));
+      rest = rest.slice(cut);
+    }
+    line = rest;
   }
   if (line) lines.push(line);
   return lines.length ? lines : [''];
@@ -185,12 +196,13 @@ export class Pdf {
   }
 
   /** A label on the left and a figure on the right, on one baseline. */
-  row(label: string, value: string, opts: { size?: number; bold?: boolean; color?: [number, number, number]; strong?: boolean } = {}) {
+  row(label: string, value: string, opts: { size?: number; bold?: boolean; color?: [number, number, number]; strong?: boolean; valueShare?: number } = {}) {
     const size = opts.size ?? 10;
     const font: Font = opts.bold || opts.strong ? 'bold' : 'regular';
     const leading = size * 1.5;
-    const labelLines = wrap(label, size, 'regular', this.width * 0.6);
-    const valueLines = wrap(value, size, font, this.width * 0.38);
+    const share = opts.valueShare ?? 0.38;
+    const labelLines = wrap(label, size, 'regular', this.width * (1 - share));
+    const valueLines = wrap(value, size, font, this.width * share);
     const lines = Math.max(labelLines.length, valueLines.length);
     this.need(lines * leading);
     for (let i = 0; i < lines; i += 1) {

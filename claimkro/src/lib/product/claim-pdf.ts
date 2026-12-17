@@ -44,7 +44,7 @@ export function claimPdf(input: {
   doc.text(`${claim.lossType} · loss dated ${istDate(`${claim.lossDate}T00:00:00+05:30`)}`, { size: 10.5, color: muted });
 
   doc.gap(6);
-  doc.row('Claim id', claim.id, { size: 9 });
+  doc.row('Claim id', claim.id, { size: 9, valueShare: 0.62 });
   doc.row('Policy', claim.summary.policyNo ?? 'Not on file', { size: 9 });
   doc.row('Created', istDateTime(claim.createdAt), { size: 9 });
   doc.row('Sealed', claim.sealedAt ? istDateTime(claim.sealedAt) : 'Not sealed', { size: 9 });
