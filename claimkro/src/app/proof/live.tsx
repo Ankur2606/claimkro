@@ -95,7 +95,7 @@ export function LiveRunButton({ enabled }: { enabled: boolean }) {
       </div>
 
       {!enabled && (
-        <p className="live-error" style={{ color: 'var(--p-line)' }}>
+        <p className="live-error" style={{ color: 'var(--p-tangerine)' }}>
           The live run needs a model key on this deployment, and a public endpoint holding one is a door anyone
           can walk through, so the key is not here. The stored run above is the same graph on the same
           photographs, read once and kept.

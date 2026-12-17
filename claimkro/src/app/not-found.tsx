@@ -14,7 +14,7 @@ export default function NotFound() {
         <h1 style={{ margin: '8px 0 12px', fontSize: 28, lineHeight: 1.2, fontWeight: 600 }}>This page isn&rsquo;t here</h1>
         <p style={{ margin: '0 0 24px', color: 'var(--ck-text-2, var(--p-text3))' }}>The link may be old, or the address has a typo. Your stock record and claim files are safe.</p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/app" style={{ padding: '10px 18px', borderRadius: 10, background: 'var(--ck-accent, var(--p-lemon))', color: 'var(--ck-on-accent, var(--p-ink))', fontWeight: 600, textDecoration: 'none' }}>Open the dashboard</Link>
+          <Link href="/app" style={{ padding: '10px 18px', borderRadius: 10, background: 'var(--p-lemon)', color: 'var(--p-ink)', fontWeight: 600, textDecoration: 'none' }}>Open the dashboard</Link>
           <Link href="/" style={{ padding: '10px 18px', borderRadius: 10, border: '1px solid var(--ck-border, var(--p-s3))', color: 'inherit', textDecoration: 'none' }}>Home page</Link>
         </div>
       </div>
