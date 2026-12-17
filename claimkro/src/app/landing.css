@@ -474,9 +474,11 @@
 }
 .ckl-figure-frame img { display: block; width: 100%; height: auto; }
 .ckl-figure figcaption { font-size: 12px; line-height: 1.5; color: var(--ck-text-2); max-width: 60em; }
-.ckl-figure-frame .ckl-diagram-light { display: none; }
-.ckl[data-ck='light'] .ckl-figure-frame .ckl-diagram-light { display: block; }
-.ckl[data-ck='light'] .ckl-figure-frame .ckl-diagram-dark { display: none; }
+/* the drawings are dark art: the frame's mat matches them instead of the page */
+.ckl-figure-frame.ckl-frame-art { background: #0a0d10; border-color: rgba(255, 255, 255, 0.12); }
+/* a portrait drawing keeps the column's measure instead of breaking out of it */
+.ckl-figure-portrait { max-width: 620px; }
+@media (min-width: 980px) { .ckl-figure.ckl-figure-portrait { margin-left: 0; width: 100%; } }
 
 /* ---- the claim path ---- */
 .ckl-path { display: grid; gap: 0; border-top: 1px solid var(--ck-border); margin-top: clamp(24px, 3vw, 34px); }

@@ -315,6 +315,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
               Frames, line counts and the register total come from the stored five-bay run of {figures.runDate}. The
               screens are the deployed app, captured at 390 points wide.
             </p>
+
           </div>
         </section>
 
@@ -471,25 +472,14 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                   </div>
                 </div>
 
-                <figure className="ckl-figure">
-                  <div className="ckl-figure-frame">
+                <figure className="ckl-figure ckl-figure-portrait">
+                  <div className="ckl-figure-frame ckl-frame-art">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      className="ckl-diagram-dark"
-                      src="/diagrams/pipeline-dark.png"
-                      alt="The deployed ClaimKro workflow in five execution boundaries: phone capture, upload and integrity, server sweep processing, owner confirmation and register, then flood claim preparation and export."
-                      width={1600}
-                      height={1000}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      className="ckl-diagram-light"
-                      src="/diagrams/pipeline-light.png"
-                      alt="The deployed ClaimKro workflow in five execution boundaries: phone capture, upload and integrity, server sweep processing, owner confirmation and register, then flood claim preparation and export."
-                      width={1600}
-                      height={1000}
+                      src="/diagrams/d1-system-overview.webp"
+                      alt="The whole system in one drawing: phone capture, upload and integrity, server sweep processing, owner confirmation and register, then flood claim preparation and export."
+                      width={941}
+                      height={1672}
                       loading="lazy"
                       decoding="async"
                     />
@@ -498,7 +488,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                     Five execution boundaries, from the phone at the counter to the sealed draft. This is the workflow
                     the deployed app runs, not an illustration of it.
                   </figcaption>
-                  <a className="ckl-figure-link" href="/diagrams/pipeline-dark.png" target="_blank" rel="noreferrer">
+                  <a className="ckl-figure-link" href="/diagrams/d1-system-overview.png" target="_blank" rel="noreferrer">
                     Open the diagram full size
                   </a>
                 </figure>
