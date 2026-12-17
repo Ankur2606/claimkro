@@ -53,6 +53,12 @@ function parse(event: TraceEvent, frameName: (id: string | null) => string | nul
         return m ? { item: `${m[1]}. ${m[2].trim()}`, reason: m[3].trim() } : { item: '', reason: chunk.trim() };
       }).filter((d) => d.reason)
     : [];
+  // The row's own pill names the round and the line below names the provider and
+  // model, so the copy of both at the front of the sentence is a leak of the
+  // server's internal label. Keep the sentence after it.
+  const shown = detail
+    .replace(/^sha:[a-f0-9]{64} · /i, '')
+    .replace(head ? /^round \d+ · [^·]+ · /i : /^round \d+ · /i, '');
   const status = event.outcome === 'failed' ? 'failure' : event.outcome === 'active' ? 'warning' : detail.includes('cached answer stands') ? 'cached' : 'success';
   return {
     id: event.id,
@@ -63,7 +69,7 @@ function parse(event: TraceEvent, frameName: (id: string | null) => string | nul
     round: roundMatch ? Number(roundMatch[1]) : null,
     provider: head ? head[1].trim() : null,
     model: head ? head[2].trim() : null,
-    detail: detail.replace(/^sha:[a-f0-9]{64} · /i, ''),
+    detail: shown,
     disagreements,
     checked: checked ? Number(checked[1]) : null,
     total: checked ? Number(checked[2]) : null,
