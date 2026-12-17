@@ -38,6 +38,8 @@ const inr = (paise: number) => '₹' + Math.round(paise / 100).toLocaleString('e
 
 export function Landing({ figures }: { figures: LandingFigures }) {
   const covered = Math.round((figures.cover / figures.register) * 100);
+  const coveredExact = ((figures.cover / figures.register) * 100).toFixed(1);
+  const aboveExact = (100 - (figures.cover / figures.register) * 100).toFixed(1);
   const above = 100 - covered;
 
   const steps: StageStep[] = [
@@ -78,11 +80,11 @@ export function Landing({ figures }: { figures: LandingFigures }) {
       title: 'The comparison',
       body:
         'Stock against the cover on file, and the rupees that sit above it. ' +
-        above +
+        aboveExact +
         ' percent of this shop’s stock is above its sum insured.',
       src: '/shots/ck-compare.webp',
       alt: 'The shop home screen: stock purchase value, a covered and above-cover bar, insurance cover and value above cover.',
-      cap: 'The shop’s home screen, ' + covered + ' percent covered.',
+      cap: 'The shop’s home screen, ' + coveredExact + ' percent covered.',
     },
   ];
 
@@ -240,7 +242,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                   className="ckl-bar"
                   role="img"
                   aria-label={
-                    covered + ' percent of the stock value is covered, ' + above + ' percent sits above the cover.'
+                    coveredExact + ' percent of the stock value is covered, ' + aboveExact + ' percent sits above the cover.'
                   }
                 >
                   <i className="is-covered" style={{ width: covered + '%' }} />
@@ -248,10 +250,10 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                 </div>
                 <div className="ckl-bar-legend">
                   <span>
-                    <b>{covered}%</b> covered · {inr(figures.cover)}
+                    <b>{coveredExact}%</b> covered · {inr(figures.cover)}
                   </span>
                   <span>
-                    <b>{above}%</b> above cover · {inr(figures.carried)}
+                    <b>{aboveExact}%</b> above cover · {inr(figures.carried)}
                   </span>
                 </div>
 
