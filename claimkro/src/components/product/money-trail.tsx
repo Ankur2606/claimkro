@@ -59,6 +59,19 @@ function score(fields: string[], words: string[]): number {
 const day = (iso: string) => iso.slice(0, 10);
 const inRange = (row: TrailRow, from: string, to: string) => (!from || row.day >= from) && (!to || row.day <= to);
 
+// Dates are read and written day first, the way the shop reads them: 17/12/2026
+// is the seventeenth of December. The state stays ISO so the filter maths is safe.
+const dayFirst=(iso:string)=>iso?iso.split('-').reverse().join('/'):'';
+const parseDayFirst=(text:string)=>{
+  const parts=text.trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if(!parts) return null;
+  const day=Number(parts[1]), month=Number(parts[2]), year=Number(parts[3]);
+  if(month<1||month>12||day<1||day>31) return null;
+  const probe=new Date(Date.UTC(year,month-1,day));
+  if(probe.getUTCDate()!==day||probe.getUTCMonth()!==month-1) return null;
+  return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+};
+
 export function MoneyTrail({ rows, totals, sample, register }: {
   rows: TrailRow[];
   register: { value: number; cover: number | null; date: string } | null;
@@ -70,6 +83,13 @@ export function MoneyTrail({ rows, totals, sample, register }: {
   const [category, setCategory] = useState('all');
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
+  const [fromText, setFromText] = useState('');
+  const [toText, setToText] = useState('');
+  const commitDate = (text: string, setIso: (value: string) => void, setText: (value: string) => void) => {
+    if(text.trim()===''){ setIso(''); setText(''); return; }
+    const iso=parseDayFirst(text);
+    if(iso){ setIso(iso); setText(dayFirst(iso)); } else { setText(''); }
+  };
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -182,12 +202,12 @@ export function MoneyTrail({ rows, totals, sample, register }: {
             </>}
             <p className={s.mtPanelLabel}>Dates</p>
             <div className={s.mtPanelDates}>
-              <label><span>From</span><input type="date" value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} aria-label="From date"/><small>{from ? '' : 'Any date'}</small></label>
-              <label><span>To</span><input type="date" value={to} min={from || undefined} onChange={event => setTo(event.target.value)} aria-label="To date"/><small>{to ? '' : 'Any date'}</small></label>
+              <label><span>From</span><input type="text" inputMode="numeric" placeholder="dd/mm/yyyy" value={fromText} onChange={event => { setFromText(event.target.value); const iso=parseDayFirst(event.target.value); if(iso) setFrom(iso); }} onBlur={() => commitDate(fromText, setFrom, setFromText)} aria-label="From date, day slash month slash year"/><small>{from ? dayFirst(from) : 'Any date'}</small></label>
+              <label><span>To</span><input type="text" inputMode="numeric" placeholder="dd/mm/yyyy" value={toText} onChange={event => { setToText(event.target.value); const iso=parseDayFirst(event.target.value); if(iso) setTo(iso); }} onBlur={() => commitDate(toText, setTo, setToText)} aria-label="To date, day slash month slash year"/><small>{to ? dayFirst(to) : 'Any date'}</small></label>
             </div>
             <div className={s.mtPanelFoot}>
-              <button type="button" className={s.trailClear} disabled={!active} onClick={() => { setQuery(''); setKind('all'); setCategory('all'); setFrom(''); setTo(''); setShowAll(false); }}>Clear all</button>
-              <button type="button" className={s.mtPanelDone} onClick={() => setPanel(false)}>Show {filtered.length} records</button>
+              <button type="button" className={s.trailClear} disabled={!active} onClick={() => { setQuery(''); setKind('all'); setCategory('all'); setFrom(''); setTo(''); setFromText(''); setToText(''); setShowAll(false); }}>Clear all</button>
+              <button type="button" className={s.mtPanelDone} onClick={() => setPanel(false)}>{filtered.length === rows.length ? `Show all ${rows.length} records` : `Show ${filtered.length} records`}</button>
             </div>
           </div>
           </>}
