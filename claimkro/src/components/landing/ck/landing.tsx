@@ -277,7 +277,8 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                   <span className="ckl-strip-value ckl-num">80 to 85%</span>
                   <span className="ckl-strip-name">Of MSMEs hold no insurance</span>
                   <span className="ckl-src">
-                    A 2026 industry estimate, against IRDAI’s count of about 5 percent insured.
+                    Insurers estimate only 15 to 20 percent of India’s MSMEs carry business insurance, leaving 80 to 85
+                    percent uninsured. ETBFSI, June 2026.
                   </span>
                 </div>
                 <div className="ckl-strip-cell">
@@ -591,12 +592,8 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                   <dd>Invest India, 2021</dd>
                 </div>
                 <div>
-                  <dt>80 to 85 percent of MSMEs uninsured</dt>
-                  <dd>2026 industry estimate</dd>
-                </div>
-                <div>
-                  <dt>About 5 percent of MSMEs insured</dt>
-                  <dd>IRDAI</dd>
+                  <dt>An estimated 80 to 85 percent of MSMEs uninsured</dt>
+                  <dd>ETBFSI, June 2026</dd>
                 </div>
                 <div>
                   <dt>Rs 2 to 3 lakh of stock a kirana holds</dt>

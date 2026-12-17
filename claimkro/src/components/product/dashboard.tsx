@@ -73,13 +73,15 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  const coverage=sweep?.cover??null;
  const ratio=sweep&&coverage!==null?sweep.register>0?Math.min(100,coverage*100/sweep.register):0:null;
  const gap=sweep&&coverage!==null?Math.max(0,sweep.register-coverage):null;
- const coveredPct=ratio===null?null:Math.round(ratio);
+ // One decimal, so this screen and the landing and the deck all read 34.6 rather
+ // than 35 on one surface and 34.6 on the next.
+ const coveredPct=ratio===null?null:Math.round(ratio*10)/10;
  // A record is stale once it is more than a month old: the value is a fact about
  // the day of the scan, so the screen has to say which day that was.
  const capturedAt=sweep?.at??null;
  const staleDays=capturedAt?Math.floor((Date.now()-Date.parse(capturedAt))/86400000):null;
  const stale=staleDays!==null&&staleDays>30?staleDays:null;
- const abovePct=coveredPct===null?null:100-coveredPct;
+ const abovePct=ratio===null?null:Math.round((100-ratio)*10)/10;
  return <>
  <div className={s.homeTop}>
   <div className={s.homeHead}>
