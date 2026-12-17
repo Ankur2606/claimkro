@@ -117,11 +117,23 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  }
 }
 
+/**
+ * Seal the file: one fingerprint over everything it says, then the file stops
+ * changing.
+ *
+ * A file whose checks need review still seals. The checks are part of what is
+ * fingerprinted, so a sealed file that says "needs review" is the truth about
+ * itself, and refusing to seal it left the owner with a draft they could not
+ * turn into the record the whole product promises. The fingerprint covers the
+ * register reference, the lines and their quantities, the damaged total, the
+ * upper limit, every check, the location block and the photograph hashes, so any
+ * edit to any of them produces a different file and a different fingerprint.
+ */
 export async function sealClaim(access:Access,id:string){
  const claim=await claimFile(access,id);
  if(claim.state==='sealed')return claim;
- if(claim.state!=='draft')throw new ProductError('This file needs review. You can download it as a draft but not seal it.',409);
- const digest=createHash('sha256').update(JSON.stringify({lossDate:claim.lossDate,lossType:claim.lossType,lines:claim.lines,summary:claim.summary,checks:claim.checks,location:claim.location,photos:claim.photos.map(p=>({name:p.name,sha256:p.sha256,measured:p.measured,distanceToShopM:p.distanceToShopM}))})).digest('hex');
- await access.db.productClaim.updateMany({where:{id,merchantId:access.shop.id,state:'draft'},data:{state:'sealed',sealedAt:new Date(),digest}});
+ if(claim.state!=='draft'&&claim.state!=='needs_review')throw new ProductError('This file cannot be sealed from its current state.',409);
+ const digest=createHash('sha256').update(JSON.stringify({lossDate:claim.lossDate,lossType:claim.lossType,lines:claim.lines,summary:claim.summary,estimatePaise:claim.estimatePaise,coverCeiling:claim.coverCeiling,checks:claim.checks,location:claim.location,photos:claim.photos.map(p=>({name:p.name,sha256:p.sha256,measured:p.measured,distanceToShopM:p.distanceToShopM}))})).digest('hex');
+ await access.db.productClaim.updateMany({where:{id,merchantId:access.shop.id,state:{in:['draft','needs_review']}},data:{state:'sealed',sealedAt:new Date(),digest}});
  return claimFile(access,id);
 }
