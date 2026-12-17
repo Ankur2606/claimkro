@@ -9,31 +9,31 @@
 /* Glass and clay on Astra's palette. Every value here is the one that was
    specified, not an approximation: ink, slate, graphite and one accent. */
 :root {
-  --g-ink: var(--p-ink);
-  --g-slate: var(--p-ink);
-  --g-graphite: var(--p-s2);
-  --g-accent: var(--p-lemon);
-  --g-accent-18: color-mix(in srgb, var(--p-lemon) 18%, transparent);
-  --g-accent-90: color-mix(in srgb, var(--p-lemon) 90%, transparent);
+  --g-ink: #090d10;
+  --g-slate: #121a1e;
+  --g-graphite: #202a2f;
+  --g-accent: #35c97f;
+  --g-accent-18: rgba(53, 201, 127, 0.18);
+  --g-accent-90: rgba(53, 201, 127, 0.9);
 
-  --g-text: var(--p-white);
-  --g-text-2: var(--p-text2);
-  --g-text-3: var(--p-text3);
-  --g-loss: var(--p-tangerine);
+  --g-text: #f2f6f4;
+  --g-text-2: #a9b6b4;
+  --g-text-3: #8b9691;
+  --g-loss: #c4756b;
 
-  --g-glass: color-mix(in srgb, var(--p-s2) 54%, transparent);
+  --g-glass: rgb(32 42 47 / 54%);
   --g-glass-blur: 24px;
   --g-glass-sat: 100%;
-  --g-glass-edge: color-mix(in srgb, var(--p-white) 10%, transparent);
-  --g-glass-edge-top: color-mix(in srgb, var(--p-white) 22%, transparent);
+  --g-glass-edge: rgb(255 255 255 / 10%);
+  --g-glass-edge-top: rgb(255 255 255 / 22%);
 
-  --g-r-glass: 4px;
-  --g-r-clay: 4px;
+  --g-r-glass: 24px;
+  --g-r-clay: 16px;
   --g-r-pill: 999px;
 
   --g-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --g-font: var(--font-archivo), system-ui, sans-serif;
-  --g-serif: var(--font-serif), Georgia, serif;
+  --g-font: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --g-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
 }
 
 .g {

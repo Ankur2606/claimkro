@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { ServiceWorker } from '@/components/k/install';
 import { ProductInstall } from '@/components/product/install';
-import { Archivo, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import './tokens.css';
 import './direction.css';
-
-const archivo = Archivo({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-archivo', display: 'swap' });
-const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: 'italic', variable: '--font-serif', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'ClaimKro · Stock and claims',
@@ -26,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#171717',
+  themeColor: '#090D10',
   width: 'device-width',
   initialScale: 1,
   // Installed on a phone the app draws edge to edge, so the status bar and the
@@ -37,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${serif.variable}`}>
+    <html lang="en">
       <body data-claimkro-product="true">
         {/* First thing in the body, so the stored choice is on the root before
             anything paints: a light device never flashes dark, and no stored

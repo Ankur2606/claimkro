@@ -1,62 +1,60 @@
-/* ClaimKro design tokens. Colour values live in the Palette 02 block; the
-   names below point at it by role. */
+/* ClaimKro design tokens. One file, one source of truth.
+   Everything in src/ reads these custom properties; no component invents a
+   colour, a size or a duration of its own. See design/README.md for the rules
+   and the contrast measurements behind each value.
 
-/* Palette 02, Dark Vibrant. The only colour values in the app. */
-:root{
-  --p-tangerine:#FF6B35; --p-lemon:#FFD93D; --p-violet:#7546E8;
-  --p-ink:#171717; --p-white:#FFFFFF;
-  --p-s1:#202020; --p-s2:#292929; --p-s3:#323232; --p-line:#414141;
-  --p-text2:#D0D0D0; --p-text3:#B8B8B8;
-  --p-focus:var(--p-lemon);
-}
-:root[data-theme="light"]{--p-focus:var(--p-violet)}
+   The palette is taken from the two risograph plates the landing is built on
+   (public/plates), because a print is a fixed set of inks and a screen should
+   be too: bone paper, one warm black, one vermilion. The vermilion is the only
+   saturated colour on the site and it is only ever the rupees that are not
+   covered. */
 
 :root {
   /* ---- grounds ---- */
-  --paper-0: var(--p-white);    /* the page: the plates' own bone */
-  --paper-1: var(--p-white);    /* a tinted band inside the page */
-  --paper-2: var(--p-text2);    /* the mat a photograph or a screen sits on */
-  --card:    var(--p-white);    /* a sheet laid on the paper */
-  --ink-ground: var(--p-ink); /* the night ground: hero and proof only */
-  --ink-panel:  var(--p-ink);
+  --paper-0: #F3EADA;    /* the page: the plates' own bone */
+  --paper-1: #EBDFC9;    /* a tinted band inside the page */
+  --paper-2: #E2D4B9;    /* the mat a photograph or a screen sits on */
+  --card:    #FBF6EC;    /* a sheet laid on the paper */
+  --ink-ground: #14130F; /* the night ground: hero and proof only */
+  --ink-panel:  #1C1B15;
 
   /* ---- ink ---- */
-  --ink-0: var(--p-ink);     /* body on paper, 15.1:1 */
-  --ink-1: var(--p-line);     /* secondary on paper, 8.2:1 */
-  --ink-2: var(--p-line);     /* labels on paper, 5.0:1 */
-  --ink-text:   var(--p-white); /* body on the night ground, 15.1:1 */
-  --ink-text-2: var(--p-text2); /* secondary on the night ground, 9.6:1 */
-  --ink-label:  var(--p-text3); /* labels on the night ground, 7.1:1 */
+  --ink-0: #1A1815;     /* body on paper, 15.1:1 */
+  --ink-1: #46423A;     /* secondary on paper, 8.2:1 */
+  --ink-2: #6B6558;     /* labels on paper, 5.0:1 */
+  --ink-text:   #F3EADA; /* body on the night ground, 15.1:1 */
+  --ink-text-2: #C6BDA8; /* secondary on the night ground, 9.6:1 */
+  --ink-label:  #A79C84; /* labels on the night ground, 7.1:1 */
 
   /* ---- rules ---- */
-  --rule: var(--p-text2);
-  --rule-strong: var(--p-text3);
-  --ink-rule: var(--p-s2);
-  --ink-rule-strong: var(--p-line);
+  --rule: #D8CBB2;
+  --rule-strong: #B9A98C;
+  --ink-rule: #2B2922;
+  --ink-rule-strong: #3E3B32;
 
   /* ---- the one colour ----
      Red is only ever the uncovered rupees: the gap, the shortfall, the
      shortfall's hatch, the deduction the clause makes. It is never a brand
      accent, never a button, never a form error, never decoration. Three values
      because one red cannot hold contrast on both grounds. */
-  --deficit: var(--p-tangerine);        /* on the night ground, 5.6:1 */
-  --deficit-paper: var(--p-ink);  /* on paper, 5.7:1, for text */
-  --signal: var(--p-tangerine);         /* on paper, large marks only: the hatch, the bar */
-  --signal-text: var(--p-ink);    /* the reading tone of the same red */
-  --signal-night: var(--p-tangerine);
-  --gap: var(--p-tangerine);            /* legacy alias, same value as --signal-text */
-  --gap-tint: var(--p-white);
+  --deficit: #E8604A;        /* on the night ground, 5.6:1 */
+  --deficit-paper: #A32A18;  /* on paper, 5.7:1, for text */
+  --signal: #D8361F;         /* on paper, large marks only: the hatch, the bar */
+  --signal-text: #A32A18;    /* the reading tone of the same red */
+  --signal-night: #E8604A;
+  --gap: #A32A18;            /* legacy alias, same value as --signal-text */
+  --gap-tint: #F3DCD4;
 
   /* ---- cover ----
      The one green, for money that is covered or a primary action on paper. */
-  --cover: var(--p-violet);
-  --cover-tint: var(--p-white);
+  --cover: #1F5340;
+  --cover-tint: #DCE6DC;
 
   /* ---- attention ----
      Amber is a question we are asking the merchant, never a warning about him. */
-  --ask: var(--p-tangerine);
-  --ask-text: var(--p-tangerine);
-  --ask-tint: var(--p-white);
+  --ask: #A96A00;
+  --ask-text: #8C5800;
+  --ask-tint: #FBF0D9;
 
   /* ---- type ----
      Two faces and a mono. --display is Fraunces, a soft serif with a wonk axis,
@@ -65,9 +63,9 @@
      anything that has to stay quiet beside a number; --mono is Geist Mono for
      anything a machine wrote (a hash, a run id, a time). --deva is Mukta for
      the shop's own Devanagari. All four are SIL OFL and self hosted. */
-  --display: var(--font-archivo), system-ui, sans-serif;
-  --text: var(--font-archivo), system-ui, sans-serif;
-  --mono: var(--font-archivo), system-ui, sans-serif;
+  --display: "Fraunces", "Newsreader", Georgia, serif;
+  --text: "Archivo", "Anek Latin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "Archivo", ui-monospace, SFMono-Regular, Menlo, monospace;
   --deva: "Mukta", "Anek Devanagari", sans-serif;
 
   /* the older names, pointed at the same faces so no screen had to change */
@@ -107,8 +105,8 @@
      are for the transitions between states a scroll has already chosen. */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --ease-snap: cubic-bezier(.2, .85, .25, 1);
-  --d-fast: 150ms;
-  --d-base: 250ms;
+  --d-fast: 140ms;
+  --d-base: 260ms;
   --d-beat: 600ms;
   --d-snap: 760ms;
 
@@ -121,7 +119,7 @@
   --display: var(--serif);
   --text: var(--voice);
   --deva: var(--merchant);
-  --signal: var(--p-tangerine);
+  --signal: var(--deficit-paper);
   --signal-text: var(--deficit-paper);
   --signal-night: var(--deficit);
   --gap: var(--deficit-paper);
@@ -154,55 +152,62 @@
    names a colour itself; the block below is the only place a value is written,
    so a light answer is this block changed and no component touched. */
 :root{
-  --ck-bg:var(--p-ink);
-  --ck-surface:var(--p-s1);
-  --ck-elevated:var(--p-s2);
-  --ck-text:var(--p-white);
-  --ck-text-2:var(--p-text2);
-  --ck-accent:var(--p-violet);
-  --ck-success:var(--p-lemon);
-  --ck-warning:var(--p-tangerine);
-  --ck-border:var(--p-line);
-  --ck-action:var(--p-lemon);
-  --ck-on-action:var(--p-ink);
-  --ck-on-accent:var(--p-white);
-  --ck-accent-soft:color-mix(in srgb, var(--p-violet) 28%, transparent);
-  --ck-accent-line:var(--p-violet);
-  --ck-success-soft:color-mix(in srgb, var(--p-lemon) 14%, transparent);
-  --ck-warning-soft:color-mix(in srgb, var(--p-tangerine) 16%, transparent);
-  --ck-warning-ink:var(--p-tangerine);
-  --ck-success-ink:var(--p-lemon);
-  --ck-danger:var(--p-tangerine);
-  --ck-danger-soft:color-mix(in srgb, var(--p-tangerine) 16%, transparent);
-  --ck-hero:var(--p-s1);
-  --ck-hero-ink:var(--p-white);
-  --ck-hero-ink-2:var(--p-text3);
-  --ck-hero-line:var(--p-line);
-  --ck-shadow:color-mix(in srgb, var(--p-ink) 90%, transparent);
-  --ck-bar-covered:var(--p-lemon);
-  --ck-bar-above:var(--p-tangerine);
+  --ck-bg:#0b1b30;
+  --ck-surface:#12233a;
+  --ck-elevated:#16273e;
+  --ck-text:#f2f6f4;
+  --ck-text-2:#8ea4bb;
+  --ck-accent:#2f8dff;
+  --ck-success:#2f9e6b;
+  --ck-warning:#e0a83a;
+  --ck-border:rgba(255,255,255,.12);
+
+  /* derived from the nine; nothing new is decided here */
+  --ck-on-accent:#04101f;
+  --ck-accent-soft:rgba(47,141,255,.16);
+  --ck-accent-line:rgba(47,141,255,.5);
+  --ck-success-soft:rgba(47,158,107,.18);
+  --ck-warning-soft:rgba(224,168,58,.2);
+  --ck-warning-ink:#8a5a09;      /* amber read on the cream card */
+  --ck-success-ink:#1d6a48;      /* green read on the cream card */
+  --ck-danger:#e59484;
+  --ck-danger-soft:rgba(196,117,107,.18);
+  --ck-hero:#f3eee4;             /* the cream card: stock purchase value lives here */
+  --ck-hero-ink:#0b1b30;
+  --ck-hero-ink-2:#5a6a7b;
+  --ck-hero-line:rgba(11,27,48,.12);
+  --ck-shadow:rgba(0,0,0,.9);
+  --ck-bar-covered:#2f9e6b;      /* the coverage bar's two fills stay vivid in both themes */
+  --ck-bar-above:#e0a83a;
 }
 
 /* The light answer, when it comes: the same nine names, different values. */
 :root[data-theme="light"]{
-  --ck-bg:var(--p-white);
-  --ck-surface:var(--p-white);
-  --ck-elevated:var(--p-white);
-  --ck-text:var(--p-ink);
-  --ck-text-2:var(--p-s3);
-  --ck-success:var(--p-ink);
-  --ck-warning:var(--p-ink);
-  --ck-border:var(--p-text2);
-  --ck-accent-soft:color-mix(in srgb, var(--p-violet) 14%, transparent);
-  --ck-success-soft:color-mix(in srgb, var(--p-lemon) 35%, transparent);
-  --ck-warning-ink:var(--p-ink);
-  --ck-success-ink:var(--p-ink);
-  --ck-danger:var(--p-ink);
-  --ck-hero:var(--p-white);
-  --ck-hero-ink:var(--p-ink);
-  --ck-hero-ink-2:var(--p-line);
-  --ck-hero-line:var(--p-text2);
-  --ck-shadow:color-mix(in srgb, var(--p-ink) 16%, transparent);
+  --ck-bg:#f4f1ea;
+  --ck-surface:#ffffff;
+  --ck-elevated:#f7f5ef;
+  --ck-text:#0b1b30;
+  --ck-text-2:#5a6a7b;
+  --ck-accent:#1f6fe0;
+  --ck-success:#1d6a48;
+  --ck-warning:#8a5a09;
+  --ck-border:rgba(11,27,48,.14);
+  --ck-on-accent:#ffffff;
+  --ck-accent-soft:rgba(31,111,224,.12);
+  --ck-accent-line:rgba(31,111,224,.5);
+  --ck-success-soft:rgba(29,106,72,.12);
+  --ck-warning-soft:rgba(138,90,9,.12);
+  --ck-warning-ink:#6f4707;
+  --ck-success-ink:#1d6a48;      /* green read on the cream card */
+  --ck-danger:#a8322a;
+  --ck-danger-soft:rgba(168,50,42,.12);
+  --ck-hero:#fffdf7;
+  --ck-hero-ink:#0b1b30;
+  --ck-hero-ink-2:#5a6a7b;
+  --ck-hero-line:rgba(11,27,48,.12);
+  --ck-shadow:rgba(11,27,48,.16);
+  --ck-bar-covered:#1f8a5c;
+  --ck-bar-above:#d08a1e;
 }
 
 /* Native date/time pickers: the calendar glyph follows color-scheme, so it must

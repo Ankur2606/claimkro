@@ -3,47 +3,47 @@
 .sheet{
   position:relative;background:var(--paper-0);color:var(--ink-0);
   border:1px solid var(--rule-strong);border-radius:2px;
-  padding:40px 32px 16px;overflow:hidden;
-  box-shadow:0 28px 70px color-mix(in srgb, var(--p-ink) 50%, transparent);
+  padding:36px 34px 18px;overflow:hidden;
+  box-shadow:0 28px 70px rgba(0,0,0,.5);
   font-family:var(--serif);
 }
 .watermark{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif);font-size:64px;font-weight:500;letter-spacing:-.02em;
-  color:var(--p-ink);opacity:.05;transform:rotate(-16deg);pointer-events:none;user-select:none;
+  font-family:var(--serif);font-size:150px;font-weight:500;letter-spacing:-.02em;
+  color:#17160F;opacity:.05;transform:rotate(-16deg);pointer-events:none;user-select:none;
 }
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;position:relative}
 .brand{font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:-.01em;margin:0;color:var(--ink-0)}
-.docTitle{font-family:var(--serif);font-size:20px;line-height:1.4;margin:2px 0 0;color:var(--ink-1)}
-.headRight{text-align:right;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink-2);padding-right:64px}
+.docTitle{font-family:var(--serif);font-size:19px;line-height:24px;margin:2px 0 0;color:var(--ink-1)}
+.headRight{text-align:right;font-family:var(--mono);font-size:10px;line-height:16px;color:var(--ink-2);padding-right:76px}
 .headRight p{margin:0}
-.shop{margin-top:24px;position:relative}
-.shopName{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0;color:var(--ink-0)}
-.policyLine{font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.02em;color:var(--ink-2);margin:8px 0 0}
-.rows{margin:12px 0 0;padding:0;border-top:1px solid var(--rule-strong);position:relative}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule);padding:8px 0}
-.row dt{font-family:var(--voice);font-weight:500;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0}
+.shop{margin-top:26px;position:relative}
+.shopName{font-family:var(--serif);font-weight:500;font-size:26px;line-height:30px;letter-spacing:-.01em;margin:0;color:var(--ink-0)}
+.policyLine{font-family:var(--mono);font-size:10px;line-height:16px;letter-spacing:.02em;color:var(--ink-2);margin:6px 0 0}
+.rows{margin:10px 0 0;padding:0;border-top:1px solid var(--rule-strong);position:relative}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--rule);padding:7px 0}
+.row dt{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0}
 .row dd{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-0);margin:0;text-align:right}
 .gap{color:var(--deficit-paper)!important;font-weight:500}
-.signs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:32px;position:relative}
-.sign{display:flex;flex-direction:column;gap:8px}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:34px;position:relative}
+.sign{display:flex;flex-direction:column;gap:7px}
 .signLine{display:block;height:1px;background:var(--ink-1)}
 .signEmpty{background:var(--rule-strong)}
-.signLabel{font-family:var(--voice);font-size:14px;letter-spacing:.04em;color:var(--ink-2)}
-.foot{display:flex;justify-content:space-between;gap:16px;margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-2);position:relative}
+.signLabel{font-family:var(--voice);font-size:13px;letter-spacing:.04em;color:var(--ink-2)}
+.foot{display:flex;justify-content:space-between;gap:16px;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--ink-2);position:relative}
 @media(max-width:640px){
-  .sheet{padding:24px 16px 16px}
-  .head{flex-direction:column;gap:4px;padding-right:64px}
+  .sheet{padding:22px 18px 16px}
+  .head{flex-direction:column;gap:5px;padding-right:76px}
   .docTitle{white-space:nowrap}
-  .headRight{text-align:left;padding-right:0;font-size:12px;line-height:1.5}
-  .watermark{font-size:64px}
-  .shopName{font-size:20px;line-height:1.4}
-  .headRight{padding-right:64px;font-size:12px}
-  .signs{grid-template-columns:1fr;gap:24px;margin-top:24px}
+  .headRight{text-align:left;padding-right:0;font-size:9px;line-height:14px}
+  .watermark{font-size:96px}
+  .shopName{font-size:20px;line-height:24px}
+  .headRight{padding-right:64px;font-size:9px}
+  .signs{grid-template-columns:1fr;gap:22px;margin-top:26px}
   .foot{flex-direction:column;gap:4px}
   /* at phone width the label column was squeezing the value into two lines and
      the label into two more; the value holds one line and the label wraps */
-  .row{gap:12px;align-items:flex-start}
-  .row dt{font-size:12px;letter-spacing:.04em;flex:0 1 auto;max-width:44%}
-  .row dd{font-size:12px;flex:0 0 auto;white-space:nowrap}
+  .row{gap:10px;align-items:flex-start}
+  .row dt{font-size:11px;letter-spacing:.04em;flex:0 1 auto;max-width:44%}
+  .row dd{font-size:11.5px;flex:0 0 auto;white-space:nowrap}
 }

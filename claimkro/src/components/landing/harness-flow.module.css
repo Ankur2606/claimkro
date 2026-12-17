@@ -11,14 +11,14 @@
  * transition, so a stage cannot be left invisible by an animation that failed.
  */
 .host {
-  --hf-accent: var(--g-accent, var(--p-lemon));
-  --hf-text: var(--g-text, var(--p-white));
-  --hf-text-2: var(--g-text-2, var(--p-text3));
-  --hf-text-3: var(--g-text-3, var(--p-text3));
-  --hf-edge: var(--g-glass-edge, color-mix(in srgb, var(--p-white) 10%, transparent));
+  --hf-accent: var(--g-accent, #42f58d);
+  --hf-text: var(--g-text, #f2f6f4);
+  --hf-text-2: var(--g-text-2, #9fb0ae);
+  --hf-text-3: var(--g-text-3, #71807f);
+  --hf-edge: var(--g-glass-edge, rgba(255, 255, 255, 0.1));
   --hf-ease: var(--g-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
   color: var(--hf-text);
-  padding: 64px 0 32px;
+  padding: 56px 0 28px;
   border-top: 1px solid var(--hf-edge);
 }
 
@@ -26,13 +26,13 @@
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 20px;
   box-sizing: border-box;
 }
 
 .kicker {
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -40,8 +40,8 @@
 }
 
 .h {
-  margin: 12px 0 0;
-  font-size: clamp(28px, 6.4vw, 28px);
+  margin: 10px 0 0;
+  font-size: clamp(24px, 6.4vw, 34px);
   line-height: 1.08;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -49,9 +49,9 @@
 }
 
 .lede {
-  margin: 12px 0 0;
-  font-size: 16px;
-  line-height: 1.5;
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 23px;
   color: var(--hf-text-2);
   max-width: 58ch;
 }
@@ -59,7 +59,7 @@
 /* ---- the stages ---- */
 .list {
   list-style: none;
-  margin: 32px 0 0;
+  margin: 30px 0 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
@@ -89,7 +89,7 @@
   transform-origin: top;
   background: var(--hf-text-3);
   opacity: 0.55;
-  transition: transform 250ms var(--hf-ease);
+  transition: transform 460ms var(--hf-ease);
 }
 .item[data-on] .railFill {
   transform: scaleY(1);
@@ -118,8 +118,8 @@
   opacity: 0;
   max-height: 0;
   transition:
-    opacity 250ms var(--hf-ease),
-    max-height 250ms var(--hf-ease);
+    opacity 320ms var(--hf-ease),
+    max-height 440ms var(--hf-ease);
 }
 .item[data-on] .body {
   opacity: 1;
@@ -132,7 +132,7 @@
 
 .no {
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--hf-text-3);
@@ -140,9 +140,9 @@
 }
 
 .title {
-  margin: 4px 0 0;
-  font-size: 16px;
-  line-height: 1.5;
+  margin: 3px 0 0;
+  font-size: 17px;
+  line-height: 24px;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
@@ -150,15 +150,15 @@
 .short {
   margin: 4px 0 0;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 21px;
   color: var(--hf-text-2);
   max-width: 36ch;
 }
 
 .runs {
   margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 11px;
+  line-height: 16px;
   color: var(--hf-text-3);
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
@@ -166,32 +166,32 @@
 
 .answer {
   margin: 0;
-  padding: 0 16px;
+  padding: 0 14px;
   max-height: 0;
   overflow: hidden;
   opacity: 0;
   border: 1px solid var(--hf-accent);
-  border-radius: 4px;
-  font-size: 14px;
-  line-height: 1.5;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 20px;
   color: var(--hf-text-2);
   max-width: 56ch;
   transition:
-    opacity 250ms var(--hf-ease),
-    max-height 250ms var(--hf-ease),
-    margin 250ms var(--hf-ease),
-    padding 250ms var(--hf-ease);
+    opacity 320ms var(--hf-ease),
+    max-height 440ms var(--hf-ease),
+    margin 320ms var(--hf-ease),
+    padding 320ms var(--hf-ease);
 }
 .answer[data-on] {
   opacity: 1;
   max-height: 260px;
   margin: 12px 0 0;
-  padding: 12px 16px;
+  padding: 12px 14px;
 }
 .answerK {
   display: block;
   margin-bottom: 4px;
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -205,8 +205,8 @@
   opacity: 0;
   max-height: 0;
   transition:
-    opacity 250ms var(--hf-ease),
-    max-height 250ms var(--hf-ease);
+    opacity 420ms var(--hf-ease),
+    max-height 520ms var(--hf-ease);
 }
 .close[data-on] {
   opacity: 1;
@@ -218,7 +218,7 @@
 
 .closeK {
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -226,8 +226,8 @@
 }
 
 .figure {
-  margin: 12px 0 0;
-  font-size: clamp(28px, 9vw, 44px);
+  margin: 10px 0 0;
+  font-size: clamp(30px, 9vw, 44px);
   line-height: 1.02;
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -236,16 +236,16 @@
 
 .closeNote {
   margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 20px;
   color: var(--hf-text-2);
   max-width: 52ch;
 }
 
 .abstain {
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 19px;
   color: var(--hf-text-3);
   max-width: 56ch;
 }
@@ -253,8 +253,8 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 12px;
-  margin-right: 8px;
+  font-size: 10.5px;
+  margin-right: 6px;
 }
 
 /* two columns once there is room, so a stage is not a thin strip on a laptop,
@@ -265,7 +265,7 @@
     align-items: start;
   }
   .pad {
-    padding-bottom: 32px;
+    padding-bottom: 28px;
   }
   .short {
     max-width: 32ch;
@@ -292,5 +292,5 @@
 }
 
 /* the seal hash is proof, not prose: small, quiet, and on its own line */
-.seal { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--g-text-3, var(--p-text3)); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
-.sealK { color: var(--g-text-3, var(--p-text3)); text-transform: uppercase; font-size: 12px; letter-spacing: .1em; margin-right: 8px; }
+.seal { margin: 6px 0 0; font-size: 12px; line-height: 18px; color: var(--g-text-3, #71807f); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.sealK { color: var(--g-text-3, #71807f); text-transform: uppercase; font-size: 10px; letter-spacing: .1em; margin-right: 8px; }

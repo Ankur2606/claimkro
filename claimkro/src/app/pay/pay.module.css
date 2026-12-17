@@ -1,47 +1,47 @@
 /* The payment sheet on the app's surfaces: one clay action per screen, the
    amount as the figure, and the receipt as a ruled sheet rather than a table. */
 .page { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
-.bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; max-width: 720px; margin: 0 auto; width: 100%; box-sizing: border-box; }
-.mark { text-decoration: none; color: var(--g-text); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; max-width: 720px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.mark { text-decoration: none; color: var(--g-text); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .ghost { font-size: 14px; color: var(--g-text-2); text-decoration: none; }
-.shell { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 8px 24px 48px; box-sizing: border-box; }
+.shell { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 8px 20px 48px; box-sizing: border-box; }
 
 .card {
-  padding: 24px;
+  padding: 22px;
   background: var(--g-glass);
   border: 1px solid var(--g-glass-edge);
   border-top-color: var(--g-glass-edge-top);
   border-radius: var(--g-r-glass);
   backdrop-filter: blur(var(--g-glass-blur)) saturate(var(--g-glass-sat));
   -webkit-backdrop-filter: blur(var(--g-glass-blur)) saturate(var(--g-glass-sat));
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--p-white) 8%, transparent), inset 0 -8px 20px color-mix(in srgb, var(--p-ink) 10%, transparent), 0 12px 32px color-mix(in srgb, var(--p-ink) 28%, transparent);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.08), inset 0 -8px 20px rgba(0,0,0,0.1), 0 12px 32px rgba(0,0,0,0.28);
 }
-.label { margin: 0; font-size: 14px; font-weight: 600; color: var(--g-text-2); }
-.figure { margin: 12px 0 0; font-size: clamp(28px, 8vw, 44px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
-.state { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--g-text-2); }
-.tiny { margin: 8px 0 0; font-size: 12px; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
-.error { margin: 12px 0 0; font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--g-loss); }
+.label { margin: 0; font-size: 13px; font-weight: 600; color: var(--g-text-2); }
+.figure { margin: 10px 0 0; font-size: clamp(30px, 8vw, 44px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 12px; }
+.state { margin: 12px 0 0; font-size: 15px; line-height: 23px; color: var(--g-text-2); }
+.tiny { margin: 6px 0 0; font-size: 12px; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
+.error { margin: 12px 0 0; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--g-loss); }
 
 .sim {
-  margin: 0 0 16px;
-  padding: 12px 16px;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--p-lemon) 28%, transparent);
-  background: color-mix(in srgb, var(--p-lemon) 7%, transparent);
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgb(66 245 141 / 28%);
+  background: rgb(66 245 141 / 7%);
   color: var(--g-text-2);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 20px;
 }
 
 .clay {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 100%; min-height: 56px; margin-top: 24px; padding: 0 24px;
+  width: 100%; min-height: 56px; margin-top: 22px; padding: 0 24px;
   border: 0; border-radius: var(--g-r-clay);
   background: var(--g-accent); color: var(--g-ink);
-  font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--p-white) 34%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--p-ink) 18%, transparent), 0 3px 0 color-mix(in srgb, var(--p-ink) 45%, transparent);
+  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 34%), inset 0 -2px 0 rgb(0 0 0 / 18%), 0 3px 0 rgb(0 0 0 / 45%);
   cursor: pointer;
-  transition: transform 150ms var(--g-ease);
+  transition: transform 140ms var(--g-ease);
 }
 .clay:active { transform: translateY(3px); }
 .quiet {
@@ -49,53 +49,53 @@
   width: 100%; min-height: 52px; margin-top: 12px;
   border: 1px solid var(--g-glass-edge); border-radius: var(--g-r-clay);
   background: transparent; color: var(--g-text-2);
-  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
 }
-.actions { margin-top: 8px; }
+.actions { margin-top: 6px; }
 
 /* method rows: the row carries the choice, the dot carries the state */
-.rows { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.rows { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
 .row {
   position: relative;
   width: 100%;
   display: grid;
   gap: 4px;
-  padding: 16px 48px 16px 16px;
+  padding: 16px 44px 16px 16px;
   text-align: left;
-  border-radius: 4px;
-  border: 1px solid color-mix(in srgb, var(--p-white) 10%, transparent);
-  background: color-mix(in srgb, var(--p-white) 4%, transparent);
+  border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 4%);
   color: var(--g-text);
   font: inherit;
   cursor: pointer;
   transition: border-color 160ms var(--g-ease), background 160ms var(--g-ease);
 }
-.rowOn { border-color: color-mix(in srgb, var(--p-lemon) 55%, transparent); background: color-mix(in srgb, var(--p-lemon) 8%, transparent); }
+.rowOn { border-color: rgb(66 245 141 / 55%); background: rgb(66 245 141 / 8%); }
 .rowLabel { font-size: 16px; font-weight: 600; }
-.rowNote { font-size: 14px; color: var(--g-text-3); }
-.dot, .dotOn { position: absolute; right: 16px; top: 50%; margin-top: -8px; width: 14px; height: 14px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--p-white) 22%, transparent); }
+.rowNote { font-size: 13px; color: var(--g-text-3); }
+.dot, .dotOn { position: absolute; right: 16px; top: 50%; margin-top: -7px; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 22%); }
 .dotOn { border-color: var(--g-accent); background: var(--g-accent); }
 
-.apps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.apps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .app {
-  width: 100%; min-height: 56px; padding: 0 16px;
-  border-radius: 4px; border: 1px solid color-mix(in srgb, var(--p-white) 10%, transparent);
-  background: color-mix(in srgb, var(--p-white) 4%, transparent); color: var(--g-text);
-  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  width: 100%; min-height: 56px; padding: 0 14px;
+  border-radius: 14px; border: 1px solid rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 4%); color: var(--g-text);
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
   transition: border-color 160ms var(--g-ease), background 160ms var(--g-ease);
 }
-.appOn { border-color: color-mix(in srgb, var(--p-lemon) 55%, transparent); background: color-mix(in srgb, var(--p-lemon) 8%, transparent); }
+.appOn { border-color: rgb(66 245 141 / 55%); background: rgb(66 245 141 / 8%); }
 
 /* the receipt, ruled like a sheet rather than a table of cells */
-.sheet { margin: 24px 0 0; display: grid; }
-.sheet > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid color-mix(in srgb, var(--p-white) 8%, transparent); }
+.sheet { margin: 20px 0 0; display: grid; }
+.sheet > div { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / 8%); }
 .sheet > div:first-child { border-top: 0; }
-.sheet dt { font-size: 14px; color: var(--g-text-3); }
-.sheet dd { margin: 0; font-size: 16px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.mono { font-size: 12px; letter-spacing: 0.02em; word-break: normal; }
+.sheet dt { font-size: 13px; color: var(--g-text-3); }
+.sheet dd { margin: 0; font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-size: 12.5px; letter-spacing: 0.02em; word-break: normal; }
 .sheet dd { max-width: 64%; }
-.simNote { margin: 16px 0 0; font-size: 14px; font-weight: 600; color: var(--g-text-2); }
-.staged { margin: 12px 0 0; padding: 12px 16px; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--p-white) 8%, transparent); background: color-mix(in srgb, var(--p-white) 3%, transparent); font-size: 14px; line-height: 1.5; color: var(--g-text-2); }
+.simNote { margin: 16px 0 0; font-size: 13px; font-weight: 600; color: var(--g-text-2); }
+.staged { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgb(255 255 255 / 8%); background: rgb(255 255 255 / 3%); font-size: 13px; line-height: 20px; color: var(--g-text-2); }
 .staged strong { color: var(--g-text); }
 
 .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--g-accent); animation: pulse 1.8s var(--g-ease) infinite; }
@@ -103,6 +103,6 @@
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 
 @media (min-width: 900px) {
-  .bar { padding: 24px 24px; }
-  .card { padding: 32px; }
+  .bar { padding: 22px 24px; }
+  .card { padding: 30px; }
 }

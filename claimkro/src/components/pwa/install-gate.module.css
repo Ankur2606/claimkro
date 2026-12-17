@@ -8,8 +8,8 @@
   align-items: center;
   justify-content: center;
   padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
-  background: var(--g-ink, var(--p-ink));
-  color: var(--g-text, var(--p-white));
+  background: var(--g-ink, #090d10);
+  color: var(--g-text, #f2f6f4);
 }
 
 .inner {
@@ -17,51 +17,51 @@
   max-width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .mark {
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--g-text-3, var(--p-text3));
+  color: var(--g-text-3, #71807f);
 }
 
 .title {
   margin: 0;
-  font-size: 28px;
-  line-height: 1.15;
+  font-size: 30px;
+  line-height: 34px;
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
 .line {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--g-text-2, var(--p-text2));
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--g-text-2, #a9b6b4);
 }
 
 .how {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--g-text-2, var(--p-text2));
+  line-height: 22px;
+  color: var(--g-text-2, #a9b6b4);
 }
 
 .primary {
   min-height: 52px;
   border: 0;
-  border-radius: 4px;
-  background: var(--g-accent, var(--p-lemon));
-  color: var(--g-ink, var(--p-ink));
+  border-radius: 999px;
+  background: var(--g-accent, #42f58d);
+  color: var(--g-ink, #090d10);
   font: inherit;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 150ms var(--g-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+  transition: transform 140ms var(--g-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
 }
 
 .primary:active {
@@ -72,7 +72,7 @@
   min-height: 44px;
   border: 0;
   background: transparent;
-  color: var(--g-text-2, var(--p-text2));
+  color: var(--g-text-2, #a9b6b4);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
