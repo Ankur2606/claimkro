@@ -309,6 +309,8 @@
 .ckl-strip-note { font-size: 12.5px; line-height: 1.45; color: var(--ck-text-2); max-width: 24em; }
 .ckl-strip-foot { margin-top: 18px; }
 @media (min-width: 860px) { .ckl-strip-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* the cover section runs edge to edge, so the strip carries its own phone gutter */
+@media (max-width: 859px) { .ckl-cover .ckl-strip { margin-left: 20px; margin-right: 20px; } }
 
 /* ---- the cream comparison panel ---- */
 .ckl-cover { padding: clamp(56px, 7vw, 96px) 0; }
