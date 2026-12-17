@@ -22,31 +22,36 @@ export type TrailRow = {
 const KIND_LABEL: Record<'in' | 'out', string> = { out: 'Supplier payment', in: 'Settlement' };
 
 /** A ledger row answers to its merchant, its categories, its reference and its amount. */
-function searchText(row: TrailRow): string {
+function searchFields(row: TrailRow): string[] {
   const plain = String(Math.round(row.amount / 100));
-  return [row.name, KIND_LABEL[row.kind], row.categories.join(' '), row.reference, plain, rupees(row.amount).replace(/[^0-9]/g, ''), row.short].join(' ').toLowerCase();
+  return [row.name, KIND_LABEL[row.kind], row.categories.join(' '), row.reference, plain, rupees(row.amount).replace(/[^0-9]/g, ''), row.short].map(field => field.toLowerCase());
 }
 
 /**
- * Every word the person types has to land somewhere on the row: as a run of
- * characters, or as characters in order. A row that misses one word is out, so
- * typing two words narrows instead of widening.
+ * Every word the person types has to land in one field of the row: as a run of
+ * characters, or as characters in order. Matching field by field and not across
+ * the whole line is what keeps a typo on a merchant name from also matching
+ * every row that happens to have a "3" somewhere in its reference.
  */
-function score(haystack: string, words: string[]): number {
+function score(fields: string[], words: string[]): number {
   let total = 0;
   for (const word of words) {
-    const at = haystack.indexOf(word);
-    if (at >= 0) {
-      total += 100 - Math.min(at, 40);
-      continue;
+    let best = -1;
+    for (const field of fields) {
+      const at = field.indexOf(word);
+      if (at >= 0) {
+        best = Math.max(best, 100 - Math.min(at, 40));
+        continue;
+      }
+      let cursor = 0;
+      for (const character of field) {
+        if (character === word[cursor]) cursor += 1;
+        if (cursor === word.length) break;
+      }
+      if (cursor === word.length) best = Math.max(best, 12);
     }
-    let cursor = 0;
-    for (const character of haystack) {
-      if (character === word[cursor]) cursor += 1;
-      if (cursor === word.length) break;
-    }
-    if (cursor !== word.length) return -1;
-    total += 12;
+    if (best < 0) return -1;
+    total += best;
   }
   return total;
 }
@@ -81,7 +86,7 @@ export function MoneyTrail({ rows, totals, sample }: {
       if (kind !== 'all' && row.kind !== kind) continue;
       if (category !== 'all' && !row.categories.includes(category)) continue;
       if (!inRange(row, from, to)) continue;
-      const rank = words.length ? score(searchText(row), words) : 0;
+      const rank = words.length ? score(searchFields(row), words) : 0;
       if (rank < 0) continue;
       scored.push({ row, rank });
     }
@@ -125,7 +130,7 @@ export function MoneyTrail({ rows, totals, sample }: {
         <div className={s.trailToolbar}>
           <label className={s.trailSearch}>
             <Search size={16} aria-hidden="true"/>
-            <input type="search" value={query} onChange={event => { setQuery(event.target.value); setShowAll(false); }} placeholder="Search merchant, category or amount" aria-label="Search records"/>
+            <input type="search" value={query} onChange={event => { setQuery(event.target.value); setShowAll(false); }} placeholder="Search merchant or amount" aria-label="Search records"/>
           </label>
           <div className={s.trailDates}>
             <label>From<input type="date" value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} aria-label="From date"/></label>
