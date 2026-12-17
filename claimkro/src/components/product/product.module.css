@@ -405,3 +405,5 @@
   .mtPanel{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));top:auto;width:auto;max-height:78vh;overflow:auto;border-radius:16px;z-index:60}
   .mtFilterBtn{flex:none}
 }
+
+.mtFilterWrap{position:relative;display:flex}
