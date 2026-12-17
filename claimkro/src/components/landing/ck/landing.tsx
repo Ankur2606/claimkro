@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Wordmark } from '@/components/mark';
 import { EvidenceStage, type StageStep } from './evidence-stage';
 import { ThemeSwitch } from './theme-toggle';
+import { FactCard, ShelfPhoto, StockCard } from './visuals';
 
 /**
  * The landing page, in the order the direction sheet fixes: hero, evidence
@@ -42,15 +43,24 @@ export function Landing({ figures }: { figures: LandingFigures }) {
   const aboveExact = (100 - (figures.cover / figures.register) * 100).toFixed(1);
   const above = 100 - covered;
 
+  const stock = (
+    <StockCard
+      register={figures.register}
+      cover={figures.cover}
+      carried={figures.carried}
+      bandLow={figures.bandLow}
+      bandHigh={figures.bandHigh}
+    />
+  );
+
   const steps: StageStep[] = [
     {
       n: '01',
       title: 'The shelf',
       body:
         'Five frames at the counter. Each frame is fingerprinted before it leaves the phone, so the photograph a line came from can be proved later.',
-      src: '/shots/ck-sweep.webp',
-      alt: 'The ClaimKro shelf sweep screen: add frames by camera, upload or video still, up to five frames that do not overlap.',
-      cap: 'Shelf sweep, the deployed app.',
+      visual: <ShelfPhoto bay={2} alt="A shelf bay in the sample shop, one of the frames of the sweep." />,
+      cap: 'Bay 02 of ' + figures.captures + ', from the sample sweep.',
     },
     {
       n: '02',
@@ -62,17 +72,34 @@ export function Landing({ figures }: { figures: LandingFigures }) {
         ' lines were placed and priced. The other ' +
         figures.held +
         ' went to the owner as questions, not as guesses.',
-      src: '/shots/ck-lines.webp',
-      alt: 'The saved stock list: each product with the quantity counted and the supplier cost per pack.',
-      cap: 'The saved stock lines, with the count and the supplier cost per pack.',
+      visual: (
+        <FactCard
+          title="Lines from the sweep"
+          rows={[
+            { label: 'Lines read', value: String(figures.lines) },
+            { label: 'Placed and priced', value: String(figures.priced) },
+            { label: 'Held for the owner', value: String(figures.held), tone: 'above' },
+          ]}
+        />
+      ),
+      cap: 'Line counts from the stored run.',
     },
     {
       n: '03',
       title: 'The register',
       body:
         'Priced at the supplier cost and saved with the date of the sweep and the number of frames behind it.',
-      src: '/shots/ck-register.webp',
-      alt: 'The five-bay reference: stock at cost, sum insured and stock value above cover, on cream cards.',
+      visual: (
+        <FactCard
+          title="Register"
+          rows={[
+            { label: 'Stock at cost', value: inr(figures.register) },
+            { label: 'Register range', value: inr(figures.bandLow) + ' to ' + inr(figures.bandHigh) },
+            { label: 'Frames', value: String(figures.captures) },
+            { label: 'Sweep date', value: figures.runDate },
+          ]}
+        />
+      ),
       cap: 'The five-bay reference, recorded ' + figures.runDate + '.',
     },
     {
@@ -82,9 +109,8 @@ export function Landing({ figures }: { figures: LandingFigures }) {
         'Stock against the cover on file, and the rupees that sit above it. ' +
         aboveExact +
         ' percent of this shop’s stock is above its sum insured.',
-      src: '/shots/ck-compare.webp',
-      alt: 'The shop home screen: stock purchase value, a covered and above-cover bar, insurance cover and value above cover.',
-      cap: 'The shop’s home screen, ' + coveredExact + ' percent covered.',
+      visual: stock,
+      cap: 'Stock against cover, ' + coveredExact + ' percent covered.',
     },
   ];
 
@@ -134,20 +160,13 @@ export function Landing({ figures }: { figures: LandingFigures }) {
               </p>
             </div>
 
-            <div className="ckl-shot">
-              <div className="ckl-shot-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/shots/ck-compare.webp"
-                  alt="The ClaimKro home screen for the sample shop, showing stock purchase value against insurance cover."
-                  width={780}
-                  height={1688}
-                  decoding="async"
-                />
-              </div>
-              <p className="ckl-shot-cap">
-                The deployed app. {figures.shop}, sweep of {figures.runDate}.
-              </p>
+            <div className="ckl-hero-visual">
+              <ShelfPhoto
+                bay={1}
+                alt="Bay 01 of the sample shop: shelves of packaged goods."
+                caption={`Bay 01 of ${figures.captures} · ${figures.shop}, sweep of ${figures.runDate}`}
+              />
+              {stock}
             </div>
           </div>
         </section>
@@ -314,8 +333,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
 
           <div className="ckl-wrap">
             <p className="ckl-src" style={{ marginTop: 18 }}>
-              Frames, line counts and the register total come from the stored five-bay run of {figures.runDate}. The
-              screens are the deployed app, captured at 390 points wide.
+              Frames, line counts and the register total come from the stored five-bay run of {figures.runDate}.
             </p>
 
           </div>
@@ -362,20 +380,11 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                     </div>
                   </div>
 
-                  <div className="ckl-shot">
-                    <div className="ckl-shot-frame">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/shots/ck-profile.webp"
-                        alt="The ClaimKro profile screen: appearance, the signed in shop, an identity check that reads not checked, and the shop details."
-                        width={780}
-                        height={1688}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <p className="ckl-shot-cap">Profile, the deployed app. Identity not checked yet.</p>
-                  </div>
+                  <ShelfPhoto
+                    bay={3}
+                    alt="A shelf bay in the sample shop, kept with the saved sweep."
+                    caption={`Bay 03 of ${figures.captures}, kept with the record.`}
+                  />
                 </div>
               </div>
             </div>
@@ -456,22 +465,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                     </p>
                   </div>
 
-                  <div className="ckl-shot">
-                    <div className="ckl-shot-frame">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/shots/ck-money.webp"
-                        alt="The ClaimKro money trail for the sample shop: stock purchase value Rs 12,228, insurance cover Rs 8,000, Rs 4,228 above cover, with the supplier payment records below."
-                        width={780}
-                        height={1688}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <p className="ckl-shot-cap">
-                      The money trail, with the stock value and the insurance cover above the records.
-                    </p>
-                  </div>
+                  <div>{stock}</div>
                 </div>
 
                 <figure className="ckl-figure ckl-figure-portrait">
@@ -626,8 +620,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
           </div>
 
           <p className="ckl-foot-disclaimer">
-            The sample shop is a staged record with a synthetic ledger; the sweep behind it is a real harness run, and
-            every screen above is the deployed app. ClaimKro prepares and exports a sealed evidence draft. It does not
+            The sample shop is a staged record with a synthetic ledger; the sweep behind it is a real harness run. ClaimKro prepares and exports a sealed evidence draft. It does not
             submit claims, underwrite policies or determine payout eligibility. Built for Paytm Build for India, Theme
             4; nothing here is submitted to Paytm.
           </p>

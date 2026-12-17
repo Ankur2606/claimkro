@@ -244,10 +244,10 @@
 .ckl-switch button:focus-visible { outline: 2px solid var(--ck-accent); outline-offset: -2px; }
 
 /* ---- hero ---- */
-.ckl-hero { padding: clamp(40px, 6vw, 76px) 0 clamp(48px, 6vw, 80px); }
+.ckl-hero { padding-block: clamp(40px, 6vw, 76px) clamp(48px, 6vw, 80px); }
 .ckl-hero-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; }
 @media (min-width: 980px) {
-  .ckl-hero-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: 64px; }
+  .ckl-hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start; }
 }
 .ckl-hero-copy { display: grid; gap: 24px; justify-items: start; }
 .ckl-hero-copy .ckl-h1 { max-width: 13ch; }
@@ -374,7 +374,7 @@
 .ckl-step-body { display: grid; gap: 8px; }
 .ckl-step-body p { font-size: 14px; line-height: 1.5; color: var(--ck-text-2); max-width: 30em; }
 .ckl-step-shot { margin-top: 12px; display: block; }
-.ckl-step-shot img { display: block; width: auto; height: min(520px, 58svh); aspect-ratio: 780 / 1688; max-width: 100%; border-radius: 4px; border: 1px solid var(--ck-border); }
+.ckl-step-shot > div { max-width: 520px; }
 .ckl-step-shot figcaption { margin-top: 12px; font-size: 12px; line-height: 1.4; color: var(--ck-text-2); max-width: 30em; opacity: 0.8; }
 
 .ckl-stage-panels { display: none; }
@@ -409,16 +409,8 @@
     visibility: hidden;
     opacity: 0;
   }
-  .ckl-panel img {
-    display: block;
-    height: min(680px, 76svh);
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    border-radius: 4px;
-    border: 1px solid var(--ck-border);
-    box-shadow: var(--ck-shadow);
-  }
+  .ckl-panel > div { width: min(100%, 560px); }
+  .ckl-panel .ckl-photo-frame img { max-height: min(600px, 70svh); }
 }
 
 /* the two states a reduced-motion reader gets instead of the pin */
@@ -549,3 +541,30 @@
 .ckl-foot-links a { font-size: 14px; color: var(--ck-text-2); }
 .ckl-foot-links a:hover { color: var(--ck-text); }
 .ckl-foot-disclaimer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ck-border); font-size: 12px; line-height: 1.6; color: var(--ck-text-2); max-width: 74em; }
+
+/* ---- shelf photographs and stock cards ---- */
+.ckl-hero { padding-top: clamp(24px, 3vw, 40px); }
+.ckl-hero-visual { display: grid; gap: 16px; width: 100%; max-width: 520px; min-width: 0; }
+.ckl-photo { width: 100%; min-width: 0; }
+.ckl-photo-frame { border: 1px solid var(--ck-border); border-radius: 4px; padding: 4px; }
+.ckl-photo-frame img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ckl-photo-cap { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--ck-text-2); }
+.ckl-card { width: 100%; min-width: 0; padding: 24px; border: 1px solid var(--p-line); border-radius: 4px; background: var(--p-s1); color: var(--p-white); text-align: left; font-variant-numeric: tabular-nums; }
+.ckl-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--p-text2); }
+.ckl-chip { padding: 4px 8px; border: 1px solid var(--p-line); border-radius: 2px; font-size: 12px; white-space: nowrap; }
+.ckl-card-fig { margin-top: 8px; font-size: 44px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+.ckl-card-sub { font-size: 14px; color: var(--p-text3); }
+.ckl-card-bar { margin-top: 16px; height: 8px; border-radius: 999px; overflow: hidden; background: var(--p-tangerine); }
+.ckl-card-bar i { display: block; height: 100%; background: var(--p-lemon); }
+.ckl-card-ends, .ckl-card-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 8px; font-size: 12px; }
+.ckl-card-ends { color: var(--p-text3); }
+.ckl-card-legend [data-tone='covered'] { color: var(--p-lemon); }
+.ckl-card-legend [data-tone='above'] { color: var(--p-tangerine); }
+.ckl-card-rows { margin-top: 12px; }
+.ckl-card-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid var(--p-line); }
+.ckl-card-rows dt { font-size: 14px; color: var(--p-text2); }
+.ckl-card-rows dd { margin: 0; font-size: 20px; font-weight: 600; text-align: right; }
+.ckl-card-rows dd[data-tone='above'] { color: var(--p-tangerine); }
+
+/* the page resets link colour to inherit; a lemon button keeps ink text */
+.ckl a.ckl-btn { color: var(--p-ink); }

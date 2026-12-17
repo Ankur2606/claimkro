@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -10,8 +10,7 @@ export type StageStep = {
   n: string;
   title: string;
   body: string;
-  src: string;
-  alt: string;
+  visual: ReactNode;
   cap: string;
 };
 
@@ -99,8 +98,7 @@ export function EvidenceStage({ steps }: { steps: StageStep[] }) {
                 <h3 className="ckl-h3">{step.title}</h3>
                 <p>{step.body}</p>
                 <figure className="ckl-step-shot">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={step.src} alt={step.alt} width={780} height={1688} loading="lazy" decoding="async" />
+                  {step.visual}
                   <figcaption>{step.cap}</figcaption>
                 </figure>
               </div>
@@ -111,8 +109,7 @@ export function EvidenceStage({ steps }: { steps: StageStep[] }) {
         <div className="ckl-stage-panels" aria-hidden="true">
           {steps.map((step) => (
             <div className="ckl-panel" key={step.title} data-evidence-panel>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={step.src} alt="" width={780} height={1688} loading="lazy" decoding="async" />
+              {step.visual}
             </div>
           ))}
         </div>
