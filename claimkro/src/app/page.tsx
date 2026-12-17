@@ -1,5 +1,6 @@
 import { buildDemoRun, demoDetail } from '@/lib/demo/run';
-import { Landing, type LandingFigures } from '@/components/landing/ck/landing';
+import { Landing, type LandingFigures, type LandingLine } from '@/components/landing/ck/landing';
+import storedRun from '@/data/run-five-bays.json';
 import './landing.css';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +23,31 @@ function dayMonth(iso: string) {
     year: 'numeric',
     timeZone: 'Asia/Kolkata',
   });
+}
+
+/* A few real lines from the stored run, for the record section: three the
+   reader placed and priced, one it held back as a question for the owner. */
+function sampleLines(): LandingLine[] {
+  const names = new Map(storedRun.matches.map((m) => [m.lineId, m.skuName]));
+  const decided = new Map(storedRun.judgments.map((j) => [j.lineId, j]));
+  const out: LandingLine[] = [];
+  let priced = 0;
+  let held = 0;
+  for (const line of storedRun.lines) {
+    const j = decided.get(line.id);
+    if (!j) continue;
+    if (j.decision === 'accept' && priced < 3) {
+      const cost = Number(/at (\d+) rupees/.exec(j.reason)?.[1] ?? NaN);
+      if (!Number.isFinite(cost)) continue;
+      out.push({ name: names.get(line.id) ?? line.rawText, qty: line.qty, cost, held: false });
+      priced++;
+    } else if (j.decision === 'ask' && held < 1) {
+      out.push({ name: line.rawText, qty: line.qty, cost: null, held: true });
+      held++;
+    }
+    if (priced === 3 && held === 1) break;
+  }
+  return out;
 }
 
 export default function Home() {
@@ -48,6 +74,7 @@ export default function Home() {
     lines: run.sweep.lines,
     priced: run.sweep.priced,
     held: run.sweep.held,
+    sample: sampleLines(),
   };
 
   return <Landing figures={figures} />;
