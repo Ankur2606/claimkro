@@ -357,7 +357,9 @@
 .trailMore{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:12px;min-height:42px;border:1px solid var(--ck-border);border-radius:10px;background:var(--ck-elevated);color:var(--ck-text);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .trailMasked{display:grid;place-items:center;gap:6px;height:240px;border:1px dashed var(--ck-border);border-radius:12px;color:var(--muted);font-size:13px;font-weight:600}
 .trailImport{margin-top:16px}
-@media(max-width:760px){.trailStrip{padding:12px}.trailStats{grid-template-columns:1fr 1fr;gap:10px 14px}.trailStat:last-child{grid-column:1/-1}.trailStatValue{font-size:18px}.trailRow{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.trailChevron{display:none}.trailDetail{padding-left:54px}.trailMasked{height:185px}}
+/* On a phone the row's subline wraps instead of ending in an ellipsis: the
+   categories are the reason the line is there. */
+@media(max-width:760px){.trailName small{white-space:normal;overflow:visible;text-overflow:clip}.trailStrip{padding:12px}.trailStats{grid-template-columns:1fr 1fr;gap:10px 14px}.trailStat:last-child{grid-column:1/-1}.trailStatValue{font-size:18px}.trailRow{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.trailChevron{display:none}.trailDetail{padding-left:54px}.trailMasked{height:185px}}
 
 /* Section labels, not titles: the list is the page, and a heading at title scale
    above it makes the rows read as the small print. */
