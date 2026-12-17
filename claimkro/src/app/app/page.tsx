@@ -12,7 +12,7 @@ export default async function Dashboard(){
    const [rows,policy,claim,money]=await Promise.all([
      db.scan.findMany({where:{merchantId:shop.id,valuation:{isNot:null}},take:12,orderBy:[{capturedAt:'desc'},{id:'desc'}],select:{id:true,runId:true,capturedAt:true,photos:true,valuation:{select:{registerValue:true,statedCover:true}},_count:{select:{lines:true}}}}),
      db.policy.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{insurer:true,policyNo:true,sumInsured:true,endsOn:true}}),
-     db.productClaim.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{id:true,estimatePaise:true,coverCeiling:true,state:true}}),
+     db.productClaim.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{id:true,estimatePaise:true,coverCeiling:true,state:true,outcome:true,outcomePaise:true}}),
      loadMoneyTrail(access,12),
    ]);
    const last=rows[0];
@@ -29,7 +29,7 @@ export default async function Dashboard(){
    const trend=points.map((point,index)=>({date:labels[index],register:point.register,cover:point.cover}));
    const cumulative=(kind:'out'|'in')=>{let subtotal=0;return [...money.rows].reverse().filter(r=>r.kind===kind).map(r=>(subtotal+=kind==='out'?-r.amount:r.amount));};
    return <WorkspaceShell bare active="/app" title={shop.name} label={sample?'Sample workspace':'Shop dashboard'} detail={sample?'Sample supplier and settlement records. Your sweeps and claim files here are private tests.':shop.city}>
-    <ProductDashboard shopName={shop.name} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state}:null} money={{paid:money.paid,in:money.in,payments:money.payments,settlements:money.settlements,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
+    <ProductDashboard shopName={shop.name} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state,outcome:claim.outcome,paid:claim.outcomePaise}:null} money={{paid:money.paid,in:money.in,payments:money.payments,settlements:money.settlements,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
    </WorkspaceShell>;
  }catch(error){if(error instanceof ProductError){if(error.status===401)redirect('/signin');if(error.status===409)redirect('/start/merchant');}throw error;}
 }

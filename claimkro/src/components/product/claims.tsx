@@ -12,6 +12,58 @@ import { StatusBadge } from './row-signals';
 import { WorkspaceHeader } from './shell';
 
 type Photo={name:string;url:string};
+/**
+ * What the insurer did, as the owner recorded it.
+ *
+ * The product never submits a claim and never sees a decision, so this block is
+ * the owner's own record. Every line it prints is attributed to them, with the
+ * time they recorded it, and it says in words that ClaimKro did not verify it.
+ */
+const OUTCOME_WORDS:Record<string,string>={paid:'Paid',part:'Part payment',rejected:'Rejected',open:'Still open'};
+
+function InsurerOutcome({file,onSaved}:{file:ProductClaimView;onSaved:(next:ProductClaimView)=>void}){
+ const [outcome,setOutcome]=useState(file.outcome??'');
+ const [amount,setAmount]=useState(file.outcomePaise?String(Math.round(file.outcomePaise/100)):'');
+ const [at,setAt]=useState(file.outcomeAt?file.outcomeAt.slice(0,10):new Date().toISOString().slice(0,10));
+ const [note,setNote]=useState(file.outcomeNote??'');
+ const [busy,setBusy]=useState(false),[error,setError]=useState(''),[editing,setEditing]=useState(!file.outcome);
+ const recorded=Boolean(file.outcome)&&!editing;
+ async function save(e:React.FormEvent){
+  e.preventDefault();if(busy)return;setError('');
+  const paid=outcome==='paid'||outcome==='part';
+  const paise=paid?Math.round(Number(amount)*100):null;
+  if(paid&&(!Number.isFinite(paise)||(paise??0)<0)){setError('Enter the amount the insurer paid, in rupees.');return;}
+  setBusy(true);
+  try{
+   const res=await fetch(`/api/product/claims/${file.id}/outcome`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({outcome,amountPaise:paise,at,note})});
+   const data=await res.json().catch(()=>null);
+   if(!res.ok)throw new Error(data?.error??'That could not be recorded.');
+   onSaved(data as ProductClaimView);setEditing(false);
+  }catch(e){setError(e instanceof Error?e.message:'That could not be recorded.');}finally{setBusy(false);}
+ }
+ const when=(iso:string|null)=>iso?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'}).format(new Date(iso)):'—';
+ const stamp=(iso:string|null)=>iso?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(iso)):'—';
+ return <section className={s.card} data-insurer-outcome="1"><h2>What the insurer did</h2>
+  <p className={s.note}>ClaimKro does not submit claims and cannot see an insurer&rsquo;s decision. What you record here is your own note of what you were told, kept with the time you recorded it. It is not a payout we verified.</p>
+  {recorded?<div className={s.table} style={{marginTop:12}}>
+    <div className={s.row}><span>Outcome</span><b>{OUTCOME_WORDS[file.outcome!]??file.outcome}</b></div>
+    {file.outcomePaise!==null&&<div className={s.row}><span>Amount paid</span><b>{rupees(file.outcomePaise)}</b></div>}
+    <div className={s.row}><span>Decided on</span><b>{when(file.outcomeAt)}</b></div>
+    <div className={s.row}><span>Recorded by you</span><b>{stamp(file.outcomeRecordedAt)}</b></div>
+    {file.outcomeNote&&<div className={s.row}><span>Your note</span><b style={{textAlign:'right'}}>{file.outcomeNote}</b></div>}
+  </div>:null}
+  {recorded?<div className={s.sectionActions} style={{marginTop:10}}><button type="button" className={s.outline} onClick={()=>setEditing(true)}>Record a different outcome</button></div>
+  :<form className={s.form} style={{marginTop:12}} onSubmit={save}>
+    <label>What the insurer did<select required value={outcome} onChange={e=>setOutcome(e.target.value)}><option value="">Choose one</option><option value="paid">Paid the claim</option><option value="part">Paid part of it</option><option value="rejected">Rejected the claim</option><option value="open">Still open</option></select></label>
+    {(outcome==='paid'||outcome==='part')&&<label>Amount paid, in rupees<input required inputMode="decimal" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="0"/></label>}
+    <label>Date the insurer decided<input required type="date" value={at} onChange={e=>setAt(e.target.value)}/></label>
+    <label>Your note<input value={note} maxLength={240} onChange={e=>setNote(e.target.value)} placeholder="Optional, for example the settlement reference"/></label>
+    {error&&<p className={s.notice} role="alert">{error}</p>}
+    <div className={s.sectionActions}><button className={s.primary} disabled={busy||!outcome}>{busy?'Recording…':'Record it'}</button>{file.outcome&&<button type="button" className={s.outline} onClick={()=>setEditing(false)}>Cancel</button>}</div>
+  </form>}
+ </section>;
+}
+
 export function ProductClaims({shopName,sample,source,saved,today}:{shopName:string;sample:boolean;source:ClaimSource|null;saved:ProductClaimView|null;today:string}){
  const [file,setFile]=useState(saved),[draft,setDraft]=useState(!saved),[busy,setBusy]=useState(false),[error,setError]=useState(''),[photos,setPhotos]=useState<Photo[]>([]),[lossType,setLossType]=useState('Flood'),[lossDate,setLossDate]=useState(today),[qty,setQty]=useState<Record<string,string>>({}),[filter,setFilter]=useState('');
  const clientKey=useRef('');
@@ -94,6 +146,7 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
  {landed&&<div className={s.landed} role="status" data-landed="1"><CheckCircle2 size={20}/><div><b>Downloaded {landed.name}</b><small>{landed.digest?`Sealed fingerprint ${landed.digest.slice(0,16)}… over the register, the lines, the quantities, the upper limit and the checks · `:'Draft, not sealed · '}{Math.max(1,Math.round(landed.bytes/1024))} KB in your downloads</small></div></div>}
  </section><section className={s.card}><h2>Items and photos</h2>{file.lines.map(l=><div className={s.row} key={l.skuCode}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.amountPaise)}</b></div>)}<div className={s.samples}>{file.photos.map(p=><a href={p.imageUrl} key={p.id}>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={p.name} src={p.imageUrl}/><span>{p.name}</span></a>)}</div></section></div>
  <section className={s.card}><h2>Checks</h2><p className={s.note} data-checks="summary">{passed} of {counted.length} checks passed{needsReview?` · ${needsReview} ${needsReview===1?'needs':'need'} review`:''}{notMeasured?` · ${notMeasured} not measured`:''}. The insurer decision below is not a check this app makes.</p><ol className={s.trace}>{file.checks.map(c=><li key={c.label} data-outcome={c.outcome==='review'?'failed':c.outcome==='pass'?'done':'unchecked'}>{c.outcome==='review'?<CircleAlert size={18}/>:c.outcome==='pass'?<CheckCircle2 size={18}/>:<Info size={18}/>}<div><b>{c.label}{c.outcome==='review'&&<span className={s.checkBadge}>Needs review</span>}{c.outcome==='not-measured'&&<span className={s.checkBadge} data-tone="none">Not measured</span>}{c.outcome==='not-checked'&&<span className={s.checkBadge} data-tone="none">Not a check</span>}</b><p>{c.detail}</p>{c.limit&&<p className={s.note} data-checks="limit" style={{opacity:.75}}>{c.limit}</p>}</div></li>)}</ol></section>
+ {file.state==='sealed'&&<InsurerOutcome file={file} onSaved={setFile}/>}
  <ClaimLocationCard location={file.location}/></div>
  :!source?<section className={s.card}><h2>No saved register yet</h2><p className={s.lead}>Save a purchase-backed shelf sweep before creating a claim file.</p><Link href="/sweep" className={s.primary}>Start shelf sweep <ArrowRight size={16}/></Link></section>
  :<form onSubmit={build} className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Saved sweep · {source.date}</p><h2>Damage details</h2><p className={s.note}>The selected register has {rupees(source.registerPaise)} of stock at cost.</p><div className={s.form} style={{marginTop:14}}><div className={s.options}><label>Loss type<select value={lossType} onChange={e=>setLossType(e.target.value)}><option>Flood</option><option>Fire</option><option>Other</option></select></label><label>Date of loss<input required type="date" value={lossDate} min={source.date} max={today} onChange={e=>setLossDate(e.target.value)}/></label></div><label>Find a product<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="Search saved stock"/></label></div>

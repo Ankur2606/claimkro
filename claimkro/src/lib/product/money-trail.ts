@@ -24,13 +24,17 @@ export function trendLabels(dates:Date[]):string[]{
 }
 
 export async function loadMoneyTrail({db,shop}:Access,limit=30){
- const [payments,settlements,paid,settled]=await Promise.all([
+ const [payments,settlements,claims,paid,settled]=await Promise.all([
    db.supplierPayment.findMany({where:{merchantId:shop.id},orderBy:[{paidAt:'desc'},{id:'desc'}],take:limit,select:{id:true,supplier:true,amount:true,paidAt:true,utr:true,lines:{select:{skuCode:true,qty:true,unitCost:true}}}}),
    db.settlement.findMany({where:{merchantId:shop.id},orderBy:[{settledAt:'desc'},{id:'desc'}],take:limit,select:{id:true,amount:true,settledAt:true,bankRef:true}}),
+   db.productClaim.findMany({where:{merchantId:shop.id,outcome:{in:['paid','part']},outcomePaise:{gt:0}},orderBy:[{outcomeAt:'desc'}],take:limit,select:{id:true,outcomePaise:true,outcomeAt:true,outcomeRecordedAt:true}}),
    db.supplierPayment.aggregate({where:{merchantId:shop.id},_sum:{amount:true},_count:true}),
    db.settlement.aggregate({where:{merchantId:shop.id},_sum:{amount:true},_count:true}),
  ]);
- const combined=[...payments.map(t=>({id:t.id,kind:'out' as const,name:t.supplier,amount:t.amount,at:t.paidAt,reference:t.utr,lines:t.lines.map(l=>({name:BY_CODE[l.skuCode]?.name??l.skuCode,qty:l.qty,unitCost:l.unitCost,category:BY_CODE[l.skuCode]?.category??'staples'}))})),...settlements.map(t=>({id:t.id,kind:'in' as const,name:'Settlement',amount:t.amount,at:t.settledAt,reference:t.bankRef,lines:[]}))].sort((a,b)=>b.at.getTime()-a.at.getTime()).slice(0,limit);
+ const combined=[...payments.map(t=>({id:t.id,kind:'out' as const,name:t.supplier,amount:t.amount,at:t.paidAt,reference:t.utr,lines:t.lines.map(l=>({name:BY_CODE[l.skuCode]?.name??l.skuCode,qty:l.qty,unitCost:l.unitCost,category:BY_CODE[l.skuCode]?.category??'staples'}))})),...settlements.map(t=>({id:t.id,kind:'in' as const,name:'Settlement',amount:t.amount,at:t.settledAt,reference:t.bankRef,lines:[]})),
+   // A claim the owner recorded as paid is money that moved too, and it is named
+   // as their record so the ledger never implies the app saw the payout.
+   ...claims.map(c=>({id:c.id,kind:'in' as const,name:'Claim settlement, as you recorded it',amount:c.outcomePaise??0,at:c.outcomeAt??c.outcomeRecordedAt??new Date(),reference:c.id,lines:[]}))].sort((a,b)=>b.at.getTime()-a.at.getTime()).slice(0,limit);
  // The ledger filters by the day the shopkeeper saw, so the day is the shop's own
  // day in Asia/Kolkata and not the UTC one the timestamp carries.
  return {rows:combined.map(row=>({...row,date:dateLong(row.at),short:dateShort(row.at),at:row.at.toISOString(),day:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(row.at)})),paid:paid._sum.amount??0,in: settled._sum.amount??0,payments:paid._count,settlements:settled._count};

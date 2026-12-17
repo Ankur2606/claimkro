@@ -23,7 +23,7 @@ export type DashboardProps={
  shopName:string;
  items:StockItem[];
  sweep:{id:string;runId:string|null;reference:boolean;date:string;at?:string;register:number;photos:number;lines:number;cover:number|null}|null;
- claim:{id:string;amount:number;ceiling:number|null;state:string}|null;
+ claim:{id:string;amount:number;ceiling:number|null;state:string;outcome?:string|null;paid?:number|null}|null;
  policy:{insurer:string;number:string;cover:number;end:string}|null;
  trend:{date:string;register:number;cover:number|null}[];
  money:{paid:number;in:number;payments:number;settlements:number;paidHistory:number[];settledHistory:number[]};
@@ -112,7 +112,9 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
   <section className={s.activity}>
    <h2 className={s.sectionTitle}>Recent activity</h2>
    {sweep&&<Link href={sweep.runId?`/sweep?run=${encodeURIComponent(sweep.runId)}`:'/documents'} className={s.actRow}><span className={s.actIcon}><Camera size={16}/></span><span className={s.actText}><b>Stock record</b><small>{sweep.date} · {sweep.photos} photos</small></span><span className={s.badge} data-tone="saved">Saved</span></Link>}
-   {claim&&<Link href="/claims" className={s.actRow}><span className={s.actIcon}><ClipboardList size={16}/></span><span className={s.actText}><b>{claim.state==='sealed'?'Claim file':'Claim draft'}</b><small>{rupees(claim.amount)}</small></span><span className={s.badge} data-tone={claim.state==='sealed'?'saved':'progress'}>{claim.state==='sealed'?'Sealed':claim.state==='needs_review'?'Needs review':'In progress'}</span></Link>}
+   {claim&&(claim.outcome==='paid'||claim.outcome==='part')&&claim.paid!==null
+    ?<Link href="/claims" className={s.actRow}><span className={s.actIcon}><ClipboardList size={16}/></span><span className={s.actText}><b>Claim settled, as you recorded it</b><small>{rupees(claim.paid ?? 0)} paid on {rupees(claim.amount)} claimed</small></span><span className={s.badge} data-tone="saved">Settled</span></Link>
+    :claim?<Link href="/claims" className={s.actRow}><span className={s.actIcon}><ClipboardList size={16}/></span><span className={s.actText}><b>{claim.state==='sealed'?'Claim file':'Claim draft'}</b><small>{rupees(claim.amount)}</small></span><span className={s.badge} data-tone={claim.state==='sealed'?'saved':'progress'}>{claim.state==='sealed'?'Sealed':claim.state==='needs_review'?'Needs review':'In progress'}</span></Link>:null}
    {!sweep&&!claim&&<p className={s.note}>Nothing recorded yet. Scan a shelf to start.</p>}
   </section>
  </div>

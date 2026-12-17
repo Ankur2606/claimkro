@@ -328,6 +328,14 @@ model ProductClaim {
   digest         String?
   createdAt      DateTime @default(now())
   sealedAt       DateTime?
+  // What the insurer actually did, as the owner recorded it. ClaimKro does not
+  // submit claims and does not verify a payout, so this is the owner's statement,
+  // kept with the time it was made and shown as theirs wherever it appears.
+  outcome           String?
+  outcomePaise      Int?
+  outcomeAt         DateTime?
+  outcomeNote       String?
+  outcomeRecordedAt DateTime?
   photos         ProductClaimPhoto[]
   @@unique([merchantId, clientKey])
   @@index([merchantId, createdAt])

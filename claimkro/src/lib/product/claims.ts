@@ -9,9 +9,9 @@ import type { ClaimSource, ProductCheck, ProductClaimView } from './types';
 export const LOSS_TYPES=['Fire','Flood','Other'] as const;
 const isLossType=(x:unknown):x is typeof LOSS_TYPES[number]=>typeof x==='string'&&(LOSS_TYPES as readonly string[]).includes(x);
 const MAX_PAISA=2_000_000_000;
-const claimSelect={id:true,state:true,lossType:true,lossDate:true,estimatePaise:true,coverCeiling:true,createdAt:true,sealedAt:true,digest:true,checks:true,lines:true,summary:true,location:true,photos:{orderBy:{id:'asc' as const},select:{id:true,name:true,sha256:true,measured:true,distanceToShopM:true,accuracyM:true,permissionState:true}}} satisfies Prisma.ProductClaimSelect;
+const claimSelect={id:true,state:true,lossType:true,lossDate:true,estimatePaise:true,coverCeiling:true,createdAt:true,sealedAt:true,digest:true,checks:true,lines:true,summary:true,location:true,outcome:true,outcomePaise:true,outcomeAt:true,outcomeNote:true,outcomeRecordedAt:true,photos:{orderBy:{id:'asc' as const},select:{id:true,name:true,sha256:true,measured:true,distanceToShopM:true,accuracyM:true,permissionState:true}}} satisfies Prisma.ProductClaimSelect;
 type Stored=Prisma.ProductClaimGetPayload<{select:typeof claimSelect}>;
-const view=(r:Stored):ProductClaimView=>({...r,state:r.state as ProductClaimView['state'],createdAt:r.createdAt.toISOString(),sealedAt:r.sealedAt?.toISOString()??null,checks:r.checks as ProductClaimView['checks'],lines:r.lines as ProductClaimView['lines'],summary:r.summary as ProductClaimView['summary'],location:(r.location as ClaimLocation|null)??null,photos:r.photos.map(p=>({...p,imageUrl:`/api/product/claims/${r.id}/photos/${p.id}`}))});
+const view=(r:Stored):ProductClaimView=>({...r,state:r.state as ProductClaimView['state'],createdAt:r.createdAt.toISOString(),sealedAt:r.sealedAt?.toISOString()??null,outcome:(r.outcome as ProductClaimView['outcome'])??null,outcomePaise:r.outcomePaise??null,outcomeAt:r.outcomeAt?.toISOString()??null,outcomeNote:r.outcomeNote??null,outcomeRecordedAt:r.outcomeRecordedAt?.toISOString()??null,checks:r.checks as ProductClaimView['checks'],lines:r.lines as ProductClaimView['lines'],summary:r.summary as ProductClaimView['summary'],location:(r.location as ClaimLocation|null)??null,photos:r.photos.map(p=>({...p,imageUrl:`/api/product/claims/${r.id}/photos/${p.id}`}))});
 
 const localDay=(d:Date)=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const normalDay=(day:unknown):day is string=>{
@@ -129,6 +129,31 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  * upper limit, every check, the location block and the photograph hashes, so any
  * edit to any of them produces a different file and a different fingerprint.
  */
+/**
+ * The owner records what the insurer actually did.
+ *
+ * ClaimKro does not submit claims and cannot see an insurer's decision, so this
+ * is a statement by the owner, stored with the moment it was made and shown as
+ * theirs on the page, on the home row and in the ledger. It never reads as a
+ * payout the system verified.
+ */
+export const OUTCOMES=['paid','part','rejected','open'] as const;
+export type ClaimOutcome=typeof OUTCOMES[number];
+
+export async function recordOutcome(access:Access,id:string,input:{outcome:unknown;amountPaise?:unknown;at?:unknown;note?:unknown}){
+ const claim=await claimFile(access,id);
+ if(claim.state!=='sealed')throw new ProductError('Seal the file before recording what the insurer did.',409);
+ const outcome=typeof input.outcome==='string'&&(OUTCOMES as readonly string[]).includes(input.outcome)?input.outcome as ClaimOutcome:null;
+ if(!outcome)throw new ProductError('Choose what the insurer did.',400);
+ const amount=typeof input.amountPaise==='number'&&Number.isInteger(input.amountPaise)&&input.amountPaise>=0&&input.amountPaise<=MAX_PAISA?input.amountPaise:null;
+ if((outcome==='paid'||outcome==='part')&&!amount)throw new ProductError('Record the amount the insurer paid.',400);
+ const at=typeof input.at==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(input.at)?new Date(`${input.at}T00:00:00.000Z`):null;
+ if(!at||!Number.isFinite(at.getTime()))throw new ProductError('Record the date the insurer decided.',400);
+ const note=typeof input.note==='string'?input.note.trim().slice(0,240)||null:null;
+ await access.db.productClaim.updateMany({where:{id,merchantId:access.shop.id,state:'sealed'},data:{outcome,outcomePaise:outcome==='rejected'||outcome==='open'?null:amount,outcomeAt:at,outcomeNote:note,outcomeRecordedAt:new Date()}});
+ return claimFile(access,id);
+}
+
 export async function sealClaim(access:Access,id:string){
  const claim=await claimFile(access,id);
  if(claim.state==='sealed')return claim;
