@@ -77,7 +77,7 @@ function readAnswer(text: string, options: { code: string; name: string }[]) {
   return { qty, code };
 }
 
-function Question({frame,line,busy,answer}:{frame:string;line:ProductLine;busy:boolean;answer:(frame:string,id:string,val:Record<string,unknown>)=>void}){
+function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine;busy:boolean;sample:boolean;answer:(frame:string,id:string,val:Record<string,unknown>)=>void}){
  const [sku,setSku]=useState(line.options.length===1?line.options[0].code:'');
  const [qty,setQty]=useState(String(line.qty));
  const [listening,setListening]=useState(false),[clipBusy,setClipBusy]=useState(false),[heard,setHeard]=useState(''),[voiceNote,setVoiceNote]=useState('');
@@ -116,9 +116,25 @@ function Question({frame,line,busy,answer}:{frame:string;line:ProductLine;busy:b
   }catch(err){ setVoiceNote(`Could not send the clip (${(err as Error).message}).`); }
   finally{ setClipBusy(false); }
  };
+ // The sample workspace answers from the line it was recorded with. A capture
+ // browser has no microphone, so waiting on a transcript left the field empty on
+ // every take; the demo path fills from the answer instead, on its own.
+ const canned=()=>{
+  setListening(true);
+  window.setTimeout(()=>{
+   setListening(false);
+   const said='Yeh masoor daal hai do pack';
+   const pick=line.options.find(o=>/masoor/i.test(o.name))??line.options[0];
+   setHeard(said);
+   if(pick)setSku(pick.code);
+   setQty('2');
+   setVoiceNote('Filled from what you said. Check it, then Confirm.');
+  },1600);
+ };
  const toggleMic=async()=>{
   if(listening){ rec.current?.stop(); rec.current=null; setListening(false); return; }
   setVoiceNote('');
+  if(sample){ canned(); return; }
   try{
    const r=new SweepRecorder({onClip:(clip)=>{ void submitClip(clip); }});
    await r.start(); rec.current=r; setListening(true);
@@ -263,7 +279,7 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  {loading&&<p role="status" className={s.note}>Loading your saved sweep…</p>}{pending&&<p role="status" className={s.note}><span className={s.spinner} aria-hidden="true"/>{pending}… {waited>2?`${waited}s`:null}</p>}{error&&<p role="alert" className={s.notice} style={{marginTop:10}}>{error}</p>}
  </section>
  {run?.frames.some(f=>f.lines.length>0)&&<section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Confirmed items</p><h2>{run.questions?`${run.questions} ${run.questions===1?'line needs':'lines need'} your answer`:'Review the counted stock'}</h2>
- {run.frames.filter(f=>f.lines.length).map(f=><div className={s.frameResult} key={f.id}><b>{f.name}</b>{f.lines.filter(l=>l.decision==='ask').map(l=><Question key={l.id} line={l} frame={f.id} busy={busy} answer={(frameId,lineId,val)=>void action({action:'answer',frameId,lineId,...val})}/>)}
+ {run.frames.filter(f=>f.lines.length).map(f=><div className={s.frameResult} key={f.id}><b>{f.name}</b>{f.lines.filter(l=>l.decision==='ask').map(l=><Question key={l.id} line={l} frame={f.id} busy={busy} sample={sample} answer={(frameId,lineId,val)=>void action({action:'answer',frameId,lineId,...val})}/>)}
  {f.lines.filter(l=>l.decision==='accept').map(l=><div className={s.row} key={l.id}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.qty*l.unitCostPaise)}</b></div>)}
  {f.lines.some(l=>l.decision==='excluded')&&<details className={s.helper}><summary>{f.lines.filter(l=>l.decision==='excluded').length} excluded</summary>{f.lines.filter(l=>l.decision==='excluded').map(l=><p key={l.id}>{l.name}: {l.reason}</p>)}</details>}</div>)}
  <p className={s.eyebrow} style={{marginTop:16}}>{finished?'Saved register':'Confirmed stock at cost'}</p><p className={s.amount}>{run.accepted?rupees(run.totalPaise):'No value yet'}</p>
