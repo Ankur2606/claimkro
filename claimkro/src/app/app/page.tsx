@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { readAnySession } from '@/lib/auth/session';
 import { EmailAccess } from '@/components/product/email-access';
 import { Doors } from '@/components/product/doors';
