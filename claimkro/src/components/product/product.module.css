@@ -310,3 +310,46 @@
 .landed code{font-family:var(--mono),monospace}
 @keyframes ckLanded{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.landed{animation:none}}
+
+/* The money trail is a ledger: a small strip of totals, then rows. The totals sit
+   on one line so the first record is on screen without a scroll. */
+.trailStrip{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0 16px;padding:14px clamp(13px,2.4vw,20px)}
+.trailStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px);flex:1 1 420px;min-width:0}
+.trailStat{min-width:0}
+.trailStat .eyebrow{margin:0}
+.trailStatValue{display:block;margin-top:4px;font-size:clamp(17px,2vw,22px);font-weight:640;letter-spacing:-.035em;line-height:1.2;color:var(--ck-text);overflow-wrap:anywhere}
+.trailStat small{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.eyeToggle{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 12px;border:1px solid var(--ck-border);border-radius:999px;background:var(--ck-elevated);color:var(--ck-text-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.eyeToggle[aria-pressed=true]{background:var(--ck-accent-soft);border-color:var(--ck-accent-soft);color:var(--ck-text)}
+.trailLedger{display:block}
+.trailHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.trailHead h2{margin:0}
+.trailCount{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.trailToolbar{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:12px}
+.trailSearch{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0;min-height:42px;padding:0 12px;border:1px solid var(--ck-border);border-radius:10px;background:var(--ck-elevated);color:var(--muted)}
+.trailSearch input{flex:1;min-width:0;border:0;background:none;color:var(--ck-text);font:inherit;font-size:14px;outline:none;padding:10px 0}
+.trailSearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ck-accent-soft)}
+.trailDates{display:flex;gap:8px;flex-wrap:wrap}
+.trailDates label{display:grid;gap:3px;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.trailDates input{min-height:40px;padding:7px 9px;border:1px solid var(--ck-border);border-radius:9px;background:var(--ck-elevated);color:var(--ck-text);font:inherit;font-size:13.5px}
+.trailClear{align-self:flex-start;margin-top:2px;border:0;background:none;padding:6px 0;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;text-decoration:underline;cursor:pointer}
+.trailList{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.trailItem{border-bottom:1px solid var(--line)}
+.trailRow{display:grid;grid-template-columns:52px minmax(0,1fr) auto 18px;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 2px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.trailRow:hover{background:var(--ck-elevated)}
+.trailRow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.trailDate{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trailName{display:grid;gap:2px;min-width:0}
+.trailName b{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:620;color:var(--ck-text);overflow-wrap:anywhere}
+.trailName b svg{flex:none;color:var(--muted)}
+.trailName small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.trailAmount{font-size:14px;font-weight:640;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ck-text)}
+.trailAmount[data-kind=out]{color:var(--ck-text)}
+.trailAmount[data-kind=in]{color:var(--ck-success)}
+.trailChevron{color:var(--muted);transition:transform .18s ease}
+.trailChevron[data-open=true]{transform:rotate(180deg)}
+.trailDetail{padding:0 2px 12px 62px}
+.trailMore{display:inline-flex;align-items:center;justify-content:center;width:100%;margin-top:12px;min-height:42px;border:1px solid var(--ck-border);border-radius:10px;background:var(--ck-elevated);color:var(--ck-text);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.trailMasked{display:grid;place-items:center;gap:6px;height:240px;border:1px dashed var(--ck-border);border-radius:12px;color:var(--muted);font-size:13px;font-weight:600}
+.trailImport{margin-top:16px}
+@media(max-width:760px){.trailStrip{padding:12px}.trailStats{grid-template-columns:1fr 1fr;gap:10px 14px}.trailStat:last-child{grid-column:1/-1}.trailStatValue{font-size:18px}.trailRow{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.trailChevron{display:none}.trailDetail{padding-left:54px}.trailMasked{height:185px}}

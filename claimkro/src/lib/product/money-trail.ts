@@ -30,6 +30,8 @@ export async function loadMoneyTrail({db,shop}:Access,limit=30){
    db.supplierPayment.aggregate({where:{merchantId:shop.id},_sum:{amount:true},_count:true}),
    db.settlement.aggregate({where:{merchantId:shop.id},_sum:{amount:true},_count:true}),
  ]);
- const combined=[...payments.map(t=>({id:t.id,kind:'out' as const,name:t.supplier,amount:t.amount,at:t.paidAt,reference:t.utr,lines:t.lines.map(l=>({name:BY_CODE[l.skuCode]?.name??l.skuCode,qty:l.qty,unitCost:l.unitCost}))})),...settlements.map(t=>({id:t.id,kind:'in' as const,name:'Settlement',amount:t.amount,at:t.settledAt,reference:t.bankRef,lines:[]}))].sort((a,b)=>b.at.getTime()-a.at.getTime()).slice(0,limit);
- return {rows:combined.map(row=>({...row,date:dateLong(row.at),short:dateShort(row.at),at:row.at.toISOString()})),paid:paid._sum.amount??0,in: settled._sum.amount??0,payments:paid._count,settlements:settled._count};
+ const combined=[...payments.map(t=>({id:t.id,kind:'out' as const,name:t.supplier,amount:t.amount,at:t.paidAt,reference:t.utr,lines:t.lines.map(l=>({name:BY_CODE[l.skuCode]?.name??l.skuCode,qty:l.qty,unitCost:l.unitCost,category:BY_CODE[l.skuCode]?.category??'staples'}))})),...settlements.map(t=>({id:t.id,kind:'in' as const,name:'Settlement',amount:t.amount,at:t.settledAt,reference:t.bankRef,lines:[]}))].sort((a,b)=>b.at.getTime()-a.at.getTime()).slice(0,limit);
+ // The ledger filters by the day the shopkeeper saw, so the day is the shop's own
+ // day in Asia/Kolkata and not the UTC one the timestamp carries.
+ return {rows:combined.map(row=>({...row,date:dateLong(row.at),short:dateShort(row.at),at:row.at.toISOString(),day:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(row.at)})),paid:paid._sum.amount??0,in: settled._sum.amount??0,payments:paid._count,settlements:settled._count};
 }

@@ -1,0 +1,189 @@
+'use client';
+import { useMemo, useState } from 'react';
+import { ArrowDownLeft, ArrowUpRight, ChevronDown, Eye, EyeOff, Search } from 'lucide-react';
+import { MoneyChartLazy } from './money-chart-lazy';
+import { rupees } from '@/lib/money';
+import s from './product.module.css';
+
+export type TrailRow = {
+  id: string;
+  kind: 'in' | 'out';
+  name: string;
+  amount: number;
+  at: string;
+  day: string;
+  date: string;
+  short: string;
+  reference: string;
+  categories: string[];
+  lines: { name: string; qty: number; unitCost: number }[];
+};
+
+const KIND_LABEL: Record<'in' | 'out', string> = { out: 'Supplier payment', in: 'Settlement' };
+
+/** A ledger row answers to its merchant, its categories, its reference and its amount. */
+function searchText(row: TrailRow): string {
+  const plain = String(Math.round(row.amount / 100));
+  return [row.name, KIND_LABEL[row.kind], row.categories.join(' '), row.reference, plain, rupees(row.amount).replace(/[^0-9]/g, ''), row.short].join(' ').toLowerCase();
+}
+
+/**
+ * Every word the person types has to land somewhere on the row: as a run of
+ * characters, or as characters in order. A row that misses one word is out, so
+ * typing two words narrows instead of widening.
+ */
+function score(haystack: string, words: string[]): number {
+  let total = 0;
+  for (const word of words) {
+    const at = haystack.indexOf(word);
+    if (at >= 0) {
+      total += 100 - Math.min(at, 40);
+      continue;
+    }
+    let cursor = 0;
+    for (const character of haystack) {
+      if (character === word[cursor]) cursor += 1;
+      if (cursor === word.length) break;
+    }
+    if (cursor !== word.length) return -1;
+    total += 12;
+  }
+  return total;
+}
+
+const day = (iso: string) => iso.slice(0, 10);
+const inRange = (row: TrailRow, from: string, to: string) => (!from || row.day >= from) && (!to || row.day <= to);
+
+export function MoneyTrail({ rows, totals, sample }: {
+  rows: TrailRow[];
+  totals: { paid: number; settled: number; net: number; payments: number; settlements: number };
+  sample: boolean;
+}) {
+  const [query, setQuery] = useState('');
+  const [kind, setKind] = useState<'all' | 'out' | 'in'>('all');
+  const [category, setCategory] = useState('all');
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const categories = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const row of rows) for (const name of row.categories) seen.set(name, (seen.get(name) ?? 0) + 1);
+    return [...seen.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
+  }, [rows]);
+
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const filtered = useMemo(() => {
+    const scored: { row: TrailRow; rank: number }[] = [];
+    for (const row of rows) {
+      if (kind !== 'all' && row.kind !== kind) continue;
+      if (category !== 'all' && !row.categories.includes(category)) continue;
+      if (!inRange(row, from, to)) continue;
+      const rank = words.length ? score(searchText(row), words) : 0;
+      if (rank < 0) continue;
+      scored.push({ row, rank });
+    }
+    scored.sort((a, b) => (words.length ? b.rank - a.rank || b.row.at.localeCompare(a.row.at) : b.row.at.localeCompare(a.row.at)));
+    return scored.map(entry => entry.row);
+  }, [rows, kind, category, from, to, words.join(' ')]);
+
+  const visible = showAll ? filtered : filtered.slice(0, 8);
+  const filteredNet = filtered.reduce((sum, row) => sum + (row.kind === 'in' ? row.amount : -row.amount), 0);
+  const money = (paise: number) => (hidden ? '••••' : rupees(paise));
+  const curve = useMemo(() => {
+    let running = 0;
+    return [...filtered].reverse().map(row => {
+      running += row.kind === 'in' ? row.amount : -row.amount;
+      return { date: row.short, balance: running };
+    });
+  }, [filtered]);
+
+  const active = kind !== 'all' || category !== 'all' || from !== '' || to !== '' || query.trim() !== '';
+
+  return <>
+    <section className={`${s.card} ${s.trailStrip}`}>
+      <div className={s.trailStats}>
+        <div className={s.trailStat}><p className={s.eyebrow}>Supplier payments</p><b className={s.trailStatValue}>{money(totals.paid)}</b><small>{totals.payments} on file</small></div>
+        <div className={s.trailStat}><p className={s.eyebrow}>Settlements</p><b className={s.trailStatValue}>{money(totals.settled)}</b><small>{totals.settlements} on file</small></div>
+        <div className={s.trailStat}><p className={s.eyebrow}>Net of these records</p><b className={s.trailStatValue}>{money(totals.net)}</b><small>Not a bank balance</small></div>
+      </div>
+      <button type="button" className={s.eyeToggle} onClick={() => setHidden(value => !value)} aria-pressed={hidden}>
+        {hidden ? <EyeOff size={16}/> : <Eye size={16}/>}
+        {hidden ? 'Show amounts' : 'Hide amounts'}
+      </button>
+    </section>
+
+    <div className={s.sweepGrid}>
+      <section className={`${s.card} ${s.trailLedger}`}>
+        <div className={s.trailHead}>
+          <h2>Records</h2>
+          <span className={s.trailCount}>{filtered.length} of {rows.length}</span>
+        </div>
+
+        <div className={s.trailToolbar}>
+          <label className={s.trailSearch}>
+            <Search size={16} aria-hidden="true"/>
+            <input type="search" value={query} onChange={event => { setQuery(event.target.value); setShowAll(false); }} placeholder="Search merchant, category or amount" aria-label="Search records"/>
+          </label>
+          <div className={s.trailDates}>
+            <label>From<input type="date" value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} aria-label="From date"/></label>
+            <label>To<input type="date" value={to} min={from || undefined} onChange={event => setTo(event.target.value)} aria-label="To date"/></label>
+          </div>
+        </div>
+
+        <div className={s.filterChips} role="group" aria-label="Record type">
+          {([['all', 'All'], ['out', 'Supplier payments'], ['in', 'Settlements']] as const).map(([key, label]) => (
+            <button type="button" key={key} className={s.filterChip} data-state={kind === key ? 'active' : 'inactive'} aria-pressed={kind === key} onClick={() => { setKind(key); setShowAll(false); }}>{label}</button>
+          ))}
+        </div>
+
+        {categories.length > 1 && <div className={s.filterChips} role="group" aria-label="Category">
+          <button type="button" className={s.filterChip} data-state={category === 'all' ? 'active' : 'inactive'} aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setShowAll(false); }}>Every category</button>
+          {categories.map(name => (
+            <button type="button" key={name} className={s.filterChip} data-state={category === name ? 'active' : 'inactive'} aria-pressed={category === name} onClick={() => { setCategory(name); setShowAll(false); }}>{name}</button>
+          ))}
+        </div>}
+
+        {active && <button type="button" className={s.trailClear} onClick={() => { setQuery(''); setKind('all'); setCategory('all'); setFrom(''); setTo(''); setShowAll(false); }}>Clear filters</button>}
+
+        {visible.length === 0
+          ? <p className={s.note}>No records match this view. {rows.length} records are on file.</p>
+          : <ul className={s.trailList}>
+            {visible.map(row => {
+              const expanded = open === row.id;
+              return <li key={row.id} className={s.trailItem}>
+                <button type="button" className={s.trailRow} aria-expanded={expanded} onClick={() => setOpen(expanded ? null : row.id)}>
+                  <span className={s.trailDate}>{row.short}</span>
+                  <span className={s.trailName}>
+                    <b>{row.kind === 'in' ? <ArrowDownLeft size={14} aria-hidden="true"/> : <ArrowUpRight size={14} aria-hidden="true"/>}{row.name}</b>
+                    <small>{KIND_LABEL[row.kind]}{row.categories.length ? ` · ${row.categories.slice(0, 2).join(' · ')}` : ''}{row.lines.length ? ` · ${row.lines.length} ${row.lines.length === 1 ? 'line' : 'lines'}` : ''}</small>
+                  </span>
+                  <span className={s.trailAmount} data-kind={row.kind}>{hidden ? '••••' : `${row.kind === 'out' ? '−' : '+'}${rupees(row.amount)}`}</span>
+                  <ChevronDown size={15} className={s.trailChevron} data-open={expanded} aria-hidden="true"/>
+                </button>
+                {expanded && <div className={s.trailDetail}>
+                  <p className={s.note}>Reference: {row.reference}</p>
+                  {row.lines.map((line, index) => <div className={s.row} key={index}><span>{line.name} · {line.qty} {sample ? 'packs' : 'cartons'}</span><b>{hidden ? '••••' : `${rupees(line.unitCost)} per pack`}</b></div>)}
+                  {row.lines.length === 0 && <p className={s.note}>A settlement carries no stock lines.</p>}
+                </div>}
+              </li>;
+            })}
+          </ul>}
+
+        {filtered.length > 8 && <button type="button" className={s.trailMore} onClick={() => setShowAll(value => !value)}>{showAll ? 'Show the 8 most recent' : `Show all ${filtered.length} records`}</button>}
+        <p className={s.note}>Up to 60 recent records are held here. The totals above cover every record on file{active ? `; this view nets ${hidden ? '••••' : rupees(filteredNet)} across ${filtered.length}` : ''}.</p>
+      </section>
+
+      <div className={s.sweepCards}>
+        <section className={s.card}>
+          <h2>Net movement</h2>
+          <p className={s.note}>Running total across the records in this view.</p>
+          {hidden ? <div className={s.trailMasked} role="img" aria-label="Amounts hidden"><EyeOff size={18} aria-hidden="true"/><span>Amounts hidden</span></div> : <MoneyChartLazy rows={curve}/>}
+          <p className={s.note}>{hidden ? '••••' : rupees(filteredNet)} net across this view</p>
+        </section>
+      </div>
+    </div>
+  </>;
+}
