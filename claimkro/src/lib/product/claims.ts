@@ -126,22 +126,35 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  // The cap is the smallest of three numbers: what he claimed, what the register
  // supports, and what the photograph shows damaged. A photo that could not be
  // read is not a zero, so it drops out of the minimum entirely.
- for(const l of lines){
-   const src=registerLines.get(l.skuCode)!;
-   const claimedQty=l.qty;
-   const seen=vision.verdict==='cannot_tell'?null:photoDamagedFor(l,vision);
-   // A line the photo did not actually count is not capped by it. The reader is
-   // looking at a shelf, not at a stock list: it can see damage without being able
-   // to say which atta is which, and a zero it is not sure about must never price
-   // the line at zero. It counts when it saw one or more damaged, or when it is
-   // sure it saw none.
-   const photoCap=seen&&seen.matched&&(seen.damaged>0||seen.confidence>=0.5)?seen.damaged:null;
-   if(photoCap!==null)l.photoDamaged=photoCap;
-   const allowed=Math.min(claimedQty,supported(l.skuCode),photoCap===null?Number.MAX_SAFE_INTEGER:photoCap);
-   if(allowed<claimedQty){l.claimedQty=claimedQty;l.qty=allowed;}
-   l.amountPaise=Math.round(src.stockValuePaise*l.qty/src.qty);
+ const capLines=(usePhoto:boolean)=>{
+   for(const l of lines){
+     const src=registerLines.get(l.skuCode)!;
+     const claimedQty=l.claimedQty??l.qty;
+     const seen=vision.verdict==='cannot_tell'?null:photoDamagedFor(l,vision);
+     // A line the photo did not actually count is not capped by it. The reader is
+     // looking at a shelf, not at a stock list: it can see damage without being
+     // able to say which atta is which, and a zero it is not sure about must never
+     // price the line at zero. It counts when it saw one or more damaged, or when
+     // it is sure it saw none.
+     const photoCap=seen&&seen.matched&&(seen.damaged>0||seen.confidence>=0.5)?seen.damaged:null;
+     const allowed=Math.min(claimedQty,supported(l.skuCode),usePhoto&&photoCap!==null?photoCap:Number.MAX_SAFE_INTEGER);
+     if(allowed<claimedQty){l.claimedQty=claimedQty;l.qty=allowed;}else{l.qty=allowed;}
+     l.amountPaise=Math.round(src.stockValuePaise*l.qty/src.qty);
+   }
+   return lines.reduce((n,l)=>n+l.amountPaise,0);
+ };
+ // The register's cap first, so the photo can be compared against a number that
+ // stands on its own. Then the photo caps, unless capping with it would price the
+ // whole claim at zero: a claim that shows no damage is flagged for review, not
+ // silently emptied, because the owner still needs a file he can look at.
+ const registerTotal=capLines(false);
+ let photoZeroed=false;
+ let estimatePaise=capLines(true);
+ if(estimatePaise<=0&&registerTotal>0){
+   photoZeroed=true;
+   estimatePaise=capLines(false);
  }
- const estimatePaise=lines.reduce((n,l)=>n+l.amountPaise,0);
+
  if(estimatePaise<=0||estimatePaise>MAX_PAISA)throw new ProductError('The damaged stock cost is outside the range we can record.',400);
  const coverCeiling=policy?Math.min(estimatePaise,policy.sumInsured):null;
  const shopPoint:ShopPoint|null=point&&point.enrolledLat!==null&&point.enrolledLon!==null?{lat:point.enrolledLat,lon:point.enrolledLon,radiusM:point.radiusM,pointVersion:point.pointVersion,verificationMethod:point.verificationMethod as ShopPoint['verificationMethod'],label:point.addressLabel,declaredAddress:point.declaredAddress}:null;
@@ -164,7 +177,7 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
      ?`The photo was not measured, so it neither supports nor limits this claim. ${vision.reason}`
      :vision.verdict==='no'
      ?`The photo shows no damage consistent with the declared loss type, so nothing in it supports the claim. ${counts}. The reader's words: ${vision.reason}`
-     :`${counts}. ${short.length?`The photo shows fewer damaged than claimed, so only what it shows is priced.`:'The photo covers the claimed lines.'} ${named.length?'':'The reader could see damage but could not name the claimed items individually, so the per item counts capped nothing.'} The reader's words: ${vision.reason}`;
+     :`${counts}. ${photoZeroed?'The photo would have priced every line at zero, so the estimate is left at what the register supports and the claim is flagged for review.':short.length?`The photo shows fewer damaged than claimed, so only what it shows is priced.`:'The photo shows damage consistent with the declared loss type and did not lower any line.'} ${named.length?'':'The reader could see damage but could not name the claimed items individually, so the per item counts capped nothing.'} The reader's words: ${vision.reason}`;
    return {label:'Loss shown in the photo',outcome,detail};
   })(),
   {label:'Damage at supplier cost',outcome:estimatePaise>source.registerPaise?'review':'pass',detail:estimatePaise>source.registerPaise?'The damage estimate exceeds the stock value on the selected sweep. Review it before exporting.':'The estimate is within the selected register. It uses stored supplier unit costs, not prices submitted in the claim.'},
