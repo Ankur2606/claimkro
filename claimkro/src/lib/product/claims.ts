@@ -168,16 +168,29 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
   {label:'Recorded quantities',outcome:excess.length?'review':'pass',detail:excess.length?excess.map(l=>`${l.name}: ${l.claimedQty} claimed, ${registerLines.get(l.skuCode)?.qty??0} counted and ${bought.get(l.skuCode)??0} documented since. Only ${l.qty} ${l.qty===1?'is':'are'} priced; the other ${(l.claimedQty??l.qty)-l.qty} ${(l.claimedQty??l.qty)-l.qty===1?'is':'are'} left out of the estimate and the upper limit.`).join(' '):'The requested quantities are supported by the saved register and subsequent imported purchase lines.'},
   {label:'Photograph fingerprints',outcome:reused.length||duplicate?'review':'pass',detail:reused.length?`${reused.length} loss photo${reused.length===1?' matches':'s match'} a stored shelf frame exactly.`:duplicate?'The same loss image is attached twice.':'No exact file match among these photos or against stored shelf frames. This does not verify when the loss occurred.'},
   (()=>{
-   const seen=vision.verdict==='cannot_tell'?[]:lines.map(l=>({line:l,seen:photoDamagedFor(l,vision)}));
-   const named=seen.filter(x=>x.seen.matched&&(x.seen.damaged>0||x.seen.confidence>=0.5));
-   const short=named.filter(x=>x.seen.damaged<(x.line.claimedQty??x.line.qty));
-   const counts=lines.map(l=>`${l.name}: ${typeof l.photoDamaged==='number'?l.photoDamaged:'not identified'}${typeof l.photoDamaged==='number'?` of ${l.claimedQty??l.qty}`:''}`).join('; ');
+   // Only the items the reader actually counted get named. A list of "not
+   // identified" repeated down the row reads as a broken screen, and it says
+   // nothing the one sentence below does not say better.
+   const counted=lines
+    .map(l=>({line:l,seen:vision.verdict==='cannot_tell'?null:photoDamagedFor(l,vision)}))
+    .filter(x=>x.seen&&x.seen.matched&&(x.seen.damaged>0||x.seen.confidence>=0.5));
+   const list=counted.map(x=>`${x.line.name} ${x.seen!.damaged} of ${x.line.claimedQty??x.line.qty}`).join(', ');
+   const short=counted.filter(x=>x.seen!.damaged<(x.line.claimedQty??x.line.qty));
    const outcome=vision.verdict==='cannot_tell'?'not-measured':vision.verdict==='no'?'review':short.length?'review':'pass';
+   const closing=`The reader's words: ${vision.reason}`;
    const detail=vision.verdict==='cannot_tell'
-     ?`The photo was not measured, so it neither supports nor limits this claim. ${vision.reason}`
-     :vision.verdict==='no'
-     ?`The photo shows no damage consistent with the declared loss type, so nothing in it supports the claim. ${counts}. The reader's words: ${vision.reason}`
-     :`${counts}. ${photoZeroed?'The photo would have priced every line at zero, so the estimate is left at what the register supports and the claim is flagged for review.':short.length?`The photo shows fewer damaged than claimed, so only what it shows is priced.`:'The photo shows damage consistent with the declared loss type and did not lower any line.'} ${named.length?'':'The reader could see damage but could not name the claimed items individually, so the per item counts capped nothing.'} The reader's words: ${vision.reason}`;
+    ?`The photo was not measured, so it neither supports nor limits this claim. ${closing}`
+    :vision.verdict==='no'
+    ?(counted.length
+      ?`The photo shows no damage consistent with the declared loss type: it counted ${list}, so nothing in it supports the claim. ${closing}`
+      :`The photo shows no damage consistent with the declared loss type, so nothing in it supports the claim. ${closing}`)
+    :photoZeroed
+    ?`The photo would have priced every line at zero, so the estimate is left at what the register supports and the claim is flagged for review. ${closing}`
+    :counted.length===0
+    ?`The photo shows damage consistent with the declared loss type, but the reader could not match the claimed items to what it saw, so no line was lowered. ${closing}`
+    :short.length
+    ?`The photo shows fewer damaged than claimed, so only what it counted is priced: ${list}. ${closing}`
+    :`The photo counts ${list}, which covers the claimed lines. ${closing}`;
    return {label:'Loss shown in the photo',outcome,detail};
   })(),
   {label:'Damage at supplier cost',outcome:estimatePaise>source.registerPaise?'review':'pass',detail:estimatePaise>source.registerPaise?'The damage estimate exceeds the stock value on the selected sweep. Review it before exporting.':'The estimate is within the selected register. It uses stored supplier unit costs, not prices submitted in the claim.'},
