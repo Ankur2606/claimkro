@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, ChevronDown, Eye, EyeOff, Search } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, ChevronDown, Eye, EyeOff, Search, SlidersHorizontal, X } from 'lucide-react';
 import { MoneyChartLazy } from './money-chart-lazy';
 import { rupees } from '@/lib/money';
 import s from './product.module.css';
@@ -73,6 +73,7 @@ export function MoneyTrail({ rows, totals, sample, register }: {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [panel, setPanel] = useState(false);
 
   const categories = useMemo(() => {
     const seen = new Map<string, number>();
@@ -107,6 +108,9 @@ export function MoneyTrail({ rows, totals, sample, register }: {
   }, [filtered]);
 
   const active = kind !== 'all' || category !== 'all' || from !== '' || to !== '' || query.trim() !== '';
+  // The count marks the hidden filters, so a filter can never quietly change the
+  // list while the panel is shut. Search is visible, so it is not counted.
+  const filterCount = (kind !== 'all' ? 1 : 0) + (category !== 'all' ? 1 : 0) + (from ? 1 : 0) + (to ? 1 : 0);
 
   const gap = register && register.cover !== null ? Math.max(0, register.value - register.cover) : null;
   const gapPct = register && register.cover !== null && register.value > 0 ? Math.round((Math.max(0, register.value - register.cover) * 1000) / register.value) / 10 : null;
@@ -138,31 +142,53 @@ export function MoneyTrail({ rows, totals, sample, register }: {
           <span className={s.trailCount}>{filtered.length} of {rows.length}</span>
         </div>
 
+        {/* One search field, one filter control. The panel is an overlay, so opening
+            it never moves the band, the counts or a single row. */}
         <div className={s.trailToolbar}>
           <label className={s.trailSearch}>
             <Search size={16} aria-hidden="true"/>
             <input type="search" value={query} onChange={event => { setQuery(event.target.value); setShowAll(false); }} placeholder="Search merchant or amount" aria-label="Search records"/>
           </label>
-          <div className={s.trailDates}>
-            <label>From<input type="date" value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} aria-label="From date"/></label>
-            <label>To<input type="date" value={to} min={from || undefined} onChange={event => setTo(event.target.value)} aria-label="To date"/></label>
+          <button type="button" className={s.mtFilterBtn} aria-expanded={panel} aria-controls="mt-filter-panel" onClick={() => setPanel(value => !value)}>
+            <SlidersHorizontal size={16} aria-hidden="true"/>
+            <span>Filters</span>
+            {filterCount > 0 && <b className={s.mtFilterCount} aria-label={`${filterCount} filters on`}>{filterCount}</b>}
+          </button>
+        </div>
+
+        {panel && <>
+          <button type="button" className={s.mtScrim} aria-label="Close filters" onClick={() => setPanel(false)}/>
+          <div className={s.mtPanel} id="mt-filter-panel" role="dialog" aria-label="Filter records">
+            <div className={s.mtPanelHead}>
+              <b>Filters</b>
+              <button type="button" className={s.mtPanelClose} onClick={() => setPanel(false)} aria-label="Close filters"><X size={16}/></button>
+            </div>
+            <p className={s.mtPanelLabel}>Type</p>
+            <div className={s.mtPanelChips}>
+              {([['all', 'All'], ['out', 'Supplier payments'], ['in', 'Settlements']] as const).map(([key, label]) => (
+                <button type="button" key={key} className={s.filterChip} data-state={kind === key ? 'active' : 'inactive'} aria-pressed={kind === key} onClick={() => { setKind(key); setShowAll(false); }}>{label}</button>
+              ))}
+            </div>
+            {categories.length > 1 && <>
+              <p className={s.mtPanelLabel}>Category</p>
+              <div className={s.mtPanelChips}>
+                <button type="button" className={s.filterChip} data-state={category === 'all' ? 'active' : 'inactive'} aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setShowAll(false); }}>Every category</button>
+                {categories.map(name => (
+                  <button type="button" key={name} className={s.filterChip} data-state={category === name ? 'active' : 'inactive'} aria-pressed={category === name} onClick={() => { setCategory(name); setShowAll(false); }}>{name}</button>
+                ))}
+              </div>
+            </>}
+            <p className={s.mtPanelLabel}>Dates</p>
+            <div className={s.mtPanelDates}>
+              <label><span>From</span><input type="date" value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} aria-label="From date"/><small>{from ? '' : 'Any date'}</small></label>
+              <label><span>To</span><input type="date" value={to} min={from || undefined} onChange={event => setTo(event.target.value)} aria-label="To date"/><small>{to ? '' : 'Any date'}</small></label>
+            </div>
+            <div className={s.mtPanelFoot}>
+              <button type="button" className={s.trailClear} disabled={!active} onClick={() => { setQuery(''); setKind('all'); setCategory('all'); setFrom(''); setTo(''); setShowAll(false); }}>Clear all</button>
+              <button type="button" className={s.mtPanelDone} onClick={() => setPanel(false)}>Show {filtered.length} records</button>
+            </div>
           </div>
-        </div>
-
-        <div className={s.filterChips} role="group" aria-label="Record type">
-          {([['all', 'All'], ['out', 'Supplier payments'], ['in', 'Settlements']] as const).map(([key, label]) => (
-            <button type="button" key={key} className={s.filterChip} data-state={kind === key ? 'active' : 'inactive'} aria-pressed={kind === key} onClick={() => { setKind(key); setShowAll(false); }}>{label}</button>
-          ))}
-        </div>
-
-        {categories.length > 1 && <div className={s.filterChips} role="group" aria-label="Category">
-          <button type="button" className={s.filterChip} data-state={category === 'all' ? 'active' : 'inactive'} aria-pressed={category === 'all'} onClick={() => { setCategory('all'); setShowAll(false); }}>Every category</button>
-          {categories.map(name => (
-            <button type="button" key={name} className={s.filterChip} data-state={category === name ? 'active' : 'inactive'} aria-pressed={category === name} onClick={() => { setCategory(name); setShowAll(false); }}>{name}</button>
-          ))}
-        </div>}
-
-        {active && <button type="button" className={s.trailClear} onClick={() => { setQuery(''); setKind('all'); setCategory('all'); setFrom(''); setTo(''); setShowAll(false); }}>Clear filters</button>}
+        </>}
 
         {visible.length === 0
           ? <p className={s.note}>No records match this view. {rows.length} records are on file.</p>
