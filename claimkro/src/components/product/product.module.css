@@ -362,3 +362,6 @@
 .shell h1,.shell h2,.shell h3{font-family:var(--text),system-ui,sans-serif;font-stretch:100%;font-variation-settings:normal}
 .shell .hero{font-weight:700;letter-spacing:-.035em;line-height:1.02}
 .shell .titleCompact{font-size:clamp(28px,4vw,40px);font-weight:660;letter-spacing:-.03em;line-height:1.1}
+
+/* A long identifier wraps inside its own line rather than running past the card. */
+.shell .wrapCode{display:inline;overflow-wrap:anywhere;word-break:break-all;font-family:var(--mono),monospace}

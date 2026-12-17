@@ -231,6 +231,10 @@ export async function answerLine({db,shop}:Access,id:string,frameId:string,lineI
    const frame=await tx.productFrame.findFirst({where:{id:frameId,sweepId:id,status:'done',sweep:{merchantId:shop.id,status:'open'}},select:{lines:true}});
    const lines=linesOf(frame?.lines??null),line=lines.find(l=>l.id===lineId);
    if(!line||line.decision!=='ask')throw new ProductError('That question is no longer waiting for an answer.',409);
+   // Both sides of the exchange are kept: what was asked, in the words the screen
+   // used, and what the owner answered. A record that keeps only the answer cannot
+   // show that the line was ever in doubt, which is the whole point of the row.
+   const asked=`${line.name}${line.options.length>1?` — which product is this? ${line.options.map(o=>o.name).join(' or ')}`:''}${line.qty?` — ${line.qty} packs`:''}${line.reason?`. ${line.reason}`:''}`;
    const option=line.options.find(o=>o.code===answer.skuCode);
    if(answer.exclude===true){line.decision='excluded';line.reason='Merchant excluded this line';}
    else {
@@ -240,7 +244,7 @@ export async function answerLine({db,shop}:Access,id:string,frameId:string,lineI
    }
    line.options=[];
    await tx.productFrame.update({where:{id:frameId},data:{lines:asJson(lines)}});
-   await event(tx,id,'Merchant answer','done',answer.exclude!==true?`${line.name}, ${line.qty} confirmed; adds ${numberMoney(line.qty*line.unitCostPaise)}.`:'The merchant excluded one unconfirmed line.',frameId);
+   await event(tx,id,'Merchant answer','done',answer.exclude!==true?`Asked: ${asked} Answered: ${line.name}, ${line.qty} confirmed; adds ${numberMoney(line.qty*line.unitCostPaise)}.`:`Asked: ${asked} Answered: the merchant left this line out.`,frameId);
  },serial);
 }
 

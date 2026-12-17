@@ -11,11 +11,17 @@ export const dynamic = 'force-dynamic';
  * so the page cannot drift from the app it is describing. Nothing is typed into
  * the markup by hand, and no figure about anybody's real shop appears here.
  */
-const MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
+/* The shop's clock. A run stamped 04:05 on the 16th in Bhopal is the 15th in
+   UTC, and the app prints every date on its own screens in Asia/Kolkata, so this
+   page has to print them the same way or the caption argues with the screenshot
+   beside it. */
 function dayMonth(iso: string) {
-  const d = new Date(iso);
-  return d.getDate() + ' ' + MONTH[d.getMonth()] + ' ' + d.getFullYear();
+  return new Date(iso).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  });
 }
 
 export default function Home() {

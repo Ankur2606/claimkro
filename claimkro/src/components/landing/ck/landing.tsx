@@ -71,7 +71,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
         'Priced at the supplier cost and saved with the date of the sweep and the number of frames behind it.',
       src: '/shots/ck-register.webp',
       alt: 'The five-bay reference: stock at cost, sum insured and stock value above cover, on cream cards.',
-      cap: 'The five-bay reference, 16 December 2026.',
+      cap: 'The five-bay reference, recorded ' + figures.runDate + '.',
     },
     {
       n: '04',
