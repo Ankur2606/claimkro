@@ -491,27 +491,6 @@
 .ckl-path-item b { display: block; font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
 .ckl-path-item span.d { display: block; font-size: 13.5px; line-height: 1.5; color: var(--ck-text-2); margin-top: 3px; }
 
-/* the reserved screen: the same phone frame the other panels wear, with the
-   screen still to come. It reads as one panel waiting, not as a broken image. */
-.ckl-shot-frame-empty {
-  aspect-ratio: 390 / 844;
-  display: grid;
-  place-items: center;
-  padding: 22px;
-  background: var(--ck-surface);
-}
-.ckl-reserved {
-  border: 1px dashed var(--ck-border);
-  border-radius: 14px;
-  display: grid;
-  gap: 10px;
-  padding: 22px 20px;
-  text-align: left;
-  width: 100%;
-}
-.ckl-reserved .ckl-label { color: var(--ck-text-2); }
-.ckl-reserved p { font-size: 13px; line-height: 1.5; color: var(--ck-text-2); max-width: 22em; }
-
 /* ---- the boundary ---- */
 .ckl-boundary { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--ck-border); }
 @media (min-width: 860px) { .ckl-boundary { grid-template-columns: 1fr 1fr; } }

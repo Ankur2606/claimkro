@@ -454,16 +454,20 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                   </div>
 
                   <div className="ckl-shot">
-                    <div className="ckl-shot-frame ckl-shot-frame-empty">
-                      <div className="ckl-reserved">
-                        <span className="ckl-label">Reserved</span>
-                        <p>
-                          This slot holds the money trail screen. It is being rebuilt, so the old screen is not shown
-                          here.
-                        </p>
-                      </div>
+                    <div className="ckl-shot-frame">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/shots/ck-money.webp"
+                        alt="The ClaimKro money trail for the sample shop: stock purchase value Rs 12,228, insurance cover Rs 8,000, Rs 4,228 above cover, with the supplier payment records below."
+                        width={780}
+                        height={1688}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
-                    <p className="ckl-shot-cap">Money trail, held open for its screen.</p>
+                    <p className="ckl-shot-cap">
+                      The money trail, with the stock value and the insurance cover above the records.
+                    </p>
                   </div>
                 </div>
 
