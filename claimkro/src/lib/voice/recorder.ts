@@ -35,6 +35,7 @@ export class SweepRecorder {
   private raf = 0;
   private speaking = false;
   private spoke = false;
+  private stopped = false;
   private silenceStart = 0;
   private speechStart = 0;
   private opts: Required<Omit<RecorderOptions, 'onClip' | 'onLevel'>> & RecorderOptions;
@@ -77,7 +78,7 @@ export class SweepRecorder {
   }
 
   private loop() {
-    if (!this.analyser) return;
+    if (this.stopped || !this.analyser) return;
     const buf = new Float32Array(this.analyser.fftSize);
     this.analyser.getFloatTimeDomainData(buf);
     let sum = 0;
@@ -119,6 +120,7 @@ export class SweepRecorder {
     // A person taps stop because they think they have finished. Post what they
     // said before tearing the recorder down, and stay quiet if they said nothing.
     if (this.spoke) this.close();
+    this.stopped = true;
     cancelAnimationFrame(this.raf);
     if (this.recycleTimer) window.clearInterval(this.recycleTimer);
     this.recorder?.stop();
