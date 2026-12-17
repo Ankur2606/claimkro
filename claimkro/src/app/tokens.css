@@ -169,6 +169,7 @@
   --ck-success-soft:rgba(47,158,107,.18);
   --ck-warning-soft:rgba(224,168,58,.2);
   --ck-warning-ink:#8a5a09;      /* amber read on the cream card */
+  --ck-success-ink:#1d6a48;      /* green read on the cream card */
   --ck-danger:#e59484;
   --ck-danger-soft:rgba(196,117,107,.18);
   --ck-hero:#f3eee4;             /* the cream card: stock purchase value lives here */
@@ -197,6 +198,7 @@
   --ck-success-soft:rgba(29,106,72,.12);
   --ck-warning-soft:rgba(138,90,9,.12);
   --ck-warning-ink:#6f4707;
+  --ck-success-ink:#1d6a48;      /* green read on the cream card */
   --ck-danger:#a8322a;
   --ck-danger-soft:rgba(168,50,42,.12);
   --ck-hero:#fffdf7;

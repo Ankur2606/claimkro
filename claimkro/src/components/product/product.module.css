@@ -148,7 +148,7 @@
 .splitCovered{background:var(--ck-bar-covered);display:block}
 .splitAbove{background:var(--ck-bar-above);display:block}
 .splitLegend{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;font-variant-numeric:tabular-nums}
-.splitLegend [data-tone=covered]{color:var(--ck-text)}
+.splitLegend [data-tone=covered]{color:var(--ck-success-ink)}
 .splitLegend [data-tone=above]{color:var(--ck-warning-ink);text-align:right}
 .heroFigures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--ck-hero-line)}
 .heroFigLabel{margin:0;font-size:12px;color:var(--ck-hero-ink-2)}
