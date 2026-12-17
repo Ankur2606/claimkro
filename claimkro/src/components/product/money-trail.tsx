@@ -74,6 +74,9 @@ export function MoneyTrail({ rows, totals, sample, register }: {
   const [open, setOpen] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [panel, setPanel] = useState(false);
+  // How much room the sheet has above its button on this screen. Measured when it
+  // opens so the sheet never runs off the top of the phone.
+  const [room, setRoom] = useState<number | null>(null);
 
   const categories = useMemo(() => {
     const seen = new Map<string, number>();
@@ -150,14 +153,14 @@ export function MoneyTrail({ rows, totals, sample, register }: {
             <input type="search" value={query} onChange={event => { setQuery(event.target.value); setShowAll(false); }} placeholder="Search merchant or amount" aria-label="Search records"/>
           </label>
           <div className={s.mtFilterWrap}>
-          <button type="button" className={s.mtFilterBtn} aria-expanded={panel} aria-controls="mt-filter-panel" onClick={() => setPanel(value => !value)}>
+          <button type="button" className={s.mtFilterBtn} aria-expanded={panel} aria-controls="mt-filter-panel" onClick={event => { const box = event.currentTarget.getBoundingClientRect(); setRoom(Math.max(200, Math.min(Math.round(window.innerHeight * 0.62), Math.round(box.top - 16)))); setPanel(value => !value); }}>
             <SlidersHorizontal size={16} aria-hidden="true"/>
             <span>Filters</span>
             {filterCount > 0 && <b className={s.mtFilterCount} aria-label={`${filterCount} filters on`}>{filterCount}</b>}
           </button>
           {panel && <>
           <button type="button" className={s.mtScrim} aria-label="Close filters" onClick={() => setPanel(false)}/>
-          <div className={s.mtPanel} id="mt-filter-panel" role="dialog" aria-label="Filter records">
+          <div className={s.mtPanel} id="mt-filter-panel" role="dialog" aria-label="Filter records" style={room ? ({ '--mtRoom': `${room}px` } as React.CSSProperties) : undefined}>
             <div className={s.mtPanelHead}>
               <b>Filters</b>
               <button type="button" className={s.mtPanelClose} onClick={() => setPanel(false)} aria-label="Close filters"><X size={16}/></button>
