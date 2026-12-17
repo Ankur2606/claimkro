@@ -53,11 +53,19 @@ happened.
 
 What code decides instead, in every case: the catalogue match and the supplier
 cost (`src/lib/harness/register.ts`), the valuation arithmetic
-(`src/lib/harness/valuation.ts`), the claim's six checks and every sentence in
+(`src/lib/harness/valuation.ts`), the claim's seven checks and every sentence in
 them (`src/lib/product/claims.ts`, `src/lib/product/location.ts`), the three way
 cap on a claimed line, the state of the file, and the SHA-256 fingerprint that
 seals it. The loss type is declared by the owner, is stored as declared, and is
 labelled as declared on the screen and in the file.
+
+The seven checks, in the order the claim file shows them: Recorded quantities,
+Photograph fingerprints, Loss shown in the photo, Damage at supplier cost, Policy
+on date of loss, Sweep at the insured address, Loss photographed on site. The
+eighth row on that screen, "Insurer decision", is not a check: it says so on its
+own badge, because this app never sees an insurer's decision. Only the seven
+count toward "N of 7 checks passed", and a row that was not measured is reported
+on its own line rather than counted as a pass.
 
 **No model sits in the money arithmetic.** Every rupee in a claim comes from a
 stored supplier cost multiplied by a counted quantity, and the one thing a model
