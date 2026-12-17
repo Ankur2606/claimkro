@@ -88,7 +88,8 @@
      that scrolls under the phone's clock is the same collision in the other
      direction. Opaque, and no filter, so it cannot become a containing block
      for the fixed tab bar. */
-  .workspace .header{position:sticky;top:0;z-index:35;background:var(--ck-bg);border-bottom:1px solid var(--ck-border);
+  .workspace .header{position:sticky;top:0;z-index:35;background:var(--ck-bg);
+    -webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--ck-border);
     padding-inline:2px;padding-top:calc(env(safe-area-inset-top) + 2px);min-height:58px}
   .workspace .header .brand{position:relative;z-index:2}
   /* The scroll container clears the fixed bar and the phone's home indicator, so
