@@ -25,6 +25,10 @@ export const viewport: Viewport = {
   themeColor: '#090D10',
   width: 'device-width',
   initialScale: 1,
+  // Installed on a phone the app draws edge to edge, so the status bar and the
+  // home indicator sit over the page. Only with this does env(safe-area-inset-*)
+  // report a real inset for the header and the tab bar to clear.
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -54,7 +54,7 @@ function InsurerOutcome({file,onSaved}:{file:ProductClaimView;onSaved:(next:Prod
   </div>:null}
   {recorded?<div className={s.sectionActions} style={{marginTop:10}}><button type="button" className={s.outline} onClick={()=>setEditing(true)}>Record a different outcome</button></div>
   :<form className={s.form} style={{marginTop:12}} onSubmit={save}>
-    <label>What the insurer did<select required value={outcome} onChange={e=>setOutcome(e.target.value)}><option value="">Choose one</option><option value="paid">Paid the claim</option><option value="part">Paid part of it</option><option value="rejected">Rejected the claim</option><option value="open">Still open</option></select></label>
+    <label>Outcome<select required value={outcome} onChange={e=>setOutcome(e.target.value)}><option value="">Choose one</option><option value="paid">Paid the claim</option><option value="part">Paid part of it</option><option value="rejected">Rejected the claim</option><option value="open">Still open</option></select></label>
     {(outcome==='paid'||outcome==='part')&&<label>Amount paid, in rupees<input required inputMode="decimal" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="0"/></label>}
     <label>Date the insurer decided<input required type="date" value={at} onChange={e=>setAt(e.target.value)}/></label>
     <label>Your note<input value={note} maxLength={240} onChange={e=>setNote(e.target.value)} placeholder="Optional, for example the settlement reference"/></label>
