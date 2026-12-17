@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const text = (body?.text ?? '').trim().slice(0, 300);
   if (!text) return NextResponse.json({ error: 'send { text }' }, { status: 400 });
   const out = await router().speak(text, 'hi-IN');
-  if (!out.audio) return NextResponse.json({ provider: 'none', configured: Boolean(process.env.SARVAM_API_KEY) }, { headers: { 'cache-control': 'no-store' } });
+  if (!out.audio) return NextResponse.json({ provider: 'none', error: out.error, configured: Boolean(process.env.SARVAM_API_KEY) }, { headers: { 'cache-control': 'no-store' } });
   return new NextResponse(out.audio, {
     headers: { 'content-type': 'audio/wav', 'cache-control': 'no-store', 'x-speech-provider': out.provider },
   });

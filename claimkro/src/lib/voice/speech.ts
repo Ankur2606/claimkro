@@ -19,6 +19,7 @@ export interface SpeechProvider {
 
 export class SarvamProvider implements SpeechProvider {
   name = 'sarvam';
+  lastError = '';
   constructor(private apiKey: string | undefined) {}
 
   async transcribe(audio: Blob, opts?: { keyterms?: string[]; language?: string }): Promise<Transcript> {
@@ -36,7 +37,10 @@ export class SarvamProvider implements SpeechProvider {
         headers: { 'api-subscription-key': this.apiKey },
         body: form,
       });
-      if (!res.ok) return { text: '', provider: this.name, error: `http_${res.status}` };
+      if (!res.ok) {
+        const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
+        return { text: '', provider: this.name, error: `http_${res.status}${body ? `:${body}` : ''}` };
+      }
       const data = (await res.json()) as { transcript?: string };
       const text = (data.transcript ?? '').trim();
       if (!text) return { text: '', provider: this.name, error: 'empty_transcript' };
@@ -47,14 +51,18 @@ export class SarvamProvider implements SpeechProvider {
   }
 
   async speak(text: string, language = 'hi-IN'): Promise<ArrayBuffer | null> {
-    if (!this.apiKey) return null;
+    if (!this.apiKey) { this.lastError = 'no_api_key'; return null; }
     try {
       const res = await fetch('https://api.sarvam.ai/text-to-speech', {
         method: 'POST',
         headers: { 'api-subscription-key': this.apiKey, 'content-type': 'application/json' },
         body: JSON.stringify({ inputs: [text], target_language_code: language, speaker: 'meera', model: 'bulbul:v2' }),
       });
-      if (!res.ok) return null;
+      if (!res.ok) {
+        const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
+        this.lastError = `http_${res.status}${body ? `:${body}` : ''}`;
+        return null;
+      }
       const data = (await res.json()) as { audios?: string[] };
       const b64 = data.audios?.[0];
       if (!b64) return null;
@@ -86,12 +94,15 @@ export function speechRouter(keys: { sarvam?: string }) {
   return {
     providers: providers.map((p) => p.name),
     /** Speak a line out loud: Sarvam first, then the browser's own voice. */
-    async speak(text: string, language = 'hi-IN'): Promise<{ audio: ArrayBuffer | null; provider: string }> {
+    async speak(text: string, language = 'hi-IN'): Promise<{ audio: ArrayBuffer | null; provider: string; error?: string }> {
+      const reasons: string[] = [];
       for (const p of providers) {
         const out = await p.speak(text, language);
         if (out) return { audio: out, provider: p.name };
+        const reason = (p as unknown as { lastError?: string }).lastError;
+        if (reason) reasons.push(`${p.name}:${reason}`);
       }
-      return { audio: null, provider: 'none' };
+      return { audio: null, provider: 'none', error: reasons.join('|') || 'no_provider_audio' };
     },
     async transcribe(audio: Blob, opts?: { keyterms?: string[]; language?: string }): Promise<Transcript> {
       const errors: string[] = [];
