@@ -6,8 +6,8 @@
    "mid": "PAYTM-MID-8842119"
   },
   "policy": {
-   "insurer": "ICICI Lombard",
-   "policy_no": "IL-SHOP-4417-2026",
+   "insurer": "Sample insurer",
+   "policy_no": "SAMPLE-POLICY-0001",
    "sum_insured_rupees": 800000.0,
    "basis": "sum_insured",
    "forgiveness_pct": 15.0,
@@ -2235,7 +2235,7 @@
  "claim": {
   "claim_id": 1,
   "pack_dir": "/tmp/fx/data/packs/claim-1",
-  "markdown": "# Stock loss evidence pack - Sharma Kirana Store\nGenerated 2026-12-15T22:35:40 (UTC). Assembled by the merchant's assistant, verified by the surveyor.\n\n**Policy** ICICI Lombard IL-SHOP-4417-2026, sum insured Rs 800,000, basis sum_insured, cover 2026-04-01 to 2027-03-31.\n\n**Register value** Rs 1,091,539 (band Rs 869,719 to Rs 1,202,448), basis: highest value in the month, at cost, error band from line confidence.\n\n**Average clause position** stated Rs 800,000 against a register of Rs 1,091,539: shortfall Rs 291,539 (26.71%). On a total loss the merchant carries Rs 150,362 himself.\n\n## Ledger\nPurchases Rs 4,476,022, settlements Rs 3,580,817, 90 days.\n\n| SKU | Shelf | Expected | Variance | Verdict |\n|---|---|---|---|---|\n| SURF-1K | 37 | 75 | -38 | shortfall |\n| AMUL-BTR | 59 | 73 | -14 | shortfall |\n| THUMS-750 | 0 | 110 | -110 | pending |\n| FORT-OIL | 97 | 79 | +18 | unrecorded |\n| MAGGI-70 | 52 | 105 | -53 | shortfall |\n| BRIT-GD | 183 | 151 | +32 | unrecorded |\n| COLG-200 | 47 | 42 | +5 | unrecorded |\n| AASH-ATTA | 60 | 53 | +7 | unrecorded |\n| KURK-90 | 87 | 83 | +4 | match |\n| LAYS-52 | 37 | 39 | -2 | match |\n| PARLEG-80 | 127 | 127 | +0 | match |\n| TATA-SLT | 89 | 89 | +0 | match |\n\n## Checks\n\n| Check | Result | Evidence |\n|---|---|---|\n| money_trail | PASS | 12 of 12 SKUs carry a ledger quantity; purchases Rs 4,476,022 over the window |\n| gst_bill | PASS | 10 of 10 supplier payments carry an invoice reference |\n| live_camera | PASS | every capture in this pack was written by the app at capture time, not uploaded |\n| random_video | SAMPLE | no video captured in this run; the check is wired but has nothing to test |\n| duplicate_image_hash | PASS | 5 distinct sha256 across 5 photos |\n| price_sanity | SAMPLE | unit costs come from the merchant's own purchase lines, so there is no third party price to compare against yet |\n| cover_cap_and_wait | FLAG | register Rs 1,091,539 against cover Rs 800,000 |\n| event_proof | PASS | 5 loss photos, each hashed into the manifest |\n| surveyor_on_flags | FLAG | flagged: cover_cap_and_wait |\n| small_clean_claims_fast | SAMPLE | not a small clean claim, so it takes the standard route |\n\nPrimary action: **Route to surveyor**\n\n## Evidence files\n- `shelf-11-1.png` - shelf_scan, 423,835 bytes, sha256 `d10a3a8e2f942a08...`\n- `shelf-11-2.png` - shelf_scan, 405,948 bytes, sha256 `041132108351bb59...`\n- `shelf-11-3.png` - shelf_scan, 402,835 bytes, sha256 `6088ee9413924dd1...`\n- `loss-20261215223540-1.jpg` - loss_photo, 470,867 bytes, sha256 `e6340f21f420548e...`\n- `loss-20261215223540-2.jpg` - loss_photo, 471,014 bytes, sha256 `2ed43bd35a28f8d3...`\n\n## Surveyor handoff\nThe merchant's own stock and purchase record, assembled before the loss and unchanged after it.\n\n- surveyor appointed within 72 hours of intimation\n- survey report within 30 days of appointment\n- settlement within 30 days of the report\n\nOpen questions, stated rather than assumed:\n- loss cause and date are the surveyor's finding, not this pack's\n- salvage value is not netted here\n- the pack states stock at cost, not at market value\n\n_Paytm assists the merchant under a written mandate and receives nothing from the insurer._",
+  "markdown": "# Stock loss evidence pack - Sharma Kirana Store\nGenerated 2026-12-15T22:35:40 (UTC). Assembled by the merchant's assistant, verified by the surveyor.\n\n**Policy** Sample insurer SAMPLE-POLICY-0001, sum insured Rs 800,000, basis sum_insured, cover 2026-04-01 to 2027-03-31.\n\n**Register value** Rs 1,091,539 (band Rs 869,719 to Rs 1,202,448), basis: highest value in the month, at cost, error band from line confidence.\n\n**Average clause position** stated Rs 800,000 against a register of Rs 1,091,539: shortfall Rs 291,539 (26.71%). On a total loss the merchant carries Rs 150,362 himself.\n\n## Ledger\nPurchases Rs 4,476,022, settlements Rs 3,580,817, 90 days.\n\n| SKU | Shelf | Expected | Variance | Verdict |\n|---|---|---|---|---|\n| SURF-1K | 37 | 75 | -38 | shortfall |\n| AMUL-BTR | 59 | 73 | -14 | shortfall |\n| THUMS-750 | 0 | 110 | -110 | pending |\n| FORT-OIL | 97 | 79 | +18 | unrecorded |\n| MAGGI-70 | 52 | 105 | -53 | shortfall |\n| BRIT-GD | 183 | 151 | +32 | unrecorded |\n| COLG-200 | 47 | 42 | +5 | unrecorded |\n| AASH-ATTA | 60 | 53 | +7 | unrecorded |\n| KURK-90 | 87 | 83 | +4 | match |\n| LAYS-52 | 37 | 39 | -2 | match |\n| PARLEG-80 | 127 | 127 | +0 | match |\n| TATA-SLT | 89 | 89 | +0 | match |\n\n## Checks\n\n| Check | Result | Evidence |\n|---|---|---|\n| money_trail | PASS | 12 of 12 SKUs carry a ledger quantity; purchases Rs 4,476,022 over the window |\n| gst_bill | PASS | 10 of 10 supplier payments carry an invoice reference |\n| live_camera | PASS | every capture in this pack was written by the app at capture time, not uploaded |\n| random_video | SAMPLE | no video captured in this run; the check is wired but has nothing to test |\n| duplicate_image_hash | PASS | 5 distinct sha256 across 5 photos |\n| price_sanity | SAMPLE | unit costs come from the merchant's own purchase lines, so there is no third party price to compare against yet |\n| cover_cap_and_wait | FLAG | register Rs 1,091,539 against cover Rs 800,000 |\n| event_proof | PASS | 5 loss photos, each hashed into the manifest |\n| surveyor_on_flags | FLAG | flagged: cover_cap_and_wait |\n| small_clean_claims_fast | SAMPLE | not a small clean claim, so it takes the standard route |\n\nPrimary action: **Route to surveyor**\n\n## Evidence files\n- `shelf-11-1.png` - shelf_scan, 423,835 bytes, sha256 `d10a3a8e2f942a08...`\n- `shelf-11-2.png` - shelf_scan, 405,948 bytes, sha256 `041132108351bb59...`\n- `shelf-11-3.png` - shelf_scan, 402,835 bytes, sha256 `6088ee9413924dd1...`\n- `loss-20261215223540-1.jpg` - loss_photo, 470,867 bytes, sha256 `e6340f21f420548e...`\n- `loss-20261215223540-2.jpg` - loss_photo, 471,014 bytes, sha256 `2ed43bd35a28f8d3...`\n\n## Surveyor handoff\nThe merchant's own stock and purchase record, assembled before the loss and unchanged after it.\n\n- surveyor appointed within 72 hours of intimation\n- survey report within 30 days of appointment\n- settlement within 30 days of the report\n\nOpen questions, stated rather than assumed:\n- loss cause and date are the surveyor's finding, not this pack's\n- salvage value is not netted here\n- the pack states stock at cost, not at market value\n\n_Paytm assists the merchant under a written mandate and receives nothing from the insurer._",
   "pack": {
    "generated_at": "2026-12-15T22:35:40",
    "merchant": {
@@ -2244,8 +2244,8 @@
     "paytm_mid": "PAYTM-MID-8842119"
    },
    "policy": {
-    "insurer": "ICICI Lombard",
-    "policy_no": "IL-SHOP-4417-2026",
+    "insurer": "Sample insurer",
+    "policy_no": "SAMPLE-POLICY-0001",
     "sum_insured_rupees": 800000.0,
     "basis": "sum_insured",
     "forgiveness_band": 0.15,
@@ -2492,8 +2492,8 @@
    "mid": "PAYTM-MID-8842119"
   },
   "policy": {
-   "insurer": "ICICI Lombard",
-   "policy_no": "IL-SHOP-4417-2026",
+   "insurer": "Sample insurer",
+   "policy_no": "SAMPLE-POLICY-0001",
    "sum_insured_rupees": 800000.0,
    "basis": "sum_insured",
    "forgiveness_pct": 15.0,
@@ -4667,8 +4667,8 @@
   ],
   "settlement_total_paise": 358081683,
   "policy": {
-   "insurer": "ICICI Lombard",
-   "policy_no": "IL-SHOP-4417-2026",
+   "insurer": "Sample insurer",
+   "policy_no": "SAMPLE-POLICY-0001",
    "sum_insured_paise": 80000000,
    "starts_on": "2026-04-01 00:00:00",
    "ends_on": "2027-03-31 00:00:00",

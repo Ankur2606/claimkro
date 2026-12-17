@@ -43,8 +43,8 @@ const shop = await db.merchant.create({ data: { ownerId: user.id, name: 'Sharma 
 await db.policy.create({
   data: {
     merchantId: shop.id,
-    insurer: 'ICICI Lombard',
-    policyNo: 'IL-SHOP-4417-2026',
+    insurer: 'Sample insurer',
+    policyNo: 'SAMPLE-POLICY-0001',
     sumInsured: 80_000_000,
     startsOn: new Date('2026-04-01'),
     endsOn: new Date('2027-03-31'),

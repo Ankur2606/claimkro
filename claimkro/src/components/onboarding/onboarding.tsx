@@ -421,11 +421,11 @@ export function Onboarding({
             <div className={styles.fields}>
               <label className={styles.field}>
                 <span>Insurer</span>
-                <input value={insurer} onChange={(e) => setInsurer(e.target.value)} placeholder="ICICI Lombard" />
+                <input value={insurer} onChange={(e) => setInsurer(e.target.value)} placeholder="Name on your policy schedule" />
               </label>
               <label className={styles.field}>
                 <span>Policy number</span>
-                <input value={policyNo} onChange={(e) => setPolicyNo(e.target.value)} placeholder="IL-SHOP-4417-2026" />
+                <input value={policyNo} onChange={(e) => setPolicyNo(e.target.value)} placeholder="As printed on the schedule" />
               </label>
               <label className={styles.field}>
                 <span>Sum insured, in rupees</span>

@@ -49,7 +49,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
       body:
         'Five frames at the counter. Each frame is fingerprinted before it leaves the phone, so the photograph a line came from can be proved later.',
       src: '/shots/ck-sweep.webp',
-      alt: 'The ClaimKro shelf sweep screen: add frames by camera, upload or video still, up to five non-overlapping frames.',
+      alt: 'The ClaimKro shelf sweep screen: add frames by camera, upload or video still, up to five frames that do not overlap.',
       cap: 'Shelf sweep, the deployed app.',
     },
     {
@@ -115,11 +115,11 @@ export function Landing({ figures }: { figures: LandingFigures }) {
         <section className="ckl-wrap ckl-hero">
           <div className="ckl-hero-grid">
             <div className="ckl-hero-copy">
-              <p className="ckl-label">Paytm Build for India · Theme 4</p>
+              <p className="ckl-label">Paytm Build for India · Theme 4.3</p>
               <h1 className="ckl-h1">The sum insured is a guess.</h1>
               <p className="ckl-lede">
-                ClaimKro photographs the shelf, prices the stock at what the supplier charged, and prints what the
-                cover on file would actually pay.
+                ClaimKro photographs the shelf, prices the stock at what the supplier charged, and shows how much
+                of that stock the cover on file leaves out.
               </p>
               <div className="ckl-hero-actions">
                 <a className="ckl-btn" href="/api/auth/demo?next=/app">
@@ -159,7 +159,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
               <span className="ckl-strip-value ckl-num">{figures.captures}</span>
               <span className="ckl-strip-name">Frames per sweep</span>
               <span className="ckl-strip-note">
-                The capture screen allows up to five non-overlapping frames. A clip contributes one still.
+                The capture screen allows up to five frames that do not overlap. A clip contributes one still.
               </span>
             </div>
             <div className="ckl-strip-cell">
@@ -304,7 +304,7 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                 <h2 className="ckl-h2">One sweep, four states of the same record.</h2>
                 <p className="ckl-body">
                   The photographs become lines, the lines become a register, the register becomes the comparison.
-                  Nothing on the way is typed in by hand.
+                  The owner only confirms the lines the reader is unsure of; prices come from the supplier payments.
                 </p>
               </div>
             </div>

@@ -68,7 +68,7 @@ export function claimPdf(input: {
   doc.gap(2);
   doc.row('Product · count × unit cost', 'Amount', { size: 8.5, bold: true, color: muted });
   for (const line of claim.lines) {
-    doc.row(`${line.name} · ${line.qty} × ${money(line.unitCostPaise)}`, money(line.amountPaise), { size: 10 });
+    doc.row(`${line.name} · ${line.qty} × ${money(line.unitCostPaise)}${line.claimedQty&&line.claimedQty>line.qty?` (${line.claimedQty} claimed, ${line.claimedQty-line.qty} not on the record)`:''}`, money(line.amountPaise), { size: 10 });
   }
   doc.rule([0.62, 0.66, 0.72], 0.8, 4);
   doc.row(`${claim.lines.length} ${claim.lines.length === 1 ? 'product' : 'products'} at supplier cost`, money(claim.estimatePaise), { size: 10, bold: true });

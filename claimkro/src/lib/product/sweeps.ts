@@ -160,7 +160,9 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    await event(db,id,stage,'done',`${read.groups.length} stock line${read.groups.length===1?'':'s'} after grouping identical packs, in ${(read.ms/1000).toFixed(1)}s · ${read.reader==='model'?read.modelName||'vision model':'sample-only pixel detector'}.`,frameId);
    // Every round writes its own line, with the model and the argument, so a
    // reader of the trace sees the disagreement rather than a summary of it.
-   for(const r of read.rounds) await event(db,id,r.step==='critic'?'Critic pass':r.step==='re-read'?'Re-read after criticism':r.step==='fallback'?'Backup reader':'Read frame',r.step==='skip'?'skipped':'done',r.step==='critic'?`sha:${frame.sha256} · round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`:`round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`,frameId);
+   // The reader's rounds are already finished here, so they go in one insert
+   // rather than one database round trip each.
+   if(read.rounds.length)await db.productTrace.createMany({data:read.rounds.map(r=>({sweepId:id,frameId,stage:r.step==='critic'?'Critic pass':r.step==='re-read'?'Re-read after criticism':r.step==='fallback'?'Backup reader':'Read frame',outcome:r.step==='skip'?'skipped':'done',detail:r.step==='critic'?`sha:${frame.sha256} · round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`:`round ${r.round} · ${r.provider} ${r.model} · ${r.detail}`}))});
    const safe=read.groups.filter(g=>!scanText(`${g.name} ${g.brand}`).quarantined);
    const quarantined=read.groups.length-safe.length;
    if(read.groups.length)await event(db,id,'Check shelf text','done',quarantined?`${quarantined} instruction-shaped line${quarantined===1?' was':'s were'} excluded.`:'No instruction-shaped text found in the returned shelf labels.',frameId);

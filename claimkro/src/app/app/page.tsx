@@ -19,8 +19,19 @@ export default async function Dashboard(){
    const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true}}):null;
    // The stock list under the tabs: what the last sweep counted, with the packet's
    // own colour from the catalogue so the row has a thumbnail that is not a photo.
-   const stockRows=last?await db.stockLine.findMany({where:{scanId:last.id},orderBy:[{qty:'desc'},{id:'asc'}],take:40,select:{id:true,skuCode:true,qty:true,unitCost:true,held:true}}):[];
-   const items=stockRows.map(row=>{const sku=BY_CODE[row.skuCode];return {id:row.id,code:row.skuCode,name:sku?.name??row.skuCode,pack:sku?.pack??'',colour:sku?.labelRgb??'var(--ck-border)',qty:row.qty,unitCost:row.unitCost,held:row.held};});
+   const stockRows=last?await db.stockLine.findMany({where:{scanId:last.id},orderBy:[{qty:'desc'},{id:'asc'}],take:400,select:{id:true,skuCode:true,qty:true,unitCost:true,held:true}}):[];
+   // A sweep stores one line per product per bay, so the same packet seen on two
+   // shelves came back as two rows. The home list is one row per product, with
+   // the counts added together, like the claim register.
+   const merged=new Map<string,{id:string;skuCode:string;qty:number;pricedQty:number;value:number;held:boolean}>();
+   for(const row of stockRows){
+     const priced=row.unitCost>0&&!row.held;
+     const seen=merged.get(row.skuCode)??{id:row.id,skuCode:row.skuCode,qty:0,pricedQty:0,value:0,held:false};
+     seen.qty+=row.qty;seen.held=seen.held||row.held;
+     if(priced){seen.pricedQty+=row.qty;seen.value+=row.qty*row.unitCost;}
+     merged.set(row.skuCode,seen);
+   }
+   const items=[...merged.values()].sort((a,b)=>b.qty-a.qty||a.skuCode.localeCompare(b.skuCode)).map(row=>{const sku=BY_CODE[row.skuCode];return {id:row.id,code:row.skuCode,name:sku?.name??row.skuCode,pack:sku?.pack??'',colour:sku?.labelRgb??'var(--ck-border)',qty:row.qty,pricedQty:row.pricedQty,value:row.value,unitCost:row.pricedQty?Math.round(row.value/row.pricedQty):0,held:row.held};});
    const sweep=last?.valuation?{id:last.id,runId:saved?.id??null,reference:saved?.status==='reference',date:dateLong(last.capturedAt),at:last.capturedAt.toISOString(),register:last.valuation.registerValue,photos:last.photos,lines:last._count.lines,cover:last.valuation.statedCover||null}:null;
    // Two sweeps can land on the same day, and a bare "16 Dec" twice on the axis
    // reads as a mistake. trendLabels keeps every point's label distinct.
@@ -29,7 +40,7 @@ export default async function Dashboard(){
    const trend=points.map((point,index)=>({date:labels[index],register:point.register,cover:point.cover}));
    const cumulative=(kind:'out'|'in')=>{let subtotal=0;return [...money.rows].reverse().filter(r=>r.kind===kind).map(r=>(subtotal+=kind==='out'?-r.amount:r.amount));};
    return <WorkspaceShell bare active="/app" title={shop.name} label={sample?'Sample workspace':'Shop dashboard'} detail={sample?'Sample supplier and settlement records. Your sweeps and claim files here are private tests.':shop.city}>
-    <ProductDashboard shopName={shop.name} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state,outcome:claim.outcome,paid:claim.outcomePaise}:null} money={{paid:money.paid,in:money.in,payments:money.payments,settlements:money.settlements,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
+    <ProductDashboard shopName={shop.name} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state,outcome:claim.outcome,paid:claim.outcomePaise}:null} money={{paid:money.paid,in:money.in,payments:money.paymentCount+money.settlementCount,settlements:money.settlements,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
    </WorkspaceShell>;
  }catch(error){if(error instanceof ProductError){if(error.status===401)redirect('/signin');if(error.status===409)redirect('/start/merchant');}throw error;}
 }

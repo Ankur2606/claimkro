@@ -32,7 +32,7 @@ export async function createWorkspace(db:PrismaClient,userId:string,input:{mode:
       const payments:{id:string;merchantId:string;supplier:string;amount:number;utr:string;paidAt:Date;note:string;lines:typeof LEDGER.purchaseLines}[]=[];
       for(const [i,[date,lines]] of [...entries.entries()].entries()){
         const amount=lines.reduce((sum,l)=>sum+l.qty*l.unitCostPaise,0);
-        if(amount>0)payments.push({id:randomUUID(),merchantId:merchant.id,supplier:`Sample supplier ${(i%3)+1}`,amount,utr:`SAMPLE-${merchant.id}-${i+1}`,paidAt:new Date(date.replace(' ','T')+'+05:30'),note:'Reconciled five-bay sample ledger (individual packs)',lines});
+        if(amount>0)payments.push({id:randomUUID(),merchantId:merchant.id,supplier:[`Gupta Traders (sample)`,`Malwa Wholesale (sample)`,`Shree Distributors (sample)`][i%3],amount,utr:`SAMPLE-${merchant.id}-${i+1}`,paidAt:new Date(date.replace(' ','T')+'+05:30'),note:'Reconciled five-bay sample ledger (individual packs)',lines});
       }
       if(payments.length){
         await tx.supplierPayment.createMany({data:payments.map(({lines,...row})=>row)});
