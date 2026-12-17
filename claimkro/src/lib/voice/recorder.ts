@@ -34,6 +34,7 @@ export class SweepRecorder {
   private recycleTimer: number | null = null;
   private raf = 0;
   private speaking = false;
+  private spoke = false;
   private silenceStart = 0;
   private speechStart = 0;
   private opts: Required<Omit<RecorderOptions, 'onClip' | 'onLevel'>> & RecorderOptions;
@@ -88,6 +89,7 @@ export class SweepRecorder {
     const loud = level > 0.02;
     if (loud && !this.speaking && now - this.speechStart > this.opts.onsetMs) {
       this.speaking = true;
+      this.spoke = true;
       this.speechStart = now;
       this.silenceStart = 0;
     }
@@ -109,10 +111,14 @@ export class SweepRecorder {
     this.silenceStart = 0;
     const chunks = this.chunks.slice();
     this.chunks = [];
+    this.spoke = false;
     if (chunks.length) this.opts.onClip(new Blob(chunks, { type: pickMime() || 'audio/webm' }));
   }
 
   stop() {
+    // A person taps stop because they think they have finished. Post what they
+    // said before tearing the recorder down, and stay quiet if they said nothing.
+    if (this.spoke) this.close();
     cancelAnimationFrame(this.raf);
     if (this.recycleTimer) window.clearInterval(this.recycleTimer);
     this.recorder?.stop();
