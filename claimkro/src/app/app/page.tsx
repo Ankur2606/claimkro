@@ -1,4 +1,6 @@
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { readAnySession } from '@/lib/auth/session';
 import { productAccess, ProductError } from '@/lib/product/access';
 import { dateLong,loadMoneyTrail,trendLabels } from '@/lib/product/money-trail';
 import { WorkspaceShell } from '@/components/product/shell';
@@ -7,6 +9,10 @@ import { BY_CODE } from '@/lib/domain/catalog';
 export const dynamic='force-dynamic';
 export const metadata={title:'Dashboard · ClaimKro'};
 export default async function Dashboard(){
+ // A visitor who is not signed in is sent to the door before anything else runs.
+ // This used to be decided inside the catch below, and a request with no session
+ // answered with the not-found page instead of the door.
+ if(!readAnySession(cookies()))redirect('/signin');
  try{
    const access=await productAccess();const {db,shop,sample}=access;
    // Three at a time, which is what the pooler's per-instance limit allows. The
