@@ -69,8 +69,8 @@ console.log('matched share', check.matchedShare, 'unexplained', check.unexplaine
 const ledger = {
   merchant: { name: 'Sharma Kirana', city: 'Bhopal', mid: 'CLM900123' },
   policy: {
-    insurer: 'ICICI Lombard',
-    policyNo: 'IL-SHOP-4417-2026',
+    insurer: 'Sample insurer',
+    policyNo: 'SAMPLE-POLICY-0001',
     sumInsuredPaise: 800000,
     forgiveness: 0.15,
     startsOn: '2026-04-01',

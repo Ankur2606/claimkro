@@ -100,7 +100,7 @@ export const COPY = {
     h: 'The policy stays the same. It stops being a guess.',
     primary: 'Open the demo shop',
     secondary: 'Read the policy',
-    note: 'Built for the Paytm Build for India AI Hackathon, Theme 4. Nothing here is submitted to Paytm yet.',
+    note: 'Built for the Paytm Build for India AI Hackathon, Theme 4.3. Nothing here is submitted to Paytm yet.',
   },
 
   footer: {

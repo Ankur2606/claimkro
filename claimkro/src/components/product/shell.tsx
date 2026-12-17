@@ -18,5 +18,5 @@ export function WorkspaceHeader({active}:{active:string}){return <header classNa
 export function WorkspaceShell({active,title,label,detail,bare,compact,children}:{active:string;title:string;label:string;detail?:string;bare?:boolean;compact?:boolean;children:React.ReactNode}){
  // `bare` is for a screen that draws its own heading, so the shop name is not
  // printed twice: once by the shell and once by the screen.
- return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active={active}/><main className={s.content} style={{marginTop:bare?18:30}}>{!bare&&<><p className={s.eyebrow}>{label}</p><h1 className={compact?`${s.hero} ${s.titleCompact}`:s.hero} style={compact?{maxWidth:'none'}:{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>{title}</h1>{detail&&<p className={s.lead}>{detail}</p>}</>}{children}</main></div>;
+ return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active={active}/><main className={s.content} style={{marginTop:bare?18:30}}>{!bare&&<><p className={s.eyebrow}>{label}</p><h1 className={compact?`${s.hero} ${s.titleCompact}`:s.hero} style={compact?{maxWidth:'none'}:{fontSize:'clamp(32px,4.5vw,48px)',maxWidth:'none'}}>{title}</h1>{detail&&<p className={s.lead}>{detail}</p>}</>}{children}</main></div>;
 }

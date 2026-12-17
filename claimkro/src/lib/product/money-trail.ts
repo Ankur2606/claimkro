@@ -42,5 +42,8 @@ export async function loadMoneyTrail({db,shop}:Access,limit=30){
  const outRows=combined.filter(row=>row.kind==='out');
  const inRows=combined.filter(row=>row.kind==='in');
  const total=(list:typeof combined)=>list.reduce((sum,row)=>sum+row.amount,0);
- return {rows:combined.map(row=>({...row,date:dateLong(row.at),short:dateShort(row.at),at:row.at.toISOString(),day:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(row.at)})),paid:total(outRows),in:total(inRows),payments:outRows.length,settlements:inRows.length};
+ return {rows:combined.map(row=>({...row,date:dateLong(row.at),short:dateShort(row.at),at:row.at.toISOString(),day:new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(row.at)})),paid:total(outRows),in:total(inRows),payments:outRows.length,settlements:inRows.length,
+  // Every supplier payment on file, not only the ones this list shows, so a count
+  // on another screen agrees with the full Money page.
+  paymentCount:paid._count,settlementCount:settled._count};
 }

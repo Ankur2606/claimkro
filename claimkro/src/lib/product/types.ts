@@ -18,7 +18,7 @@ export type ProductCheck={label:string;outcome:'pass'|'review'|'not-checked'|'no
 export type ProductClaimView={
   id:string;state:'draft'|'needs_review'|'sealed';lossType:string;lossDate:string;estimatePaise:number;coverCeiling:number|null;createdAt:string;sealedAt:string|null;digest:string|null;
   outcome:'paid'|'part'|'rejected'|'open'|null;outcomePaise:number|null;outcomeAt:string|null;outcomeNote:string|null;outcomeRecordedAt:string|null;
-  lines:{skuCode:string;name:string;qty:number;unitCostPaise:number;amountPaise:number}[];
+  lines:{skuCode:string;name:string;qty:number;unitCostPaise:number;amountPaise:number;claimedQty?:number}[];
   checks:ProductCheck[];
   summary:{scanId:string;registerPaise:number;coverPaise:number|null;policyNo:string|null};
   location:import('./location').ClaimLocation|null;

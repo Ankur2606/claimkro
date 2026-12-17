@@ -68,9 +68,18 @@ function b64url(input: string): string {
   return Buffer.from(input, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+/**
+ * A bare address shows in the inbox as the Gmail account's own name. Give it the
+ * product's name, so the sign-in mail reads as from ClaimKro. GMAIL_SENDER may
+ * already carry a name ("Name <addr>"), which is kept as it is.
+ */
+function named(from: string): string {
+  return from.includes('@') && !from.includes('<') ? `ClaimKro <${from.trim()}>` : from;
+}
+
 function message(from: string, to: string, subject: string, body: string): string {
   const headers = [
-    `From: ${from}`,
+    `From: ${named(from)}`,
     `To: ${to}`,
     `Subject: ${subject}`,
     'MIME-Version: 1.0',
@@ -162,7 +171,7 @@ async function sendOverSmtp(way: Smtp | LocalSmtp, to: string, mail: { subject: 
     const post = nodemailer.createTransport(way.kind==='local-smtp'
       ? {host:'127.0.0.1',port:way.port,secure:false,ignoreTLS:true}
       : {host:'smtp.gmail.com',port:465,secure:true,auth:{user:way.user,pass:way.pass},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:15000});
-    await post.sendMail({ from: way.from, to, subject: mail.subject, text: mail.body });
+    await post.sendMail({ from: named(way.from), to, subject: mail.subject, text: mail.body });
     recent.set(to.toLowerCase(), { at: Date.now() });
     sentThisHour.push(Date.now());
     return { sent: true };

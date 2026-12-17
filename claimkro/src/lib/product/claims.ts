@@ -64,10 +64,8 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
    const src=registerLines.get(skuCode),qty=l?.qty;
    if(!src||used.has(skuCode)||typeof qty!=='number'||!Number.isInteger(qty)||qty<1||qty>10000)throw new ProductError('Use a whole quantity for each listed product, one row per product.',400);
    used.add(skuCode);
-   return {skuCode,qty,name:src.name,unitCostPaise:src.unitCostPaise,amountPaise:Math.round(src.stockValuePaise*qty/src.qty)};
+   return {skuCode,qty,name:src.name,unitCostPaise:src.unitCostPaise,amountPaise:0};
  });
- const estimatePaise=lines.reduce((n,l)=>n+l.amountPaise,0);
- if(estimatePaise<=0||estimatePaise>MAX_PAISA)throw new ProductError('The damaged stock cost is outside the range we can record.',400);
  const [scan,policy,recent,point,sweepFrames]=await Promise.all([
    db.scan.findFirst({where:{id:scanId,merchantId:shop.id},select:{capturedAt:true,photoHashes:true}}),
    db.policy.findFirst({where:{merchantId:shop.id,startsOn:{lte:new Date(`${lossDate}T00:00:00.000Z`)},endsOn:{gte:new Date(`${lossDate}T00:00:00.000Z`)}},orderBy:{createdAt:'desc'},select:{sumInsured:true,policyNo:true}}),
@@ -86,7 +84,20 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  const reused=photos.filter(p=>known.has(p.sha256));
  const duplicate=new Set(photos.map(p=>p.sha256)).size<photos.length;
  const bought=new Map<string,number>();for(const p of purchases)bought.set(p.skuCode,(bought.get(p.skuCode)??0)+p.qty*(sample?1:(BY_CODE[p.skuCode]?.unitsPerCarton??1)));
- const excess=lines.filter(l=>l.qty>(registerLines.get(l.skuCode)?.qty??0)+(bought.get(l.skuCode)??0));
+ // A claim never prices more packs than the record supports: what the sweep
+ // counted plus what was documented as bought since. Anything above that is kept
+ // on the line as claimed, flagged for review, and left out of the estimate and
+ // the upper limit, so the file cannot pay out on stock nobody recorded.
+ const supported=(skuCode:string)=>(registerLines.get(skuCode)?.qty??0)+(bought.get(skuCode)??0);
+ const excess=lines.filter(l=>l.qty>supported(l.skuCode));
+ for(const l of lines){
+   const src=registerLines.get(l.skuCode)!;
+   const allowed=Math.min(l.qty,supported(l.skuCode));
+   if(allowed<l.qty){l.claimedQty=l.qty;l.qty=allowed;}
+   l.amountPaise=Math.round(src.stockValuePaise*l.qty/src.qty);
+ }
+ const estimatePaise=lines.reduce((n,l)=>n+l.amountPaise,0);
+ if(estimatePaise<=0||estimatePaise>MAX_PAISA)throw new ProductError('The damaged stock cost is outside the range we can record.',400);
  const coverCeiling=policy?Math.min(estimatePaise,policy.sumInsured):null;
  const shopPoint:ShopPoint|null=point&&point.enrolledLat!==null&&point.enrolledLon!==null?{lat:point.enrolledLat,lon:point.enrolledLon,radiusM:point.radiusM,pointVersion:point.pointVersion,verificationMethod:point.verificationMethod as ShopPoint['verificationMethod'],label:point.addressLabel,declaredAddress:point.declaredAddress}:null;
  // The sweep's own frames carry what was frozen at capture; nothing is
@@ -96,7 +107,7 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  const lossMeasured=lossMeasures.find(m=>m.measured)??lossMeasures[0]??null;
  const location=buildClaimLocation(measuredFrames,lossMeasured?{measured:lossMeasured.measured,insideRadius:lossMeasured.insideRadius,distanceToShopM:lossMeasured.distanceToShopM,accuracyM:lossMeasured.accuracyM,reason:lossMeasured.reason,permissionState:lossMeasured.permissionState,createdAt:new Date()}:null,shopPoint);
  const checks:ProductCheck[]=[
-  {label:'Recorded quantities',outcome:excess.length?'review':'pass',detail:excess.length?excess.map(l=>`${l.name}: ${l.qty} claimed, ${registerLines.get(l.skuCode)?.qty??0} counted and ${bought.get(l.skuCode)??0} documented since.`).join(' '):'The requested quantities are supported by the saved register and subsequent imported purchase lines.'},
+  {label:'Recorded quantities',outcome:excess.length?'review':'pass',detail:excess.length?excess.map(l=>`${l.name}: ${l.claimedQty} claimed, ${registerLines.get(l.skuCode)?.qty??0} counted and ${bought.get(l.skuCode)??0} documented since. Only ${l.qty} ${l.qty===1?'is':'are'} priced; the other ${(l.claimedQty??l.qty)-l.qty} ${(l.claimedQty??l.qty)-l.qty===1?'is':'are'} left out of the estimate and the upper limit.`).join(' '):'The requested quantities are supported by the saved register and subsequent imported purchase lines.'},
   {label:'Photograph fingerprints',outcome:reused.length||duplicate?'review':'pass',detail:reused.length?`${reused.length} loss photo${reused.length===1?' matches':'s match'} a stored shelf frame exactly.`:duplicate?'The same loss image is attached twice.':'No exact file match among these photos or against stored shelf frames. This does not verify when the loss occurred.'},
   {label:'Damage at supplier cost',outcome:estimatePaise>source.registerPaise?'review':'pass',detail:estimatePaise>source.registerPaise?'The damage estimate exceeds the stock value on the selected sweep. Review it before exporting.':'The estimate is within the selected register. It uses stored supplier unit costs, not prices submitted in the claim.'},
   {label:'Policy on date of loss',outcome:policy?'pass':'review',detail:policy?'A policy entered in this workspace covers the loss date in its recorded term. This is not insurer verification.':'No policy in this workspace covers the recorded date. No cover limit was calculated.'},
