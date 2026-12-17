@@ -18,9 +18,9 @@ export type ProductCheck={label:string;outcome:'pass'|'review'|'not-checked'|'no
 export type ProductClaimView={
   id:string;state:'draft'|'needs_review'|'sealed';lossType:string;lossDate:string;estimatePaise:number;coverCeiling:number|null;createdAt:string;sealedAt:string|null;digest:string|null;
   outcome:'paid'|'part'|'rejected'|'open'|null;outcomePaise:number|null;outcomeAt:string|null;outcomeNote:string|null;outcomeRecordedAt:string|null;
-  lines:{skuCode:string;name:string;qty:number;unitCostPaise:number;amountPaise:number;claimedQty?:number}[];
+  lines:{skuCode:string;name:string;qty:number;unitCostPaise:number;amountPaise:number;claimedQty?:number;photoDamaged?:number}[];
   checks:ProductCheck[];
-  summary:{scanId:string;registerPaise:number;coverPaise:number|null;policyNo:string|null};
+  summary:{scanId:string;registerPaise:number;coverPaise:number|null;policyNo:string|null;lossVision?:import('./loss-vision').LossVision};
   location:import('./location').ClaimLocation|null;
   photos:{id:string;name:string;sha256:string;imageUrl:string;measured:boolean|null;distanceToShopM:number|null;accuracyM:number|null;permissionState:string|null}[];
 };

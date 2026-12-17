@@ -4,6 +4,7 @@ import { BY_CODE } from '@/lib/domain/catalog';
 import { ProductError,type Access } from './access';
 import { parseEncodedFrame } from './encoded-frame';
 import { buildClaimLocation, locationChecks, measure, parseFix, type ClaimLocation, type MeasuredFrame, type ShopPoint } from './location';
+import { photoDamagedFor, readLossPhoto, type LossVision } from './loss-vision';
 import type { ClaimSource, ProductCheck, ProductClaimView } from './types';
 
 export const LOSS_TYPES=['Fire','Flood','Other'] as const;
@@ -93,6 +94,10 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
    used.add(skuCode);
    return {skuCode,qty,name:src.name,unitCostPaise:src.unitCostPaise,amountPaise:0};
  });
+ // The photo is read once, here, while the rest of the claim is being assembled.
+ // It answers one question and cannot block: every failure comes back as
+ // cannot_tell, which caps nothing and is reported as not measured.
+ const visionPromise=readLossPhoto(photos[0].image,'image/png',{lossType:lossType as string,claimed:lines.map(l=>({name:l.name,qty:l.qty}))});
  const [scan,policy,recent,point,sweepFrames]=await Promise.all([
    db.scan.findFirst({where:{id:scanId,merchantId:shop.id},select:{capturedAt:true,photoHashes:true}}),
    db.policy.findFirst({where:{merchantId:shop.id,startsOn:{lte:new Date(`${lossDate}T00:00:00.000Z`)},endsOn:{gte:new Date(`${lossDate}T00:00:00.000Z`)}},orderBy:{createdAt:'desc'},select:{sumInsured:true,policyNo:true}}),
@@ -117,10 +122,21 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  // the upper limit, so the file cannot pay out on stock nobody recorded.
  const supported=(skuCode:string)=>(registerLines.get(skuCode)?.qty??0)+(bought.get(skuCode)??0);
  const excess=lines.filter(l=>l.qty>supported(l.skuCode));
+ const vision:LossVision=await visionPromise;
+ // The cap is the smallest of three numbers: what he claimed, what the register
+ // supports, and what the photograph shows damaged. A photo that could not be
+ // read is not a zero, so it drops out of the minimum entirely.
  for(const l of lines){
    const src=registerLines.get(l.skuCode)!;
-   const allowed=Math.min(l.qty,supported(l.skuCode));
-   if(allowed<l.qty){l.claimedQty=l.qty;l.qty=allowed;}
+   const claimedQty=l.qty;
+   const seen=vision.verdict==='cannot_tell'?null:photoDamagedFor(l,vision);
+   // A line the reader did not identify is not capped by the photo. The reader is
+   // looking at a shelf, not at a stock list: it can see damage without being able
+   // to name which atta is which, and that must never price the line at zero.
+   const photoCap=seen&&seen.matched?seen.damaged:null;
+   if(photoCap!==null)l.photoDamaged=photoCap;
+   const allowed=Math.min(claimedQty,supported(l.skuCode),photoCap===null?Number.MAX_SAFE_INTEGER:photoCap);
+   if(allowed<claimedQty){l.claimedQty=claimedQty;l.qty=allowed;}
    l.amountPaise=Math.round(src.stockValuePaise*l.qty/src.qty);
  }
  const estimatePaise=lines.reduce((n,l)=>n+l.amountPaise,0);
@@ -136,13 +152,26 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  const checks:ProductCheck[]=[
   {label:'Recorded quantities',outcome:excess.length?'review':'pass',detail:excess.length?excess.map(l=>`${l.name}: ${l.claimedQty} claimed, ${registerLines.get(l.skuCode)?.qty??0} counted and ${bought.get(l.skuCode)??0} documented since. Only ${l.qty} ${l.qty===1?'is':'are'} priced; the other ${(l.claimedQty??l.qty)-l.qty} ${(l.claimedQty??l.qty)-l.qty===1?'is':'are'} left out of the estimate and the upper limit.`).join(' '):'The requested quantities are supported by the saved register and subsequent imported purchase lines.'},
   {label:'Photograph fingerprints',outcome:reused.length||duplicate?'review':'pass',detail:reused.length?`${reused.length} loss photo${reused.length===1?' matches':'s match'} a stored shelf frame exactly.`:duplicate?'The same loss image is attached twice.':'No exact file match among these photos or against stored shelf frames. This does not verify when the loss occurred.'},
+  (()=>{
+   const seen=vision.verdict==='cannot_tell'?[]:lines.map(l=>({line:l,seen:photoDamagedFor(l,vision)}));
+   const named=seen.filter(x=>x.seen.matched);
+   const short=named.filter(x=>x.seen.damaged<(x.line.claimedQty??x.line.qty));
+   const counts=lines.map(l=>`${l.name}: ${typeof l.photoDamaged==='number'?l.photoDamaged:'not identified'}${typeof l.photoDamaged==='number'?` of ${l.claimedQty??l.qty}`:''}`).join('; ');
+   const outcome=vision.verdict==='cannot_tell'?'not-measured':vision.verdict==='no'?'review':short.length?'review':'pass';
+   const detail=vision.verdict==='cannot_tell'
+     ?`The photo was not measured, so it neither supports nor limits this claim. ${vision.reason}`
+     :vision.verdict==='no'
+     ?`The photo shows no damage consistent with the declared loss type, so nothing in it supports the claim. ${counts}. The reader's words: ${vision.reason}`
+     :`${counts}. ${short.length?`The photo shows fewer damaged than claimed, so only what it shows is priced.`:'The photo covers the claimed lines.'} ${named.length?'':'The reader could see damage but could not name the claimed items individually, so the per item counts capped nothing.'} The reader's words: ${vision.reason}`;
+   return {label:'Loss shown in the photo',outcome,detail};
+  })(),
   {label:'Damage at supplier cost',outcome:estimatePaise>source.registerPaise?'review':'pass',detail:estimatePaise>source.registerPaise?'The damage estimate exceeds the stock value on the selected sweep. Review it before exporting.':'The estimate is within the selected register. It uses stored supplier unit costs, not prices submitted in the claim.'},
   {label:'Policy on date of loss',outcome:policy?'pass':'review',detail:policy?'A policy entered in this workspace covers the loss date in its recorded term. This is not insurer verification.':'No policy in this workspace covers the recorded date. No cover limit was calculated.'},
   ...locationChecks(location),
   {label:'Insurer decision',outcome:'not-checked',detail:'This app does not check exclusions, deductibles, policy wording or payout eligibility, and sends nothing to an insurer.'},
  ];
  const state=checks.some(c=>c.outcome==='review')?'needs_review':'draft';
- const summary={scanId,registerPaise:source.registerPaise,coverPaise:policy?.sumInsured??null,policyNo:policy?.policyNo??null};
+ const summary={scanId,registerPaise:source.registerPaise,coverPaise:policy?.sumInsured??null,policyNo:policy?.policyNo??null,lossVision:vision};
  const photoRows=photos.map((p,i)=>({name:p.name,sha256:p.sha256,image:p.image,lat:lossMeasures[i]?.lat??null,lon:lossMeasures[i]?.lon??null,accuracyM:lossMeasures[i]?.accuracyM??null,fixAgeMs:lossMeasures[i]?.fixAgeMs??null,permissionState:lossMeasures[i]?.permissionState??null,measured:lossMeasures[i]?.measured??false,distanceToShopM:lossMeasures[i]?.distanceToShopM??null}));
  try{
    // Three round trips, not six. The row and its photos used to go in as one

@@ -39,6 +39,32 @@ Three diagrams, drawn from the code in this build. A node or a check that is not
 
 The browser routes, the route handlers, Postgres, the vision model and the payment ledger, in the order a sweep and a claim take.
 
+### Every model in the product
+
+Three model calls exist in this build. Each one reads something and reports what
+it saw. None of them decides money, and none of them decides whether the event
+happened.
+
+| Where it runs | Model | What it is allowed to do | What it is not allowed to do |
+| --- | --- | --- | --- |
+| Sweep reader, one call per shelf photo (src/lib/harness/read-photo.ts) | `gemini-3.1-flash-lite` by default, `PRODUCT_VISION_MODEL` overrides; a second pass by `gemini-2.5-flash` (`HARNESS_CRITIC_MODEL`) through the same Google endpoint, with an OpenAI-shaped fallback provider when `FALLBACK_API_KEY` is set | Place groups of identical packs: shape, colour, row, how many stand together. Name a brand only if it can be read. | Price anything, name a product as fact, or decide a line is accepted. |
+| Catalogue ranking, once per sweep (src/lib/harness/semantic.ts) | An embedding model over the shop's own catalogue | Order the catalogue's existing codes against the words the reader produced, so a miss becomes a question. | Return a code the catalogue does not hold, invent a price, or gate a sweep. Every failure falls back to literal name and colour matching. |
+| Loss photo check, once per claim (src/lib/product/loss-vision.ts) | `gemini-2.5-flash` by default, `PRODUCT_LOSS_MODEL` overrides, same fallback provider | Answer whether the photo shows damaged stock consistent with the declared loss type (yes / no / cannot tell), how many of each claimed item look damaged with a confidence, and one line saying why. | Price anything, rule on whether a flood or fire happened, or block a claim. No key, a timeout, a refused request or an unparseable answer all come back as cannot tell, which caps nothing. |
+
+What code decides instead, in every case: the catalogue match and the supplier
+cost (`src/lib/harness/register.ts`), the valuation arithmetic
+(`src/lib/harness/valuation.ts`), the claim's six checks and every sentence in
+them (`src/lib/product/claims.ts`, `src/lib/product/location.ts`), the three way
+cap on a claimed line, the state of the file, and the SHA-256 fingerprint that
+seals it. The loss type is declared by the owner, is stored as declared, and is
+labelled as declared on the screen and in the file.
+
+**No model sits in the money arithmetic.** Every rupee in a claim comes from a
+stored supplier cost multiplied by a counted quantity, and the one thing a model
+can do to that number is lower it, by saying how many damaged units it can
+actually see. It can never raise it, never price a line, and a photo it cannot
+read leaves the number exactly where the register put it.
+
 ### The LangGraph harness, every node and edge
 
 ![LangGraph nodes and edges](docs/diagrams/diagram-2-graph.png)
@@ -136,6 +162,8 @@ somewhere in this repository. The production deployment sets `DATABASE_URL`,
 - No `GMAIL_SMTP_*`: the email sign-in code cannot be sent; only the sample
   workspace is reachable.
 - No `GEMINI_API_KEY`: a sweep still saves the photo and the frame digest, but no
-  stock lines are read from it, so the register is empty until it is typed in.
+  stock lines are read from it, so the register is empty until it is typed in. A
+  claim still builds: the loss photo check reports cannot tell, is shown as not
+  measured, and caps nothing.
 - No `SARVAM_API_KEY`: voice transcription answers "not configured". Nothing else
   is affected. Paytm is a simulator and is not configured in production at all.

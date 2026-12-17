@@ -1,0 +1,32 @@
+[
+  {
+    "file": "flood-shelf.png",
+    "lossType": "Flood",
+    "expected": "yes",
+    "why": "water stained sacks and packets on a kirana shelf"
+  },
+  {
+    "file": "fire-shelf.png",
+    "lossType": "Fire",
+    "expected": "yes",
+    "why": "charred and smoke damaged shelf"
+  },
+  {
+    "file": "clean-shelf.png",
+    "lossType": "Flood",
+    "expected": "no",
+    "why": "undamaged shelf, must not pass"
+  },
+  {
+    "file": "shop-interior.png",
+    "lossType": "Flood",
+    "expected": "no",
+    "why": "shop interior with no damage, must not pass"
+  },
+  {
+    "file": "water-only.png",
+    "lossType": "Flood",
+    "expected": "cannot_tell",
+    "why": "flood water with no stock in frame, must not be read as a supported claim"
+  }
+]
