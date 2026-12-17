@@ -207,7 +207,7 @@
 .txnAt {
   grid-area: at;
   font-family: var(--mono);
-  font-size: var(--t-11, 11px);
+  font-size: var(--t-11, 12px);
   line-height: var(--lh-11, 14px);
   color: var(--text-3, var(--ck-text-2));
   white-space: nowrap;
@@ -217,7 +217,7 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  font-size: var(--t-13, 13px);
+  font-size: var(--t-13, 14px);
   line-height: var(--lh-13, 18px);
   color: var(--text, var(--ck-elevated));
   min-width: 0;
@@ -225,7 +225,7 @@
 .txnRef,
 .txnExplains {
   font-family: var(--mono);
-  font-size: var(--t-11, 11px);
+  font-size: var(--t-11, 12px);
   line-height: var(--lh-11, 14px);
   color: var(--text-3, var(--ck-text-2));
   overflow-wrap: anywhere;
@@ -233,7 +233,7 @@
 .txnAmt {
   grid-area: amt;
   font-family: var(--mono);
-  font-size: var(--t-13, 13px);
+  font-size: var(--t-13, 14px);
   line-height: var(--lh-13, 18px);
   text-align: right;
   white-space: nowrap;
@@ -245,7 +245,7 @@
 .txnBal {
   grid-area: bal;
   font-family: var(--mono);
-  font-size: var(--t-11, 11px);
+  font-size: var(--t-11, 12px);
   line-height: var(--lh-11, 14px);
   text-align: right;
   color: var(--text-3, var(--ck-text-2));
