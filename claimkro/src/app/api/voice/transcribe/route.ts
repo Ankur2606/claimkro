@@ -18,7 +18,7 @@ const router = () => speechRouter({ sarvam: process.env.SARVAM_API_KEY });
 export async function GET() {
   const r = router();
   return NextResponse.json(
-    { providers: r.providers, configured: Boolean(process.env.SARVAM_API_KEY) },
+    { providers: r.providers, configured: Boolean(process.env.SARVAM_API_KEY), keyChars: (process.env.SARVAM_API_KEY ?? '').length, keyHadSpace: (process.env.SARVAM_API_KEY ?? '') !== (process.env.SARVAM_API_KEY ?? '').trim() },
     { headers: { 'cache-control': 'no-store' } },
   );
 }

@@ -24,12 +24,12 @@ async function toDataUrl(buffer: ArrayBuffer, type: string): Promise<string> {
   });
 }
 
-export function SelfieStep({ sample, onDone }: { sample: boolean; onDone: () => void }) {
+export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }: { sample: boolean; storedHash?: string | null; onDone: () => void; onStatus?: (status: 'idle' | 'checking' | 'verified' | 'failed') => void; onVerified?: (at: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [shot, setShot] = useState<{ image: string; sha256: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [verified, setVerified] = useState<string | null>(null);
+  const [verified, setVerified] = useState<{ at: string; hash: string } | null>(null);
 
   async function take(file: Blob) {
     setError('');
@@ -54,22 +54,30 @@ export function SelfieStep({ sample, onDone }: { sample: boolean; onDone: () => 
     if (!shot) return;
     setBusy(true);
     setError('');
+    onStatus?.('checking');
     try {
       const res = await fetch('/api/account/selfie', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(shot) });
-      const body = (await res.json()) as { verifiedAt?: string; message?: string };
+      const body = (await res.json()) as { verifiedAt?: string; hash?: string; message?: string };
       if (!res.ok || !body.verifiedAt) throw new Error(body.message || 'The photo could not be checked.');
-      setVerified(body.verifiedAt);
+      setVerified({ at: body.verifiedAt, hash: body.hash || shot.sha256 });
+      onStatus?.('verified');
+      onVerified?.(body.verifiedAt);
     } catch (e) {
       setError((e as Error).message);
+      onStatus?.('failed');
     } finally {
       setBusy(false);
     }
   }
 
   if (verified) {
+    const short = `${verified.hash.slice(0, 12)}…${verified.hash.slice(-8)}`;
     return <div className={s.verifiedPanel}>
       <span className={s.verifiedMark}><ShieldCheck size={20} /></span>
-      <div><b>Identity verified</b><p>Recorded on this account on {new Date(verified).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}. It stays on your shop record and is not shared with a claim.</p></div>
+      <div><b>Identity verified</b><p>Recorded on this account on {new Date(verified.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}. It stays on your shop record and is not shared with a claim.</p>
+        <p className={s.hashLine}>Fingerprint <code>{short}</code></p>
+        <details className={s.hashMore}><summary>Full fingerprint</summary><code>{verified.hash}</code></details>
+      </div>
       <button type="button" className={s.primary} onClick={onDone}>Continue <Check size={16} /></button>
     </div>;
   }
@@ -95,18 +103,27 @@ export function SelfieStep({ sample, onDone }: { sample: boolean; onDone: () => 
  * the step during setup has to have a way back into it; without this the only
  * door is the one they already walked past.
  */
-export function IdentityRow({ verifiedAt, sample }: { verifiedAt: string | null; sample: boolean }) {
+export function IdentityRow({ verifiedAt, hash, sample }: { verifiedAt: string | null; hash: string | null; sample: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const when = verifiedAt ? new Date(verifiedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null;
-  if (when && !open) {
-    return <div className={s.row}><span>Identity</span><b>Verified on {when}</b></div>;
-  }
+  const [status, setStatus] = useState<'idle' | 'checking' | 'verified' | 'failed'>('idle');
+  const [justVerified, setJustVerified] = useState<string | null>(null);
+  const stamp = justVerified ?? verifiedAt;
+  const when = stamp ? new Date(stamp).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : null;
+  // The row describes what is true now: verified with its date, or not verified
+  // yet. It never claims a check is running unless one actually is.
+  const label = when ? `Verified on ${when}` : status === 'checking' ? 'Checking this photo…' : 'Not verified yet';
   return <div className={s.identityBlock}>
     <div className={s.row} style={{ borderBottom: 0 }}>
       <span>Identity</span>
-      {open ? <b>Checking a photo</b> : <button type="button" className={s.identityCta} onClick={() => setOpen(true)}>Not checked · Take the selfie</button>}
+      {when ? <b>{label}</b> : open ? <b>{label}</b> : <button type="button" className={s.identityCta} onClick={() => setOpen(true)}>Not checked · Take the selfie</button>}
     </div>
-    {open && <SelfieStep sample={sample} onDone={() => { setOpen(false); router.refresh(); }} />}
+    {open && <SelfieStep
+      sample={sample}
+      storedHash={hash}
+      onStatus={(next) => setStatus(next)}
+      onDone={() => { setOpen(false); setStatus('idle'); router.refresh(); }}
+      onVerified={(at) => setJustVerified(at)}
+    />}
   </div>;
 }

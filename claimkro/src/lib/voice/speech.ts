@@ -20,7 +20,11 @@ export interface SpeechProvider {
 export class SarvamProvider implements SpeechProvider {
   name = 'sarvam';
   lastError = '';
-  constructor(private apiKey: string | undefined) {}
+  constructor(private apiKey: string | undefined) {
+    // A key pasted into a dashboard can carry a trailing space or newline, and a
+    // header with one is refused exactly like a wrong key. Trim it once here.
+    this.apiKey = apiKey?.trim() || undefined;
+  }
 
   async transcribe(audio: Blob, opts?: { keyterms?: string[]; language?: string }): Promise<Transcript> {
     const started = Date.now();
