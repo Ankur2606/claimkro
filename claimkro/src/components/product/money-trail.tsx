@@ -149,14 +149,13 @@ export function MoneyTrail({ rows, totals, sample, register }: {
             <Search size={16} aria-hidden="true"/>
             <input type="search" value={query} onChange={event => { setQuery(event.target.value); setShowAll(false); }} placeholder="Search merchant or amount" aria-label="Search records"/>
           </label>
+          <div className={s.mtFilterWrap}>
           <button type="button" className={s.mtFilterBtn} aria-expanded={panel} aria-controls="mt-filter-panel" onClick={() => setPanel(value => !value)}>
             <SlidersHorizontal size={16} aria-hidden="true"/>
             <span>Filters</span>
             {filterCount > 0 && <b className={s.mtFilterCount} aria-label={`${filterCount} filters on`}>{filterCount}</b>}
           </button>
-        </div>
-
-        {panel && <>
+          {panel && <>
           <button type="button" className={s.mtScrim} aria-label="Close filters" onClick={() => setPanel(false)}/>
           <div className={s.mtPanel} id="mt-filter-panel" role="dialog" aria-label="Filter records">
             <div className={s.mtPanelHead}>
@@ -188,7 +187,9 @@ export function MoneyTrail({ rows, totals, sample, register }: {
               <button type="button" className={s.mtPanelDone} onClick={() => setPanel(false)}>Show {filtered.length} records</button>
             </div>
           </div>
-        </>}
+          </>}
+          </div>
+        </div>
 
         {visible.length === 0
           ? <p className={s.note}>No records match this view. {rows.length} records are on file.</p>
