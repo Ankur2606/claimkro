@@ -19,12 +19,31 @@ const normalDay=(day:unknown):day is string=>{
  const d=new Date(`${day}T00:00:00.000Z`);return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===day;
 };
 
+/**
+ * The saved register, in one round trip.
+ *
+ * Prisma takes a nested select one relation at a time: the scan, then its
+ * valuation, then its lines, which is three round trips to a database that is a
+ * long way from the function. This is one join that returns the same rows.
+ */
 export async function claimSource({db,shop}:Access,scanId?:string):Promise<ClaimSource|null>{
- const row=await db.scan.findFirst({where:{id:scanId,merchantId:shop.id,valuation:{isNot:null},status:'captured'},orderBy:{capturedAt:'desc'},select:{id:true,capturedAt:true,valuation:{select:{registerValue:true,statedCover:true}},lines:{where:{held:false,unitCost:{gt:0},qty:{gt:0}},select:{skuCode:true,qty:true,unitCost:true}}}});
- if(!row?.valuation)return null;
+ const rows=await db.$queryRaw<{scanId:string;capturedAt:Date;registerValue:number;statedCover:number|null;skuCode:string|null;qty:number|null;unitCost:number|null}[]>`
+  SELECT s."id" AS "scanId", s."capturedAt" AS "capturedAt", v."registerValue" AS "registerValue", v."statedCover" AS "statedCover",
+         l."skuCode" AS "skuCode", l."qty" AS "qty", l."unitCost" AS "unitCost"
+  FROM "Scan" s
+  JOIN "Valuation" v ON v."scanId" = s."id"
+  LEFT JOIN "StockLine" l ON l."scanId" = s."id" AND l."held" = false AND l."unitCost" > 0 AND l."qty" > 0
+  WHERE s."id" = ${scanId??''} AND s."merchantId" = ${shop.id} AND s."status" = 'captured'
+  ORDER BY s."capturedAt" DESC`;
+ if(!rows.length)return null;
+ const head=rows[0];
  const grouped=new Map<string,{qty:number;value:number}>();
- for(const l of row.lines){const prior=grouped.get(l.skuCode)??{qty:0,value:0};grouped.set(l.skuCode,{qty:prior.qty+l.qty,value:prior.value+l.qty*l.unitCost});}
- return {id:row.id,date:localDay(row.capturedAt),registerPaise:row.valuation.registerValue,coverPaise:row.valuation.statedCover||null,lines:[...grouped].map(([skuCode,x])=>({skuCode,name:BY_CODE[skuCode]?.name??skuCode,qty:x.qty,stockValuePaise:x.value,unitCostPaise:Math.round(x.value/x.qty)})).sort((a,b)=>a.name.localeCompare(b.name))};
+ for(const l of rows){
+  if(!l.skuCode||l.qty===null||l.unitCost===null)continue;
+  const prior=grouped.get(l.skuCode)??{qty:0,value:0};
+  grouped.set(l.skuCode,{qty:prior.qty+l.qty,value:prior.value+l.qty*l.unitCost});
+ }
+ return {id:head.scanId,date:localDay(head.capturedAt),registerPaise:head.registerValue,coverPaise:head.statedCover||null,lines:[...grouped].map(([skuCode,x])=>({skuCode,name:BY_CODE[skuCode]?.name??skuCode,qty:x.qty,stockValuePaise:x.value,unitCostPaise:Math.round(x.value/x.qty)})).sort((a,b)=>a.name.localeCompare(b.name))};
 }
 
 export async function latestClaim({db,shop}:Access){
@@ -116,9 +135,16 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  ];
  const state=checks.some(c=>c.outcome==='review')?'needs_review':'draft';
  const summary={scanId,registerPaise:source.registerPaise,coverPaise:policy?.sumInsured??null,policyNo:policy?.policyNo??null};
+ const photoRows=photos.map((p,i)=>({name:p.name,sha256:p.sha256,image:p.image,lat:lossMeasures[i]?.lat??null,lon:lossMeasures[i]?.lon??null,accuracyM:lossMeasures[i]?.accuracyM??null,fixAgeMs:lossMeasures[i]?.fixAgeMs??null,permissionState:lossMeasures[i]?.permissionState??null,measured:lossMeasures[i]?.measured??false,distanceToShopM:lossMeasures[i]?.distanceToShopM??null}));
  try{
-   const created=await db.productClaim.create({data:{merchantId:shop.id,scanId,clientKey,state,lossType,lossDate,estimatePaise,coverCeiling,summary,checks,lines,location:location as unknown as Prisma.InputJsonValue,photos:{create:photos.map((p,i)=>({name:p.name,sha256:p.sha256,image:p.image,lat:lossMeasures[i]?.lat??null,lon:lossMeasures[i]?.lon??null,accuracyM:lossMeasures[i]?.accuracyM??null,fixAgeMs:lossMeasures[i]?.fixAgeMs??null,permissionState:lossMeasures[i]?.permissionState??null,measured:lossMeasures[i]?.measured??false,distanceToShopM:lossMeasures[i]?.distanceToShopM??null}))}},select:claimSelect});
-   return view(created);
+   // Three round trips, not six. The row and its photos used to go in as one
+   // nested create and be read straight back, which cost a transaction, two
+   // inserts and two selects; the only thing that read-back added was the photo
+   // ids, so those are read once, in their own order, instead of twice.
+   const created=await db.productClaim.create({data:{merchantId:shop.id,scanId,clientKey,state,lossType,lossDate,estimatePaise,coverCeiling,summary,checks,lines,location:location as unknown as Prisma.InputJsonValue},select:{id:true,createdAt:true}});
+   await db.productClaimPhoto.createMany({data:photoRows.map(p=>({...p,claimId:created.id}))});
+   const stored=await db.productClaimPhoto.findMany({where:{claimId:created.id},orderBy:{id:'asc'},select:{id:true,name:true,sha256:true,measured:true,distanceToShopM:true,accuracyM:true,permissionState:true}});
+   return view({id:created.id,state:state as Stored['state'],lossType:lossType as Stored['lossType'],lossDate,estimatePaise,coverCeiling,createdAt:created.createdAt,sealedAt:null,digest:null,checks:checks as unknown as Stored['checks'],lines:lines as unknown as Stored['lines'],summary:summary as unknown as Stored['summary'],location:location as unknown as Stored['location'],outcome:null,outcomePaise:null,outcomeAt:null,outcomeNote:null,outcomeRecordedAt:null,photos:stored});
  }catch(error){
    if(error instanceof Prisma.PrismaClientKnownRequestError&&error.code==='P2002'){
      const retry=await db.productClaim.findUnique({where:{merchantId_clientKey:{merchantId:shop.id,clientKey}},select:claimSelect});

@@ -16,7 +16,7 @@ import { PrismaClient } from '@prisma/client';
 // The transaction pooler shares a few server connections among many clients, so
 // three per function instance is safe there. With one, every Promise.all on a page
 // ran its queries one after another, and each query here costs most of a second.
-const CONNECTION_LIMIT = 3;
+const CONNECTION_LIMIT = 6;
 
 const holder = globalThis as unknown as { __claimkroPrisma?: PrismaClient };
 
