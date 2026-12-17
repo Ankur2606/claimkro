@@ -28,13 +28,21 @@ const normalDay=(day:unknown):day is string=>{
  */
 export async function claimSource({db,shop}:Access,scanId?:string):Promise<ClaimSource|null>{
  const rows=await db.$queryRaw<{scanId:string;capturedAt:Date;registerValue:number;statedCover:number|null;skuCode:string|null;qty:number|null;unitCost:number|null}[]>`
-  SELECT s."id" AS "scanId", s."capturedAt" AS "capturedAt", v."registerValue" AS "registerValue", v."statedCover" AS "statedCover",
+  WITH picked AS (
+    SELECT s."id", s."capturedAt"
+    FROM "Scan" s
+    JOIN "Valuation" v ON v."scanId" = s."id"
+    WHERE s."merchantId" = ${shop.id} AND s."status" = 'captured'
+      AND (${scanId??''} = '' OR s."id" = ${scanId??''})
+    ORDER BY s."capturedAt" DESC
+    LIMIT 1
+  )
+  SELECT p."id" AS "scanId", p."capturedAt" AS "capturedAt", v."registerValue" AS "registerValue", v."statedCover" AS "statedCover",
          l."skuCode" AS "skuCode", l."qty" AS "qty", l."unitCost" AS "unitCost"
-  FROM "Scan" s
-  JOIN "Valuation" v ON v."scanId" = s."id"
-  LEFT JOIN "StockLine" l ON l."scanId" = s."id" AND l."held" = false AND l."unitCost" > 0 AND l."qty" > 0
-  WHERE s."id" = ${scanId??''} AND s."merchantId" = ${shop.id} AND s."status" = 'captured'
-  ORDER BY s."capturedAt" DESC`;
+  FROM picked p
+  JOIN "Valuation" v ON v."scanId" = p."id"
+  LEFT JOIN "StockLine" l ON l."scanId" = p."id" AND l."held" = false AND l."unitCost" > 0 AND l."qty" > 0
+  ORDER BY l."id"`;
  if(!rows.length)return null;
  const head=rows[0];
  const grouped=new Map<string,{qty:number;value:number}>();
