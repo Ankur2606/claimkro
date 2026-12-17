@@ -457,17 +457,17 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                     </p>
                   </div>
 
-                  <div>
-                    <div className="ckl-reserved">
-                      <span className="ckl-label">Reserved</span>
-                      <p>
-                        This slot holds the money trail screen. It is being rebuilt, so the old screen is not shown
-                        here.
-                      </p>
+                  <div className="ckl-shot">
+                    <div className="ckl-shot-frame ckl-shot-frame-empty">
+                      <div className="ckl-reserved">
+                        <span className="ckl-label">Reserved</span>
+                        <p>
+                          This slot holds the money trail screen. It is being rebuilt, so the old screen is not shown
+                          here.
+                        </p>
+                      </div>
                     </div>
-                    <p className="ckl-shot-cap" style={{ maxWidth: 'none' }}>
-                      Money trail, held open.
-                    </p>
+                    <p className="ckl-shot-cap">Money trail, held open for its screen.</p>
                   </div>
                 </div>
 
@@ -498,6 +498,9 @@ export function Landing({ figures }: { figures: LandingFigures }) {
                     Five execution boundaries, from the phone at the counter to the sealed draft. This is the workflow
                     the deployed app runs, not an illustration of it.
                   </figcaption>
+                  <a className="ckl-figure-link" href="/diagrams/pipeline-dark.png" target="_blank" rel="noreferrer">
+                    Open the diagram full size
+                  </a>
                 </figure>
               </div>
             </div>

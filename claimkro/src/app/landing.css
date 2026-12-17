@@ -349,7 +349,7 @@
 .ckl-step-body { display: grid; gap: 8px; }
 .ckl-step-body p { font-size: 14.5px; line-height: 1.5; color: var(--ck-text-2); max-width: 30em; }
 .ckl-step-shot { margin-top: 12px; display: block; }
-.ckl-step-shot img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 18px; border: 1px solid var(--ck-border); }
+.ckl-step-shot img { display: block; width: auto; max-width: 100%; max-height: min(520px, 58svh); height: auto; border-radius: 18px; border: 1px solid var(--ck-border); }
 .ckl-step-shot figcaption { margin-top: 10px; font-size: 11.5px; line-height: 1.4; color: var(--ck-text-2); max-width: 30em; opacity: 0.8; }
 
 .ckl-stage-panels { display: none; }
@@ -430,6 +430,17 @@
 
 /* ---- the pipeline figure ---- */
 .ckl-figure { display: grid; gap: 12px; margin-top: clamp(28px, 4vw, 44px); }
+@media (min-width: 980px) { .ckl-figure { margin-left: -180px; width: calc(100% + 180px); } }
+.ckl-figure-link {
+  justify-self: start;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ck-text);
+  border-bottom: 1px solid var(--ck-border);
+  padding-bottom: 2px;
+  transition: border-color 160ms;
+}
+.ckl-figure-link:hover { border-color: var(--ck-text); }
 .ckl-figure-frame {
   border: 1px solid var(--ck-border);
   border-radius: 6px;
@@ -455,19 +466,23 @@
 .ckl-path-item b { display: block; font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
 .ckl-path-item span.d { display: block; font-size: 13.5px; line-height: 1.5; color: var(--ck-text-2); margin-top: 3px; }
 
-/* the reserved screen: a slot with no screen in it yet */
+/* the reserved screen: the same phone frame the other panels wear, with the
+   screen still to come. It reads as one panel waiting, not as a broken image. */
+.ckl-shot-frame-empty {
+  aspect-ratio: 390 / 844;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: var(--ck-surface);
+}
 .ckl-reserved {
   border: 1px dashed var(--ck-border);
-  border-radius: 26px;
-  aspect-ratio: 390 / 844;
-  max-width: 366px;
+  border-radius: 14px;
   display: grid;
-  align-content: center;
-  justify-items: center;
   gap: 10px;
-  padding: 28px;
-  text-align: center;
-  background: var(--ck-surface);
+  padding: 22px 20px;
+  text-align: left;
+  width: 100%;
 }
 .ckl-reserved .ckl-label { color: var(--ck-text-2); }
 .ckl-reserved p { font-size: 13px; line-height: 1.5; color: var(--ck-text-2); max-width: 22em; }
