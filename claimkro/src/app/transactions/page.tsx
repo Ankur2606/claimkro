@@ -2,7 +2,7 @@ import { WorkspaceShell } from '@/components/product/shell';
 import { MoneyTrail, type TrailRow } from '@/components/product/money-trail';
 import { PurchaseImport } from '@/components/product/purchases';
 import { workspacePage } from '@/lib/product/page-access';
-import { loadMoneyTrail } from '@/lib/product/money-trail';
+import { dateLong, loadMoneyTrail } from '@/lib/product/money-trail';
 import s from '@/components/product/product.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -18,6 +18,15 @@ export default async function Transactions() {
   const access = await workspacePage();
   const { sample } = access;
   const data = await loadMoneyTrail(access, 60);
+  // The register against the cover is a different kind of number from the
+  // transactions below it: one is what the shelf was worth on the day it was
+  // counted, the other is money that moved. The page says which is which.
+  const last = await access.db.scan.findFirst({ where: { merchantId: access.shop.id, valuation: { isNot: null } }, orderBy: [{ capturedAt: 'desc' }, { id: 'desc' }], select: { capturedAt: true, valuation: { select: { registerValue: true, statedCover: true } } } });
+  const register = last?.valuation ? {
+    value: last.valuation.registerValue,
+    cover: last.valuation.statedCover || null,
+    date: dateLong(last.capturedAt),
+  } : null;
   const rows: TrailRow[] = data.rows.map(row => ({
     id: row.id,
     kind: row.kind,
@@ -32,7 +41,7 @@ export default async function Transactions() {
     lines: row.lines.map(line => ({ name: line.name, qty: line.qty, unitCost: line.unitCost })),
   }));
   return <WorkspaceShell active="/transactions" compact title="Money trail" label={sample ? 'Sample records' : 'Supplier and settlement records'} detail={sample ? 'These transactions are sample data for testing the live sweep. No money moves.' : 'This workspace uses records you import. It is not connected to Paytm or your bank.'}>
-    <MoneyTrail rows={rows} totals={{ paid: data.paid, settled: data.in, net: data.in - data.paid, payments: data.payments, settlements: data.settlements }} sample={sample} />
+    <MoneyTrail rows={rows} register={register} totals={{ paid: data.paid, settled: data.in, net: data.in - data.paid, payments: data.payments, settlements: data.settlements }} sample={sample} />
     {!sample && <section className={`${s.card} ${s.trailImport}`}><h2>Import supplier payments</h2><p className={s.note}>A payment you import is the supplier cost the sweep prices against.</p><PurchaseImport refreshAfterImport /></section>}
   </WorkspaceShell>;
 }

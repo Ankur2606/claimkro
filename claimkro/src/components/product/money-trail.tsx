@@ -59,8 +59,9 @@ function score(fields: string[], words: string[]): number {
 const day = (iso: string) => iso.slice(0, 10);
 const inRange = (row: TrailRow, from: string, to: string) => (!from || row.day >= from) && (!to || row.day <= to);
 
-export function MoneyTrail({ rows, totals, sample }: {
+export function MoneyTrail({ rows, totals, sample, register }: {
   rows: TrailRow[];
+  register: { value: number; cover: number | null; date: string } | null;
   totals: { paid: number; settled: number; net: number; payments: number; settlements: number };
   sample: boolean;
 }) {
@@ -107,7 +108,17 @@ export function MoneyTrail({ rows, totals, sample }: {
 
   const active = kind !== 'all' || category !== 'all' || from !== '' || to !== '' || query.trim() !== '';
 
+  const gap = register && register.cover !== null ? Math.max(0, register.value - register.cover) : null;
+  const gapPct = register && register.cover !== null && register.value > 0 ? Math.round((Math.max(0, register.value - register.cover) * 1000) / register.value) / 10 : null;
   return <>
+    {register && <section className={`${s.card} ${s.regBand}`} aria-label="The saved register against the cover">
+      <div className={s.regBandCells}>
+        <div className={s.regCell}><p className={s.eyebrow}>Stock purchase value</p><b className={s.regValue}>{money(register.value)}</b></div>
+        <div className={s.regCell}><p className={s.eyebrow}>Insurance cover</p><b className={s.regValue}>{register.cover === null ? 'Not on file' : money(register.cover)}</b></div>
+        <div className={s.regCell}><p className={s.eyebrow}>Value above cover</p><b className={s.regValue} data-tone={gap ? 'above' : undefined}>{gap === null ? 'Not calculated' : money(gap)}</b>{gapPct !== null && <small className={s.regPct}>{gapPct.toFixed(1)}% of the stock value</small>}</div>
+      </div>
+      <p className={s.regNote}>From the saved register of {register.date}. These are not derived from the transactions below: one is what the shelf was worth the day it was counted, the other is money that moved.</p>
+    </section>}
     <section className={`${s.card} ${s.trailStrip}`}>
       <div className={s.trailStats}>
         <div className={s.trailStat}><p className={s.eyebrow}>Supplier payments</p><b className={s.trailStatValue}>{money(totals.paid)}</b><small>{totals.payments} on file</small></div>
