@@ -9,12 +9,18 @@ export const metadata={title:'Dashboard · ClaimKro'};
 export default async function Dashboard(){
  try{
    const access=await productAccess();const {db,shop,sample}=access;
-   const [rows,policy,claim,money]=await Promise.all([
+   // Three at a time, which is what the pooler's per-instance limit allows. The
+   // money trail runs after them rather than alongside, because it used to fan out
+   // five more queries into the same three connections and a cold start answered
+   // the first screen of the app with a server error.
+   const [rows,policy,claim]=await Promise.all([
      db.scan.findMany({where:{merchantId:shop.id,valuation:{isNot:null}},take:12,orderBy:[{capturedAt:'desc'},{id:'desc'}],select:{id:true,runId:true,capturedAt:true,photos:true,valuation:{select:{registerValue:true,statedCover:true}},_count:{select:{lines:true}}}}),
      db.policy.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{insurer:true,policyNo:true,sumInsured:true,endsOn:true}}),
      db.productClaim.findFirst({where:{merchantId:shop.id},orderBy:{createdAt:'desc'},select:{id:true,estimatePaise:true,coverCeiling:true,state:true,outcome:true,outcomePaise:true}}),
-     loadMoneyTrail(access,12),
    ]);
+   // A pool timeout on a cold start is worth one more try rather than a server
+   // error on the first screen the app shows.
+   const money=await loadMoneyTrail(access,12).catch(async()=>{await new Promise(r=>setTimeout(r,400));return loadMoneyTrail(access,12);});
    const last=rows[0];
    const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true}}):null;
    // The stock list under the tabs: what the last sweep counted, with the packet's
@@ -40,7 +46,7 @@ export default async function Dashboard(){
    const trend=points.map((point,index)=>({date:labels[index],register:point.register,cover:point.cover}));
    const cumulative=(kind:'out'|'in')=>{let subtotal=0;return [...money.rows].reverse().filter(r=>r.kind===kind).map(r=>(subtotal+=kind==='out'?-r.amount:r.amount));};
    return <WorkspaceShell bare active="/app" title={shop.name} label={sample?'Sample workspace':'Shop dashboard'} detail={sample?'Sample supplier and settlement records. Your sweeps and claim files here are private tests.':shop.city}>
-    <ProductDashboard shopName={shop.name} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state,outcome:claim.outcome,paid:claim.outcomePaise}:null} money={{paid:money.paid,in:money.in,payments:money.paymentCount+money.settlementCount,settlements:money.settlements,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
+    <ProductDashboard shopName={shop.name} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state,outcome:claim.outcome,paid:claim.outcomePaise}:null} money={{paid:money.paid,in:money.in,payments:money.paymentCount,settlements:money.settlementCount,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
    </WorkspaceShell>;
  }catch(error){if(error instanceof ProductError){if(error.status===401)redirect('/signin');if(error.status===409)redirect('/start/merchant');}throw error;}
 }
