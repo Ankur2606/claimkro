@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { readPhoto } from '@/lib/harness/read-photo';
 import { buildRegister, currentPolicy } from '@/lib/harness/register';
+import { rankGroups } from '@/lib/harness/semantic';
 import { FLOOR } from '@/lib/harness/valuation';
 
 export const dynamic = 'force-dynamic';
@@ -65,7 +66,8 @@ export async function POST(request: Request) {
   }
 
   const policy = await currentPolicy();
-  const register = buildRegister({ groups: read.groups, shelf, reader: read.reader, policy, readMs: read.ms });
+  const semantic = await rankGroups(read.groups);
+  const register = buildRegister({ groups: read.groups, shelf, reader: read.reader, policy, readMs: read.ms, semantic });
 
   return NextResponse.json(
     {
@@ -74,12 +76,14 @@ export async function POST(request: Request) {
       readerNote: read.note,
       sample: typeof body.sample === 'string' ? body.sample : null,
       steps: register.steps,
+      semantic: { ok: semantic.ok, model: semantic.model, groups: semantic.groups, candidates: semantic.candidates, ms: semantic.ms, reason: semantic.reason },
       note: read.reader === 'model'
         ? 'The vision model placed the packs. The catalogue named them, and the confidence on each line is that match.'
         : 'No vision model ran on this frame. The offline detector read the pixels and the catalogue named what it could.',
       shelf,
       ms: Date.now() - started,
       floor: FLOOR,
+      semanticTrace: register.semanticTrace,
       lines: register.lines,
       accepted: register.accepted,
       asked: register.asked,

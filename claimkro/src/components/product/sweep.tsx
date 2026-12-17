@@ -61,6 +61,10 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  };
  const refresh=async(id:string)=>{const state=await request<ProductRun>(`/api/product/sweeps/${id}`);if(!abort.current)setRun(state);return state;};
  useEffect(()=>{abort.current=false;if(resumeId)refresh(resumeId).catch(e=>setError(e.message)).finally(()=>setLoading(false));return()=>{abort.current=true;};},[resumeId]);
+ // The matcher loads a model on first use. Asking for it as the screen opens puts
+ // that wait beside the person choosing a photo instead of inside the read. The
+ // answer is not waited on, and a deployment with no key answers ok:false.
+ useEffect(()=>{void fetch('/api/harness/semantic',{cache:'no-store'}).catch(()=>{});},[]);
  useEffect(()=>{
    if(busy||!run||run.status==='saved'||!run.frames.some(f=>f.status==='reading'))return;
    const interval=setInterval(()=>void refresh(run.id).catch(()=>{}),1700);

@@ -12,7 +12,8 @@
     "check:voice": "tsx scripts/voice-check.ts",
     "gate": "tsx scripts/gate.ts && tsx scripts/account-check.ts",
     "check:account": "tsx scripts/account-check.ts",
-    "assets": "node scripts/asset-manifest.mjs"
+    "assets": "node scripts/asset-manifest.mjs",
+    "check:semantic": "tsx scripts/semantic-check.ts"
   },
   "dependencies": {
     "@langchain/core": "^1.5.5",

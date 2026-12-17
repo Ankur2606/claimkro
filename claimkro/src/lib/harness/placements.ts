@@ -17,6 +17,7 @@
  *   confidence on a line is the match, never the model's opinion of itself.
  */
 import { CATALOG, type Sku } from '@/lib/domain/catalog';
+import type { SemanticHint } from './semantic';
 
 export type PackFamily = 'bag' | 'bottle' | 'pouch' | 'carton' | 'bar' | 'jar' | 'tin' | 'strip';
 
@@ -110,6 +111,32 @@ export const AMBIGUITY_RGB = 14;
  */
 export const ACCEPT_RGB = 70;
 export const ASK_RGB = 150;
+/**
+ * How much of a shortlist comes from meaning and how much from colour.
+ *
+ * Colour is the only signal that comes off the pixels, so it keeps a real share
+ * even when the words are available. These weights order the candidates a line
+ * is offered; they never move a line out of the band its colour put it in, with
+ * one exception below.
+ */
+const MEANING_WEIGHT = 0.65;
+const COLOUR_WEIGHT = 0.35;
+/**
+ * How far ahead the words have to put one item before they settle a colour tie.
+ *
+ * Measured on the cosine score the embedding returns, not on the fused number,
+ * so the threshold means the same thing whatever the weights are set to. Two
+ * items the pixels cannot separate stay a question unless the words are this
+ * clearly on one side.
+ */
+export const MEANING_MARGIN = 0.05;
+
+/** Colour fit and meaning, on one scale, for ordering candidates. */
+function fused(distance: number, meaning: number): number {
+  const colour = Math.max(0, 1 - distance / ASK_RGB);
+  const said = Math.max(0, Math.min(1, (meaning + 1) / 2));
+  return MEANING_WEIGHT * said + COLOUR_WEIGHT * colour;
+}
 
 
 /**
@@ -140,7 +167,7 @@ export type Band = 'accept' | 'ask' | 'reject';
 export type PlacementMatch = {
   sku: Sku | null;
   candidates: Sku[];
-  method: 'colour_pack' | 'colour' | 'ambiguous' | 'no_match' | 'pack_mismatch';
+  method: 'colour_pack' | 'colour' | 'ambiguous' | 'semantic' | 'no_match' | 'pack_mismatch';
   band: Band;
   distance: number;
   score: number;
@@ -154,8 +181,14 @@ export type PlacementMatch = {
  *
  * Shape first: a bottle is never a biscuit. Then colour. Where a second item
  * fits just as well the line is ambiguous on purpose, and the caller asks.
+ *
+ * A semantic hint, when one is available, ranks the candidates a line is offered
+ * and can settle a tie the pixels cannot. It never widens the bands: a line
+ * further than the ask cut off from every item is still a question, and one
+ * inside the accept cut off is still accepted on colour.
  */
-export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG): PlacementMatch {
+export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG, hint?: SemanticHint): PlacementMatch {
+  const said = `${group.name} ${group.brand}`.trim().toLowerCase();
   const allowed = eligible(`${group.name} ${group.brand}`, catalog);
   const sameShape = group.pack === 'unknown' ? allowed : allowed.filter((sku) => packOf(sku) === group.pack);
   if (!sameShape.length) {
@@ -174,6 +207,14 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
     .map((sku) => ({ d: colourDistance(group.colour, sku.labelRgb), sku }))
     .sort((a, b) => a.d - b.d);
   const best = scored[0];
+  // The reader's words, folded in as an order over the same catalogue the colour
+  // was measured on. Nothing outside this set can be offered: a code the
+  // catalogue does not hold has no colour to fuse and no cost to price it.
+  const meaning = new Map<string, number>();
+  if (hint) hint.codes.forEach((code, at) => meaning.set(code, hint.scores[at] ?? 0));
+  const ordered = sameShape
+    .map((sku) => ({ sku, d: colourDistance(group.colour, sku.labelRgb), sem: meaning.get(sku.code) ?? -1 }))
+    .sort((a, b) => fused(b.d, b.sem) - fused(a.d, a.sem));
   // The confidence a line carries is how close the colour is, on a scale where
   // the ask boundary is half and a perfect match is one.
   const confidence = Math.round(Math.max(0.05, 1 - best.d / (ASK_RGB * 2)) * 100) / 100;
@@ -186,7 +227,12 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
     // the same pack family go back to the owner as a question, and a frame the
     // reader could not place still gives them something to answer. Silently
     // excluding every group left a sweep with no lines and no way to correct it.
-    const nearest = scored.slice(0, 3).map((s) => s.sku);
+    // Which three are offered depends on what is known. With the reader's words
+    // ranked against the catalogue the shortlist is the nearest by meaning, which
+    // for "chai patti" is the four teas this shop stocks rather than whichever
+    // pack happens to share the closest shade of red. Without them it stays the
+    // nearest by colour, exactly as before.
+    const nearest = (meaning.size ? ordered : scored.map((s) => ({ ...s, sem: 0 }))).slice(0, 3).map((s) => s.sku);
     return {
       sku: null,
       candidates: nearest,
@@ -194,13 +240,43 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
       band: nearest.length ? 'ask' : 'reject',
       distance: Math.round(best.d),
       score: Math.min(confidence, 0.3),
-      reason: `${group.colour} ${group.pack} is ${Math.round(best.d)} from the nearest item this shop stocks, past the ${ASK_RGB} cut off, so the owner is asked which product it is`,
+      reason: meaning.size
+        ? `${group.colour} ${group.pack} is ${Math.round(best.d)} from the nearest item this shop stocks, past the ${ASK_RGB} cut off, so the owner is asked which of the nearest items by meaning it is: ${nearest.map((s) => s.code).join(', ')}`
+        : `${group.colour} ${group.pack} is ${Math.round(best.d)} from the nearest item this shop stocks, past the ${ASK_RGB} cut off, so the owner is asked which product it is`,
     };
   }
 
   const rivals = scored.slice(1).filter((s) => s.d <= ACCEPT_RGB && s.d - best.d <= AMBIGUITY_RGB);
   if (rivals.length) {
     const pool = [best, ...rivals].slice(0, 3);
+    if (meaning.size && pool.length > 1) {
+      // Colour cannot separate these two, and the reader's words can. This is the
+      // one place meaning is allowed to settle a line rather than ask, and only
+      // between items the pixels already cannot tell apart.
+      const ranked = [...pool].sort((a, b) => (meaning.get(b.sku.code) ?? -1) - (meaning.get(a.sku.code) ?? -1));
+      const lead = (meaning.get(ranked[0].sku.code) ?? -1) - (meaning.get(ranked[1].sku.code) ?? -1);
+      const codes = ranked.map((p) => p.sku.code).join(' and ');
+      if ((meaning.get(ranked[0].sku.code) ?? -1) >= 0 && lead >= MEANING_MARGIN) {
+        return {
+          sku: ranked[0].sku,
+          candidates: ranked.map((p) => p.sku),
+          method: 'semantic',
+          band: 'accept',
+          distance: Math.round(ranked[0].d),
+          score: Math.round(Math.min(0.62, Math.max(confidence, 0.5)) * 100) / 100,
+          reason: `colour fits ${codes} equally well, and "${said}" puts ${ranked[0].sku.code} ${lead.toFixed(2)} ahead of ${ranked[1].sku.code} on meaning`,
+        };
+      }
+      return {
+        sku: ranked[0].sku,
+        candidates: ranked.map((p) => p.sku),
+        method: 'ambiguous',
+        band: 'ask',
+        distance: Math.round(best.d),
+        score: Math.round(Math.min(0.54, confidence) * 100) / 100,
+        reason: `colour fits ${codes} equally well and the words do not separate them`,
+      };
+    }
     return {
       sku: pool[0].sku,
       candidates: pool.map((p) => p.sku),
@@ -213,11 +289,19 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
   }
 
   const exactShape = group.pack !== 'unknown' && packOf(best.sku) === group.pack;
+  const band: Band = best.d <= ACCEPT_RGB ? 'accept' : 'ask';
+  // A line in the ask band is offered the nearest by meaning beside the item the
+  // colour picked, so the owner can answer with another product instead of only
+  // confirming or dismissing this one. An accepted line is offered nothing: it is
+  // already named.
+  const candidates = band === 'accept' || !meaning.size
+    ? [best.sku]
+    : [...new Map([best.sku, ...ordered.slice(0, 3).map((o) => o.sku)].map((sku) => [sku.code, sku])).values()];
   return {
     sku: best.sku,
-    candidates: [best.sku],
+    candidates,
     method: exactShape ? 'colour_pack' : 'colour',
-    band: best.d <= ACCEPT_RGB ? 'accept' : 'ask',
+    band,
     distance: Math.round(best.d),
     score: confidence,
     reason: `${group.pack} ${group.colour} is ${Math.round(best.d)} from ${best.sku.code}, the only ${group.pack} that close`,
@@ -233,7 +317,7 @@ export function matchPlacement(group: PlacementGroup, catalog: Sku[] = CATALOG):
  * lands the line is unpriced, which is a question for the merchant rather than a
  * guess. A line the catalogue cannot price is never given a number.
  */
-export function priceGroup(group: PlacementGroup, catalog: Sku[] = CATALOG): PlacementMatch & { named: boolean } {
+export function priceGroup(group: PlacementGroup, catalog: Sku[] = CATALOG, hint?: SemanticHint): PlacementMatch & { named: boolean } {
   const said = `${group.name} ${group.brand}`.toLowerCase().trim();
   if (said.length > 2) {
     const hits = eligible(said, catalog)
@@ -257,5 +341,5 @@ export function priceGroup(group: PlacementGroup, catalog: Sku[] = CATALOG): Pla
       };
     }
   }
-  return { ...matchPlacement(group, catalog), named: false };
+  return { ...matchPlacement(group, catalog, hint), named: false };
 }

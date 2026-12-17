@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { readPhoto } from '@/lib/harness/read-photo';
 import { buildRegister, currentPolicy } from '@/lib/harness/register';
+import { rankGroups } from '@/lib/harness/semantic';
 import { FLOOR } from '@/lib/harness/valuation';
 import { database } from '@/lib/db';
 
@@ -76,7 +77,32 @@ export async function GET(_request: Request, { params }: { params: { id: string 
     await stage('packs placed');
     if (read.groups.length > 0) await stage('priced and matched');
     const policy = await currentPolicy();
-    const register = buildRegister({ groups: read.groups, shelf: job.shelf, reader: read.reader, policy, readMs: read.ms });
+    // One row for the semantic step, whichever way it went: a judge reading the
+    // trace sees which model ranked the catalogue, or that it was skipped and
+    // names and colour carried the match on their own.
+    const semantic = read.groups.length ? await rankGroups(read.groups) : null;
+    if (semantic) {
+      seq += 1;
+      await db.traceEvent.create({
+        data: {
+          runId: job.id,
+          seq,
+          actor: 'tool',
+          decision: semantic.ok ? 'ranked the catalogue by meaning' : 'skipped semantic ranking',
+          tool: 'sie_encode',
+          shelf: job.shelf,
+          frame: 0,
+          stage: 'Semantic match',
+          found: semantic.ok
+            ? `${semantic.model} ranked ${semantic.candidates} catalogue items for ${semantic.groups} group${semantic.groups === 1 ? '' : 's'} in ${semantic.ms} ms`
+            : `${semantic.reason}. Names and colour matched exactly as before.`,
+          output: semantic.ok ? `top ${semantic.hints.get(0)?.codes.slice(0, 3).join(', ') ?? ''}` : semantic.reason,
+          provider: semantic.ok ? semantic.model : null,
+          ms: semantic.ms,
+        },
+      });
+    }
+    const register = buildRegister({ groups: read.groups, shelf: job.shelf, reader: read.reader, policy, readMs: read.ms, semantic: semantic ?? undefined });
 
     const payload = read.groups.length === 0
       ? {
@@ -89,6 +115,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
           reason:
             'The reader refused this frame at the detect step: it found no packs on a shelf, no repeated package shapes and no rows. Nothing was counted and no register was produced.',
           steps: register.steps,
+          semantic: semantic ? { ok: semantic.ok, model: semantic.model, groups: semantic.groups, candidates: semantic.candidates, ms: semantic.ms, reason: semantic.reason } : null,
           note: read.note || 'The refusal is the reader own, not a staged failure.',
         }
       : {
@@ -100,6 +127,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
           readerNote: read.note,
           sample: job.sample,
           steps: register.steps,
+          semantic: semantic ? { ok: semantic.ok, model: semantic.model, groups: semantic.groups, candidates: semantic.candidates, ms: semantic.ms, reason: semantic.reason } : null,
           note: read.reader === 'model'
             ? 'The vision model placed the packs. The catalogue named them, and the confidence on each line is that match.'
             : 'No vision model ran on this frame. The offline detector read the pixels and the catalogue named what it could.',

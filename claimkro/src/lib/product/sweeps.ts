@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { readPhoto } from '@/lib/harness/read-photo';
 import { priceLines } from '@/lib/harness/register';
+import { rankGroups, warmSemantic } from '@/lib/harness/semantic';
 import { scanText } from '@/lib/harness/guardrail';
 import { valueRegister } from '@/lib/harness/valuation';
 import { purchaseCosts } from '@/lib/shop/workspace';
@@ -90,6 +91,9 @@ export async function addFrame({db,shop,sample}:Access,id:string,payload:Record<
  // The fix travels with the frame, and the distance is computed here rather than
  // on the phone: a device cannot decide its own distance from the shop.
  const fix=parseFix(payload.fix);
+ // The matcher loads a model on first use. Asking for it while the frame is being
+ // stored and read keeps a cold model out of the match step later.
+ void warmSemantic();
  return db.$transaction(async tx=>{
    const run=await tx.productSweep.findFirst({where:{id,merchantId:shop.id,status:'open'},select:{id:true,_count:{select:{frames:true}}}});
    if(!run)throw new ProductError('Open an unsaved sweep before adding a photo.',404);
@@ -162,7 +166,15 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    if(read.groups.length)await event(db,id,'Check shelf text','done',quarantined?`${quarantined} instruction-shaped line${quarantined===1?' was':'s were'} excluded.`:'No instruction-shaped text found in the returned shelf labels.',frameId);
    stage='Match products';
    await event(db,id,stage,'active','Matching reader output to the supported stock catalogue.',frameId);
-   const matches=priceLines(safe,frame.name);
+   // The semantic ranking runs once for every group in the frame, inside its own
+   // budget, and it is allowed to fail. A missing key, a model scaling back up or
+   // a slow answer all leave the name and colour path exactly as it was; the
+   // sweep never waits on it and never fails because of it.
+   const semantic=await rankGroups(safe);
+   await event(db,id,'Semantic match',semantic.ok?'done':'skipped',semantic.ok
+     ?`round 1 · SIE ${semantic.model} · ${semantic.groups} group${semantic.groups===1?'':'s'} ranked against ${semantic.candidates} catalogue items in ${semantic.ms} ms`
+     :`${semantic.reason}. Names and colour matched exactly as before.`,frameId);
+   const matches=priceLines(safe,frame.name,semantic);
    // Three counts sit near each other on this screen: packs the reader returned,
    // stock lines after grouping, and the distinct products this stage matches. Each
    // row names its own unit so a reader can tell which number is which.

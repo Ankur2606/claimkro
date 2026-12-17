@@ -23,6 +23,8 @@ export type Sku = {
   mrpPaise: number;
   costPaise: number;
   labelRgb: string;
+  /** The colour family the data file names, as a word a model can read. */
+  colourFamily: string;
   sizeClass: 'S' | 'M' | 'L';
   category: string;
   unitsPerCarton: number;
@@ -78,6 +80,7 @@ export const CATALOG: Sku[] = (raw as Row[]).map((r) => ({
   mrpPaise: r.mrp_paise,
   costPaise: r.cost_paise,
   labelRgb: r.colour,
+  colourFamily: r.colour_family,
   sizeClass: sizeOf(r.pack, r.form),
   category: CATEGORY[r.form] ?? 'staples',
   unitsPerCarton: r.units_per_carton,

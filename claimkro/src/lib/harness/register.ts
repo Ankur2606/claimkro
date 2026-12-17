@@ -8,6 +8,8 @@
  * go through here, so the screen and the stored sweep cannot disagree.
  */
 import { priceGroup, ACCEPT_RGB, type PlacementMatch } from '@/lib/harness/placements';
+import type { SemanticHint, SemanticOutcome } from '@/lib/harness/semantic';
+import type { TraceRow } from '@/lib/harness/types';
 import type { ReadGroup, ReaderResult } from '@/lib/harness/read-photo';
 import { valueRegister, type Policy, type Valuation } from '@/lib/harness/valuation';
 import { getAccount } from '@/lib/auth/account';
@@ -19,7 +21,7 @@ export type RegisterLine = {
   /** The reader's own words for this line, kept so a price can be traced back to what it saw. */
   said: string;
   /** How the line was priced: the reader named it, or shape and colour placed it. */
-  matchedBy: 'named' | 'colour' | 'none';
+  matchedBy: 'named' | 'colour' | 'semantic' | 'none';
   skuCode: string;
   skuName: string | null;
   qty: number;
@@ -45,6 +47,8 @@ export type Register = {
   valuation: Valuation | null;
   registerPaise: number;
   groups: number;
+  /** The semantic step as the harness records steps, so a run can carry it too. */
+  semanticTrace: TraceRow | null;
 };
 
 function questionFor(qty: number, match: PlacementMatch): string | null {
@@ -68,7 +72,14 @@ function questionFor(qty: number, match: PlacementMatch): string | null {
  * four lines and three rejects. A group that two items fit equally well stays
  * its own line and goes to the owner as a question.
  */
-export type Placed = { match: PlacementMatch; qty: number; packs: number; said: string };
+export type Placed = {
+  match: PlacementMatch;
+  qty: number;
+  packs: number;
+  said: string;
+  /** Which group in the frame this line came from, so its ranking can follow it. */
+  at: number;
+};
 
 function words(group: ReadGroup): string {
   return `${group.name ?? ''} ${group.brand ?? ''}`.trim();
@@ -82,14 +93,14 @@ function mergeSaid(a: string, b: string): string {
   return parts.length >= 3 ? a : `${a} | ${b}`;
 }
 
-export function placeGroups(groups: ReadGroup[]): Placed[] {
+export function placeGroups(groups: ReadGroup[], hints?: Map<number, SemanticHint>): Placed[] {
   const placed: Placed[] = [];
   const byCode = new Map<string, Placed>();
 
   const byQuestion = new Map<string, Placed>();
 
-  for (const group of groups) {
-    const match = priceGroup(group);
+  groups.forEach((group, at) => {
+    const match = priceGroup(group, undefined, hints?.get(at));
     if (match.band === 'ask' && match.candidates.length > 1) {
       // The same question asked four times down one shelf is one question. Groups
       // that could be any of the same items are added up and asked once.
@@ -99,28 +110,28 @@ export function placeGroups(groups: ReadGroup[]): Placed[] {
         asked.qty += group.qty;
         asked.packs += 1;
         asked.said = mergeSaid(asked.said, words(group));
-        continue;
+        return;
       }
-      const entry: Placed = { match, qty: group.qty, packs: 1, said: words(group) };
+      const entry: Placed = { match, qty: group.qty, packs: 1, said: words(group), at };
       byQuestion.set(key, entry);
       placed.push(entry);
-      continue;
+      return;
     }
     if (!match.sku || match.band === 'ask') {
-      placed.push({ match, qty: group.qty, packs: 1, said: words(group) });
-      continue;
+      placed.push({ match, qty: group.qty, packs: 1, said: words(group), at });
+      return;
     }
     const hit = byCode.get(match.sku.code);
     if (hit) {
       hit.qty += group.qty;
       hit.packs += 1;
       hit.said = mergeSaid(hit.said, words(group));
-      continue;
+      return;
     }
-    const entry: Placed = { match, qty: group.qty, packs: 1, said: words(group) };
+    const entry: Placed = { match, qty: group.qty, packs: 1, said: words(group), at };
     byCode.set(match.sku.code, entry);
     placed.push(entry);
-  }
+  });
   return placed;
 }
 
@@ -158,8 +169,8 @@ export function demoteOutliers(lines: RegisterLine[]): number {
   return demoted;
 }
 
-export function priceLines(groups: ReadGroup[], shelf: string): RegisterLine[] {
-  const placed = placeGroups(groups);
+export function priceLines(groups: ReadGroup[], shelf: string, semantic?: SemanticOutcome): RegisterLine[] {
+  const placed = placeGroups(groups, semantic?.hints);
   const lines: RegisterLine[] = placed.map((entry, index) => {
     const match = entry.match;
     const confidence = match.score;
@@ -168,7 +179,7 @@ export function priceLines(groups: ReadGroup[], shelf: string): RegisterLine[] {
       lineId: `L${index + 1}`,
       shelf: shelf,
       said: entry.said,
-      matchedBy: match.named ? 'named' : match.sku ? 'colour' : 'none',
+      matchedBy: match.named ? 'named' : match.method === 'semantic' ? 'semantic' : match.sku ? 'colour' : 'none',
       skuCode: match.sku?.code ?? '',
       skuName: match.sku?.name ?? null,
       qty: entry.qty,
@@ -187,8 +198,16 @@ export function priceLines(groups: ReadGroup[], shelf: string): RegisterLine[] {
   return lines;
 }
 
-export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reader: ReaderResult['reader']; policy: Policy; readMs: number }): Register {
-  const lines = priceLines(input.groups, input.shelf);
+export function buildRegister(input: {
+  groups: ReadGroup[];
+  shelf: string;
+  reader: ReaderResult['reader'];
+  policy: Policy;
+  readMs: number;
+  /** The semantic ranking, when one ran. Its absence changes nothing else. */
+  semantic?: SemanticOutcome;
+}): Register {
+  const lines = priceLines(input.groups, input.shelf, input.semantic);
 
   const demoted = demoteOutliers(lines);
   const accepted = lines.filter((l) => l.decision === 'accept');
@@ -217,6 +236,19 @@ export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reade
       state: matched === lines.length ? 'pass' : matched > 0 ? 'ask' : 'refused',
       reason: `${matched} of ${lines.length} groups placed on a catalogue item by shape and colour`,
       ms: 0,
+    },
+    {
+      // The semantic step is its own row because the routing has to be readable:
+      // which model ranked the catalogue, over how many items, in how long, or
+      // that it was skipped and matching ran on names and colour alone.
+      key: 'semantic',
+      state: input.semantic?.ok ? 'pass' : 'skipped',
+      reason: input.semantic
+        ? input.semantic.ok
+          ? `${input.semantic.model} ranked ${input.semantic.candidates} catalogue items for ${input.semantic.groups} group${input.semantic.groups === 1 ? '' : 's'} in ${input.semantic.ms} ms, and the shortlist each question offers is the one it ordered`
+          : `semantic ranking skipped: ${input.semantic.reason}. Names and colour matched exactly as before, nothing else changed`
+        : 'no semantic ranking was requested for this read',
+      ms: input.semantic?.ms ?? 0,
     },
     {
       key: 'quantity',
@@ -254,7 +286,17 @@ export function buildRegister(input: { groups: ReadGroup[]; shelf: string; reade
     ms: 0,
   });
 
-  return { lines, steps, accepted: accepted.length, asked: asked.length, valuation, registerPaise, groups: input.groups.length };
+  const semanticStep = steps.findIndex((step) => step.key === 'semantic');
+  return {
+    lines,
+    steps,
+    accepted: accepted.length,
+    asked: asked.length,
+    valuation,
+    registerPaise,
+    groups: input.groups.length,
+    semanticTrace: input.semantic ? input.semantic.row('match', semanticStep + 1) : null,
+  };
 }
 
 /** The cover the register is compared against, if this deployment has an account. */
