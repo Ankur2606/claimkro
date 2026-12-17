@@ -60,7 +60,7 @@ export class SarvamProvider implements SpeechProvider {
       const res = await fetch('https://api.sarvam.ai/text-to-speech', {
         method: 'POST',
         headers: { 'api-subscription-key': this.apiKey, 'content-type': 'application/json' },
-        body: JSON.stringify({ inputs: [text], target_language_code: language, speaker: 'anushka', model: 'bulbul:v3' }),
+        body: JSON.stringify({ inputs: [text], target_language_code: language, speaker: 'priya', model: 'bulbul:v3' }),
       });
       if (!res.ok) {
         const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);
