@@ -59,18 +59,24 @@ export function EvidenceStage({ steps }: { steps: StageStep[] }) {
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            const index = Math.min(panels.length - 1, Math.max(0, Math.round(self.progress * (panels.length - 1))));
+            const index = Math.min(panels.length - 1, Math.max(0, Math.floor(self.progress * (panels.length - 1) + 0.15)));
             activate(index);
           },
         },
       });
 
+      /* Each state holds before it hands over, so the first panel is still
+         fully there when the pin starts, and no state is only ever seen
+         mid-blend. 0.7 of hold to 0.3 of change, three times. */
+      let at = 0;
       panels.forEach((panel, index) => {
         if (index === 0) return;
         const previous = panels[index - 1];
+        at += 0.7;
         timeline
-          .to(previous, { autoAlpha: 0, y: -8, duration: 0.2 }, index - 1)
-          .to(panel, { autoAlpha: 1, y: 0, duration: 0.2 }, index - 1);
+          .to(previous, { autoAlpha: 0, y: -8, duration: 0.3 }, at)
+          .to(panel, { autoAlpha: 1, y: 0, duration: 0.3 }, at);
+        at += 0.3;
       });
 
       return () => {

@@ -74,6 +74,28 @@
   --ck-shadow: 0 30px 60px -34px rgba(20, 30, 45, 0.45);
 }
 
+/* The app's element rules sit outside any class: h1 carries the serif, footer
+   carries the mono, and both land inside this page. The direction asks for one
+   family from the headline down, so the landing says it once here, on the
+   elements themselves, and nothing further down has to defend itself. */
+.ckl h1,
+.ckl h2,
+.ckl h3,
+.ckl h4,
+.ckl p,
+.ckl li,
+.ckl span,
+.ckl b,
+.ckl strong,
+.ckl a,
+.ckl button,
+.ckl figcaption,
+.ckl footer {
+  font-family: 'Inter CK', Inter, 'Helvetica Neue', Arial, sans-serif;
+  font-style: normal;
+  font-variation-settings: normal;
+}
+
 .ckl *,
 .ckl *::before,
 .ckl *::after { box-sizing: border-box; }
@@ -349,7 +371,7 @@
 .ckl-step-body { display: grid; gap: 8px; }
 .ckl-step-body p { font-size: 14.5px; line-height: 1.5; color: var(--ck-text-2); max-width: 30em; }
 .ckl-step-shot { margin-top: 12px; display: block; }
-.ckl-step-shot img { display: block; width: auto; max-width: 100%; max-height: min(520px, 58svh); height: auto; border-radius: 18px; border: 1px solid var(--ck-border); }
+.ckl-step-shot img { display: block; width: auto; height: min(520px, 58svh); aspect-ratio: 780 / 1688; max-width: 100%; border-radius: 18px; border: 1px solid var(--ck-border); }
 .ckl-step-shot figcaption { margin-top: 10px; font-size: 11.5px; line-height: 1.4; color: var(--ck-text-2); max-width: 30em; opacity: 0.8; }
 
 .ckl-stage-panels { display: none; }
@@ -519,7 +541,7 @@
 .ckl-close-actions { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
 
 /* ---- footer ---- */
-.ckl-foot { border-top: 1px solid var(--ck-border); padding: 40px 0 64px; }
+.ckl-foot { border-top: 1px solid var(--ck-border); padding: 40px 0 64px; font-size: 13px; }
 .ckl-foot-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
 @media (min-width: 900px) { .ckl-foot-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); gap: 64px; } }
 .ckl-sources { display: grid; gap: 10px; }
