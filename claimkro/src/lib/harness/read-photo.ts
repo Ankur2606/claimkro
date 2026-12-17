@@ -132,7 +132,7 @@ export async function readPhoto(bytes: Buffer, shelf: string, opts: { timeoutMs?
     const outOfTime = !opts.skipCritic && left() < 8_000;
     const uncertain = opts.skipCritic || outOfTime ? [] : uncertainIndexes(placements);
     if (placements.length && opts.skipCritic) {
-      rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'This frame was already criticised under its fingerprint, so the cached answer stands and no second pass was paid for.' });
+      rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: 'This frame was already checked, so the saved answer stands and no second pass was paid for.' });
     } else if (placements.length && outOfTime) {
       rounds.push({ round: 2, step: 'skip', provider: 'Google Gemini', model: CRITIC_MODEL, ms: 0, detail: `No time was left in this call for the critic after the read took ${((Date.now() - started) / 1000).toFixed(1)}s, so this frame stands as round one read it. The frame is finished, not stuck.` });
     } else if (placements.length && !uncertain.length) {

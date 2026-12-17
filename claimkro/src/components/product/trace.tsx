@@ -59,7 +59,7 @@ function parse(event: TraceEvent, frameName: (id: string | null) => string | nul
   const shown = detail
     .replace(/^sha:[a-f0-9]{64} · /i, '')
     .replace(head ? /^round \d+ · [^·]+ · /i : /^round \d+ · /i, '');
-  const status = event.outcome === 'failed' ? 'failure' : event.outcome === 'active' ? 'warning' : detail.includes('cached answer stands') ? 'cached' : 'success';
+  const status = event.outcome === 'failed' ? 'failure' : event.outcome === 'active' ? 'warning' : detail.includes('saved answer stands') ? 'cached' : 'success';
   return {
     id: event.id,
     stage: event.stage,
@@ -73,7 +73,7 @@ function parse(event: TraceEvent, frameName: (id: string | null) => string | nul
     disagreements,
     checked: checked ? Number(checked[1]) : null,
     total: checked ? Number(checked[2]) : null,
-    cached: detail.includes('cached answer stands'),
+    cached: detail.includes('saved answer stands'),
   };
 }
 
