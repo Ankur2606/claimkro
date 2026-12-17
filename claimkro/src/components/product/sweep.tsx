@@ -160,8 +160,19 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
  </form></div>;
 }
 
+// A line that has been answered stays on the screen, settled, so the step reads
+// as done rather than as a control that stopped working. The count above drops
+// at the same moment, before the server's copy of the run comes back.
+function Answered({entry}:{entry:{name:string;qty:number;excluded:boolean}}){
+ return <div className={s.question} data-answered="1">
+  <h3>{entry.excluded?'Left out':entry.name}</h3>
+  <p className={s.note}><CheckCircle2 size={15} aria-hidden="true"/> {entry.excluded?'Answered: left out of this register':`Answered: ${entry.qty} pack${entry.qty===1?'':'s'} confirmed`}</p>
+ </div>;
+}
+
 export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:boolean;resumeId:string|null;shopName:string;referencePhotos:{name:string;src:string}[]}){
  const [run,setRun]=useState<ProductRun|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[pending,setPending]=useState(''),[activeId,setActiveId]=useState<string|null>(null);
+ const [answered,setAnswered]=useState<Record<string,{frame:string;name:string;qty:number;excluded:boolean}>>({});
  const [loading,setLoading]=useState(Boolean(resumeId));
  const abort=useRef(false),locked=useRef(false),reduce=useReducedMotion();
  const cameraRef=useRef<HTMLInputElement>(null);
@@ -259,6 +270,11 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  const focus=run?.frames.find(f=>f.id===activeId)??run?.frames.at(-1);
  const finished=run?.status==='saved';
  const pendingFrames=run?.frames.filter(f=>f.status==='queued')??[];
+ // A line answered a moment ago is already counted as answered here, so the
+ // heading moves on the tap instead of after the next round trip.
+ const stillAsking=new Set((run?.frames??[]).flatMap(f=>f.lines.filter(l=>l.decision==='ask').map(l=>l.id)));
+ const optimistic=Object.keys(answered).filter(id=>stillAsking.has(id)).length;
+ const shownQuestions=Math.max(0,(run?.questions??0)-optimistic);
  const canSave=Boolean(run?.frames.length)&&run?.frames.every(f=>f.status==='done')&&!run?.questions&&Boolean(run?.totalPaise);
  const events=run?.events??[];
  return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/sweep"/>
@@ -278,8 +294,8 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  {pendingFrames.length>0&&<button className={s.primary} style={{marginTop:12}} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length===1?'photo':'photos'}</button>}
  {loading&&<p role="status" className={s.note}>Loading your saved sweep…</p>}{pending&&<p role="status" className={s.note}><span className={s.spinner} aria-hidden="true"/>{pending}… {waited>2?`${waited}s`:null}</p>}{error&&<p role="alert" className={s.notice} style={{marginTop:10}}>{error}</p>}
  </section>
- {run?.frames.some(f=>f.lines.length>0)&&<section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Confirmed items</p><h2>{run.questions?`${run.questions} ${run.questions===1?'line needs':'lines need'} your answer`:'Review the counted stock'}</h2>
- {run.frames.filter(f=>f.lines.length).map(f=><div className={s.frameResult} key={f.id}><b>{f.name}</b>{f.lines.filter(l=>l.decision==='ask').map(l=><Question key={l.id} line={l} frame={f.id} busy={busy} sample={sample} answer={(frameId,lineId,val)=>void action({action:'answer',frameId,lineId,...val})}/>)}
+ {run?.frames.some(f=>f.lines.length>0)&&<section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Confirmed items</p><h2>{shownQuestions?`${shownQuestions} ${shownQuestions===1?'line needs':'lines need'} your answer`:'Review the counted stock'}</h2>
+ {run.frames.filter(f=>f.lines.length).map(f=><div className={s.frameResult} key={f.id}><b>{f.name}</b>{f.lines.filter(l=>l.decision==='ask').map(l=>answered[l.id]?<Answered key={l.id} entry={answered[l.id]}/>:<Question key={l.id} line={l} frame={f.id} busy={busy} sample={sample} answer={(frameId,lineId,val)=>{const option=l.options.find(o=>o.code===val.skuCode);setAnswered(a=>({...a,[lineId]:{frame:frameId,name:option?.name??l.name,qty:Number(val.qty??l.qty),excluded:val.exclude===true}}));void action({action:'answer',frameId,lineId,...val});}}/>)}{Object.entries(answered).filter(([id,e])=>e.frame===f.id&&!f.lines.some(l=>l.id===id)).map(([id,e])=><Answered key={id} entry={e}/>)}
  {f.lines.filter(l=>l.decision==='accept').map(l=><div className={s.row} key={l.id}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.qty*l.unitCostPaise)}</b></div>)}
  {f.lines.some(l=>l.decision==='excluded')&&<details className={s.helper}><summary>{f.lines.filter(l=>l.decision==='excluded').length} excluded</summary>{f.lines.filter(l=>l.decision==='excluded').map(l=><p key={l.id}>{l.name}: {l.reason}</p>)}</details>}</div>)}
  <p className={s.eyebrow} style={{marginTop:16}}>{finished?'Saved register':'Confirmed stock at cost'}</p><p className={s.amount}>{run.accepted?rupees(run.totalPaise):'No value yet'}</p>
