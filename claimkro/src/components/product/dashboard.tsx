@@ -51,6 +51,10 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  // under the tabs. Both are real, and both narrow the stock list.
  const [query,setQuery]=useState('');
  const [filter,setFilter]=useState<Pill>('All');
+ // 64 rows on one screen buried the total; the list opens on the first rows and
+ // the rest are one tap away. A search or a chip still filters the whole list.
+ const [all,setAll]=useState(false);
+ const FIRST=12;
  // A row is outside the saved register when it was never confirmed, or when it has
  // no supplier cost on file and so could not be valued. Both are held rows, and a
  // row with no cost is the case the sample shop actually has: the old test asked
@@ -119,11 +123,12 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
   </section>
  </div>
  <div className={s.filterChips} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.filterChip} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div>
- {items.length?<ul className={s.items}>{shown.map(item=><li key={item.id} className={s.item}>
+ {items.length?<ul className={s.items}>{(all?shown:shown.slice(0,FIRST)).map(item=><li key={item.id} className={s.item}>
   <span className={s.thumb} style={{background:item.colour,color:tileInk(item.colour)}} aria-hidden="true">{item.name.slice(0,1)}</span>
   <span className={s.itemText}><b>{item.name}</b><small>{[packOf(item),priced(item)?`${rupees(item.unitCost)} per pack`:'no supplier cost on file',priced(item)&&item.pricedQty<item.qty?`${item.qty} counted, ${item.pricedQty} priced`:`${item.qty} counted`].filter(Boolean).join(' · ')}</small></span>
-  <span className={s.itemEnd}><b>{priced(item)?rupees(item.value):'Unpriced'}</b><StatusBadge state={needsReview(item)?'not_counted':'complete'}/></span>
+  <span className={s.itemEnd}><b>{priced(item)?rupees(item.value):'Unpriced'}</b><StatusBadge state={needsReview(item)?'needs_review':'matched'}/></span>
  </li>)}</ul>:<div className={s.emptyCard}><b>No stock counted yet</b><p>Scan a shelf and ClaimKro builds the register from the photo, then values it at what you paid.</p><Link href="/sweep?fresh=1" className={s.outline}>Scan the first shelf</Link></div>}
+ {!all&&shown.length>FIRST&&<button type="button" className={s.outline} style={{width:'100%',marginTop:8}} onClick={()=>setAll(true)}>Show all {shown.length} products</button>}
  {!!shown.length&&<div className={s.row} data-total="register" style={{marginTop:8,padding:'12px 4px',borderTop:'1px solid var(--ck-border)'}}><span>{shown.length} {shown.length===1?'product':'products'} · {shown.reduce((n,i)=>n+i.qty,0)} packs counted · total of priced packs</span><b>{rupees(shown.reduce((n,i)=>n+i.value,0))}</b></div>}
  {!!items.length&&!shown.length&&<p className={s.note}>Nothing matches that search.</p>}
  {trend.length>1&&<section className={s.card} style={{marginTop:16}}><h2>Register over time</h2><StockTrend rows={trend}/><details className={s.helper}><summary>View saved amounts</summary>{trend.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details></section>}

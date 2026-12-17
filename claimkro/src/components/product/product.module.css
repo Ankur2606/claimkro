@@ -446,3 +446,9 @@
 .hashMore{margin-top:2px;font-size:12px;color:var(--muted)}
 .hashMore summary{cursor:pointer}
 .hashMore code{display:block;margin-top:4px}
+
+/* App page headings: they inherited the secondary text colour and read as disabled,
+   and card titles ran at up to 42px inside cards. Full-contrast text, calmer sizes,
+   and tracking loose enough that a hyphen no longer looks like a space. */
+.shell .hero{color:var(--ck-text);letter-spacing:-.025em}
+.shell .card h2{color:var(--ck-text);font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-.015em;margin:8px 0 10px}
