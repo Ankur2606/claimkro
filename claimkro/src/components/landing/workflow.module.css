@@ -7,7 +7,7 @@
 .count span{color:var(--ink-text)}
 
 .rail{display:flex;gap:var(--s-4);flex-wrap:wrap}
-.dot{background:none;border:0;padding:6px 0;cursor:pointer;font-family:var(--mono);font-size:var(--t-11);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-label);display:inline-flex;align-items:center;gap:7px;transition:color var(--d-fast) var(--ease)}
+.dot{background:none;border:0;padding:8px 0;cursor:pointer;font-family:var(--mono);font-size:var(--t-11);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-label);display:inline-flex;align-items:center;gap:8px;transition:color var(--d-fast) var(--ease)}
 .dot:hover{color:var(--ink-text-2)}
 .dot[aria-selected="true"]{color:var(--ink-text)}
 .dotLabel{display:inline}
@@ -15,7 +15,7 @@
 .dot[aria-selected="true"] .dotMark{opacity:1}
 
 .playhead{position:relative;height:1px;background:var(--ink-rule);margin-top:0;overflow:hidden}
-.playheadBar{position:absolute;inset:0;background:var(--ink-text);opacity:.6;transform:scaleX(var(--progress, 0));transform-origin:left center;transition:transform 90ms linear}
+.playheadBar{position:absolute;inset:0;background:var(--ink-text);opacity:.6;transform:scaleX(var(--progress, 0));transform-origin:left center;transition:transform 150ms linear}
 
 .strip{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;outline:none}
 .strip::-webkit-scrollbar{display:none}
@@ -29,11 +29,11 @@
 @media(max-width:900px){.art{max-width:340px}}
 
 .body{min-width:0;max-width:44ch}
-.label{margin:0;font-family:var(--mono);font-size:var(--t-11);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-label);display:flex;gap:10px;align-items:baseline}
+.label{margin:0;font-family:var(--mono);font-size:var(--t-11);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-label);display:flex;gap:12px;align-items:baseline}
 .n{color:var(--ink-text-2)}
-.line{margin:10px 0 0;font-family:var(--voice);font-size:var(--t-18);line-height:var(--lh-18);color:var(--ink-text);letter-spacing:-.01em}
+.line{margin:12px 0 0;font-family:var(--voice);font-size:var(--t-18);line-height:var(--lh-18);color:var(--ink-text);letter-spacing:-.01em}
 .figure{margin:var(--s-4) 0 0;font-family:var(--figure);font-size:var(--t-34);line-height:var(--lh-34);letter-spacing:-.02em;color:var(--ink-text)}
-.caption{margin:6px 0 0;font-size:var(--t-13);line-height:var(--lh-13);color:var(--ink-label)}
+.caption{margin:8px 0 0;font-size:var(--t-13);line-height:var(--lh-13);color:var(--ink-label)}
 
 /* ---- the drawings ---- */
 .art path,.art line,.art rect{vector-effect:non-scaling-stroke}
@@ -47,9 +47,9 @@
 .bracket path{fill:none;stroke:currentColor;stroke-opacity:.75;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
 .shutter{stroke:currentColor;stroke-opacity:.5;stroke-width:1;transform:translateX(0)}
 .link path{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1}
-.gap rect,.gap path{fill:var(--deficit, #E0685A);stroke:var(--deficit, #E0685A);stroke-width:1;opacity:0}
-.hatch rect{fill:var(--deficit, #E0685A);fill-opacity:.1;stroke:var(--deficit, #E0685A);stroke-opacity:.5;stroke-width:1;opacity:0}
-.hatch line{stroke:var(--deficit, #E0685A);stroke-opacity:.55;stroke-width:1;opacity:0}
+.gap rect,.gap path{fill:var(--deficit, var(--p-tangerine));stroke:var(--deficit, var(--p-tangerine));stroke-width:1;opacity:0}
+.hatch rect{fill:var(--deficit, var(--p-tangerine));fill-opacity:.1;stroke:var(--deficit, var(--p-tangerine));stroke-opacity:.5;stroke-width:1;opacity:0}
+.hatch line{stroke:var(--deficit, var(--p-tangerine));stroke-opacity:.55;stroke-width:1;opacity:0}
 
 .beat[data-active="true"] .draw path{animation:draw var(--d-beat) var(--ease) forwards}
 .beat[data-active="true"] .bracket path{animation:draw var(--d-beat) var(--ease) 120ms forwards}
@@ -103,33 +103,33 @@
 .art rect{fill-opacity:.32}
 .art .fill{fill-opacity:.5}
 .shutter{stroke-opacity:.7;opacity:0}
-.line{color:var(--ink);font-family:var(--sans);font-size:15px;line-height:22px}
-.figure{color:var(--ink);font-family:var(--serif);font-size:34px;line-height:38px}
+.line{color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+.figure{color:var(--ink);font-family:var(--serif);font-size:28px;line-height:1.15}
 .label,.caption{color:var(--ink3)}
 @media(max-width:640px){
-  .beat{grid-template-columns:minmax(0,1fr);gap:20px;padding:18px 0 12px}
+  .beat{grid-template-columns:minmax(0,1fr);gap:24px;padding:16px 0 12px}
   .art{max-width:100%}
 }
 
 /* The art was drawn for the night ground, where a wash of white reads. On paper
    the same wash is invisible, so the drawing is set in solid ink. */
-.art{color:#121212}
-.art rect{fill:#121212;fill-opacity:.18;stroke:none}
-.art .fill,.art rect.fill{fill:#121212;fill-opacity:.42}
-.draw path{stroke:#121212;stroke-opacity:.5}
-.bracket path{stroke:#121212;stroke-opacity:.85}
-.link path{stroke:#121212;stroke-opacity:.55}
-.shutter{stroke:#121212;stroke-opacity:.6}
+.art{color:var(--p-ink)}
+.art rect{fill:var(--p-ink);fill-opacity:.18;stroke:none}
+.art .fill,.art rect.fill{fill:var(--p-ink);fill-opacity:.42}
+.draw path{stroke:var(--p-ink);stroke-opacity:.5}
+.bracket path{stroke:var(--p-ink);stroke-opacity:.85}
+.link path{stroke:var(--p-ink);stroke-opacity:.55}
+.shutter{stroke:var(--p-ink);stroke-opacity:.6}
 
 /* The playhead is the only thing that says there are four beats and where you
    are among them, so the track is a hairline and the fill is ink at full
    strength, tied to the strip's own scroll position. */
-.playhead{height:1px;background:var(--line,#E5E5E1)}
-.playheadBar{background:#121212;opacity:1}
+.playhead{height:1px;background:var(--line,var(--p-white))}
+.playheadBar{background:var(--p-ink);opacity:1}
 
 /* The tokens this component was written against were the night ground's:
    --ink-text was near white and --ink-rule was near black. On paper both
    invert, so the names are re-pointed here and nowhere else. */
-.wrap{--ink-text:#121212;--ink-text-2:#5F5F5F;--ink-label:#66665F;--ink-rule:#E5E5E1;--voice:var(--sans);--figure:var(--serif);--mono:var(--sans)}
+.wrap{--ink-text:var(--p-ink);--ink-text-2:var(--p-line);--ink-label:var(--p-line);--ink-rule:var(--p-white);--voice:var(--sans);--figure:var(--serif);--mono:var(--sans)}
 .count,.dot,.dot[aria-selected="true"]{color:var(--ink3)}
-.count span{color:#121212}
+.count span{color:var(--p-ink)}

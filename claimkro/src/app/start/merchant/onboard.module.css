@@ -1,44 +1,44 @@
 /* Onboarding: four screens on the app's own surfaces. Glass fields, one clay
    action, and the serif only on the line that closes the set. */
 .page { position: relative; z-index: 1; min-height: 100dvh; display: flex; flex-direction: column; }
-.bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; }
-.mark { text-decoration: none; color: var(--g-text); font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-.count { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
-.shell { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 8px 20px 40px; box-sizing: border-box; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+.mark { text-decoration: none; color: var(--g-text); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.count { flex: 0 0 auto; font-size: 14px; font-weight: 600; color: var(--g-text-3); font-variant-numeric: tabular-nums; }
+.shell { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 8px 24px 40px; box-sizing: border-box; }
 
 /* four marks and the count on the same line, filled as the merchant moves */
-.progress { display: flex; align-items: center; gap: 14px; margin: 4px 0 22px; }
-.marks { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.marks span { height: 3px; border-radius: 999px; background: rgb(255 255 255 / 12%); transition: background 320ms var(--g-ease); }
+.progress { display: flex; align-items: center; gap: 16px; margin: 4px 0 24px; }
+.marks { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.marks span { height: 3px; border-radius: 999px; background: color-mix(in srgb, var(--p-white) 12%, transparent); transition: background 250ms var(--g-ease); }
 .marks .markOn { background: var(--g-accent); }
 
 .card {
-  padding: 22px;
+  padding: 24px;
   background: var(--g-glass);
   border: 1px solid var(--g-glass-edge);
   border-top-color: var(--g-glass-edge-top);
   border-radius: var(--g-r-glass);
   backdrop-filter: blur(var(--g-glass-blur)) saturate(var(--g-glass-sat));
   -webkit-backdrop-filter: blur(var(--g-glass-blur)) saturate(var(--g-glass-sat));
-  box-shadow: inset 0 1px 2px rgba(255,255,255,0.08), inset 0 -8px 20px rgba(0,0,0,0.1), 0 12px 32px rgba(0,0,0,0.28);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--p-white) 8%, transparent), inset 0 -8px 20px color-mix(in srgb, var(--p-ink) 10%, transparent), 0 12px 32px color-mix(in srgb, var(--p-ink) 28%, transparent);
 }
-.h1 { font-family: var(--g-font); margin: 0; font-size: clamp(26px, 7vw, 34px); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; }
-.form { display: grid; gap: 14px; margin-top: 20px; }
+.h1 { font-family: var(--g-font); margin: 0; font-size: clamp(28px, 7vw, 28px); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; }
+.form { display: grid; gap: 16px; margin-top: 24px; }
 
 /* the field carries its own state: label above, value in the field, nothing
    else on the screen explaining it */
-.field { display: grid; gap: 7px; min-width: 0; }
-.field > span { font-size: 13px; font-weight: 500; color: var(--g-text-2); }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field > span { font-size: 14px; font-weight: 500; color: var(--g-text-2); }
 .field small { font-size: 12px; color: var(--g-text-3); }
 .field input {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
   min-height: 52px;
-  padding: 0 14px;
-  border-radius: 14px;
-  border: 1px solid rgb(255 255 255 / 12%);
-  background: rgb(255 255 255 / 6%);
+  padding: 0 16px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--p-white) 12%, transparent);
+  background: color-mix(in srgb, var(--p-white) 6%, transparent);
   color: var(--g-text);
   font: inherit;
   font-size: 16px;
@@ -49,9 +49,9 @@
 .field input::placeholder { color: var(--g-text-3); }
 .field input:focus {
   outline: none;
-  border-color: rgb(66 245 141 / 60%);
-  background: rgb(255 255 255 / 9%);
-  box-shadow: 0 0 0 3px rgb(255 255 255 / 14%);
+  border-color: color-mix(in srgb, var(--p-lemon) 60%, transparent);
+  background: color-mix(in srgb, var(--p-white) 9%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-white) 14%, transparent);
 }
 .field input[type='date'] { color-scheme: dark; }
 :global(:root[data-theme='light']) .field input[type='date'] { color-scheme: light; }
@@ -60,34 +60,34 @@
 
 .clay {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 56px; padding: 0 26px; border: 0; border-radius: var(--g-r-clay);
+  min-height: 56px; padding: 0 24px; border: 0; border-radius: var(--g-r-clay);
   background: var(--g-accent); color: var(--g-ink);
-  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 34%), inset 0 -2px 0 rgb(0 0 0 / 18%), 0 3px 0 rgb(0 0 0 / 45%);
-  transition: transform 140ms var(--g-ease);
+  font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--p-white) 34%, transparent), inset 0 -2px 0 color-mix(in srgb, var(--p-ink) 18%, transparent), 0 3px 0 color-mix(in srgb, var(--p-ink) 45%, transparent);
+  transition: transform 150ms var(--g-ease);
   cursor: pointer;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .clay:active { transform: translateY(3px); }
 .clay:disabled { opacity: 0.6; }
 .quiet {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 56px; padding: 0 18px; border-radius: var(--g-r-clay);
+  min-height: 56px; padding: 0 16px; border-radius: var(--g-r-clay);
   border: 1px solid var(--g-glass-edge); background: transparent; color: var(--g-text-2);
-  font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+  font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
 }
-.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
-.state { margin: 14px 0 0; font-size: 15px; line-height: 23px; color: var(--g-text-2); }
-.figure { margin: 18px 0 0; font-size: clamp(30px, 8vw, 44px); line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.error { margin: 4px 0 0; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--g-loss); }
-.closing { margin: 22px 0 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--g-text); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+.state { margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: var(--g-text-2); }
+.figure { margin: 16px 0 0; font-size: clamp(28px, 8vw, 44px); line-height: 1; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.error { margin: 4px 0 0; font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--g-loss); }
+.closing { margin: 24px 0 0; font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--g-text); }
 .em { font-family: var(--g-serif); font-style: italic; font-weight: 400; font-size: 1.18em; letter-spacing: 0.01em; }
-.foot { margin: 22px 0 0; text-align: center; }
+.foot { margin: 24px 0 0; text-align: center; }
 .footLink { font-size: 14px; color: var(--g-text-3); text-decoration: none; }
 
 @media (min-width: 900px) {
-  .bar { padding: 22px 48px; }
-  .shell { padding: 24px 20px 64px; }
+  .bar { padding: 24px 48px; }
+  .shell { padding: 24px 24px 64px; }
   .card { padding: 32px; }
-  .h1 { font-size: 38px; }
+  .h1 { font-size: 44px; }
 }

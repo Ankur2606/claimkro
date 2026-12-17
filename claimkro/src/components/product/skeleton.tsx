@@ -82,7 +82,7 @@ export function RowsSkeleton({ title = '42%', rows = 4, label = 'Loading' }: { t
         <section className={s.card}>
           <div style={{ height: 24, width: '38%' }}><Bar h={24} /></div>
           {Array.from({ length: rows }, (_, i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '16px 0', borderTop: '1px solid rgba(255,255,255,.08)' }}>
+            <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 16, padding: '16px 0', borderTop: '1px solid color-mix(in srgb, var(--p-white) 8%, transparent)' }}>
               <Bar w="46%" h={14} />
               <Bar w="18%" h={14} />
             </div>

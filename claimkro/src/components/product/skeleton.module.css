@@ -1,9 +1,9 @@
 /* Placeholder blocks. The shimmer is the only motion, and it stops for anyone who
    asked for reduced motion. Nothing here changes size when the data lands: the
    skeleton uses the real grid and the real card padding. */
-.bar{display:block;border-radius:7px;background:rgba(255,255,255,.09);position:relative;overflow:hidden}
+.bar{display:block;border-radius:999px;background:color-mix(in srgb, var(--p-white) 9%, transparent);position:relative;overflow:hidden}
 .bar:after{content:'';position:absolute;inset:0;transform:translateX(-100%);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb, var(--p-white) 10%, transparent),transparent);
   animation:skShimmer 1.4s ease-in-out infinite}
 @keyframes skShimmer{to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.bar:after{animation:none;display:none}}

@@ -8,12 +8,12 @@
 .rule{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink-rule-strong)}
 
 .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-right:calc(100% - var(--hatch-left) + 24px)}
-.nightCopy{display:flex;flex-direction:column;justify-content:flex-end;height:50%;padding-bottom:14px;overflow:hidden}
-.paperCopy{display:flex;flex-direction:column;justify-content:flex-start;height:50%;padding-top:14px;overflow:hidden}
-.k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--ink-label)}
+.nightCopy{display:flex;flex-direction:column;justify-content:flex-end;height:50%;padding-bottom:16px;overflow:hidden}
+.paperCopy{display:flex;flex-direction:column;justify-content:flex-start;height:50%;padding-top:16px;overflow:hidden}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--ink-label)}
 .paperCopy .k{color:var(--ink-2)}
-.line{font-family:var(--sans);font-weight:500;font-size:19px;line-height:26px;letter-spacing:-.015em;margin:6px 0 0;color:var(--ink-text);max-width:60ch}
-.note{font-size:14px;line-height:21px;margin:6px 0 0;color:var(--ink-1);max-width:60ch}
+.line{font-family:var(--sans);font-weight:500;font-size:20px;line-height:1.4;letter-spacing:-.015em;margin:8px 0 0;color:var(--ink-text);max-width:60ch}
+.note{font-size:14px;line-height:1.5;margin:8px 0 0;color:var(--ink-1);max-width:60ch}
 .noteFigure{font-family:var(--mono);font-weight:500;color:var(--deficit-paper);white-space:nowrap}
 
 /* The gap, carried across the edge. Same 45 degree rule and same 8px tile as
@@ -34,12 +34,12 @@
 @media(max-width:1024px){
   .fold{height:196px}
   .inner{padding-right:12px}
-  .line{font-size:16px;line-height:22px}
-  .note{font-size:12px;line-height:18px}
+  .line{font-size:16px;line-height:1.5}
+  .note{font-size:12px;line-height:1.5}
   
 }
 @media(max-width:640px){
   .fold{height:212px}
-  .line{font-size:15px;line-height:21px}
-  .k{font-size:9px;letter-spacing:.08em}
+  .line{font-size:16px;line-height:1.5}
+  .k{font-size:12px;letter-spacing:.08em}
 }

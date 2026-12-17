@@ -1,8 +1,8 @@
-.wrap{margin:32px 0 0;color:var(--ink-0);--deficit:var(--deficit-paper);border:1px solid var(--rule);border-radius:2px;padding:18px 20px 14px;background:var(--paper-0)}
+.wrap{margin:32px 0 0;color:var(--ink-0);--deficit:var(--deficit-paper);border:1px solid var(--rule);border-radius:2px;padding:16px 24px 16px;background:var(--paper-0)}
 @media(max-width:720px){
   /* the vertical cut takes the screen edge, because an unreadable proof is
      worse than a smaller honest one */
-  .wrap{margin-left:-32px;margin-right:-32px;border-left:0;border-right:0;border-radius:0;padding:10px 8px 8px}
+  .wrap{margin-left:-32px;margin-right:-32px;border-left:0;border-right:0;border-radius:0;padding:12px 8px 8px}
 }
 .wide svg{display:block;width:100%;height:auto}
 /* the drawing's own fills are set for print at 1.5 stroke; on screen the covered
@@ -17,11 +17,11 @@
 .print{display:none}
 .print svg{display:block;width:100%;height:auto}
 @media print{
-  .wrap{margin:0 0 18px;padding:0;border:0;background:none}
+  .wrap{margin:0 0 16px;padding:0;border:0;background:none}
   .wide,.tall{display:none}
-  .print{display:block;color:#141312;--deficit:#B03A2E}
+  .print{display:block;color:var(--p-ink);--deficit:var(--p-tangerine)}
 }
-.cap{font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2);margin:12px 0 0;max-width:620px}
+.cap{font-family:var(--voice);font-size:14px;line-height:1.5;color:var(--ink-2);margin:12px 0 0;max-width:620px}
 @media(max-width:720px){
   .wide{display:none}
   .tall{display:block}

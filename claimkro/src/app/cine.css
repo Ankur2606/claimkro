@@ -2,32 +2,32 @@
    paper ground, one colour, and that colour is the deficit.
 
    CONTRAST LEDGER (measured against the two grounds, AA for body text)
-     ink ground #0C120E   L 0.0053
-       --ink-text  #FBFAF7   18.20 : 1
-       --ink-label #A9A495    7.63 : 1
-       --deficit   #E0685A    5.78 : 1   the only colour on the page
-     paper ground #FBFAF7  L 0.9558
-       --ink-0     #17160F   16.4  : 1
-       --ink-1     #46443A    9.1  : 1
-       --ink-2     #6F6C5E    5.6  : 1
-       --deficit-paper #A8402F 5.71 : 1
+     ink ground var(--p-ink)   L 0.0053
+       --ink-text  var(--p-white)   18.20 : 1
+       --ink-label var(--p-text3)    7.63 : 1
+       --deficit   var(--p-tangerine)    5.78 : 1   the only colour on the page
+     paper ground var(--p-white)  L 0.9558
+       --ink-0     var(--p-ink)   16.4  : 1
+       --ink-1     var(--p-line)    9.1  : 1
+       --ink-2     var(--p-text3)    5.6  : 1
+       --deficit-paper var(--p-tangerine) 5.71 : 1
    The deficit is one hue, tuned per ground so it never falls below 5.7:1.
    Band markers are told apart by weight, 2px against 1px, not by hue, so the
    band survives a greyscale print. */
 .cine{
-  --ink-ground:#0C120E;
-  --ink-panel:#131713;
-  --ink-rule:#252A25;
-  --ink-rule-strong:#3A413B;
-  --ink-text:#FBFAF7;
-  --ink-text-2:#B9B5A6;
-  --ink-label:#A9A495;
-  --deficit:#E0685A;
-  --deficit-paper:#A8402F;
+  --ink-ground:var(--p-ink);
+  --ink-panel:var(--p-ink);
+  --ink-rule:var(--p-s2);
+  --ink-rule-strong:var(--p-line);
+  --ink-text:var(--p-white);
+  --ink-text-2:var(--p-text2);
+  --ink-label:var(--p-text3);
+  --deficit:var(--p-tangerine);
+  --deficit-paper:var(--p-tangerine);
 
-  --paper-0:#FBFAF7; --paper-1:#F3F0E8;
-  --ink-0:#17160F; --ink-1:#46443A; --ink-2:#6F6C5E;
-  --rule:#E4DFD2; --rule-strong:#C9C2B0;
+  --paper-0:var(--p-white); --paper-1:var(--p-white);
+  --ink-0:var(--p-ink); --ink-1:var(--p-line); --ink-2:var(--p-text3);
+  --rule:var(--p-white); --rule-strong:var(--p-text2);
 
   /* Type tokens. The swap is a token change, so it rolls back in one commit.
      --voice speaks the page, --merchant speaks for the shop, --figure is the one
@@ -35,8 +35,8 @@
   --voice:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --merchant:"Anek Devanagari","Anek Latin",sans-serif;
   --figure:"Archivo","Anek Latin",sans-serif;
-  --mono:"Archivo",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --serif:"Newsreader",Georgia,serif;
+  --mono:var(--font-archivo), system-ui, sans-serif;
+  --serif:var(--font-archivo), system-ui, sans-serif;
   --sans:var(--voice);
 
   --ease:cubic-bezier(0.16,1,0.3,1);
@@ -49,54 +49,54 @@
 
 /* nav: a rule and a row of words */
 .cine .nav{display:flex;align-items:center;gap:40px;height:88px;border-bottom:1px solid var(--ink-rule)}
-.cine .wordmark{font-family:var(--voice);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink-text);text-decoration:none}
-.cine .nav .links{display:flex;gap:28px;font-size:13px}
+.cine .wordmark{font-family:var(--voice);font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink-text);text-decoration:none}
+.cine .nav .links{display:flex;gap:32px;font-size:14px}
 .cine .nav .links a{color:var(--ink-label);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
 .cine .nav .links a:hover{color:var(--ink-text);border-color:var(--ink-rule-strong)}
-.cine .nav .right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.cine .nav .right{margin-left:auto;display:flex;align-items:center;gap:16px}
 .cine .nav-link{font-size:14px;color:var(--ink-text);text-decoration:none;border-bottom:1px solid var(--ink-rule-strong);padding-bottom:2px}
 .cine .nav-link:hover{border-color:var(--ink-text)}
 .cine .menu-btn{display:none;background:none;border:0;color:var(--ink-label);font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:0}
 
-.cine .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:3px;background:var(--ink-text);color:var(--ink-ground);font-family:var(--voice);font-weight:500;font-size:14px;font-weight:500;text-decoration:none;border:0;transition:background 160ms var(--ease)}
-.cine .btn:hover{background:#fff}
-.cine .btn-sm{height:34px;padding:0 14px;font-size:13px}
-.cine .btn-ink{background:#42F58D;color:#090D10;border-radius:16px;font-weight:700;box-shadow:inset 0 1px 0 rgb(255 255 255 / 34%),inset 0 -2px 0 rgb(0 0 0 / 18%),0 3px 0 rgb(0 0 0 / 45%)}
-.cine .btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink-text);font-family:var(--voice);font-weight:500;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink-rule-strong);padding-bottom:3px}
+.cine .btn{display:inline-flex;align-items:center;height:44px;padding:0 24px;border-radius:4px;background:var(--ink-text);color:var(--ink-ground);font-family:var(--voice);font-weight:500;font-size:14px;font-weight:500;text-decoration:none;border:0;transition:background 160ms var(--ease)}
+.cine .btn:hover{background:var(--p-white)}
+.cine .btn-sm{height:34px;padding:0 16px;font-size:14px}
+.cine .btn-ink{background:var(--p-lemon);color:var(--p-ink);border-radius:4px;font-weight:600;box-shadow:inset 0 1px 0 color-mix(in srgb, var(--p-white) 34%, transparent),inset 0 -2px 0 color-mix(in srgb, var(--p-ink) 18%, transparent),0 3px 0 color-mix(in srgb, var(--p-ink) 45%, transparent)}
+.cine .btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink-text);font-family:var(--voice);font-weight:500;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink-rule-strong);padding-bottom:4px}
 .cine .btn-ghost.on-paper{color:var(--ink-0);border-color:var(--rule-strong)}
 .cine .arrow{width:14px;height:10px;flex:0 0 auto}
 
 /* hero: the figure holds the left column, the sentence hangs to its right */
-.cine .hero-grid{display:grid;grid-template-columns:7fr 5fr;column-gap:56px;align-items:start;margin-top:26px}
+.cine .hero-grid{display:grid;grid-template-columns:7fr 5fr;column-gap:64px;align-items:start;margin-top:24px}
 /* These blocks share the shell, which owns the side padding. A padding
    shorthand here would zero it and put the text on the screen edge. */
-.cine .caveat-row{padding-top:22px;padding-bottom:64px}
-.cine .caveat-row p{margin:0;font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-label);max-width:620px}
-.cine .band-foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-top:18px;padding-bottom:56px;font-family:var(--mono);font-size:12px;line-height:18px}
+.cine .caveat-row{padding-top:24px;padding-bottom:64px}
+.cine .caveat-row p{margin:0;font-family:var(--voice);font-size:14px;line-height:1.5;color:var(--ink-label);max-width:620px}
+.cine .band-foot{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-top:16px;padding-bottom:64px;font-family:var(--mono);font-size:12px;line-height:1.5}
 .cine .band-foot p{margin:0;color:var(--ink-label)}
 .cine .band-foot .range{white-space:nowrap;color:var(--ink-label)}
 .cine .band-foot .range b{font-weight:400;color:var(--ink-text)}
-.cine .band-top{margin-top:36px}
+.cine .band-top{margin-top:40px}
 
 /* the register section */
-.cine .register-grid{display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:start;margin-top:26px;padding-bottom:96px}
-.cine .register-copy h2{font-size:32px;line-height:38px;letter-spacing:-.025em;color:var(--ink-text);margin:0}
-.cine .register-copy p{font-size:15px;line-height:25px;color:var(--ink-text-2);margin:18px 0 0;max-width:40ch}
-.cine .register-caption{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-label);margin:14px 0 0}
+.cine .register-grid{display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:start;margin-top:24px;padding-bottom:96px}
+.cine .register-copy h2{font-size:28px;line-height:1.15;letter-spacing:-.025em;color:var(--ink-text);margin:0}
+.cine .register-copy p{font-size:16px;line-height:1.5;color:var(--ink-text-2);margin:16px 0 0;max-width:40ch}
+.cine .register-caption{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-label);margin:16px 0 0}
 
 /* eyebrow: three to five words, mono, caps */
-.cine .eyebrow{font-family:var(--voice);font-weight:500;font-size:13px;line-height:18px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-label);margin:0}
-.cine .sec-eyebrow{font-family:var(--voice);font-weight:500;font-size:14px;line-height:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 20px}
+.cine .eyebrow{font-family:var(--voice);font-weight:500;font-size:14px;line-height:1.5;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-label);margin:0}
+.cine .sec-eyebrow{font-family:var(--voice);font-weight:500;font-size:14px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 24px}
 
 /* the paper ground */
 .cine .paper-sec{background:var(--paper-0);color:var(--ink-0)}
 .cine .paper-sec.tint{background:var(--paper-1)}
-.cine .paper-sec h2{font-size:34px;line-height:38px;letter-spacing:-.02em;color:var(--ink-0);max-width:560px}
-.cine .paper-sec p{font-size:16px;line-height:26px;color:var(--ink-1);margin:0;max-width:409px}
+.cine .paper-sec h2{font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--ink-0);max-width:560px}
+.cine .paper-sec p{font-size:16px;line-height:1.5;color:var(--ink-1);margin:0;max-width:409px}
 .cine .sec{padding:104px 0}
-.cine .sec.tight{padding:72px 0}
+.cine .sec.tight{padding:64px 0}
 
-.cine .vchip{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid transparent;font-style:normal;white-space:nowrap}
+.cine .vchip{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:2px;border:1px solid transparent;font-style:normal;white-space:nowrap}
 .cine .vchip.MATCHED{background:var(--cover-tint);color:var(--cover)}
 .cine .vchip.SHRINKAGE{background:var(--gap-tint);color:var(--gap)}
 .cine .vchip.UNRECORDED{background:var(--paper-1);color:var(--ink-1);border-color:var(--rule-strong)}
@@ -107,45 +107,45 @@
    top of it, on any route, at any width. */
 .cine .foot{background:var(--paper-1);border-top:1px solid var(--rule-strong);padding:40px 0 120px}
 .cine.onboard{padding-bottom:110px}
-.cine .foot .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2)}
-.cine .foot a{color:var(--ink-1);text-decoration:none;margin-right:20px}
+.cine .foot .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;font-family:var(--voice);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.cine .foot a{color:var(--ink-1);text-decoration:none;margin-right:24px}
 .cine .foot a:hover{color:var(--ink-0)}
-.cine .team{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.cine .team li{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--ink-rule);border-radius:3px;background:rgba(255,255,255,.02)}
+.cine .team{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cine .team li{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid var(--ink-rule);border-radius:4px;background:color-mix(in srgb, var(--p-white) 2%, transparent)}
 .cine .team-photo{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink-rule-strong);font-family:var(--mono);font-size:14px;color:var(--ink-label)}
-.cine .team-name{font-family:var(--voice);font-weight:500;font-size:15px;line-height:22px;color:var(--ink-text)}
-.cine .team-links{display:flex;gap:14px;font-family:var(--voice);font-size:12px;letter-spacing:.04em}
+.cine .team-name{font-family:var(--voice);font-weight:500;font-size:16px;line-height:1.5;color:var(--ink-text)}
+.cine .team-links{display:flex;gap:16px;font-family:var(--voice);font-size:12px;letter-spacing:.04em}
 .cine .team-links a{color:var(--ink-label);text-decoration:none;border-bottom:1px solid var(--ink-rule-strong)}
 .cine .team-links a:hover{color:var(--ink-text)}
 .cine .team-pending{color:var(--ink-rule-strong)}
 @media(max-width:640px){.cine .team{grid-template-columns:1fr}}
-.cine .foot-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;padding-bottom:22px;border-bottom:1px solid var(--rule)}
-.cine .foot-banner .wordmark{font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:-.01em;color:var(--ink-0)}
-.cine .foot-tag{font-family:var(--voice);font-size:13px;line-height:20px;color:var(--ink-2);margin:0}
-.cine .foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:24px 0 6px}
-.cine .foot-cols h3{font-family:var(--voice);font-weight:500;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
-.cine .foot-cols a{display:block;font-family:var(--voice);font-size:13px;line-height:22px;color:var(--ink-1);text-decoration:none}
+.cine .foot-banner{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 16px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.cine .foot-banner .wordmark{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--ink-0)}
+.cine .foot-tag{font-family:var(--voice);font-size:14px;line-height:1.5;color:var(--ink-2);margin:0}
+.cine .foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:24px 0 8px}
+.cine .foot-cols h3{font-family:var(--voice);font-weight:500;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin:0 0 12px}
+.cine .foot-cols a{display:block;font-family:var(--voice);font-size:14px;line-height:1.5;color:var(--ink-1);text-decoration:none}
 .cine .foot-cols a:hover{color:var(--ink-0)}
-@media(max-width:640px){.cine .foot-cols{grid-template-columns:1fr;gap:20px}}
-.cine .foot .disclaimer{font-size:13px;line-height:20px;color:var(--ink-2);border-top:1px solid var(--rule);margin-top:28px;padding-top:16px;max-width:100%}
+@media(max-width:640px){.cine .foot-cols{grid-template-columns:1fr;gap:24px}}
+.cine .foot .disclaimer{font-size:14px;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--rule);margin-top:32px;padding-top:16px;max-width:100%}
 
 /* focus: visible, on both grounds */
 .cine a:focus-visible,.cine button:focus-visible{outline:2px solid var(--deficit);outline-offset:3px}
 .cine .paper-sec a:focus-visible,.cine .paper-sec button:focus-visible{outline-color:var(--deficit-paper)}
 
 @media(max-width:1024px){
-  .cine .register-grid{grid-template-columns:1fr;gap:28px}
+  .cine .register-grid{grid-template-columns:1fr;gap:32px}
   .cine .register-copy{order:-1}
   .cine .register-copy p{max-width:60ch}
   .cine .nav{gap:24px;height:72px}
-  .cine .nav .links{gap:20px;font-size:12px}
-  .cine .paper-sec h2{font-size:28px;line-height:34px}
-  .cine .sec{padding:72px 0}
+  .cine .nav .links{gap:24px;font-size:12px}
+  .cine .paper-sec h2{font-size:28px;line-height:1.15}
+  .cine .sec{padding:64px 0}
 }
 @media(max-width:900px){
   /* below 900 the figure and the sentence stack; above it they keep the two
      column composition, so the ink ground is never a field with nothing in it */
-  .cine .hero-grid{grid-template-columns:1fr;row-gap:22px}
+  .cine .hero-grid{grid-template-columns:1fr;row-gap:24px}
 }
 @media(max-width:640px){
   .cine .shell{padding:0 32px}
@@ -153,15 +153,15 @@
      its wordmark and drops the call to action, which the hero carries */
   .cine .nav .wordmark{display:inline-flex}
   .cine .nav-link{display:none}
-  .cine .band-foot{flex-direction:column;align-items:flex-start;gap:10px;font-size:11px}
-  .cine .register-copy h2{font-size:24px;line-height:30px}
+  .cine .band-foot{flex-direction:column;align-items:flex-start;gap:12px;font-size:12px}
+  .cine .register-copy h2{font-size:28px;line-height:1.15}
   .cine .nav{height:60px;gap:12px}
   .cine .nav .links{display:none}
   .cine .menu-btn{display:block}
-  .cine .paper-sec h2{font-size:24px;line-height:30px}
-  .cine .paper-sec p{font-size:15px;line-height:24px}
-  .cine .sec{padding:56px 0}
-  .cine .foot .cols{flex-direction:column;gap:14px}
+  .cine .paper-sec h2{font-size:28px;line-height:1.15}
+  .cine .paper-sec p{font-size:16px;line-height:1.5}
+  .cine .sec{padding:64px 0}
+  .cine .foot .cols{flex-direction:column;gap:16px}
 }
 
 /* the demo shop and the policy page: paper on ink, no hero */
@@ -172,63 +172,63 @@
 .cine.demo .nav .links a:hover,.cine.policy .nav .links a:hover,.cine.legal .nav .links a:hover,.cine.onboard .nav .links a:hover{color:var(--ink-0);border-color:var(--rule-strong)}
 .cine.demo .nav-link,.cine.policy .nav-link,.cine.legal .nav-link,.cine.onboard .nav-link{color:var(--ink-1);border-color:var(--rule-strong)}
 .cine.demo .eyebrow,.cine.policy .eyebrow,.cine.legal .eyebrow,.cine.onboard .eyebrow{color:var(--ink-2)}
-.cine .demo-head{padding-top:56px}
-.cine .demo-head h1{font-size:44px;line-height:48px;letter-spacing:-.02em;color:var(--ink-0);max-width:620px;margin:14px 0 0}
-.cine .demo-lede{font-size:20px;line-height:30px;color:var(--ink-1);max-width:440px;margin:18px 0 0}
-.cine .demo-figures{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:36px 0 0;border-top:1px solid var(--rule-strong);padding-top:22px}
-.cine .demo-figures dt{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
-.cine .demo-figures dd{font-family:var(--mono);font-size:17px;line-height:24px;color:var(--ink-0);margin:6px 0 0}
+.cine .demo-head{padding-top:64px}
+.cine .demo-head h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;color:var(--ink-0);max-width:620px;margin:16px 0 0}
+.cine .demo-lede{font-size:20px;line-height:1.4;color:var(--ink-1);max-width:440px;margin:16px 0 0}
+.cine .demo-figures{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:40px 0 0;border-top:1px solid var(--rule-strong);padding-top:24px}
+.cine .demo-figures dt{font-family:var(--voice);font-weight:500;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.cine .demo-figures dd{font-family:var(--mono);font-size:16px;line-height:1.5;color:var(--ink-0);margin:8px 0 0}
 .cine .demo-figures dd.deficit{color:var(--deficit-paper)}
 /* The shell owns the side padding; a padding shorthand here used to zero it, so
    the sheet ran to both edges of a phone and its border sat on the screen edge
    as if it had overflowed. Only the top is set here. */
-.cine .demo-sheet{max-width:840px;padding-top:56px;margin-left:auto;margin-right:auto}
+.cine .demo-sheet{max-width:840px;padding-top:64px;margin-left:auto;margin-right:auto}
 .cine .demo-block{padding-top:64px}
-.cine .demo-block h2{font-size:28px;line-height:34px;color:var(--ink-0);margin:0 0 18px;letter-spacing:-.02em}
+.cine .demo-block h2{font-size:28px;line-height:1.15;color:var(--ink-0);margin:0 0 16px;letter-spacing:-.02em}
 .cine .demo-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-variant-numeric:tabular-nums}
-.cine .demo-table th,.cine .demo-table td{text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:400;font-size:12px;color:var(--ink-0)}
-.cine .demo-table thead th{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--rule-strong)}
+.cine .demo-table th,.cine .demo-table td{text-align:left;padding:12px 0;border-bottom:1px solid var(--rule);font-weight:400;font-size:12px;color:var(--ink-0)}
+.cine .demo-table thead th{font-family:var(--voice);font-weight:500;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--rule-strong)}
 .cine .demo-table .num{text-align:right}
-.cine .demo-table .demo-verdict{text-transform:uppercase;font-size:10px;letter-spacing:.06em;color:var(--ink-1)}
+.cine .demo-table .demo-verdict{text-transform:uppercase;font-size:12px;letter-spacing:.06em;color:var(--ink-1)}
 .cine .demo-checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)}
-.cine .demo-checks li{display:grid;grid-template-columns:86px 190px 1fr;gap:18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
-.cine .demo-flag{font-family:var(--voice);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:2px;border:1px solid transparent;justify-self:start}
+.cine .demo-checks li{display:grid;grid-template-columns:86px 190px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cine .demo-flag{font-family:var(--voice);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:2px;border:1px solid transparent;justify-self:start}
 .cine .demo-flag.PASS{background:var(--cover-tint);color:var(--cover)}
 .cine .demo-flag.FLAG{background:var(--gap-tint);color:var(--gap)}
 .cine .demo-flag.SAMPLE{background:var(--ask-tint);color:var(--ask-text)}
 .cine .demo-check-name{font-family:var(--voice);font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-0)}
-.cine .demo-check-reason{font-size:15px;line-height:23px;color:var(--ink-1)}
+.cine .demo-check-reason{font-size:16px;line-height:1.5;color:var(--ink-1)}
 .cine .demo-seal{padding-top:64px;padding-bottom:96px}
-.cine .demo-seal h2{font-size:26px;line-height:32px;margin:0 0 18px}
-.cine .demo-seal dl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--rule-strong);padding-top:22px}
-.cine .demo-seal dt{font-family:var(--voice);font-weight:500;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
-.cine .demo-seal dd{font-family:var(--mono);font-size:15px;color:var(--ink-0);margin:6px 0 0;word-break:break-all}
-.cine .demo-note{font-size:14px;line-height:22px;color:var(--ink-2);margin:20px 0 0;max-width:76ch}
+.cine .demo-seal h2{font-size:28px;line-height:1.15;margin:0 0 16px}
+.cine .demo-seal dl{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-top:1px solid var(--rule-strong);padding-top:24px}
+.cine .demo-seal dt{font-family:var(--voice);font-weight:500;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.cine .demo-seal dd{font-family:var(--mono);font-size:16px;color:var(--ink-0);margin:8px 0 0;word-break:break-all}
+.cine .demo-note{font-size:14px;line-height:1.5;color:var(--ink-2);margin:24px 0 0;max-width:76ch}
 .cine .demo-note a{color:var(--ink-0);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
 .cine .demo-note a:hover{border-color:var(--ink-0)}
 /* a way out of a document page has to be tappable on a phone, not a line of text */
-.cine .pay-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--ink-0);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
+.cine .pay-link{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--ink-0);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
 .cine .pay-link:hover{border-color:var(--ink-0)}
-.cine.legal .demo-block:last-of-type{padding-bottom:72px}
+.cine.legal .demo-block:last-of-type{padding-bottom:64px}
 /* the sources document: the figure, the thing it came out of, and what kind of
    source that is, in one row that becomes a paragraph on a phone */
-.cine .src-list{margin:28px 0 0;border-top:1px solid var(--rule-strong)}
-.cine .src-row{display:grid;grid-template-columns:300px 1fr 128px;gap:28px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
-.cine .src-what{font-family:var(--voice);font-weight:500;font-size:14px;line-height:22px;color:var(--ink-0);margin:0}
-.cine .src-where{font-size:14px;line-height:22px;color:var(--ink-1);margin:0}
-.cine .src-how{font-family:var(--voice);font-size:13px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:right;margin:0}
+.cine .src-list{margin:32px 0 0;border-top:1px solid var(--rule-strong)}
+.cine .src-row{display:grid;grid-template-columns:300px 1fr 128px;gap:32px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.cine .src-what{font-family:var(--voice);font-weight:500;font-size:14px;line-height:1.5;color:var(--ink-0);margin:0}
+.cine .src-where{font-size:14px;line-height:1.5;color:var(--ink-1);margin:0}
+.cine .src-how{font-family:var(--voice);font-size:14px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:right;margin:0}
 .cine .legal-two{grid-template-columns:1fr 1fr}
-.cine .legal-two dd{font-family:var(--voice);font-size:14px;line-height:22px;color:var(--ink-1);margin:6px 0 0}
+.cine .legal-two dd{font-family:var(--voice);font-size:14px;line-height:1.5;color:var(--ink-1);margin:8px 0 0}
 @media(max-width:900px){
   .cine .demo-figures{grid-template-columns:1fr 1fr}
   .cine .demo-seal dl{grid-template-columns:1fr 1fr}
-  .cine .demo-head h1{font-size:32px;line-height:38px}
+  .cine .demo-head h1{font-size:28px;line-height:1.15}
   .cine .src-row{grid-template-columns:1fr;gap:4px}
   .cine .src-how{text-align:left}
 }
 @media(max-width:640px){
-  .cine .demo-sheet{padding-top:36px}
-  .cine .demo-checks li{grid-template-columns:1fr;gap:6px}
+  .cine .demo-sheet{padding-top:40px}
+  .cine .demo-checks li{grid-template-columns:1fr;gap:8px}
   .cine .demo-figures{grid-template-columns:1fr;gap:16px}
   .cine .legal-two{grid-template-columns:1fr}
 }
@@ -239,21 +239,21 @@
    wide. No width setting fixes a squashed viewBox. Every size below is a real
    pixel, and the only computed number is the fill, cover divided by register. */
 .cine .bandwrap{display:block;padding:16px 0 0}
-.cine .bv-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px;padding-top:30px}
+.cine .bv-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px;padding-top:32px}
 .cine .bv-b{text-align:right}
-.cine .bv-lab{display:block;font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:.04em;color:var(--ink-2)}
-.cine .bv-val{display:block;font-family:var(--mono);font-size:16px;line-height:22px;margin-top:2px;font-variant-numeric:tabular-nums slashed-zero;color:var(--ink-0)}
+.cine .bv-lab{display:block;font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--ink-2)}
+.cine .bv-val{display:block;font-family:var(--mono);font-size:16px;line-height:1.5;margin-top:2px;font-variant-numeric:tabular-nums slashed-zero;color:var(--ink-0)}
 /* the left figure takes the cover's own colour, the right one takes the ink,
    which is what makes the two numbers a comparison rather than two labels */
 .cine .bv-a .bv-val{color:var(--cover)}
-.cine .bv-stamp{position:absolute;right:0;top:0;display:inline-block;border:1.5px solid var(--gap);color:var(--gap);font-family:var(--mono);font-size:11px;line-height:13px;letter-spacing:.06em;padding:3px 6px;border-radius:1px;transform:rotate(-2deg);text-transform:uppercase}
+.cine .bv-stamp{position:absolute;right:0;top:0;display:inline-block;border:1.5px solid var(--gap);color:var(--gap);font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.06em;padding:4px 8px;border-radius:1px;transform:rotate(-2deg);text-transform:uppercase}
 .cine .bv-bar{display:grid;height:28px;border:1px solid var(--rule-strong);border-radius:2px;overflow:hidden;background:var(--gap-tint)}
 .cine .bv-fill{background:var(--cover)}
-.cine .bv-gap{border-left:2px solid var(--paper-0);background:repeating-linear-gradient(45deg,rgba(158,43,32,.55) 0 1px,transparent 1px 8px),var(--gap-tint)}
+.cine .bv-gap{border-left:2px solid var(--paper-0);background:repeating-linear-gradient(45deg,color-mix(in srgb, var(--p-tangerine) 55%, transparent) 0 1px,transparent 1px 8px),var(--gap-tint)}
 .cine .bv-foot{display:flex;justify-content:flex-end;margin-top:8px}
-.cine .bv-gapval{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--gap);letter-spacing:.02em}
-.cine .bv-range{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--ink-2);margin-top:2px}
-.cine .bandline{font-family:var(--voice);font-size:14px;line-height:22px;color:var(--ink-1);margin:12px 0 0}
+.cine .bv-gapval{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--gap);letter-spacing:.02em}
+.cine .bv-range{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink-2);margin-top:2px}
+.cine .bandline{font-family:var(--voice);font-size:14px;line-height:1.5;color:var(--ink-1);margin:12px 0 0}
 /* a rupee figure and its digits never split across a line */
 .cine .nw{white-space:nowrap}
 
@@ -261,9 +261,9 @@
 .cine .bandwrap.ink .bv-lab{color:var(--ink-label)}
 .cine .bandwrap.ink .bv-val,.cine .bandwrap.ink .bv-a .bv-val{color:var(--ink-text)}
 .cine .bandwrap.ink .bv-stamp{border-color:var(--deficit);color:var(--deficit)}
-.cine .bandwrap.ink .bv-bar{border-color:var(--ink-rule-strong);background:rgba(224,104,90,.12)}
+.cine .bandwrap.ink .bv-bar{border-color:var(--ink-rule-strong);background:color-mix(in srgb, var(--p-tangerine) 12%, transparent)}
 .cine .bandwrap.ink .bv-fill{background:var(--ink-text)}
-.cine .bandwrap.ink .bv-gap{border-left:2px solid var(--ink-ground);background:repeating-linear-gradient(45deg,rgba(224,104,90,.55) 0 1px,transparent 1px 8px),rgba(224,104,90,.12)}
+.cine .bandwrap.ink .bv-gap{border-left:2px solid var(--ink-ground);background:repeating-linear-gradient(45deg,color-mix(in srgb, var(--p-tangerine) 55%, transparent) 0 1px,transparent 1px 8px),color-mix(in srgb, var(--p-tangerine) 12%, transparent)}
 .cine .bandwrap.ink .bv-gapval{color:var(--deficit)}
 .cine .bandwrap.ink .bv-range{color:var(--ink-label)}
 .cine .bandwrap.ink .bandline{color:var(--ink-text-2)}
@@ -275,12 +275,12 @@
   .cine .rv{padding:12px 0;border-bottom:1px solid var(--rule)}
   .cine .rv:last-child{border-bottom:0}
   .cine .rv-l1{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .cine .rv-lab{font-family:var(--voice);font-weight:500;font-size:14px;line-height:20px;color:var(--ink-0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cine .rv-l2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:3px}
-  .cine .rv-detail{font-family:var(--mono);font-size:11px;line-height:16px;color:var(--ink-2);letter-spacing:.02em}
-  .cine .rv-money{font-family:var(--mono);font-size:13px;line-height:18px;color:var(--ink-0);font-variant-numeric:tabular-nums slashed-zero;white-space:nowrap}
+  .cine .rv-lab{font-family:var(--voice);font-weight:500;font-size:14px;line-height:1.5;color:var(--ink-0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cine .rv-l2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px}
+  .cine .rv-detail{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ink-2);letter-spacing:.02em}
+  .cine .rv-money{font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--ink-0);font-variant-numeric:tabular-nums slashed-zero;white-space:nowrap}
   .cine .rv-money.neg{color:var(--gap)}
-  .cine .rv-val-phrase{font-family:var(--mono);font-size:13px;line-height:18px;color:var(--ink-1);overflow-wrap:anywhere}
+  .cine .rv-val-phrase{font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--ink-1);overflow-wrap:anywhere}
   .cine .recon-table{display:none}
   .cine .recon-rows{display:block}
 }
@@ -291,30 +291,30 @@
    remapped here, inside the wrappers that use it, so every rule above lands on
    ink without a second copy of the page styles. */
 .cine.demo,.cine.policy,.cine.legal,.cine.onboard{
-  --paper-0:#090D10; --paper-1:rgb(32 42 47 / 54%);
-  --ink-0:#F2F6F4; --ink-1:#A9B6B4; --ink-2:#71807F;
-  --rule:rgb(255 255 255 / 10%); --rule-strong:rgb(255 255 255 / 18%);
-  --cover:#42F58D; --cover-tint:rgba(66,245,141,.14);
-  --gap:#B5716A; --gap-tint:rgba(181,113,106,.16);
-  --ask:#A9B6B4; --ask-tint:rgba(255,255,255,.08); --ask-text:#F2F6F4;
-  background:#090D10; color:#F2F6F4;
+  --paper-0:var(--p-ink); --paper-1:color-mix(in srgb, var(--p-s2) 54%, transparent);
+  --ink-0:var(--p-white); --ink-1:var(--p-text2); --ink-2:var(--p-text3);
+  --rule:color-mix(in srgb, var(--p-white) 10%, transparent); --rule-strong:color-mix(in srgb, var(--p-white) 18%, transparent);
+  --cover:var(--p-lemon); --cover-tint:color-mix(in srgb, var(--p-lemon) 14%, transparent);
+  --gap:var(--p-tangerine); --gap-tint:color-mix(in srgb, var(--p-tangerine) 16%, transparent);
+  --ask:var(--p-text2); --ask-tint:color-mix(in srgb, var(--p-white) 8%, transparent); --ask-text:var(--p-white);
+  background:var(--p-ink); color:var(--p-white);
 }
-.cine.demo .wordmark,.cine.policy .wordmark,.cine.legal .wordmark,.cine.onboard .wordmark{color:#F2F6F4}
-.cine .demo-head h1,.cine .paper-sec h2,.cine .demo-block h2{color:#F2F6F4;letter-spacing:-.03em}
-.cine .demo-lede,.cine .paper-sec p{color:#A9B6B4}
+.cine.demo .wordmark,.cine.policy .wordmark,.cine.legal .wordmark,.cine.onboard .wordmark{color:var(--p-white)}
+.cine .demo-head h1,.cine .paper-sec h2,.cine .demo-block h2{color:var(--p-white);letter-spacing:-.03em}
+.cine .demo-lede,.cine .paper-sec p{color:var(--p-text2)}
 /* the band: the covered rupees in the accent, the gap in the loss tone, no
    hatch and no stamp, because a stamp is a costume for a number */
-.cine .bv-a .bv-val{color:#42F58D}
-.cine .bv-bar{border-color:rgb(255 255 255 / 18%);background:rgba(160,92,85,.16);border-radius:999px;height:12px}
-.cine .bv-fill{background:#42F58D}
-.cine .bv-gap{border-left:0;background:#B5716A}
+.cine .bv-a .bv-val{color:var(--p-lemon)}
+.cine .bv-bar{border-color:color-mix(in srgb, var(--p-white) 18%, transparent);background:color-mix(in srgb, var(--p-tangerine) 16%, transparent);border-radius:4px;height:12px}
+.cine .bv-fill{background:var(--p-lemon)}
+.cine .bv-gap{border-left:0;background:var(--p-tangerine)}
 .cine .bv-stamp{display:none}
-.cine .demo-table th,.cine .demo-table td{color:#A9B6B4;border-bottom:1px solid rgb(255 255 255 / 10%)}
-.cine .demo-table thead th{color:#71807F;border-bottom:1px solid rgb(255 255 255 / 18%)}
-.cine .demo-flag.PASS{background:rgba(66,245,141,.12);color:#42F58D}
-.cine .demo-flag.FLAG{background:rgba(160,92,85,.18);color:#C4817A}
-.cine .demo-flag.SAMPLE{background:rgba(255,255,255,.08);color:#A9B6B4}
-.cine .demo-check-name,.cine .src-what,.cine .demo-figures dd,.cine .demo-seal dd{color:#F2F6F4}
-.cine .demo-check-reason,.cine .src-where,.cine .legal-two dd{color:#A9B6B4}
-.cine .src-how,.cine .demo-figures dt,.cine .demo-seal dt{color:#71807F}
-.cine .foot,.cine .foot-banner{background:transparent;border-top:1px solid rgb(255 255 255 / 10%)}
+.cine .demo-table th,.cine .demo-table td{color:var(--p-text2);border-bottom:1px solid color-mix(in srgb, var(--p-white) 10%, transparent)}
+.cine .demo-table thead th{color:var(--p-text3);border-bottom:1px solid color-mix(in srgb, var(--p-white) 18%, transparent)}
+.cine .demo-flag.PASS{background:color-mix(in srgb, var(--p-lemon) 12%, transparent);color:var(--p-lemon)}
+.cine .demo-flag.FLAG{background:color-mix(in srgb, var(--p-tangerine) 18%, transparent);color:var(--p-tangerine)}
+.cine .demo-flag.SAMPLE{background:color-mix(in srgb, var(--p-white) 8%, transparent);color:var(--p-text2)}
+.cine .demo-check-name,.cine .src-what,.cine .demo-figures dd,.cine .demo-seal dd{color:var(--p-white)}
+.cine .demo-check-reason,.cine .src-where,.cine .legal-two dd{color:var(--p-text2)}
+.cine .src-how,.cine .demo-figures dt,.cine .demo-seal dt{color:var(--p-text3)}
+.cine .foot,.cine .foot-banner{background:transparent;border-top:1px solid color-mix(in srgb, var(--p-white) 10%, transparent)}
