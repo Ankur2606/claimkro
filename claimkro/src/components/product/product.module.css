@@ -419,3 +419,7 @@
 
 .mtFilterWrap{position:relative;display:flex}
 @media(min-width:761px){.mtPanel{max-height:calc(100vh - 120px);overflow-y:auto}}
+
+.voiceRow{display:grid;gap:5px;margin:0 0 10px}
+.voiceRow button{justify-self:start}
+.voiceRow small{line-height:1.4}

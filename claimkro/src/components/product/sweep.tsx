@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { SweepRecorder } from '@/lib/voice/recorder';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Camera, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, Play, ShieldCheck, Trash2 } from 'lucide-react';
 import { loadFrame, sha256OfFrame, type LocalFrame } from '@/lib/product/browser-frame';
@@ -22,10 +23,65 @@ async function request<T>(url:string,body?:Record<string,unknown>):Promise<T>{
  return data as T;
 }
 
+// The shop answers out loud in Hinglish, so the number it says arrives as a word
+// ("do pack") rather than a digit. Only an answer it actually said is filled in,
+// and Confirm is still the owner's tap, never the microphone's.
+const HINDI_COUNTS: Record<string, number> = { ek: 1, do: 2, teen: 3, char: 4, chaar: 4, panch: 5, paanch: 5, che: 6, chhe: 6, cheh: 7, saat: 7, aath: 8, nau: 9, das: 10 };
+function readAnswer(text: string, options: { code: string; name: string }[]) {
+  const words = text.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+  const digits = text.match(/\d{1,4}/);
+  let qty: number | null = digits ? Number(digits[0]) : null;
+  if (qty === null) {
+    for (const w of words) if (HINDI_COUNTS[w]) { qty = HINDI_COUNTS[w]; break; }
+  }
+  let code: string | null = null;
+  let best = 0;
+  for (const option of options) {
+    const tokens = option.name.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(t => t.length > 2);
+    const hits = tokens.filter(t => words.includes(t)).length;
+    if (hits > best) { best = hits; code = option.code; }
+  }
+  return { qty, code };
+}
+
 function Question({frame,line,busy,answer}:{frame:string;line:ProductLine;busy:boolean;answer:(frame:string,id:string,val:Record<string,unknown>)=>void}){
  const [sku,setSku]=useState(line.options.length===1?line.options[0].code:'');
  const [qty,setQty]=useState(String(line.qty));
- return <div className={s.question}><h3>{line.name}</h3><p className={s.note}>{line.reason}</p><form className={s.form} onSubmit={e=>{e.preventDefault();answer(frame,line.id,{skuCode:sku,qty:Number(qty)});}}>
+ const [listening,setListening]=useState(false),[clipBusy,setClipBusy]=useState(false),[heard,setHeard]=useState(''),[voiceNote,setVoiceNote]=useState('');
+ const rec=useRef<SweepRecorder|null>(null);
+ useEffect(()=>()=>{ rec.current?.stop(); rec.current=null; },[]);
+ const submitClip=async(clip:Blob)=>{
+  setClipBusy(true); setVoiceNote('');
+  try{
+   const form=new FormData(); form.append('audio',clip,'clip.webm'); form.append('keyterms',[...line.options.map(o=>o.name),line.name].join(','));
+   const res=await fetch('/api/voice/transcribe',{method:'POST',body:form});
+   const data=await res.json().catch(()=>null) as {text?:string;provider?:string;error?:string;configured?:boolean}|null;
+   const text=(data?.text??'').trim();
+   if(!res.ok||!text){ setHeard(''); setVoiceNote(data?.configured===false?'Voice is not configured on this deployment, so nothing was read.':`No transcript came back (${data?.error??res.status}). Type the answer instead.`); return; }
+   setHeard(text);
+   const read=readAnswer(text,line.options);
+   if(read.qty!==null) setQty(String(read.qty));
+   if(read.code) setSku(read.code);
+   setVoiceNote('Filled from what you said. Check it, then Confirm.');
+  }catch(err){ setVoiceNote(`Could not send the clip (${(err as Error).message}).`); }
+  finally{ setClipBusy(false); }
+ };
+ const toggleMic=async()=>{
+  if(listening){ rec.current?.stop(); rec.current=null; setListening(false); return; }
+  setVoiceNote('');
+  try{
+   const r=new SweepRecorder({onClip:(clip)=>{ void submitClip(clip); }});
+   await r.start(); rec.current=r; setListening(true);
+  }catch(err){ setVoiceNote(`The microphone could not be opened (${(err as Error).message}).`); }
+ };
+ return <div className={s.question}><h3>{line.name}</h3><p className={s.note}>{line.reason}</p>
+  <div className={s.voiceRow}>
+   <button type="button" className={s.outline} onClick={()=>void toggleMic()} disabled={clipBusy||busy}>{listening?'Listening… tap to stop':'Speak the answer'}</button>
+   {clipBusy&&<small className={s.note}>Reading your answer…</small>}
+   {heard&&<small className={s.note}>You said: “{heard}”</small>}
+   {voiceNote&&<small className={s.note}>{voiceNote}</small>}
+  </div>
+  <form className={s.form} onSubmit={e=>{e.preventDefault();answer(frame,line.id,{skuCode:sku,qty:Number(qty)});}}>
   {line.options.length>1&&<label>Which product is this?<select required value={sku} onChange={e=>setSku(e.target.value)}><option value="">Choose a product</option>{line.options.map(o=><option key={o.code} value={o.code}>{o.name}</option>)}</select></label>}
   <label>How many packs? <input required type="number" min={1} max={10_000} step={1} value={qty} onChange={e=>setQty(e.target.value)}/></label>
   <div className={s.actions}><button className={s.primary} disabled={busy||!sku}>Confirm</button><button type="button" className={s.outline} disabled={busy} onClick={()=>answer(frame,line.id,{exclude:true})}>Leave out</button></div>

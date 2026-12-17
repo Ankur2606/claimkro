@@ -5,4 +5,4 @@ export function middleware(request:NextRequest){
  if(request.nextUrl.pathname==='/proof')return NextResponse.redirect(new URL('/walkthrough',request.url));
  return NextResponse.json({error:'This route was replaced in the standalone workspace.'},{status:410,headers:{'cache-control':'no-store'}});
 }
-export const config={matcher:['/api/harness/:path*','/api/scans','/api/claims/build','/api/voice/:path*','/api/paytm/:path*','/proof']};
+export const config={matcher:['/api/harness/:path*','/api/scans','/api/claims/build','/api/paytm/:path*','/proof']};
