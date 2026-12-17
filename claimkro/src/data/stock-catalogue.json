@@ -11,7 +11,11 @@
     "match_keys": [
       "red label",
       "tata tea",
-      "tea"
+      "tea",
+      "chai",
+      "chai patti",
+      "red label tea",
+      "tata red"
     ],
     "cost_paise": 24300,
     "mrp_paise": 27000,
@@ -29,7 +33,11 @@
     "colour_family": "deep red",
     "match_keys": [
       "agni",
-      "tata tea"
+      "tata tea",
+      "chai",
+      "chai patti",
+      "agni tea",
+      "tata agni"
     ],
     "cost_paise": 21600,
     "mrp_paise": 24000,
@@ -47,7 +55,9 @@
     "colour_family": "brown",
     "match_keys": [
       "bru",
-      "instant coffee"
+      "instant coffee",
+      "coffee",
+      "bru coffee"
     ],
     "cost_paise": 43200,
     "mrp_paise": 48000,
@@ -65,7 +75,9 @@
     "colour_family": "near black",
     "match_keys": [
       "nescafe",
-      "coffee"
+      "coffee",
+      "instant coffee",
+      "nescafe classic"
     ],
     "cost_paise": 32400,
     "mrp_paise": 36000,
@@ -83,7 +95,10 @@
     "colour_family": "green",
     "match_keys": [
       "lipton",
-      "green tea"
+      "green tea",
+      "green tea bags",
+      "lipton green",
+      "tea bags"
     ],
     "cost_paise": 16200,
     "mrp_paise": 18000,
@@ -101,7 +116,10 @@
     "colour_family": "red",
     "match_keys": [
       "brooke bond",
-      "red label"
+      "red label",
+      "chai",
+      "chai patti",
+      "brooke bond tea"
     ],
     "cost_paise": 23800,
     "mrp_paise": 26500,
@@ -119,7 +137,11 @@
     "colour_family": "blue",
     "match_keys": [
       "taj mahal",
-      "tea"
+      "tea",
+      "chai",
+      "chai patti",
+      "taj mahal tea",
+      "taj chai"
     ],
     "cost_paise": 29700,
     "mrp_paise": 33000,
@@ -137,7 +159,10 @@
     "colour_family": "green",
     "match_keys": [
       "tetley",
-      "green tea"
+      "green tea",
+      "green tea bags",
+      "tetley green",
+      "tea bags"
     ],
     "cost_paise": 15300,
     "mrp_paise": 17000,
@@ -155,7 +180,10 @@
     "colour_family": "blue",
     "match_keys": [
       "horlicks",
-      "malt"
+      "malt",
+      "malt drink",
+      "health drink",
+      "horlicks powder"
     ],
     "cost_paise": 25600,
     "mrp_paise": 28500,
@@ -173,7 +201,10 @@
     "colour_family": "brown red",
     "match_keys": [
       "bournvita",
-      "malt"
+      "malt",
+      "malt drink",
+      "health drink",
+      "bournvita powder"
     ],
     "cost_paise": 24300,
     "mrp_paise": 27000,
@@ -191,7 +222,10 @@
     "colour_family": "yellow",
     "match_keys": [
       "complan",
-      "malt"
+      "malt",
+      "health drink",
+      "malt drink",
+      "complan powder"
     ],
     "cost_paise": 27900,
     "mrp_paise": 31000,
@@ -209,7 +243,9 @@
     "colour_family": "blue",
     "match_keys": [
       "milkmaid",
-      "condensed milk"
+      "condensed milk",
+      "milk maid",
+      "nestle milkmaid"
     ],
     "cost_paise": 17100,
     "mrp_paise": 19000,
@@ -227,7 +263,10 @@
     "colour_family": "deep red",
     "match_keys": [
       "amul ghee",
-      "ghee"
+      "ghee",
+      "desi ghee",
+      "ghee tin",
+      "amul ghee tin"
     ],
     "cost_paise": 57600,
     "mrp_paise": 64000,
@@ -245,7 +284,11 @@
     "colour_family": "gold",
     "match_keys": [
       "saffola",
-      "saffola gold"
+      "saffola gold",
+      "cooking oil",
+      "tel",
+      "refined oil",
+      "saffola gold oil"
     ],
     "cost_paise": 17100,
     "mrp_paise": 19000,
@@ -263,7 +306,11 @@
     "colour_family": "orange",
     "match_keys": [
       "sundrop",
-      "oil pouch"
+      "oil pouch",
+      "cooking oil",
+      "tel",
+      "refined oil",
+      "sundrop oil"
     ],
     "cost_paise": 14800,
     "mrp_paise": 16500,
@@ -281,7 +328,11 @@
     "colour_family": "yellow",
     "match_keys": [
       "fortune",
-      "oil"
+      "oil",
+      "cooking oil",
+      "tel",
+      "refined oil",
+      "fortune oil"
     ],
     "cost_paise": 14800,
     "mrp_paise": 16500,
@@ -299,7 +350,11 @@
     "colour_family": "yellow",
     "match_keys": [
       "good day",
-      "britannia"
+      "britannia",
+      "biscuit",
+      "biscuits",
+      "good day biscuit",
+      "cashew biscuit"
     ],
     "cost_paise": 2700,
     "mrp_paise": 3000,
@@ -318,7 +373,10 @@
     "match_keys": [
       "parle-g",
       "parle g",
-      "glucose biscuit"
+      "glucose biscuit",
+      "biscuit",
+      "biscuits",
+      "parle g biscuit"
     ],
     "cost_paise": 900,
     "mrp_paise": 1000,
@@ -336,7 +394,10 @@
     "colour_family": "pale yellow",
     "match_keys": [
       "marie",
-      "marie gold"
+      "marie gold",
+      "biscuit",
+      "biscuits",
+      "marie biscuit"
     ],
     "cost_paise": 3600,
     "mrp_paise": 4000,
@@ -353,7 +414,11 @@
     "colour": "#7A3B22",
     "colour_family": "brown",
     "match_keys": [
-      "bourbon"
+      "bourbon",
+      "biscuit",
+      "biscuits",
+      "bourbon biscuit",
+      "chocolate biscuit"
     ],
     "cost_paise": 3100,
     "mrp_paise": 3500,
@@ -370,7 +435,11 @@
     "colour": "#1B4FA8",
     "colour_family": "blue",
     "match_keys": [
-      "oreo"
+      "oreo",
+      "biscuit",
+      "biscuits",
+      "oreo biscuit",
+      "chocolate biscuit"
     ],
     "cost_paise": 3600,
     "mrp_paise": 4000,
@@ -388,7 +457,9 @@
     "colour_family": "red",
     "match_keys": [
       "tiger",
-      "biscuit"
+      "biscuit",
+      "biscuits",
+      "tiger biscuit"
     ],
     "cost_paise": 1800,
     "mrp_paise": 2000,
@@ -406,7 +477,10 @@
     "colour_family": "blue",
     "match_keys": [
       "hide and seek",
-      "hide & seek"
+      "hide & seek",
+      "biscuit",
+      "biscuits",
+      "hide and seek biscuit"
     ],
     "cost_paise": 2700,
     "mrp_paise": 3000,
@@ -423,7 +497,10 @@
     "colour": "#B0306B",
     "colour_family": "pink",
     "match_keys": [
-      "treat"
+      "treat",
+      "biscuit",
+      "biscuits",
+      "treat biscuit"
     ],
     "cost_paise": 1800,
     "mrp_paise": 2000,
@@ -441,7 +518,10 @@
     "colour_family": "red",
     "match_keys": [
       "bikano",
-      "namkeen"
+      "namkeen",
+      "mixture",
+      "snacks",
+      "bikano namkeen"
     ],
     "cost_paise": 4000,
     "mrp_paise": 4500,
@@ -459,7 +539,10 @@
     "colour_family": "yellow",
     "match_keys": [
       "maggi",
-      "noodles"
+      "noodles",
+      "instant noodles",
+      "maggi noodles",
+      "two minute noodles"
     ],
     "cost_paise": 1300,
     "mrp_paise": 1400,
@@ -477,7 +560,10 @@
     "colour_family": "orange red",
     "match_keys": [
       "yippee",
-      "noodles"
+      "noodles",
+      "instant noodles",
+      "yippee noodles",
+      "sunfeast yippee"
     ],
     "cost_paise": 1300,
     "mrp_paise": 1400,
@@ -494,7 +580,11 @@
     "colour": "#E8791F",
     "colour_family": "orange",
     "match_keys": [
-      "kurkure"
+      "kurkure",
+      "namkeen",
+      "chips",
+      "snacks",
+      "kurkure namkeen"
     ],
     "cost_paise": 1800,
     "mrp_paise": 2000,
@@ -513,7 +603,11 @@
     "match_keys": [
       "lay's",
       "lays",
-      "chips"
+      "chips",
+      "potato chips",
+      "namkeen",
+      "lays chips",
+      "chips packet"
     ],
     "cost_paise": 1800,
     "mrp_paise": 2000,
@@ -531,7 +625,10 @@
     "colour_family": "blue",
     "match_keys": [
       "surf excel",
-      "detergent"
+      "detergent",
+      "detergent powder",
+      "surf",
+      "washing powder"
     ],
     "cost_paise": 19800,
     "mrp_paise": 22000,
@@ -549,7 +646,10 @@
     "colour_family": "green",
     "match_keys": [
       "vim bar",
-      "dishwash"
+      "dishwash",
+      "dishwash bar",
+      "vessel soap",
+      "dish soap"
     ],
     "cost_paise": 2700,
     "mrp_paise": 3000,
@@ -567,7 +667,9 @@
     "colour_family": "red",
     "match_keys": [
       "colgate",
-      "toothpaste"
+      "toothpaste",
+      "manjan",
+      "colgate strong"
     ],
     "cost_paise": 10400,
     "mrp_paise": 11500,
@@ -585,7 +687,10 @@
     "colour_family": "off white",
     "match_keys": [
       "dove",
-      "soap"
+      "soap",
+      "bath soap",
+      "nahaane ka soap",
+      "dove soap"
     ],
     "cost_paise": 5900,
     "mrp_paise": 6500,
@@ -603,7 +708,10 @@
     "colour_family": "cream",
     "match_keys": [
       "lux",
-      "soap"
+      "soap",
+      "bath soap",
+      "nahaane ka soap",
+      "lux soap"
     ],
     "cost_paise": 4500,
     "mrp_paise": 5000,
@@ -621,7 +729,9 @@
     "colour_family": "pale green",
     "match_keys": [
       "dettol",
-      "soap"
+      "soap",
+      "bath soap",
+      "dettol soap"
     ],
     "cost_paise": 5000,
     "mrp_paise": 5500,
@@ -639,7 +749,9 @@
     "colour_family": "yellow",
     "match_keys": [
       "cinthol",
-      "soap"
+      "soap",
+      "bath soap",
+      "cinthol soap"
     ],
     "cost_paise": 4500,
     "mrp_paise": 5000,
@@ -657,7 +769,9 @@
     "colour_family": "amber",
     "match_keys": [
       "pears",
-      "soap"
+      "soap",
+      "bath soap",
+      "pears soap"
     ],
     "cost_paise": 6300,
     "mrp_paise": 7000,
@@ -675,7 +789,9 @@
     "colour_family": "blue",
     "match_keys": [
       "clinic plus",
-      "shampoo"
+      "shampoo",
+      "shampoo sachet",
+      "clinic plus sachet"
     ],
     "cost_paise": 900,
     "mrp_paise": 1000,
@@ -693,7 +809,9 @@
     "colour_family": "purple",
     "match_keys": [
       "sunsilk",
-      "shampoo"
+      "shampoo",
+      "shampoo sachet",
+      "sunsilk sachet"
     ],
     "cost_paise": 900,
     "mrp_paise": 1000,
@@ -711,7 +829,9 @@
     "colour_family": "green",
     "match_keys": [
       "vatika",
-      "shampoo"
+      "shampoo",
+      "shampoo sachet",
+      "vatika sachet"
     ],
     "cost_paise": 900,
     "mrp_paise": 1000,
@@ -728,7 +848,10 @@
     "colour": "#3E8E41",
     "colour_family": "green",
     "match_keys": [
-      "eno"
+      "eno",
+      "antacid",
+      "gas powder",
+      "acidity powder"
     ],
     "cost_paise": 900,
     "mrp_paise": 1000,
@@ -746,7 +869,9 @@
     "colour_family": "sky blue",
     "match_keys": [
       "center fresh",
-      "centre fresh"
+      "centre fresh",
+      "mouth freshener",
+      "center fresh strips"
     ],
     "cost_paise": 900,
     "mrp_paise": 1000,
@@ -764,7 +889,8 @@
     "colour_family": "blue",
     "match_keys": [
       "harpic",
-      "toilet cleaner"
+      "toilet cleaner",
+      "bathroom cleaner"
     ],
     "cost_paise": 16700,
     "mrp_paise": 18500,
@@ -782,7 +908,8 @@
     "colour_family": "blue",
     "match_keys": [
       "lizol",
-      "floor cleaner"
+      "floor cleaner",
+      "phenyl"
     ],
     "cost_paise": 18900,
     "mrp_paise": 21000,
@@ -799,7 +926,11 @@
     "colour": "#1B3A6B",
     "colour_family": "dark blue",
     "match_keys": [
-      "pepsi"
+      "pepsi",
+      "cold drink",
+      "soft drink",
+      "cola",
+      "pepsi bottle"
     ],
     "cost_paise": 3400,
     "mrp_paise": 4000,
@@ -816,7 +947,11 @@
     "colour": "#2E7D32",
     "colour_family": "green",
     "match_keys": [
-      "sprite"
+      "sprite",
+      "cold drink",
+      "soft drink",
+      "sprite bottle",
+      "nimbu drink"
     ],
     "cost_paise": 3400,
     "mrp_paise": 4000,
@@ -833,7 +968,11 @@
     "colour": "#E8791F",
     "colour_family": "orange",
     "match_keys": [
-      "fanta"
+      "fanta",
+      "cold drink",
+      "soft drink",
+      "fanta bottle",
+      "orange drink"
     ],
     "cost_paise": 3400,
     "mrp_paise": 4000,
@@ -850,7 +989,10 @@
     "colour": "#3E8E41",
     "colour_family": "green",
     "match_keys": [
-      "limca"
+      "limca",
+      "cold drink",
+      "soft drink",
+      "limca bottle"
     ],
     "cost_paise": 3400,
     "mrp_paise": 4000,
@@ -867,7 +1009,10 @@
     "colour": "#B71C1C",
     "colour_family": "red",
     "match_keys": [
-      "sting"
+      "sting",
+      "cold drink",
+      "energy drink",
+      "sting bottle"
     ],
     "cost_paise": 1700,
     "mrp_paise": 2000,
@@ -885,7 +1030,11 @@
     "colour_family": "pale blue",
     "match_keys": [
       "kinley",
-      "water"
+      "water",
+      "water bottle",
+      "mineral water",
+      "paani",
+      "kinley water"
     ],
     "cost_paise": 1700,
     "mrp_paise": 2000,
@@ -903,7 +1052,12 @@
     "colour_family": "red",
     "match_keys": [
       "aashirvaad",
-      "atta"
+      "atta",
+      "aata",
+      "flour",
+      "gehu atta",
+      "wheat flour",
+      "chakki atta"
     ],
     "cost_paise": 25100,
     "mrp_paise": 27500,
@@ -921,7 +1075,10 @@
     "colour_family": "off white",
     "match_keys": [
       "tata salt",
-      "salt"
+      "salt",
+      "namak",
+      "tata namak",
+      "iodised salt"
     ],
     "cost_paise": 2500,
     "mrp_paise": 2800,
@@ -939,7 +1096,11 @@
     "colour_family": "green",
     "match_keys": [
       "sampann",
-      "toor dal"
+      "toor dal",
+      "arhar dal",
+      "dal",
+      "pulses",
+      "tata sampann toor"
     ],
     "cost_paise": 17100,
     "mrp_paise": 19000,
@@ -957,7 +1118,9 @@
     "colour_family": "yellow",
     "match_keys": [
       "besan",
-      "gram flour"
+      "gram flour",
+      "besan packet",
+      "fortune besan"
     ],
     "cost_paise": 5400,
     "mrp_paise": 6000,
@@ -975,7 +1138,10 @@
     "colour_family": "red",
     "match_keys": [
       "mtr",
-      "rava idli"
+      "rava idli",
+      "suji",
+      "semolina",
+      "rava idli mix"
     ],
     "cost_paise": 5900,
     "mrp_paise": 6500,
@@ -994,7 +1160,10 @@
     "match_keys": [
       "everest",
       "chhole masala",
-      "masala"
+      "masala",
+      "chana masala",
+      "spice",
+      "masala packet"
     ],
     "cost_paise": 7200,
     "mrp_paise": 8000,
@@ -1012,7 +1181,10 @@
     "colour_family": "red",
     "match_keys": [
       "mdh",
-      "masala"
+      "masala",
+      "mdh masala",
+      "spice",
+      "masala packet"
     ],
     "cost_paise": 7700,
     "mrp_paise": 8500,
@@ -1030,7 +1202,8 @@
     "colour_family": "off white",
     "match_keys": [
       "rice",
-      "chawal"
+      "chawal",
+      "loose rice"
     ],
     "cost_paise": 5200,
     "mrp_paise": 5600,
@@ -1048,7 +1221,9 @@
     "colour_family": "pale cream",
     "match_keys": [
       "poha",
-      "puffed rice"
+      "puffed rice",
+      "aval",
+      "flattened rice"
     ],
     "cost_paise": 5500,
     "mrp_paise": 6000,
@@ -1066,7 +1241,10 @@
     "colour_family": "yellow",
     "match_keys": [
       "toor dal",
-      "arhar"
+      "arhar",
+      "arhar dal",
+      "dal",
+      "pulses"
     ],
     "cost_paise": 14200,
     "mrp_paise": 16000,
@@ -1083,7 +1261,10 @@
     "colour": "#E0B84A",
     "colour_family": "yellow",
     "match_keys": [
-      "chana dal"
+      "chana dal",
+      "dal",
+      "bengal gram",
+      "chana daal"
     ],
     "cost_paise": 8800,
     "mrp_paise": 10000,
@@ -1101,7 +1282,10 @@
     "colour_family": "cream",
     "match_keys": [
       "kabuli chana",
-      "chole"
+      "chole",
+      "chana",
+      "white chana",
+      "kabuli chana loose"
     ],
     "cost_paise": 10500,
     "mrp_paise": 12000,
@@ -1119,7 +1303,10 @@
     "colour_family": "orange",
     "match_keys": [
       "masoor",
-      "masoor dal"
+      "masoor dal",
+      "dal",
+      "red lentil",
+      "masoor daal"
     ],
     "cost_paise": 9800,
     "mrp_paise": 11000,
@@ -1137,7 +1324,10 @@
     "colour_family": "yellow green",
     "match_keys": [
       "moong",
-      "sabut moong"
+      "sabut moong",
+      "whole moong",
+      "green gram",
+      "moong sabut"
     ],
     "cost_paise": 11200,
     "mrp_paise": 12600,
@@ -1154,7 +1344,10 @@
     "colour": "#D6D890",
     "colour_family": "pale yellow green",
     "match_keys": [
-      "moong dal"
+      "moong dal",
+      "dal",
+      "yellow moong",
+      "moong daal"
     ],
     "cost_paise": 11800,
     "mrp_paise": 13200,
@@ -1172,7 +1365,10 @@
     "colour_family": "near black",
     "match_keys": [
       "urad",
-      "urad dal"
+      "urad dal",
+      "dal",
+      "black gram",
+      "urad daal"
     ],
     "cost_paise": 12400,
     "mrp_paise": 14000,
@@ -1190,7 +1386,10 @@
     "colour_family": "off white",
     "match_keys": [
       "white peas",
-      "safed matar"
+      "safed matar",
+      "matar",
+      "peas",
+      "dried peas"
     ],
     "cost_paise": 9800,
     "mrp_paise": 11000,
@@ -1208,7 +1407,9 @@
     "colour_family": "tan",
     "match_keys": [
       "wheat",
-      "gehu"
+      "gehu",
+      "whole wheat",
+      "wheat grain"
     ],
     "cost_paise": 3200,
     "mrp_paise": 3600,
@@ -1226,7 +1427,9 @@
     "colour_family": "off white",
     "match_keys": [
       "sugar",
-      "cheeni"
+      "cheeni",
+      "chini",
+      "shakkar"
     ],
     "cost_paise": 4300,
     "mrp_paise": 4800,
@@ -1244,7 +1447,10 @@
     "colour_family": "brown",
     "match_keys": [
       "jaggery",
-      "gud"
+      "gud",
+      "gur",
+      "gud block",
+      "jaggery block"
     ],
     "cost_paise": 5800,
     "mrp_paise": 6600,
@@ -1261,7 +1467,10 @@
     "colour": "#C6B77C",
     "colour_family": "tan",
     "match_keys": [
-      "mishri"
+      "mishri",
+      "sugar candy",
+      "rock sugar",
+      "mishri dana"
     ],
     "cost_paise": 4500,
     "mrp_paise": 5200,
@@ -1279,7 +1488,10 @@
     "colour_family": "brown",
     "match_keys": [
       "peanut",
-      "moongphali"
+      "moongphali",
+      "mungfali",
+      "groundnut",
+      "peanut loose"
     ],
     "cost_paise": 11000,
     "mrp_paise": 12200,
@@ -1297,7 +1509,11 @@
     "colour_family": "amber",
     "match_keys": [
       "mustard oil",
-      "sarson"
+      "sarson",
+      "sarson tel",
+      "tel",
+      "kachi ghani",
+      "mustard oil loose"
     ],
     "cost_paise": 16800,
     "mrp_paise": 18200,
@@ -1315,7 +1531,11 @@
     "colour_family": "yellow",
     "match_keys": [
       "sunflower oil",
-      "oil"
+      "oil",
+      "tel",
+      "cooking oil",
+      "refined oil",
+      "sunflower oil loose"
     ],
     "cost_paise": 15200,
     "mrp_paise": 16500,
@@ -1333,7 +1553,9 @@
     "colour_family": "deep red",
     "match_keys": [
       "pickle",
-      "achaar"
+      "achaar",
+      "achar",
+      "mixed pickle"
     ],
     "cost_paise": 8500,
     "mrp_paise": 9500,
@@ -1351,7 +1573,8 @@
     "colour_family": "yellow",
     "match_keys": [
       "lemon pickle",
-      "nimbu achaar"
+      "nimbu achaar",
+      "achaar"
     ],
     "cost_paise": 8200,
     "mrp_paise": 9200,
@@ -1369,7 +1592,9 @@
     "colour_family": "off white",
     "match_keys": [
       "washing soap",
-      "soap"
+      "soap",
+      "kapde ka soap",
+      "washing soap bar"
     ],
     "cost_paise": 2500,
     "mrp_paise": 3000,
@@ -1387,7 +1612,10 @@
     "colour_family": "red",
     "match_keys": [
       "detergent bar",
-      "soap"
+      "soap",
+      "detergent soap",
+      "kapde ka soap",
+      "detergent bar soap"
     ],
     "cost_paise": 2800,
     "mrp_paise": 3400,
@@ -1405,7 +1633,9 @@
     "colour_family": "yellow",
     "match_keys": [
       "bath soap",
-      "soap"
+      "soap",
+      "nahaane ka soap",
+      "bath soap bar"
     ],
     "cost_paise": 3200,
     "mrp_paise": 3800,
@@ -1422,7 +1652,10 @@
     "colour": "#C9AE86",
     "colour_family": "tan",
     "match_keys": [
-      "sattu"
+      "sattu",
+      "satua",
+      "roasted gram flour",
+      "sattu powder"
     ],
     "cost_paise": 6300,
     "mrp_paise": 7000,
@@ -1442,7 +1675,11 @@
       "rice sack",
       "rice bag",
       "open rice",
-      "rice"
+      "rice",
+      "rice bora",
+      "chawal bora",
+      "rice katta",
+      "rice bori"
     ],
     "cost_paise": 234000,
     "mrp_paise": 260000,
@@ -1463,7 +1700,11 @@
       "atta sack",
       "atta bag",
       "flour sack",
-      "atta"
+      "atta",
+      "atta bora",
+      "aata bora",
+      "atta katta",
+      "flour bora"
     ],
     "cost_paise": 189000,
     "mrp_paise": 210000,
@@ -1483,7 +1724,10 @@
     "match_keys": [
       "sugar sack",
       "sugar bag",
-      "sugar"
+      "sugar",
+      "sugar bora",
+      "cheeni bora",
+      "sugar katta"
     ],
     "cost_paise": 234000,
     "mrp_paise": 260000,
@@ -1503,7 +1747,10 @@
     "match_keys": [
       "wheat sack",
       "gehu sack",
-      "wheat"
+      "wheat",
+      "wheat bora",
+      "gehu bora",
+      "gehu katta"
     ],
     "cost_paise": 162000,
     "mrp_paise": 180000,
@@ -1523,7 +1770,11 @@
     "match_keys": [
       "toor sack",
       "dal sack",
-      "toor dal"
+      "toor dal",
+      "toor bora",
+      "dal bora",
+      "toor katta",
+      "arhar bora"
     ],
     "cost_paise": 459000,
     "mrp_paise": 510000,
@@ -1542,7 +1793,9 @@
     "colour_family": "orange",
     "match_keys": [
       "masoor sack",
-      "masoor dal"
+      "masoor dal",
+      "masoor bora",
+      "masoor katta"
     ],
     "cost_paise": 324000,
     "mrp_paise": 360000,
@@ -1561,7 +1814,9 @@
     "colour_family": "yellow",
     "match_keys": [
       "chana sack",
-      "chana dal"
+      "chana dal",
+      "chana bora",
+      "chana katta"
     ],
     "cost_paise": 297000,
     "mrp_paise": 330000,
@@ -1580,7 +1835,9 @@
     "colour_family": "yellow green",
     "match_keys": [
       "moong sack",
-      "moong"
+      "moong",
+      "moong bora",
+      "moong katta"
     ],
     "cost_paise": 351000,
     "mrp_paise": 390000,
@@ -1600,7 +1857,10 @@
     "match_keys": [
       "puffed rice sack",
       "poha sack",
-      "murmura"
+      "murmura",
+      "murmura bora",
+      "poha bora",
+      "puffed rice bora"
     ],
     "cost_paise": 216000,
     "mrp_paise": 240000,
@@ -1620,7 +1880,11 @@
     "match_keys": [
       "oil tin",
       "15 litre",
-      "oil drum"
+      "oil drum",
+      "tel tin",
+      "tel drum",
+      "15 litre oil",
+      "oil can"
     ],
     "cost_paise": 216000,
     "mrp_paise": 240000,
@@ -1639,7 +1903,9 @@
     "colour_family": "deep red",
     "match_keys": [
       "ghee tin",
-      "ghee drum"
+      "ghee drum",
+      "desi ghee tin",
+      "ghee can"
     ],
     "cost_paise": 864000,
     "mrp_paise": 960000,
