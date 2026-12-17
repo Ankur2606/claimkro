@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, Download, FileCheck2, FileImage, FlaskConical, Info, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, Download, FileCheck2, FileImage, FileText, FlaskConical, Info, ShieldCheck } from 'lucide-react';
 import { rupees } from '@/lib/money';
 import { loadFrame } from '@/lib/product/browser-frame';
 import { currentFix } from '@/lib/product/geofix';
@@ -43,15 +43,17 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
     setFile(result);setDraft(false);photos.filter(p=>p.url.startsWith('blob:')).forEach(p=>URL.revokeObjectURL(p.url));setPhotos([]);history.replaceState(null,'',`/claims?id=${encodeURIComponent(result.id)}`);window.scrollTo(0,0);
   }catch(e){setError(e instanceof Error?e.message:'The claim file could not be created.');}finally{setBusy(false);}
  }
- async function download(){
+ // Two copies of one sealed record: the json is the machine copy the fingerprint
+ // is checked against, the pdf is the copy a merchant prints for a surveyor.
+ async function download(format:'json'|'pdf'='json'){
   if(!file||grabbing)return;
   setGrabbing(true);setError('');
   try{
-   const res=await fetch(`/api/product/claims/${file.id}/export`);
+   const res=await fetch(`/api/product/claims/${file.id}/export${format==='pdf'?'/pdf':''}`);
    if(!res.ok){const data=await res.json().catch(()=>null);throw new Error(data?.error??'The file could not be downloaded. Try again.');}
    const blob=await res.blob();
    if(!blob.size)throw new Error('The file came back empty. Try again.');
-   const named=/filename="([^"]+)"/.exec(res.headers.get('content-disposition')??'')?.[1]??`ClaimKro-${file.id}.json`;
+   const named=/filename="([^"]+)"/.exec(res.headers.get('content-disposition')??'')?.[1]??`ClaimKro-${file.id}.${format}`;
    const url=URL.createObjectURL(blob);
    const link=document.createElement('a');link.href=url;link.download=named;document.body.appendChild(link);link.click();link.remove();
    setTimeout(()=>URL.revokeObjectURL(url),4000);
@@ -84,7 +86,7 @@ export function ProductClaims({shopName,sample,source,saved,today}:{shopName:str
  {!draft&&file?<div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card}><div className={s.cardEyebrow}><p className={s.eyebrow}>{file.lossType} · {file.lossDate}</p><StatusBadge state={file.state}/></div><h2>Damaged stock at cost</h2><p className={s.amount}>{rupees(file.estimatePaise)}</p><div className={s.table}>
   <div className={s.row}><span>Saved register</span><b>{rupees(file.summary.registerPaise)}</b></div><div className={s.row}><span>Sum insured on the loss date</span><b>{file.summary.coverPaise===null?'Not on file':rupees(file.summary.coverPaise)}</b></div><div className={s.row}><span>Upper limit before policy terms</span><b>{file.coverCeiling===null?'Not calculated':rupees(file.coverCeiling)}</b></div>
  </div><p className={s.note}>The upper limit is the lower of damaged stock at cost and the stated sum insured. It is not a payout or eligibility decision.</p>
- <div className={s.sectionActions}>{file.state==='draft'&&<button className={s.primary} disabled={busy} onClick={()=>void seal()}><FileCheck2 size={17}/> {busy?'Sealing…':'Seal for download'}</button>}<button type="button" className={file.state==='draft'?s.outline:s.primary} disabled={grabbing} onClick={()=>void download()}><Download size={17}/> {grabbing?'Preparing…':`Download ${file.state==='sealed'?'claim file':'draft'}`}</button><button className={s.outline} onClick={start} disabled={busy}>New file</button></div>
+ <div className={s.sectionActions}>{file.state==='draft'&&<button className={s.primary} disabled={busy} onClick={()=>void seal()}><FileCheck2 size={17}/> {busy?'Sealing…':'Seal for download'}</button>}<button type="button" className={file.state==='draft'?s.outline:s.primary} disabled={grabbing} onClick={()=>void download('json')}><Download size={17}/> {grabbing?'Preparing…':`Download ${file.state==='sealed'?'claim file':'draft'}`}</button><button type="button" className={s.outline} disabled={grabbing} onClick={()=>void download('pdf')}><FileText size={17}/> Download PDF</button><button className={s.outline} onClick={start} disabled={busy}>New file</button></div>
  {file.digest&&<p className={s.note}>Sealed fingerprint: <code>{file.digest.slice(0,16)}…</code></p>}
  {landed&&<div className={s.landed} role="status" data-landed="1"><CheckCircle2 size={20}/><div><b>Downloaded {landed.name}</b><small>{landed.digest?`Sealed fingerprint ${landed.digest.slice(0,16)}… · `:'Draft, not sealed · '}{Math.max(1,Math.round(landed.bytes/1024))} KB in your downloads</small></div></div>}
  </section><section className={s.card}><h2>Items and photos</h2>{file.lines.map(l=><div className={s.row} key={l.skuCode}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.amountPaise)}</b></div>)}<div className={s.samples}>{file.photos.map(p=><a href={p.imageUrl} key={p.id}>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={p.name} src={p.imageUrl}/><span>{p.name}</span></a>)}</div></section></div>
