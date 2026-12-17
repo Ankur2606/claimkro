@@ -423,3 +423,12 @@
 .voiceRow{display:grid;gap:5px;margin:0 0 10px}
 .voiceRow button{justify-self:start}
 .voiceRow small{line-height:1.4}
+
+/* Question rows: label and a small speaker control on one line, the field under
+   them. Nothing reflows, and the speaker never sits inside the label. */
+.askField{display:grid;gap:5px}
+.askHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;color:var(--ck-text-2)}
+.speakBtn{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid var(--ck-border);border-radius:999px;background:var(--ck-elevated);color:var(--ck-text-2);cursor:pointer}
+.speakBtn:hover{color:var(--ck-text);border-color:var(--accent)}
+.speakBtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:420px){.askHead{font-size:12.5px}.speakBtn{width:26px;height:26px}}

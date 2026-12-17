@@ -85,6 +85,14 @@ export function speechRouter(keys: { sarvam?: string }) {
   const providers: SpeechProvider[] = [new SarvamProvider(keys.sarvam), new BrowserProvider()];
   return {
     providers: providers.map((p) => p.name),
+    /** Speak a line out loud: Sarvam first, then the browser's own voice. */
+    async speak(text: string, language = 'hi-IN'): Promise<{ audio: ArrayBuffer | null; provider: string }> {
+      for (const p of providers) {
+        const out = await p.speak(text, language);
+        if (out) return { audio: out, provider: p.name };
+      }
+      return { audio: null, provider: 'none' };
+    },
     async transcribe(audio: Blob, opts?: { keyterms?: string[]; language?: string }): Promise<Transcript> {
       const errors: string[] = [];
       for (const p of providers) {

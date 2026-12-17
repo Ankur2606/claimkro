@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { SweepRecorder } from '@/lib/voice/recorder';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Camera, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, Play, ShieldCheck, Trash2 } from 'lucide-react';
+import { ArrowRight, Camera, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, Play, ShieldCheck, Trash2, Volume2 } from 'lucide-react';
 import { loadFrame, sha256OfFrame, type LocalFrame } from '@/lib/product/browser-frame';
 import { currentFix } from '@/lib/product/geofix';
 import { rupees } from '@/lib/money';
@@ -50,6 +50,22 @@ function Question({frame,line,busy,answer}:{frame:string;line:ProductLine;busy:b
  const [listening,setListening]=useState(false),[clipBusy,setClipBusy]=useState(false),[heard,setHeard]=useState(''),[voiceNote,setVoiceNote]=useState('');
  const rec=useRef<SweepRecorder|null>(null);
  useEffect(()=>()=>{ rec.current?.stop(); rec.current=null; },[]);
+ // The screen stays English; the voice speaks the question in Hinglish, because a
+ // shopkeeper who reads Hindi should not have to read an English label to answer.
+ const say=async(which:'product'|'packs')=>{
+  const hinglish=which==='product'?'ये कौनसा प्रोडक्ट है?':'कितने पैक हैं?';
+  try{
+   const res=await fetch('/api/voice/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:hinglish})});
+   if(res.ok){
+    const blob=await res.blob();
+    if(blob.size>0){ const url=URL.createObjectURL(blob); const audio=new Audio(url); audio.onended=()=>URL.revokeObjectURL(url); await audio.play(); return; }
+   }
+  }catch{ /* fall through to the browser's own voice */ }
+  if(typeof window!=='undefined'&&window.speechSynthesis){
+   const u=new SpeechSynthesisUtterance(which==='product'?'Yeh kaunsa product hai?':'Kitne pack hain?');
+   u.lang='hi-IN'; window.speechSynthesis.speak(u);
+  }
+ };
  const submitClip=async(clip:Blob)=>{
   setClipBusy(true); setVoiceNote('');
   try{
@@ -82,8 +98,14 @@ function Question({frame,line,busy,answer}:{frame:string;line:ProductLine;busy:b
    {voiceNote&&<small className={s.note}>{voiceNote}</small>}
   </div>
   <form className={s.form} onSubmit={e=>{e.preventDefault();answer(frame,line.id,{skuCode:sku,qty:Number(qty)});}}>
-  {line.options.length>1&&<label>Which product is this?<select required value={sku} onChange={e=>setSku(e.target.value)}><option value="">Choose a product</option>{line.options.map(o=><option key={o.code} value={o.code}>{o.name}</option>)}</select></label>}
-  <label>How many packs? <input required type="number" min={1} max={10_000} step={1} value={qty} onChange={e=>setQty(e.target.value)}/></label>
+  {line.options.length>1&&<div className={s.askField}>
+   <div className={s.askHead}><span>Which product is this?</span><button type="button" className={s.speakBtn} onClick={()=>void say('product')} aria-label="Hear this question in Hindi"><Volume2 size={15}/></button></div>
+   <select required aria-label="Which product is this?" value={sku} onChange={e=>setSku(e.target.value)}><option value="">Choose a product</option>{line.options.map(o=><option key={o.code} value={o.code}>{o.name}</option>)}</select>
+  </div>}
+  <div className={s.askField}>
+   <div className={s.askHead}><span>How many packs?</span><button type="button" className={s.speakBtn} onClick={()=>void say('packs')} aria-label="Hear this question in Hindi"><Volume2 size={15}/></button></div>
+   <input required type="number" min={1} max={10_000} step={1} aria-label="How many packs?" value={qty} onChange={e=>setQty(e.target.value)}/>
+  </div>
   <div className={s.actions}><button className={s.primary} disabled={busy||!sku}>Confirm</button><button type="button" className={s.outline} disabled={busy} onClick={()=>answer(frame,line.id,{exclude:true})}>Leave out</button></div>
  </form></div>;
 }
