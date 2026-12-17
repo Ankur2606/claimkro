@@ -114,8 +114,8 @@ export function ShopWindow() {
             </figure>
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/landing/claim-file.png" alt="The claim file, sealed, with its checks" width={780} height={1688} loading="lazy" />
-              <figcaption>The claim file, sealed with its checks</figcaption>
+              <img src="/landing/claim-file.png" alt="The claim file, sealed at 1,510, against the saved register and the sum insured" width={780} height={1688} loading="lazy" />
+              <figcaption>The claim file, sealed at 1,510</figcaption>
             </figure>
           </div>
         </section>
