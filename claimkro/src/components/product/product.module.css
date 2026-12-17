@@ -404,7 +404,7 @@
 @media(max-width:760px){
   /* Phone: the sheet opens upward from its button, inside the ledger card, so
      nothing has to escape a clipped ancestor to be seen. */
-  .mtPanel{position:absolute;right:0;left:auto;bottom:calc(100% + 8px);top:auto;width:min(330px,calc(100vw - 56px));max-height:56vh;overflow:auto;border-radius:14px;z-index:60}
+  .mtPanel{position:absolute;left:0;right:auto;bottom:calc(100% + 8px);top:auto;width:min(330px,calc(100vw - 56px));max-height:56vh;overflow:auto;border-radius:14px;z-index:60}
   .mtFilterBtn{flex:none}
 }
 
