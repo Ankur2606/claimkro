@@ -234,7 +234,7 @@ export async function answerLine({db,shop}:Access,id:string,frameId:string,lineI
    // Both sides of the exchange are kept: what was asked, in the words the screen
    // used, and what the owner answered. A record that keeps only the answer cannot
    // show that the line was ever in doubt, which is the whole point of the row.
-   const asked=`${line.name}${line.options.length>1?` — which product is this? ${line.options.map(o=>o.name).join(' or ')}`:''}${line.qty?` — ${line.qty} packs`:''}${line.reason?`. ${line.reason}`:''}`;
+   const asked=`${line.name}${line.options.length>1?` — which product is this? ${line.options.map(o=>o.name).join(' or ')}`:''}${line.qty?` — ${line.qty} pack${line.qty===1?'':'s'}`:''}${line.reason?`. ${line.reason}`:''}`;
    const option=line.options.find(o=>o.code===answer.skuCode);
    if(answer.exclude===true){line.decision='excluded';line.reason='Merchant excluded this line';}
    else {
