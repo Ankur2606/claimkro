@@ -49,7 +49,9 @@ happened.
 | --- | --- | --- | --- |
 | Sweep reader, one call per shelf photo (src/lib/harness/read-photo.ts) | `gemini-3.1-flash-lite` by default, `PRODUCT_VISION_MODEL` overrides; a second pass by `gemini-2.5-flash` (`HARNESS_CRITIC_MODEL`) through the same Google endpoint, with an OpenAI-shaped fallback provider when `FALLBACK_API_KEY` is set | Place groups of identical packs: shape, colour, row, how many stand together. Name a brand only if it can be read. | Price anything, name a product as fact, or decide a line is accepted. |
 | Catalogue ranking, once per sweep (src/lib/harness/semantic.ts) | An embedding model over the shop's own catalogue | Order the catalogue's existing codes against the words the reader produced, so a miss becomes a question. | Return a code the catalogue does not hold, invent a price, or gate a sweep. Every failure falls back to literal name and colour matching. |
-| Loss photo check, once per claim (src/lib/product/loss-vision.ts) | `gemini-2.5-flash` by default, `PRODUCT_LOSS_MODEL` overrides, same fallback provider | Answer whether the photo shows damaged stock consistent with the declared loss type (yes / no / cannot tell), how many of each claimed item look damaged with a confidence, and one line saying why. | Price anything, rule on whether a flood or fire happened, or block a claim. No key, a timeout, a refused request or an unparseable answer all come back as cannot tell, which caps nothing. |
+| Loss photo check, once per claim (src/lib/product/loss-vision.ts) | `gemini-2.5-flash` by default, `PRODUCT_LOSS_MODEL` overrides, same fallback provider | Read the loss photo and answer whether it shows damaged stock consistent with the declared loss type (yes / no / cannot tell), with one line saying why. | Change any quantity or amount in the file, price anything, rule on whether a flood or fire happened, or block a claim. No key, a timeout, a refused request or an unparseable answer all come back as cannot tell, which leaves the number where the register put it. |
+
+Item counting is off by default: the reader is not sent the claimed items, and no quantity is capped by the photo. `PRODUCT_LOSS_COUNTING` turns it on, and with it on the model also counts damaged units for each claimed item and can lower a quantity.
 
 What code decides instead, in every case: the catalogue match and the supplier
 cost (`src/lib/harness/register.ts`), the valuation arithmetic
@@ -68,10 +70,12 @@ count toward "N of 7 checks passed", and a row that was not measured is reported
 on its own line rather than counted as a pass.
 
 **No model sits in the money arithmetic.** Every rupee in a claim comes from a
-stored supplier cost multiplied by a counted quantity, and the one thing a model
-can do to that number is lower it, by saying how many damaged units it can
-actually see. It can never raise it, never price a line, and a photo it cannot
-read leaves the number exactly where the register put it.
+stored supplier cost multiplied by a counted quantity. The loss photo check reads
+the photograph and answers one question, whether it shows damage consistent with
+the declared loss type, and that answer sets the third check to pass, review or
+not measured. It never changes any quantity or amount in the file: the number
+stays exactly where the register put it, whether the photo shows damage, shows
+none, or could not be read.
 
 ### The LangGraph harness, every node and edge
 
