@@ -4,7 +4,7 @@ import { BY_CODE } from '@/lib/domain/catalog';
 import { ProductError,type Access } from './access';
 import { parseEncodedFrame } from './encoded-frame';
 import { buildClaimLocation, locationChecks, measure, parseFix, type ClaimLocation, type MeasuredFrame, type ShopPoint } from './location';
-import { photoDamagedFor, readLossPhoto, type LossVision } from './loss-vision';
+import { LOSS_COUNTING, photoDamagedFor, readLossPhoto, type LossVision } from './loss-vision';
 import type { ClaimSource, ProductCheck, ProductClaimView } from './types';
 
 export const LOSS_TYPES=['Fire','Flood','Other'] as const;
@@ -97,7 +97,10 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  // The photo is read once, here, while the rest of the claim is being assembled.
  // It answers one question and cannot block: every failure comes back as
  // cannot_tell, which caps nothing and is reported as not measured.
- const visionPromise=readLossPhoto(photos[0].image,'image/png',{lossType:lossType as string,claimed:lines.map(l=>({name:l.name,qty:l.qty}))});
+ // With counting off the reader never sees the claimed items, so it has
+ // nothing to count and nothing it returns can lower a line.
+ const counting=LOSS_COUNTING;
+ const visionPromise=readLossPhoto(photos[0].image,'image/png',{lossType:lossType as string,claimed:counting?lines.map(l=>({name:l.name,qty:l.qty})):[],counting});
  const [scan,policy,recent,point,sweepFrames]=await Promise.all([
    db.scan.findFirst({where:{id:scanId,merchantId:shop.id},select:{capturedAt:true,photoHashes:true}}),
    db.policy.findFirst({where:{merchantId:shop.id,startsOn:{lte:new Date(`${lossDate}T00:00:00.000Z`)},endsOn:{gte:new Date(`${lossDate}T00:00:00.000Z`)}},orderBy:{createdAt:'desc'},select:{sumInsured:true,policyNo:true}}),
@@ -136,7 +139,7 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
      // able to say which atta is which, and a zero it is not sure about must never
      // price the line at zero. It counts when it saw one or more damaged, or when
      // it is sure it saw none.
-     const photoCap=seen&&seen.matched&&(seen.damaged>0||seen.confidence>=0.5)?seen.damaged:null;
+     const photoCap=counting&&seen&&seen.matched&&(seen.damaged>0||seen.confidence>=0.5)?seen.damaged:null;
      const allowed=Math.min(claimedQty,supported(l.skuCode),usePhoto&&photoCap!==null?photoCap:Number.MAX_SAFE_INTEGER);
      if(allowed<claimedQty){l.claimedQty=claimedQty;l.qty=allowed;}else{l.qty=allowed;}
      l.amountPaise=Math.round(src.stockValuePaise*l.qty/src.qty);
@@ -149,8 +152,10 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
  // silently emptied, because the owner still needs a file he can look at.
  const registerTotal=capLines(false);
  let photoZeroed=false;
- let estimatePaise=capLines(true);
- if(estimatePaise<=0&&registerTotal>0){
+ // With counting off the photograph never enters the arithmetic: the upper
+ // limit is what the register supports, as it was before this check existed.
+ let estimatePaise=counting?capLines(true):registerTotal;
+ if(counting&&estimatePaise<=0&&registerTotal>0){
    photoZeroed=true;
    estimatePaise=capLines(false);
  }
@@ -171,9 +176,9 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
    // Only the items the reader actually counted get named. A list of "not
    // identified" repeated down the row reads as a broken screen, and it says
    // nothing the one sentence below does not say better.
-   const counted=lines
+   const counted=counting?lines
     .map(l=>({line:l,seen:vision.verdict==='cannot_tell'?null:photoDamagedFor(l,vision)}))
-    .filter(x=>x.seen&&x.seen.matched&&(x.seen.damaged>0||x.seen.confidence>=0.5));
+    .filter(x=>x.seen&&x.seen.matched&&(x.seen.damaged>0||x.seen.confidence>=0.5)):[];
    const list=counted.map(x=>`${x.line.name} ${x.seen!.damaged} of ${x.line.claimedQty??x.line.qty}`).join(', ');
    const short=counted.filter(x=>x.seen!.damaged<(x.line.claimedQty??x.line.qty));
    const outcome=vision.verdict==='cannot_tell'?'not-measured':vision.verdict==='no'?'review':short.length?'review':'pass';
@@ -186,7 +191,9 @@ export async function createClaim(access:Access,payload:Record<string,unknown>){
       :`The photo shows no damage consistent with the declared loss type, so nothing in it supports the claim. ${closing}`)
     :photoZeroed
     ?`The photo would have priced every line at zero, so the estimate is left at what the register supports and the claim is flagged for review. ${closing}`
-    :counted.length===0
+    :!counting
+   ?`The photo shows damage consistent with the declared loss type. It does not change any quantity or amount in this file. ${closing}`
+   :counted.length===0
     ?`The photo shows damage consistent with the declared loss type, but the reader could not match the claimed items to what it saw, so no line was lowered. ${closing}`
     :short.length
     ?`The photo shows fewer damaged than claimed, so only what it counted is priced: ${list}. ${closing}`
