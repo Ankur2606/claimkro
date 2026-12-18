@@ -56,10 +56,12 @@ Item counting is off by default: the reader is not sent the claimed items, and n
 What code decides instead, in every case: the catalogue match and the supplier
 cost (`src/lib/harness/register.ts`), the valuation arithmetic
 (`src/lib/harness/valuation.ts`), the claim's seven checks and every sentence in
-them (`src/lib/product/claims.ts`, `src/lib/product/location.ts`), the three way
-cap on a claimed line, the state of the file, and the SHA-256 fingerprint that
-seals it. The loss type is declared by the owner, is stored as declared, and is
-labelled as declared on the screen and in the file.
+them (`src/lib/product/claims.ts`, `src/lib/product/location.ts`), the cap on a
+claimed line, which is the smaller of what was claimed and what the register
+supports, with a third number, what the photo counted, added only when counting
+is on, the state of the file, and the SHA-256 fingerprint that seals it. The loss
+type is declared by the owner, is stored as declared, and is labelled as declared
+on the screen and in the file.
 
 The seven checks, in the order the claim file shows them: Recorded quantities,
 Photograph fingerprints, Loss shown in the photo, Damage at supplier cost, Policy
