@@ -10,6 +10,7 @@ import { productAccess, ProductError } from '@/lib/product/access';
 import { dateLong,loadMoneyTrail,trendLabels } from '@/lib/product/money-trail';
 import { WorkspaceShell } from '@/components/product/shell';
 import { ProductDashboard } from '@/components/product/dashboard';
+import { SigninAside } from '@/components/product/signin-aside';
 import { BY_CODE } from '@/lib/domain/catalog';
 export const dynamic='force-dynamic';
 export const metadata={title:'Dashboard · ClaimKro'};
@@ -20,7 +21,7 @@ export default async function Dashboard(){
  // land as the not-found page instead of the way in.
  if(!readAnySession(cookies()))return <div className={`${s.shell} ${s.workspace}`}>
   <header className={s.header}><Link href="/" className={s.brand}><Mark size={26}/>ClaimKro</Link><Link href="/walkthrough" className={s.outline}>Walkthrough</Link></header>
-  <main className={s.content} style={{marginTop:40}}><section className={`${s.card} ${s.signinPanel}`}><AuthPanel next="/app" google={googleConfigured()}/></section></main>
+  <main className={`${s.content} ${s.v3SignWrap}`}><SigninAside/><section className={`${s.card} ${s.signinPanel}`}><AuthPanel next="/app" google={googleConfigured()}/></section></main>
  </div>;
  try{
    const access=await productAccess();const {db,shop,sample}=access;

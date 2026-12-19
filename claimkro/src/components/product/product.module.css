@@ -1014,3 +1014,79 @@ a.gFig:hover,.gFig:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var
  .v3Capture{gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.v3Lead,.shell .sumCard,.v3Finder[data-state=reading] .v3Scan{animation:none}.shell .workspaceNav a,.v3Steps li{transition:none}}
+
+/* ---- v3 final pass (19 Dec): spacing, and wide screens filled ---- */
+.sweepGrid{gap:22px}
+.sweepCards{gap:20px}
+.card h2{margin:4px 0 14px}
+.card>.eyebrow:first-child{margin-top:0}
+.sectionActions{gap:10px;margin-top:20px}
+.row{padding:14px 0}
+.content>.lead{margin-bottom:28px}
+@media(min-width:761px){
+ .workspace>.content{margin-top:40px!important}
+ .workspace .hero{margin:8px 0 10px}
+ .quickRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ .shell .quick{width:100%;min-height:64px;padding:8px 20px 8px 8px}
+ .quickIcon{width:48px;height:48px}
+ .quickGo{display:block;margin-left:auto;color:var(--g-mute)}
+ .quick>span:nth-child(2){flex-direction:column;gap:0}
+ .dGrid{gap:22px;margin-top:26px}
+}
+@media(max-width:760px){
+ .sweepGrid{gap:16px}
+ .sweepCards{gap:16px}
+ .workspace>.content{margin-top:20px!important}
+}
+
+/* sign in: the ember panel beside the form on a wide screen */
+.v3SignWrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:stretch;margin-top:40px}
+.v3SignWrap .signinPanel{max-width:none;margin:0;align-self:center}
+.v3Aside{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;padding:40px;border-radius:32px;color:#fff;box-shadow:var(--v3-shadow);
+ background:radial-gradient(120% 80% at 85% 0%,#FFB27F 0%,rgba(255,178,127,0) 55%),radial-gradient(90% 90% at 0% 100%,#B83A08 0%,rgba(184,58,8,0) 60%),linear-gradient(160deg,var(--g-tom) 0%,#E6601F 55%,#C9430E 100%);animation:gRise .55s cubic-bezier(.2,.7,.2,1) both}
+.v3AsideKicker{margin:0;font-size:15px;font-weight:700;color:#FFF3EA}
+.shell .v3AsideTitle{margin:0;color:#fff;font-size:clamp(30px,3vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:16ch}
+.v3AsideList{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}
+.v3AsideList li{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.92);color:var(--g-ink)}
+.v3AsideList li>span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--v3-ember-soft);color:#B23E07}
+.v3AsideList b{display:block;font-size:15.5px}
+.v3AsideList small{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--g-mute)}
+.v3AsideNote{margin:auto 0 0;font-size:14px;color:#FFF3EA}
+.v3Explain{align-self:start}
+@media(max-width:900px){
+ .v3SignWrap{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+ .v3Aside{padding:24px 22px;gap:10px;border-radius:28px}
+ .shell .v3AsideTitle{font-size:26px}
+ .v3AsideList,.v3AsideNote{display:none}
+}
+@media(prefers-reduced-motion:reduce){.v3Aside{animation:none}}
+/* v3: the other surfaces that still carried the ink edge */
+.gFig,.gTest{border:0;border-radius:26px;box-shadow:var(--v3-shadow)}
+a.gFig:hover,.gFig:hover{transform:translateY(-3px);box-shadow:var(--v3-shadow)}
+.gFig figcaption{border-top:0}
+.gTest img{border-bottom:0}
+.gTest b span{border:0;background:var(--v3-sage-soft);color:var(--g-em3)}
+.gMarks span{border:0;box-shadow:var(--v3-shadow)}
+.wayCard[data-tone=sample]{background:radial-gradient(120% 80% at 85% 0%,#FFB27F 0%,rgba(255,178,127,0) 55%),linear-gradient(160deg,var(--g-tom) 0%,#E6601F 55%,#C9430E 100%);background-size:auto;box-shadow:var(--v3-shadow)}
+.wayCard[data-tone=sample] h2{color:#fff}
+.wayCard[data-tone=sample] .eyebrow{color:#FFF3EA}
+.wayCard[data-tone=sample] .note{color:#FFF3EA}
+.sampleDoor button,.wayCard .sampleDoor button{border:0;border-radius:999px;background:var(--g-ink);color:#fff;box-shadow:0 12px 24px -12px rgba(16,9,4,.6)}
+.sampleDoor button:hover{transform:translateY(-1px);box-shadow:0 16px 28px -12px rgba(16,9,4,.6)}
+.sampleDoor button small{color:#CFC9C2}
+.sampleDoorCompact button{box-shadow:0 12px 24px -12px rgba(16,9,4,.6)}
+.wayCard .sampleDoor .notice{color:#fff}
+.installDoor{border:0;border-radius:20px}
+.step[aria-current=step]{background:var(--g-ink);color:#fff;border:0;box-shadow:none}
+.step[aria-current=step] svg{color:var(--g-tom)}
+.bell{box-shadow:none}
+/* v3 contrast: on the orange header every word is warm ink. White on this
+   orange is under 3:1; ink on it is 5:1 to 7.7:1. The highlighted phrase sits
+   on a white chip. */
+.v3Hero,.v3Hello,.v3Hero .homeSub{color:var(--g-ink)}
+.shell .v3Hero .homeTitle{color:var(--g-ink)}
+.v3Hero .homeTitle em{background:#fff;color:var(--g-ink)}
+.v3Hero .homeSub{color:#2A1206}
+.v3Aside,.v3AsideKicker,.v3AsideNote{color:#2A1206}
+.shell .v3AsideTitle{color:var(--g-ink)}
+.wayCard[data-tone=sample] h2,.wayCard[data-tone=sample] .eyebrow,.wayCard[data-tone=sample] .note,.wayCard .sampleDoor .notice{color:var(--g-ink)}
