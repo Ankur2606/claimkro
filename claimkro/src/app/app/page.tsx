@@ -1,9 +1,9 @@
+import { Mark } from '@/components/mark';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { readAnySession } from '@/lib/auth/session';
-import { EmailAccess } from '@/components/product/email-access';
-import { Doors } from '@/components/product/doors';
+import { WaysIn } from '@/components/product/ways-in';
 import s from '@/components/product/product.module.css';
 import { productAccess, ProductError } from '@/lib/product/access';
 import { dateLong,loadMoneyTrail,trendLabels } from '@/lib/product/money-trail';
@@ -17,9 +17,9 @@ export default async function Dashboard(){
  // from here cannot work: this route streams a loading shell first, so the
  // headers are already sent by the time the page runs, and the redirect used to
  // land as the not-found page instead of the way in.
- if(!readAnySession(cookies()))return <div className={`${s.shell} ${s.workspace}`}>
-  <header className={s.header}><Link href="/" className={s.brand}>ClaimKro</Link><Link href="/walkthrough" className={s.outline}>Walkthrough</Link></header>
-  <main className={s.content} style={{marginTop:40}}><section className={`${s.card} ${s.signinPanel}`}><p className={s.eyebrow}>Your workspace</p><EmailAccess/><Doors/></section></main>
+ if(!readAnySession(cookies()))return <div className={s.shell}>
+  <header className={s.header}><Link href="/" className={s.brand}><Mark size={26}/>ClaimKro</Link><Link href="/walkthrough" className={s.outline}>Walkthrough</Link></header>
+  <main className={s.content} style={{marginTop:36}}><WaysIn/></main>
  </div>;
  try{
    const access=await productAccess();const {db,shop,sample}=access;

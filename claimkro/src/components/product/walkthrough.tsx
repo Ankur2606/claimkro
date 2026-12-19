@@ -1,9 +1,11 @@
 'use client';
+import { Mark } from '@/components/mark';
 import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Camera, Check, ClipboardList, ClipboardCheck, FileQuestion, Layers3, ShieldCheck, Wallet, type LucideIcon } from 'lucide-react';
 import s from './product.module.css';
+import { SampleShopDoor } from './sample-door';
 
 const steps: {name: string; title: string; intro: string; Icon: LucideIcon}[] = [
   {name:'Capture',title:'Photograph the stock',intro:'Start with a shelf photo. The app records how it was added and records a fingerprint of the file for the evidence pack.',Icon:Camera},
@@ -22,7 +24,7 @@ export function Walkthrough(){
   const reduce=useReducedMotion(), item=steps[at], unit=size===500?180:95;
   const register=12*unit+24*120, cover=3500, loss=register, payable=Math.min(loss,cover), gap=Math.max(0,register-cover);
   const go=(n:number)=>{setAt(n);setFurthest(Math.max(n,furthest));};
-  return <div className={s.shell}><header className={s.header}><Link href="/" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/signin" className={s.outline}>Open my shop <ArrowRight size={16}/></Link></header>
+  return <div className={s.shell}><header className={s.header}><Link href="/" className={s.brand}><Mark size={26}/>ClaimKro</Link><Link href="/signin" className={s.outline}>Sign in <ArrowRight size={16}/></Link></header>
   <main className={s.content} style={{marginTop:34}}><p className={s.eyebrow}>Product walkthrough · 7 steps</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,66px)'}}>From shelf to claim.</h1><p className={s.lead}>Walk through a small practice example. No sign-in, model call or saved data.</p>
   <div className={s.flow}><nav className={s.steps} aria-label="Walkthrough steps">{steps.map(({name,Icon},i)=><button type="button" key={name} className={s.step} disabled={i>furthest} aria-current={i===at?'step':undefined} data-done={i<at} onClick={()=>go(i)}>{i<at?<Check size={18}/>:<Icon size={18}/>}<span>{name}</span></button>)}</nav>
   <div className={s.card}><AnimatePresence mode="wait" initial={false}><motion.section key={at} aria-label={item.name} initial={reduce?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={reduce?undefined:{opacity:0}} transition={{duration:reduce?0:.18}}>
@@ -35,5 +37,5 @@ export function Walkthrough(){
   {at===5&&<><div className={s.meter} aria-hidden="true"><span style={{width:`${100*cover/register}%`}}/></div><Rows rows={[["Stock at cost",rs(register)],["Sum insured",rs(cover)],["Stock value above cover",rs(gap)]]}/></>}
   {at===6&&<><Rows rows={[["Illustrative loss (all stock)",rs(loss)],["Illustrative amount after cover cap",rs(payable)],["Difference",rs(gap)],["Evidence in the pack","Photo, stock lines, supplier records"]]}/><p className={s.note}>This example files nothing. Real decisions depend on the policy and the evidence.</p></>}
   </motion.section></AnimatePresence>
-  <div className={s.foot}><button type="button" className={s.outline} disabled={at===0} onClick={()=>go(at-1)}><ArrowLeft size={16}/> Back</button>{at<steps.length-1?<button type="button" className={s.primary} disabled={at===2&&size===null} onClick={()=>go(at+1)}>Continue <ArrowRight size={16}/></button>:<Link href="/signin" className={s.primary}>Open my shop <ArrowRight size={16}/></Link>}</div></div></div></main></div>;
+  <div className={s.foot}><button type="button" className={s.outline} disabled={at===0} onClick={()=>go(at-1)}><ArrowLeft size={16}/> Back</button>{at<steps.length-1?<button type="button" className={s.primary} disabled={at===2&&size===null} onClick={()=>go(at+1)}>Continue <ArrowRight size={16}/></button>:<div className={s.endActions}><Link href="/signin" className={s.outline}>Sign in with email</Link><SampleShopDoor compact label="Start with a sample shop"/></div>}</div></div></div></main></div>;
 }
