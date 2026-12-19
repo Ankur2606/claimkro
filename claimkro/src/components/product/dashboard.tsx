@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ArrowRight, Bell, Camera, Check, ClipboardList, Clock, FolderClosed, ShieldCheck, TriangleAlert, Wallet } from 'lucide-react';
+import { ArrowRight, Bell, Camera, Check, ClipboardList, Clock, FolderClosed, Search, ShieldCheck, TriangleAlert, Wallet, X } from 'lucide-react';
 import { useState } from 'react';
 import { RowSparkline, StatusBadge } from './row-signals';
 
@@ -87,7 +87,9 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
   {label:'Claim file sealed',done:claim?.state==='sealed',detail:claim?.state==='sealed'?'Locked with its fingerprint':'Seal it before you send it'},
   {label:'Surveyor and insurer',done:false,detail:'Survey report in 15 days, decision 7 days after it'},
  ];
+ const searchBox=(where:string)=><div className={s.v3SearchWrap} data-where={where}><form role="search" className={s.v3Search} onSubmit={e=>{e.preventDefault();document.getElementById('stock')?.scrollIntoView({behavior:'smooth',block:'start'});}}><Search size={18}/><input type="search" placeholder="Search a product in your stock" aria-label="Search a product in your stock" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button type="button" className={s.v3SearchClear} onClick={()=>setQuery('')} aria-label="Clear the search"><X size={16}/></button>}</form></div>;
  return <>
+ <div className={s.v3Top}>{searchBox('top')}<Link href="/profile" className={s.v3Avatar} aria-label="Your account">{shopName.trim().slice(0,1).toUpperCase()||'S'}</Link></div>
  <div className={s.v3Lead}>
   <section className={s.v3Hero}>
    <div className={s.v3HeroTop}><p className={s.v3Hello}>Namaste, {shopName}</p><Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={20}/>{claim&&claim.state!=='sealed'?<i aria-hidden="true"/>:null}</Link></div>
@@ -110,6 +112,7 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
    <div className={s.heroActions}><Link href="/sweep?fresh=1" className={s.scanBtn}><Camera size={19}/> Scan shelf</Link>{!!items.length&&<a href="#stock" className={s.heroGhost}>View register</a>}</div>
   </section>
   </div>
+ {searchBox('below')}
  {ratio!==null&&<div className={s.sumStack}>
    <Link href="/policies" className={s.sumCard}><span className={s.sumIcon}><ShieldCheck size={22}/></span><span><small>Insurance cover</small><b>{rupees(coverage!)}</b><span className={s.sumMeta}>{policy?`${policy.insurer} · to ${policy.end}`:"Cover on this record"}</span></span></Link>
    <div className={s.sumCard} data-tone="above"><span className={s.sumIcon}><TriangleAlert size={22}/></span><span><small>Value above cover</small><b>{rupees(gap!)}</b><span className={s.sumMeta}>Carried by the shop, not the policy</span></span></div>
