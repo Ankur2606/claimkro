@@ -87,11 +87,15 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  const stale=staleDays!==null&&staleDays>30?staleDays:null;
  const abovePct=ratio===null?null:Math.round((100-ratio)*10)/10;
  return <>
- <div className={s.dHead}>
-  <div><p className={s.shopChip}>{shopName}</p><h1 className={s.homeTitle}>Your stock &amp; cover</h1><p className={s.homeSub}>{sweep?`Last recorded ${sweep.date} · ${sweep.photos} shelf ${sweep.photos===1?'photo':'photos'}`:'Nothing recorded yet'}</p></div>
-  <Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={20}/>{claim&&claim.state!=='sealed'?<i aria-hidden="true"/>:null}</Link>
- </div>
- <div className={s.dHero}>
+ <div className={s.v3Lead}>
+  <section className={s.v3Hero}>
+   <div className={s.v3HeroTop}><p className={s.v3Hello}>Namaste, {shopName}</p><Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={20}/>{claim&&claim.state!=='sealed'?<i aria-hidden="true"/>:null}</Link></div>
+   <h1 className={s.homeTitle}>{coveredPct!==null?<>Your stock is <em>{coveredPct}% covered</em></>:<>Your stock &amp; cover</>}</h1>
+   <p className={s.homeSub}>{sweep?`Last recorded ${sweep.date} · ${sweep.photos} shelf ${sweep.photos===1?'photo':'photos'}`:'Nothing recorded yet'}</p>
+   {claim&&!(claim.outcome==='paid'||claim.outcome==='part')
+    ?<Link href="/claims" className={s.v3Pill}><span className={s.v3PillN}>1</span><span>{claim.state==='sealed'?'Claim file sealed':claim.state==='needs_review'?'Claim needs your review':'Claim in progress'} · {rupees(claim.amount)}</span><ArrowRight size={17}/></Link>
+    :<Link href="/walkthrough" className={s.v3Pill}><span className={s.v3PillN}>7</span><span>Shelf to claim in 7 steps</span><ArrowRight size={17}/></Link>}
+  </section>
   <section className={s.heroCard}>
    <p className={s.heroLabel}>Stock purchase value</p>
    <div className={s.heroFigRow}><p className={s.heroValue}>{sweep?rupees(sweep.register):'No stock recorded'}</p>{sweep&&<span className={s.heroChip}>Saved register</span>}</div>
@@ -104,13 +108,15 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
    </>:<div className={s.partial}><b>No insurance cover on file</b><p>Add your policy and this card will show how much of the stock value it covers.</p><Link href="/policy" className={s.outline}>Add the policy</Link></div>}
    <div className={s.heroActions}><Link href="/sweep?fresh=1" className={s.scanBtn}><Camera size={19}/> Scan shelf</Link>{!!items.length&&<a href="#stock" className={s.heroGhost}>View register</a>}</div>
   </section>
-  {ratio!==null&&<div className={s.sumStack}>
+  </div>
+ {ratio!==null&&<div className={s.sumStack}>
    <Link href="/policies" className={s.sumCard}><span className={s.sumIcon}><ShieldCheck size={22}/></span><span><small>Insurance cover</small><b>{rupees(coverage!)}</b><span className={s.sumMeta}>{policy?`${policy.insurer} · to ${policy.end}`:"Cover on this record"}</span></span></Link>
    <div className={s.sumCard} data-tone="above"><span className={s.sumIcon}><TriangleAlert size={22}/></span><span><small>Value above cover</small><b>{rupees(gap!)}</b><span className={s.sumMeta}>Carried by the shop, not the policy</span></span></div>
+  <Link href="/transactions" className={s.sumCard} data-tone="money"><span className={s.sumIcon}><Wallet size={22}/></span><span><small>Paid to suppliers</small><b>{rupees(money.paid)}</b><span className={s.sumMeta}>{money.payments} payment entries on file</span></span></Link>
   </div>}
- </div>
  {stale!==null&&<p className={s.stale}><b>This record is {stale} days old.</b> Scan again before you rely on it or file a claim.</p>}
  <div className={s.quickRow}>
+  <Link href="/sweep?fresh=1" className={s.quick} data-tone="hot"><span className={s.quickIcon}><Camera size={20}/></span><span><b>Scan shelf</b><small>Add photos</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
   <Link href="/documents" className={s.quick}><span className={s.quickIcon}><FolderClosed size={20}/></span><span><b>Saved records</b><small>{sweep?'1 record':'None yet'}</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
   <Link href="/claims" className={s.quick}><span className={s.quickIcon}><ClipboardList size={20}/></span><span><b>New claim</b><small>Prepare file</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
   <Link href="/transactions" className={s.quick}><span className={s.quickIcon}><Wallet size={20}/></span><span><b>Payments</b><small>{money.payments} entries</small></span><ArrowRight size={18} className={s.quickGo}/></Link>

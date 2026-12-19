@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { SweepRecorder } from '@/lib/voice/recorder';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Camera, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, Play, ShieldCheck, Trash2, Volume2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, MapPin, Play, ShieldCheck, Trash2, Volume2 } from 'lucide-react';
 import { loadFrame, sha256OfFrame, type LocalFrame } from '@/lib/product/browser-frame';
 import { currentFix } from '@/lib/product/geofix';
 import { rupees } from '@/lib/money';
@@ -277,8 +277,11 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  const shownQuestions=Math.max(0,(run?.questions??0)-optimistic);
  const canSave=Boolean(run?.frames.length)&&run?.frames.every(f=>f.status==='done')&&!run?.questions&&Boolean(run?.totalPaise);
  const events=run?.events??[];
+ // Which of the three steps the sweep is on, for the step bar under the title.
+ const step=finished?3:(pending||run?.frames.some(f=>f.status==='reading'||f.lines.length>0))?2:1;
  return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/sweep"/>
- <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName}{sample?' · Sample workspace':''}</p><h1 className={s.hero} style={{fontSize:'clamp(38px,6vw,65px)',maxWidth:'none'}}>Shelf sweep</h1><p className={s.lead}>Add a frame for each distinct shelf. We’ll read the photos and price only the stock with a matched supplier cost.</p>
+ <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName}{sample?' · Sample workspace':''}</p><h1 className={s.hero}>Shelf sweep</h1><p className={s.lead}>Add a frame for each distinct shelf. We’ll read the photos and price only the stock with a matched supplier cost.</p>
+ <ol className={s.v3Steps} aria-label="Sweep steps">{['Add photos','Reading','Save record'].map((label,i)=><li key={label} aria-current={step===i+1?'step':undefined} data-done={step>i+1?'1':undefined}><i>{i+1}</i>{label}</li>)}</ol>
  <div className={s.sweepGrid}><div className={s.sweepCards}><section className={s.card} aria-labelledby="frame-title"><h2 id="frame-title">{finished?'Saved frames':'Add frames'}</h2>
  {!finished&&<><p className={s.note} data-location="pill" role="status">{(()=>{
    const last=run?.frames.at(-1)?.location;
@@ -289,7 +292,19 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
    if(!last)return `Location on · ${run.shop.label??'shop point'} · radius ${run.shop.radiusM} m`;
    if(last.measured)return `Location on · ${last.distanceToShopM} m from the shop · fix accurate to ${last.accuracyM} m`;
    return `Location off · ${last.reason==='permission-denied'?'the phone did not share its location':last.reason==='approximate'?'the fix was too coarse to check':last.reason==='stale'?'the position was over a minute old':'no location recorded'}. The sweep still records.`;
- })()}</p><div className={s.picker}><button type="button" className={s.outline} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={openCamera}><Camera size={17}/> Camera</button><label className={s.outline}><FileImage size={17}/> Upload photos<input type="file" multiple accept="image/*" aria-label="Upload photos" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label><label className={s.outline}><Film size={17}/> Use video still<input type="file" accept="video/*" aria-label="Upload a short clip" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'video');e.target.value='';}}/></label></div><input ref={cameraRef} type="file" accept="image/*" capture="environment" className={s.hiddenInput} aria-label="Take a photo" onChange={e=>{setCameraNote('');pick(e.target.files,'camera');e.target.value='';}}/>{cameraNote&&<p className={s.note} role="status">{cameraNote}</p>}<p className={s.note}>Up to 5 frames that do not overlap. A clip contributes one still and is not a video authenticity check.</p></>}
+ })()}</p><div className={s.v3Finder} data-state={pending||run?.frames.some(f=>f.status==='reading')?'reading':'idle'}>
+  {/* eslint-disable-next-line @next/next/no-img-element */}
+  {focus?.imageUrl?<img src={focus.imageUrl} alt={`Last frame: ${focus.name}`}/>:null}
+  <div className={s.v3Stamps}><span data-tone="live"><i/>{run?.frames.length?`${run.frames.length} of 5 frames`:'Ready for frame 1'}</span>{run?.shop.enrolled?<span><MapPin size={14}/> Shop point on</span>:null}</div>
+  <div className={s.v3Corners} aria-hidden="true"><i/><i/><i/><i/></div>
+  <div className={s.v3Scan} aria-hidden="true"/>
+  <p className={s.v3Hint}>{focus?`${focus.name} · ${frameLabel[focus.source]}`:'Fit one full shelf inside the corners'}</p>
+ </div>
+ <div className={s.v3Capture}>
+  <label className={s.v3Side}><FileImage size={20}/><span>Upload</span><input type="file" multiple accept="image/*" aria-label="Upload photos" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label>
+  <button type="button" className={s.v3Shoot} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={openCamera} aria-label="Take a photo with the camera"><i/><span>Take photo</span></button>
+  <label className={s.v3Side}><Film size={20}/><span>Video still</span><input type="file" accept="video/*" aria-label="Upload a short clip" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'video');e.target.value='';}}/></label>
+ </div><input ref={cameraRef} type="file" accept="image/*" capture="environment" className={s.hiddenInput} aria-label="Take a photo" onChange={e=>{setCameraNote('');pick(e.target.files,'camera');e.target.value='';}}/>{cameraNote&&<p className={s.note} role="status">{cameraNote}</p>}<p className={s.note}>Up to 5 frames that do not overlap. A clip contributes one still and is not a video authenticity check.</p></>}
  {sample&&!finished&&<><p className={s.note}><FlaskConical size={14} aria-hidden="true"/> Sample photos run through the same reader. Use non-sensitive photos when testing.</p><div className={s.samples}>{samplePhotos.map(photo=><button className={s.outline} key={photo.src} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={()=>void add([{url:photo.src,name:photo.name,source:'sample'}],true)}>
  {/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo.src} alt=""/>{photo.name}</button>)}</div></>}
  {referencePhotos.length>0&&!finished&&!(run?.frames.length)&&<div className={s.sectionActions}><button type="button" className={s.outline} disabled={busy||loading} onClick={()=>void add(referencePhotos.map(photo=>({name:photo.name,url:photo.src,source:'sample'})))}><FileImage size={17}/> Load all five reference photos</button></div>}
