@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0C3B2E',
+  themeColor: '#F0EEE9',
   width: 'device-width',
   initialScale: 1,
   // Installed on a phone the app draws edge to edge, so the status bar and the
