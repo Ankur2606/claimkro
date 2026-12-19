@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#090D10',
+  themeColor: '#0C3B2E',
   width: 'device-width',
   initialScale: 1,
   // Installed on a phone the app draws edge to edge, so the status bar and the
@@ -35,10 +35,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body data-claimkro-product="true">
-        {/* First thing in the body, so the stored choice is on the root before
-            anything paints: a light device never flashes dark, and no stored
-            choice means dark. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('ck-theme')==='light'){document.documentElement.dataset.theme='light';document.documentElement.style.colorScheme='light'}}catch(e){}" }} />
         <ProductInstall>{children}</ProductInstall>
         <ServiceWorker />
       </body>

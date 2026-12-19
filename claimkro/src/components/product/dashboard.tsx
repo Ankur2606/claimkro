@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Bell, Camera, ClipboardList, FolderClosed, Search, ShieldCheck, UserRound, Wallet } from 'lucide-react';
+import { ArrowRight, Bell, Camera, ClipboardList, FolderClosed, ShieldCheck, TriangleAlert, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { RowSparkline, StatusBadge } from './row-signals';
 import dynamic from 'next/dynamic';
@@ -87,50 +87,57 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  const stale=staleDays!==null&&staleDays>30?staleDays:null;
  const abovePct=ratio===null?null:Math.round((100-ratio)*10)/10;
  return <>
- <div className={s.homeTop}>
-  <div className={s.homeHead}>
-   <div><p className={s.shopName}>{shopName}</p><h1 className={s.homeTitle}>Your stock &amp; cover</h1><p className={s.homeSub}>{sweep?`Last recorded ${sweep.date} · ${sweep.photos} shelf ${sweep.photos===1?'photo':'photos'}`:'Nothing recorded yet'}</p></div>
-   <Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={19}/></Link>
-  </div>
+ <div className={s.dHead}>
+  <div><p className={s.shopChip}>{shopName}</p><h1 className={s.homeTitle}>Your stock &amp; cover</h1><p className={s.homeSub}>{sweep?`Last recorded ${sweep.date} · ${sweep.photos} shelf ${sweep.photos===1?'photo':'photos'}`:'Nothing recorded yet'}</p></div>
+  <Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={20}/>{claim&&claim.state!=='sealed'?<i aria-hidden="true"/>:null}</Link>
+ </div>
+ <div className={s.dHero}>
   <section className={s.heroCard}>
-   <div><p className={s.heroLabel}>Stock purchase value</p><p className={s.heroValue}>{sweep?rupees(sweep.register):'No stock recorded'}</p></div>
+   <p className={s.heroLabel}>Stock purchase value</p>
+   <div className={s.heroFigRow}><p className={s.heroValue}>{sweep?rupees(sweep.register):'No stock recorded'}</p>{sweep&&<span className={s.heroChip}>Saved register</span>}</div>
    {ratio!==null?<>
     <div className={s.splitBar} role="img" aria-label={`${coveredPct} percent covered, ${abovePct} percent above cover`}>
      <span className={s.splitCovered} style={{width:`${coveredPct}%`}}/><span className={s.splitAbove} style={{width:`${abovePct}%`}}/>
     </div>
-    <div className={s.splitLegend}><span data-tone="covered">{coveredPct}% covered ({rupees(coverage!)})</span><span data-tone="above">{abovePct}% above cover ({rupees(gap!)})</span></div>
-    <div className={s.heroFigures}>
-     <div><p className={s.heroFigLabel}>Insurance cover</p><p className={s.heroFig}>{rupees(coverage!)}</p></div>
-     <div><p className={s.heroFigLabel}>Value above cover</p><p className={s.heroFig} data-tone="above">{rupees(gap!)}</p></div>
-    </div>
+    <div className={s.splitLegend}><span data-tone="covered"><b>{coveredPct}%</b> covered ({rupees(coverage!)})</span><span data-tone="above"><b>{abovePct}%</b> above cover ({rupees(gap!)})</span></div>
     <p className={s.heroNote}>This compares your stock&rsquo;s value with your insurance cover. It is not an estimate of what a claim would pay.</p>
    </>:<div className={s.partial}><b>No insurance cover on file</b><p>Add your policy and this card will show how much of the stock value it covers.</p><Link href="/policy" className={s.outline}>Add the policy</Link></div>}
+   <div className={s.heroActions}><Link href="/sweep?fresh=1" className={s.scanBtn}><Camera size={19}/> Scan shelf</Link>{!!items.length&&<a href="#stock" className={s.heroGhost}>View register</a>}</div>
   </section>
-  {stale!==null&&<p className={s.stale}><b>This record is {stale} days old.</b> Scan again before you rely on it or file a claim.</p>}
-  <Link href="/sweep?fresh=1" className={s.scanBtn}><Camera size={20}/> Scan shelf</Link>
-  <div className={s.quickRow}>
-   <Link href="/documents" className={s.quick}><FolderClosed size={18}/><b>Saved records</b><small>{sweep?'1 record':'None yet'}</small></Link>
-   <Link href="/claims" className={s.quick}><ClipboardList size={18}/><b>New claim</b><small>Prepare file</small></Link>
-   <Link href="/transactions" className={s.quick}><Wallet size={18}/><b>Payments</b><small>{money.payments} entries</small></Link>
-  </div>
-  <section className={s.activity}>
-   <h2 className={s.sectionTitle}>Recent activity</h2>
-   {sweep&&<Link href={sweep.runId?`/sweep?run=${encodeURIComponent(sweep.runId)}`:'/documents'} className={s.actRow}><span className={s.actIcon}><Camera size={16}/></span><span className={s.actText}><b>Stock record</b><small>{sweep.date} · {sweep.photos} photos</small></span><span className={s.badge} data-tone="saved">Saved</span></Link>}
-   {claim&&(claim.outcome==='paid'||claim.outcome==='part')&&claim.paid!==null
-    ?<Link href="/claims" className={s.actRow}><span className={s.actIcon}><ClipboardList size={16}/></span><span className={s.actText}><b>Claim settled, as you recorded it</b><small>{rupees(claim.paid ?? 0)} paid on {rupees(claim.amount)} claimed</small></span><span className={s.badge} data-tone="saved">Settled</span></Link>
-    :claim?<Link href="/claims" className={s.actRow}><span className={s.actIcon}><ClipboardList size={16}/></span><span className={s.actText}><b>{claim.state==='sealed'?'Claim file':'Claim draft'}</b><small>{rupees(claim.amount)}</small></span><span className={s.badge} data-tone={claim.state==='sealed'?'saved':'progress'}>{claim.state==='sealed'?'Sealed':claim.state==='needs_review'?'Needs review':'In progress'}</span></Link>:null}
-   {!sweep&&!claim&&<p className={s.note}>Nothing recorded yet. Scan a shelf to start.</p>}
-  </section>
+  {ratio!==null&&<div className={s.sumStack}>
+   <Link href="/policies" className={s.sumCard}><span className={s.sumIcon}><ShieldCheck size={22}/></span><span><small>Insurance cover</small><b>{rupees(coverage!)}</b><span className={s.sumMeta}>{policy?`${policy.insurer} · to ${policy.end}`:"Cover on this record"}</span></span></Link>
+   <div className={s.sumCard} data-tone="above"><span className={s.sumIcon}><TriangleAlert size={22}/></span><span><small>Value above cover</small><b>{rupees(gap!)}</b><span className={s.sumMeta}>Carried by the shop, not the policy</span></span></div>
+  </div>}
  </div>
- <div className={s.filterChips} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.filterChip} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div>
+ {stale!==null&&<p className={s.stale}><b>This record is {stale} days old.</b> Scan again before you rely on it or file a claim.</p>}
+ <div className={s.quickRow}>
+  <Link href="/documents" className={s.quick}><span className={s.quickIcon}><FolderClosed size={20}/></span><span><b>Saved records</b><small>{sweep?'1 record':'None yet'}</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
+  <Link href="/claims" className={s.quick}><span className={s.quickIcon}><ClipboardList size={20}/></span><span><b>New claim</b><small>Prepare file</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
+  <Link href="/transactions" className={s.quick}><span className={s.quickIcon}><Wallet size={20}/></span><span><b>Payments</b><small>{money.payments} entries</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
+ </div>
+ <div className={s.dGrid}>
+ <section className={`${s.card} ${s.stockCard}`} id="stock">
+  <div className={s.cardHead}><h2>Stock list</h2><div className={s.filterChips} role="group" aria-label="Filter the stock list">{PILLS.map(p=><button key={p} type="button" className={s.filterChip} data-state={filter===p?'active':'idle'} onClick={()=>setFilter(p)}>{p}</button>)}</div></div>
  {items.length?<ul className={s.items}>{(all?shown:shown.slice(0,FIRST)).map(item=><li key={item.id} className={s.item}>
   <span className={s.thumb} style={{background:item.colour,color:tileInk(item.colour)}} aria-hidden="true">{item.name.slice(0,1)}</span>
   <span className={s.itemText}><b>{item.name}</b><small>{[packOf(item),priced(item)?`${rupees(item.unitCost)} per pack`:'no supplier cost on file',priced(item)&&item.pricedQty<item.qty?`${item.qty} counted, ${item.pricedQty} priced`:`${item.qty} counted`].filter(Boolean).join(' · ')}</small></span>
   <span className={s.itemEnd}><b>{priced(item)?rupees(item.value):'Unpriced'}</b><StatusBadge state={needsReview(item)?'needs_review':'matched'}/></span>
  </li>)}</ul>:<div className={s.emptyCard}><b>No stock counted yet</b><p>Scan a shelf and ClaimKro builds the register from the photo, then values it at what you paid.</p><Link href="/sweep?fresh=1" className={s.outline}>Scan the first shelf</Link></div>}
- {!all&&shown.length>FIRST&&<button type="button" className={s.outline} style={{width:'100%',marginTop:8}} onClick={()=>setAll(true)}>Show all {shown.length} products</button>}
- {!!shown.length&&<div className={s.row} data-total="register" style={{marginTop:8,padding:'12px 4px',borderTop:'1px solid var(--ck-border)'}}><span>{shown.length} {shown.length===1?'product':'products'} · {shown.reduce((n,i)=>n+i.qty,0)} packs counted · total of priced packs</span><b>{rupees(shown.reduce((n,i)=>n+i.value,0))}</b></div>}
+ {!all&&shown.length>FIRST&&<button type="button" className={s.outline} style={{marginTop:12}} onClick={()=>setAll(true)}>Show all {shown.length} products</button>}
+ {!!shown.length&&<div className={s.row} data-total="register" style={{marginTop:12,padding:'12px 4px'}}><span>{shown.length} {shown.length===1?'product':'products'} · {shown.reduce((n,i)=>n+i.qty,0)} packs counted · total of priced packs</span><b>{rupees(shown.reduce((n,i)=>n+i.value,0))}</b></div>}
  {!!items.length&&!shown.length&&<p className={s.note}>Nothing matches that search.</p>}
+ </section>
+ <section className={`${s.card} ${s.activity}`}>
+   <h2>Recent activity</h2>
+   {sweep&&<Link href={sweep.runId?`/sweep?run=${encodeURIComponent(sweep.runId)}`:'/documents'} className={s.actRow}><span className={s.actIcon}><Camera size={17}/></span><span className={s.actText}><b>Stock record</b><small>{sweep.date} · {sweep.photos} photos</small></span><span className={s.badge} data-tone="saved">Saved</span></Link>}
+   {claim&&(claim.outcome==='paid'||claim.outcome==='part')&&claim.paid!==null
+    ?<Link href="/claims" className={s.actRow}><span className={s.actIcon}><ClipboardList size={17}/></span><span className={s.actText}><b>Claim settled, as you recorded it</b><small>{rupees(claim.paid ?? 0)} paid on {rupees(claim.amount)} claimed</small></span><span className={s.badge} data-tone="saved">Settled</span></Link>
+    :claim?<Link href="/claims" className={s.actRow}><span className={s.actIcon}><ClipboardList size={17}/></span><span className={s.actText}><b>{claim.state==='sealed'?'Claim file':'Claim draft'}</b><small>{rupees(claim.amount)}</small></span><span className={s.badge} data-tone={claim.state==='sealed'?'saved':'progress'}>{claim.state==='sealed'?'Sealed':claim.state==='needs_review'?'Needs review':'In progress'}</span></Link>:null}
+   {!sweep&&!claim&&<p className={s.note}>Nothing recorded yet. Scan a shelf to start.</p>}
+   {sweep&&<div className={s.actSum}><div><span>Lines on the record</span><b>{sweep.lines}</b></div><div><span>Products needing review</span><b>{items.filter(needsReview).length}</b></div><div data-total="1"><span>Register at cost</span><b>{rupees(sweep.register)}</b></div></div>}
+   <div className={s.moneyMini}><div><small>Paid to suppliers</small><b>{rupees(money.paid)}</b></div><div><small>Paytm settlements</small><b>{rupees(money.in)}</b></div></div>
+ </section>
+ </div>
  {trend.length>1&&<section className={s.card} style={{marginTop:16}}><h2>Register over time</h2><StockTrend rows={trend}/><details className={s.helper}><summary>View saved amounts</summary>{trend.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details></section>}
 </>;
 }
