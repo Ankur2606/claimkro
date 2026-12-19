@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { SweepRecorder } from '@/lib/voice/recorder';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, MapPin, Play, ShieldCheck, Trash2, Volume2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, MapPin, Play, Plus, ShieldCheck, Trash2, Volume2 } from 'lucide-react';
 import { loadFrame, sha256OfFrame, type LocalFrame } from '@/lib/product/browser-frame';
 import { currentFix } from '@/lib/product/geofix';
 import { rupees } from '@/lib/money';
@@ -278,6 +278,18 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  const canSave=Boolean(run?.frames.length)&&run?.frames.every(f=>f.status==='done')&&!run?.questions&&Boolean(run?.totalPaise);
  const events=run?.events??[];
  // Which of the three steps the sweep is on, for the step bar under the title.
+ const reading=Boolean(run?.frames.some(f=>f.status==='reading'));
+ const allLines=(run?.frames??[]).flatMap(f=>f.lines).filter(l=>l.decision!=='excluded');
+ const packs=allLines.reduce((n,l)=>n+l.qty,0);
+ const products=new Set(allLines.map(l=>l.skuCode||l.name)).size;
+ const pricedLines=allLines.filter(l=>l.decision==='accept'&&l.unitCostPaise>0).length;
+ const lastFix=run?.frames.at(-1)?.location??null;
+ // Each line states a check this sweep actually ran or could not run.
+ const photoChecks=[
+  {label:'Place',done:Boolean(lastFix?.measured),detail:!run?.shop.enrolled?'No shop point enrolled, so frames are not measured against an address':lastFix?.measured?`${lastFix.distanceToShopM} m from the shop point, fix accurate to ${lastFix.accuracyM} m`:'The phone did not give a usable location for the last frame'},
+  {label:'Fingerprint',done:Boolean(run?.frames.length)&&run!.frames.every(f=>Boolean(f.sha256)),detail:'Taken on the phone from the photo sent, and checked again by the server'},
+  {label:'Supplier cost',done:pricedLines>0,detail:allLines.length?`${pricedLines} of ${allLines.length} lines have a matched supplier cost`:'Lines are priced only from a matched supplier cost'},
+ ];
  const step=finished?3:(pending||run?.frames.some(f=>f.status==='reading'||f.lines.length>0))?2:1;
  return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/sweep"/>
  <main className={s.content} style={{marginTop:30}}><p className={s.eyebrow}>{shopName}{sample?' · Sample workspace':''}</p><h1 className={s.hero}>Shelf sweep</h1><p className={s.lead}>Add a frame for each distinct shelf. We’ll read the photos and price only the stock with a matched supplier cost.</p>
@@ -308,11 +320,17 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  {sample&&!finished&&<><p className={s.note}><FlaskConical size={14} aria-hidden="true"/> Sample photos run through the same reader. Use non-sensitive photos when testing.</p><div className={s.samples}>{samplePhotos.map(photo=><button className={s.outline} key={photo.src} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={()=>void add([{url:photo.src,name:photo.name,source:'sample'}],true)}>
  {/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo.src} alt=""/>{photo.name}</button>)}</div></>}
  {referencePhotos.length>0&&!finished&&!(run?.frames.length)&&<div className={s.sectionActions}><button type="button" className={s.outline} disabled={busy||loading} onClick={()=>void add(referencePhotos.map(photo=>({name:photo.name,url:photo.src,source:'sample'})))}><FileImage size={17}/> Load all five reference photos</button></div>}
- <div className={s.frames}>{run?.frames.map(f=><article className={s.frame} key={f.id}><div className={s.frameMeta}>{/* eslint-disable-next-line @next/next/no-img-element */}{f.imageUrl?<img src={f.imageUrl} alt={f.name}/>:<span className={s.frameLoading} role="status" aria-label="Loading the frame"/>}<div><b>{f.name}</b><small>{frameLabel[f.source]} · {f.status==='done'?'Read':f.status==='reading'?'Reading':f.status==='failed'?'Needs retry':'Ready to read'}</small></div></div>{!finished&&<div className={s.actions}>{(f.status==='failed'||(f.status==='reading'&&!f.retryAfter))&&f.attempts<3&&<button className={s.outline} disabled={busy} onClick={()=>void act(()=>process(run.id,f.id))}>Retry</button>}{f.status!=='reading'&&<button title="Remove frame" aria-label={`Remove ${f.name}`} className={s.outline} disabled={busy} onClick={()=>void action({action:'remove',frameId:f.id})}><Trash2 size={16}/></button>}</div>}</article>)}</div>
+ <div className={s.frames}>{run?.frames.map(f=><article className={s.frame} key={f.id}><div className={s.frameMeta}>{/* eslint-disable-next-line @next/next/no-img-element */}{f.imageUrl?<img src={f.imageUrl} alt={f.name}/>:<span className={s.frameLoading} role="status" aria-label="Loading the frame"/>}<div><b>{f.name}</b><small>{frameLabel[f.source]} · {f.status==='done'?'Read':f.status==='reading'?'Reading':f.status==='failed'?'Needs retry':'Ready to read'}</small></div></div>{!finished&&<div className={s.actions}>{(f.status==='failed'||(f.status==='reading'&&!f.retryAfter))&&f.attempts<3&&<button className={s.outline} disabled={busy} onClick={()=>void act(()=>process(run.id,f.id))}>Retry</button>}{f.status!=='reading'&&<button title="Remove frame" aria-label={`Remove ${f.name}`} className={s.outline} disabled={busy} onClick={()=>void action({action:'remove',frameId:f.id})}><Trash2 size={16}/></button>}</div>}</article>)}{run&&!finished&&run.frames.length<5&&<label className={s.v3AddTile}><Plus size={20}/><span>Add frame</span><input type="file" multiple accept="image/*" aria-label="Add more photos" disabled={busy||loading} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label>}</div>
  {pendingFrames.length>0&&<button className={s.primary} style={{marginTop:12}} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length===1?'photo':'photos'}</button>}
  {loading&&<p role="status" className={s.note}>Loading your saved sweep…</p>}{pending&&<p role="status" className={s.note}><span className={s.spinner} aria-hidden="true"/>{pending}… {waited>2?`${waited}s`:null}</p>}{error&&<p role="alert" className={s.notice} style={{marginTop:10}}>{error}</p>}
  </section>
- {run?.frames.some(f=>f.lines.length>0)&&<section className={s.card}><p className={s.eyebrow}><ClipboardList size={15}/> Confirmed items</p><h2>{shownQuestions?`${shownQuestions} ${shownQuestions===1?'line needs':'lines need'} your answer`:'Review the counted stock'}</h2>
+ {run&&run.frames.length>0&&<section className={`${s.card} ${s.v3Read}`} aria-labelledby="v3-read-title">
+  <div className={s.v3ReadHead}><h2 id="v3-read-title">{finished?'Sweep saved':reading?'Reading your photos':run.frames.every(f=>f.status==='done')?'Photos read':'Photos ready to read'}</h2><span className={s.v3Tag} data-tone={finished?'done':reading?'live':shownQuestions?'ask':'idle'}>{finished?'Saved':reading?'In progress':shownQuestions?`${shownQuestions} to answer`:`${run.frames.length} of 5 frames`}</span></div>
+  <div className={s.v3Meter} aria-hidden="true">{run.frames.map(f=><b key={f.id} data-status={f.status}/>)}{Array.from({length:Math.max(0,5-run.frames.length)}).map((_,i)=><b key={`empty-${i}`}/>)}</div>
+  <div className={s.v3Nums}><div><b>{packs}</b><span>packs counted</span></div><div><b>{products}</b><span>products</span></div><div><b>{pricedLines}</b><span>priced lines</span></div></div>
+  <ul className={s.v3Checks}>{photoChecks.map(c=><li key={c.label} data-done={c.done?'1':undefined}><span aria-hidden="true">{c.done?<CheckCircle2 size={15}/>:<CircleAlert size={15}/>}</span><div><b>{c.label}</b><small>{c.detail}</small></div></li>)}</ul>
+ </section>}
+ {run?.frames.some(f=>f.lines.length>0)&&<section className={s.card} id="v3-answers"><p className={s.eyebrow}><ClipboardList size={15}/> Confirmed items</p><h2>{shownQuestions?`${shownQuestions} ${shownQuestions===1?'line needs':'lines need'} your answer`:'Review the counted stock'}</h2>
  {run.frames.filter(f=>f.lines.length).map(f=><div className={s.frameResult} key={f.id}><b>{f.name}</b>{f.lines.filter(l=>l.decision==='ask').map(l=>answered[l.id]?<Answered key={l.id} entry={answered[l.id]}/>:<Question key={l.id} line={l} frame={f.id} busy={busy} sample={sample} answer={(frameId,lineId,val)=>{const option=l.options.find(o=>o.code===val.skuCode);setAnswered(a=>({...a,[lineId]:{frame:frameId,name:option?.name??l.name,qty:Number(val.qty??l.qty),excluded:val.exclude===true}}));void action({action:'answer',frameId,lineId,...val});}}/>)}{Object.entries(answered).filter(([id,e])=>e.frame===f.id&&!f.lines.some(l=>l.id===id)).map(([id,e])=><Answered key={id} entry={e}/>)}
  {f.lines.filter(l=>l.decision==='accept').map(l=><div className={s.row} key={l.id}><span>{l.name} · {l.qty} × {rupees(l.unitCostPaise)}</span><b>{rupees(l.qty*l.unitCostPaise)}</b></div>)}
  {f.lines.some(l=>l.decision==='excluded')&&<details className={s.helper}><summary>{f.lines.filter(l=>l.decision==='excluded').length} excluded</summary>{f.lines.filter(l=>l.decision==='excluded').map(l=><p key={l.id}>{l.name}: {l.reason}</p>)}</details>}</div>)}
@@ -324,5 +342,12 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  </div><section className={s.card} aria-labelledby="trace-title"><p className={s.eyebrow}>Server activity</p><h2 id="trace-title">Sweep trace</h2>
  {focus&&<>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={`Frame: ${focus.name}`} className={s.activeFrame} src={focus.imageUrl}/><p className={s.note}>{focus.name} · {frameLabel[focus.source]}</p></>}
  <TraceTimeline events={events} frames={(run?.frames??[]).map(f=>({id:f.id,name:f.name}))} sweepId={run?.id??''} emptyAction={<p className={s.note}>The trace starts when your first frame is added. Completed steps appear as the server records them.</p>}/>
- </section></div></main></div>;
+ </section></div>
+ <div className={s.v3Dock}>{finished?<Link href="/app" className={s.primary}>Open dashboard <ArrowRight size={16}/></Link>
+  :pendingFrames.length>0?<button className={s.primary} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length} {pendingFrames.length===1?'photo':'photos'}</button>
+  :canSave?<button className={s.primary} disabled={busy} onClick={()=>void action({action:'save'})}>Save stock register <ArrowRight size={16}/></button>
+  :reading||pending?<button className={s.primary} disabled><span className={s.spinner} aria-hidden="true"/>{pending||'Reading'}…</button>
+  :shownQuestions?<a href="#v3-answers" className={s.primary}>Answer {shownQuestions} {shownQuestions===1?'line':'lines'} <ArrowRight size={16}/></a>
+  :<button className={s.primary} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={openCamera}>Take photo</button>}</div>
+ </main></div>;
 }
