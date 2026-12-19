@@ -7,6 +7,7 @@ import { googleConfigured } from '@/lib/auth/google';
 import { ArrowRight } from 'lucide-react';
 import { AuthPanel } from '@/components/auth/auth-panel';
 import s from '@/components/product/product.module.css';
+import { SigninAside } from '@/components/product/signin-aside';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Sign in · ClaimKro' };
@@ -32,7 +33,8 @@ export default function SignIn({ searchParams }: { searchParams: { next?: string
           Walkthrough <ArrowRight size={16} />
         </Link>
       </header>
-      <main className={s.content} style={{ marginTop: 40 }}>
+      <main className={`${s.content} ${s.v3SignWrap}`}>
+        <SigninAside />
         <section className={`${s.card} ${s.signinPanel}`}>
           <AuthPanel next={next} email={email} google={googleConfigured()} arrival={arrival} />
         </section>
