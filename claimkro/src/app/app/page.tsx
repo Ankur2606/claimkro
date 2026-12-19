@@ -12,6 +12,7 @@ import { WorkspaceShell } from '@/components/product/shell';
 import { ProductDashboard } from '@/components/product/dashboard';
 import { SigninAside } from '@/components/product/signin-aside';
 import { BY_CODE } from '@/lib/domain/catalog';
+import { FIVE_BAY } from '@/lib/product/five-bay-reference';
 export const dynamic='force-dynamic';
 export const metadata={title:'Dashboard · ClaimKro'};
 export default async function Dashboard(){
@@ -38,7 +39,7 @@ export default async function Dashboard(){
    // error on the first screen the app shows.
    const money=await loadMoneyTrail(access,12).catch(async()=>{await new Promise(r=>setTimeout(r,400));return loadMoneyTrail(access,12);});
    const last=rows[0];
-   const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true}}):null;
+   const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true,frames:{select:{id:true},orderBy:{createdAt:'asc'},take:1}}}):null;
    // The stock list under the tabs: what the last sweep counted, with the packet's
    // own colour from the catalogue so the row has a thumbnail that is not a photo.
    const stockRows=last?await db.stockLine.findMany({where:{scanId:last.id},orderBy:[{qty:'desc'},{id:'asc'}],take:400,select:{id:true,skuCode:true,qty:true,unitCost:true,held:true}}):[];
@@ -54,7 +55,7 @@ export default async function Dashboard(){
      merged.set(row.skuCode,seen);
    }
    const items=[...merged.values()].sort((a,b)=>b.qty-a.qty||a.skuCode.localeCompare(b.skuCode)).map(row=>{const sku=BY_CODE[row.skuCode];return {id:row.id,code:row.skuCode,name:sku?.name??row.skuCode,pack:sku?.pack??'',colour:sku?.labelRgb??'var(--ck-border)',qty:row.qty,pricedQty:row.pricedQty,value:row.value,unitCost:row.pricedQty?Math.round(row.value/row.pricedQty):0,held:row.held};});
-   const sweep=last?.valuation?{id:last.id,runId:saved?.id??null,reference:saved?.status==='reference',date:dateLong(last.capturedAt),at:last.capturedAt.toISOString(),register:last.valuation.registerValue,photos:last.photos,lines:last._count.lines,cover:last.valuation.statedCover||null}:null;
+   const sweep=last?.valuation?{id:last.id,runId:saved?.id??null,reference:saved?.status==='reference',date:dateLong(last.capturedAt),at:last.capturedAt.toISOString(),register:last.valuation.registerValue,photos:last.photos,lines:last._count.lines,cover:last.valuation.statedCover||null,photo:saved?.frames[0]?`/api/product/sweeps/${saved.id}/frames/${saved.frames[0].id}`:sample?FIVE_BAY.captures[0]?.src??null:null}:null;
    // Two sweeps can land on the same day, and a bare "16 Dec" twice on the axis
    // reads as a mistake. trendLabels keeps every point's label distinct.
    const points=rows.reverse().flatMap(r=>r.valuation?[{at:r.capturedAt,register:r.valuation.registerValue,cover:r.valuation.statedCover||null}]:[]);
