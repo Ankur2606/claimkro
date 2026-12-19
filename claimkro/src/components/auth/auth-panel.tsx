@@ -1,4 +1,5 @@
 'use client';
+import { Mark } from '@/components/mark';
 
 /**
  * The way into the app.
@@ -14,7 +15,7 @@
  * person can always say no.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Download, Mail, ShieldCheck, Smartphone } from 'lucide-react';
+import { ArrowRight, Download, Mail, Smartphone } from 'lucide-react';
 import s from './auth-panel.module.css';
 
 type Step = 'email' | 'password';
@@ -222,7 +223,7 @@ export function AuthPanel({
     return (
       <div className={s.wrap}>
         <div className={s.sheet}>
-          <p className={s.sheetMark}><ShieldCheck size={21} /> ClaimKro</p>
+          <p className={s.sheetMark}><Mark size={22} /> ClaimKro</p>
           <h1 className={s.title}>Take it with you.</h1>
           <p className={s.lead}>
             Installed, ClaimKro opens from your home screen without an address bar, and the last sweep stays on the

@@ -1,7 +1,8 @@
 'use client';
+import { Mark } from '@/components/mark';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, Download, Smartphone, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Download, Smartphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import s from './product.module.css';
 
@@ -38,7 +39,7 @@ export function ProductInstall({children}:{children:React.ReactNode}){
    try{await prompt.prompt();const result=await prompt.userChoice;setDismissed(result.outcome!=='accepted');}
    catch{setDismissed(true);}finally{setPrompt(null);setInstallBusy(false);}
  }
- return <><div ref={main} aria-hidden={blocked||undefined}>{children}</div>{blocked?<div className={s.installOverlay}><section className={s.card} role="dialog" aria-modal="true" aria-labelledby="ck-install-title"><p className={s.eyebrow}><ShieldCheck size={18}/> ClaimKro for phones</p><h2 tabIndex={-1} ref={title} id="ck-install-title">Install ClaimKro to continue</h2><p className={s.lead}>On a phone, open your workspace from the ClaimKro icon on your home screen.</p>
+ return <><div ref={main} aria-hidden={blocked||undefined}>{children}</div>{blocked?<div className={s.installOverlay}><section className={s.card} role="dialog" aria-modal="true" aria-labelledby="ck-install-title"><p className={s.eyebrow}><Mark size={20}/> ClaimKro for phones</p><h2 tabIndex={-1} ref={title} id="ck-install-title">Install ClaimKro to continue</h2><p className={s.lead}>On a phone, open your workspace from the ClaimKro icon on your home screen.</p>
    {prompt?<button type="button" className={s.primary} disabled={installBusy} onClick={()=>void install()}><Download size={17}/> {installBusy?'Opening install…':'Install ClaimKro'}</button>:<p className={s.note}><Smartphone size={18}/> {ios?<>Open this page in Safari, tap <b>Share</b>, then choose <b>Add to Home Screen</b>.</>:<>Open your browser menu, then choose <b>Install app</b> or <b>Add to home screen</b>. If it is missing, open this page in Chrome.</>}</p>}
    {dismissed&&<p className={s.note}>Installation was cancelled. You can still install from the browser menu.</p>}
    <p className={s.note}>After installation, open ClaimKro from its icon. If the app asks you to sign in again, use the email link in the app rather than confirming it in the browser.</p><div className={s.sectionActions}><Link className={s.outline} href="/walkthrough">Walkthrough in browser <ArrowRight size={15}/></Link></div>

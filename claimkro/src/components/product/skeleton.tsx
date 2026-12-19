@@ -1,4 +1,5 @@
-import { ShieldCheck, FolderClosed } from 'lucide-react';
+import { Mark } from '@/components/mark';
+import { FolderClosed } from 'lucide-react';
 import { WorkspaceNav } from './shell';
 import s from './product.module.css';
 import k from './skeleton.module.css';
@@ -18,7 +19,7 @@ export function Bar({ w = '100%', h = 14 }: { w?: string; h?: number }) {
 function Header() {
   return (
     <header className={s.header}>
-      <span className={s.brand}><ShieldCheck size={23} />ClaimKro</span>
+      <span className={s.brand}><Mark size={26} />ClaimKro</span>
       <WorkspaceNav active="" />
       <span className={s.docLink}><FolderClosed size={17} /><span>Documents</span></span>
     </header>

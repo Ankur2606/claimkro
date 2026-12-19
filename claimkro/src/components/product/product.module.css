@@ -789,3 +789,24 @@ a.gFig:hover,.gFig:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var
 .sampleDoor button svg{flex:none;width:20px;height:20px}
 .shell .trailSection{text-transform:none;letter-spacing:-.02em;font-family:var(--text);font-weight:800}
 @media(max-width:760px){.shell .headLinks>a:not(.outline){display:none}}.shell .header .outline{white-space:nowrap}
+
+/* v2 (19 Dec, from the design audit): one shadow language for landing and app.
+   Buttons and the one hero figure (the stock card) cast the hard ink shadow;
+   cards, metrics, sheets and tiles sit flat on their 2px ink edge, so the eye
+   goes to what can be pressed and to the cover bar. */
+.card,.option,.installOverlay .card,.emptyCard,.metric,.sheet,.option[aria-pressed=true],
+.shell .sumCard,.shell a.sumCard:hover,.shell .quick,.shell .quick:hover{box-shadow:none}
+.shell a.sumCard:hover,.shell .quick:hover{transform:translateY(-3px)}
+.option[aria-pressed=true]{border-color:var(--g-em3)}
+/* v2: a tablet (761-1023px) gets a slim rail instead of the full sidebar, so
+   the work area keeps room for the cards it was drawn for. */
+@media(min-width:761px) and (max-width:1023px){
+ .workspace{grid-template-columns:96px minmax(0,1fr)}
+ .workspace>.header{padding:18px 8px;align-items:center}
+ .workspace>.header .brand{font-size:0;gap:0;padding:0 0 14px;justify-content:center}
+ .workspace .workspaceNav{width:100%}
+ .shell .workspaceNav a,.shell .docLink{flex-direction:column;justify-content:center;gap:4px;min-height:60px;padding:8px 4px;font-size:12px;text-align:center}
+ .shell .workspaceNav a:hover,.shell .docLink:hover{transform:none}
+ .shell .sideCard{display:none}
+ .shell .quick{flex-direction:column;align-items:flex-start;gap:8px}
+}

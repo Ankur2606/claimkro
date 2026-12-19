@@ -1,6 +1,7 @@
 'use client';
+import { Mark } from '@/components/mark';
 import Link from 'next/link';
-import { ArrowRight, Camera, Database, FlaskConical, ShieldCheck, Store } from 'lucide-react';
+import { ArrowRight, Camera, Database, FlaskConical, Store } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import { SelfieStep } from './selfie';
@@ -22,7 +23,7 @@ export function Onboard({initial,sample}:{initial:Step;sample:boolean}){
   }catch(e){setError(e instanceof Error?e.message:'That could not be saved.');}finally{setBusy(false);}
  }
  const number=step==='choose'?1:step==='selfie'?2:step==='policy'?3:step==='payments'?4:5;
- return <div className={s.shell}><header className={s.header}><Link href="/" className={s.brand}><ShieldCheck size={23}/>ClaimKro</Link><Link href="/app" className={s.outline}>Dashboard <ArrowRight size={16}/></Link></header>
+ return <div className={s.shell}><header className={s.header}><Link href="/" className={s.brand}><Mark size={26}/>ClaimKro</Link><Link href="/app" className={s.outline}>Dashboard <ArrowRight size={16}/></Link></header>
  <main className={s.content} style={{maxWidth:760,marginTop:42}}><p className={s.eyebrow}>Setup · {number} of 5 {mode==='sample'&&step!=='choose'?'· Sample workspace':''}</p>
  <AnimatePresence mode="wait" initial={false}><motion.section key={step} className={s.card} style={{marginTop:15}} initial={reduce?false:{opacity:0,y:7}} animate={{opacity:1,y:0}} exit={reduce?undefined:{opacity:0}} transition={{duration:reduce?0:.17}}>
  {step==='choose'&&<><h2>How do you want to start?</h2><p className={s.lead}>Try a sample shop, or build a register using your own stock and costs.</p>
