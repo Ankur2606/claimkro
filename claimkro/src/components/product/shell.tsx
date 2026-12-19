@@ -4,9 +4,10 @@ import { useRouter } from 'next/navigation';
 import { BarChart3, Camera, ClipboardList, FolderClosed, ShieldCheck, UserRound, Wallet } from 'lucide-react';
 import s from './product.module.css';
 
-// Four tabs, as the reference has: Account and Documents sit behind the account
-// entry on the home screen rather than taking a tab of their own.
-const NAV=[{href:'/app',label:'Home',Icon:BarChart3},{href:'/sweep',label:'Scan',Icon:Camera},{href:'/claims',label:'Claims',Icon:ClipboardList},{href:'/transactions',label:'Money',Icon:Wallet}];
+// Five tabs: the four work surfaces plus Account, which holds the sign in
+// address, the install row and sign out. It used to sit behind a folder icon on
+// the home screen, which is why nobody could find it.
+const NAV=[{href:'/app',label:'Home',Icon:BarChart3},{href:'/sweep',label:'Scan',Icon:Camera},{href:'/claims',label:'Claims',Icon:ClipboardList},{href:'/transactions',label:'Money',Icon:Wallet},{href:'/profile',label:'Account',Icon:UserRound}];
 export function WorkspaceNav({active}:{active:string}){
  // A tab starts fetching the moment a thumb touches it, not when the route
  // mounts, so the tap feels instant even on a slow query.
