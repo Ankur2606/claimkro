@@ -408,13 +408,14 @@ function lastNumberAfter(text: string, label: RegExp): number | null {
  */
 const SPECIAL: Record<string, (text: string) => Record<string, string>> = {
   policy_schedule: (text) => {
-    const t = flat(text);
+    // a date set across a line break ("31-" / "03-2027") is one date
+    const t = flat(text).replace(/(\d{2})-\s+(\d{2}-\d{4})/g, '$1-$2');
     const f: Record<string, string> = {};
     const pol = t.match(/Policy Number\s+([A-Z0-9/.-]+)/i);
     if (pol) f.policy_no = pol[1];
     const ins = t.match(/^\s*(Bharat[^\n]*Insurance Co\.? Ltd\.?)/im);
     if (ins) f.insurer = ins[1].trim();
-    const period = t.match(/Policy Period\s+(\d{2}-\d{2}-\d{4})[\s\S]{0,40}?to\s+(\d{2}-\d{2}-\d{4})/i);
+    const period = t.match(/Policy Period[\s\S]{0,40}?(\d{2}-\d{2}-\d{4})[\s\S]{0,60}?(\d{2}-\d{2}-\d{4})/i);
     if (period) {
       f.period_from = parseDate(period[1]) ?? period[1];
       f.period_to = parseDate(period[2]) ?? period[2];
@@ -518,7 +519,9 @@ const SPECIAL: Record<string, (text: string) => Record<string, string>> = {
   },
 
   sales_records: (text) => {
-    const n = lastNumberAfter(flat(text), /Total(?: sales)?[^\n]{0,60}/i);
+    const t = flat(text);
+    const named = t.match(/Total sales[\s\S]{0,40}?([\d,]{3,})/i);
+    const n = named ? parseMoney(named[1]) : lastNumberAfter(t, /Total(?: sales)?[^\n]{0,60}/i);
     return (n === null ? {} : { sales_total: String(n) }) as Record<string, string>;
   },
 
