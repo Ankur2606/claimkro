@@ -66,6 +66,20 @@
   color: var(--pp-ink);
 }
 
+.pp-note {
+  margin: 14px 0 0;
+  padding: 10px 0 10px 12px;
+  border-left: 2px solid var(--pp-line);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--pp-ink3);
+}
+
+.pp-note b {
+  font-weight: 600;
+  color: var(--pp-ink2);
+}
+
 .pp-body {
   font-size: 15px;
   line-height: 22px;

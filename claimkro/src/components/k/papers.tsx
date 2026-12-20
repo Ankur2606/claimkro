@@ -100,6 +100,11 @@ export function PapersBoard({ initial, registerPaise, coverPaise, forgiveness, s
         {c.missing === 0 ? 'Every paper a claim needs is here.' : `${c.missing} still missing.`}
       </p>
 
+      <p className="pp-note">
+        <b>Sample pack.</b> These papers were written for the demo, not taken from a real shop&rsquo;s claim. The
+        agreement with the survey report is a check that our arithmetic closes to the same figure, not insurer validation.
+      </p>
+
       <div className="pp-grid">
         <div className="pp-col">
       <section className="pp-card">
