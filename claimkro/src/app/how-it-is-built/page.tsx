@@ -1,6 +1,6 @@
 import { Mark } from '@/components/mark';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SampleShopDoor } from '@/components/product/sample-door';
 import s from '@/components/product/product.module.css';
 
@@ -39,6 +39,9 @@ export default function HowItIsBuilt() {
         </span>
       </header>
       <main className={s.content} style={{ marginTop: 36 }}>
+        <div style={{ marginBottom: 22 }}>
+          <Link href="/" className={s.outline}><ArrowLeft size={16} /> Back to the front page</Link>
+        </div>
         <section className={s.gSection}>
           <div className={s.gHead}>
             <p className={s.eyebrow}>How it is built</p>

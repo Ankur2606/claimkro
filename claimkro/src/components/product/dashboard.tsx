@@ -127,9 +127,13 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  </div>
  <div className={s.v3Row}>
   {bars.length>0&&<section className={`${s.card} ${s.v3Chart}`} aria-labelledby="v3-chart-title">
-   <div className={s.v3ChartHead}><div><small id="v3-chart-title">Stock value by scan</small><b>{rupees(bars[bars.length-1].register)}</b></div><span className={s.v3Seg}>{bars.length===1?'Latest scan':`Last ${bars.length} scans`}</span></div>
-   <div className={s.v3Bars} role="img" aria-label={bars.map(b=>`${b.date}: ${rupees(b.register)}`).join(', ')}>{bars.map((b,i)=><div key={i} data-on={i===bars.length-1?'1':undefined}><b style={{height:`${Math.max(8,Math.round(b.register*100/barMax))}%`}}/><span>{b.date}</span></div>)}</div>
-   {bars.length===1&&<p className={s.note}>Each new scan adds a bar, so you can see the stock value move.</p>}
+   <div className={s.v3ChartHead}><div><small id="v3-chart-title">Stock value by scan</small><b>{rupees(bars[bars.length-1].register)}</b></div><span className={s.v3Seg}>{bars.length===1?'One scan on record':`Last ${bars.length} scans`}</span></div>
+   {/* One saved register is a figure, not a chart: a single bar says nothing
+       about a trend and reads as a broken axis. The bars start at the second
+       scan, where there is a movement to show. */}
+   {bars.length>1
+    ?<div className={s.v3Bars} role="img" aria-label={bars.map(b=>`${b.date}: ${rupees(b.register)}`).join(', ')}>{bars.map((b,i)=><div key={i} data-on={i===bars.length-1?'1':undefined}><b style={{height:`${Math.max(8,Math.round(b.register*100/barMax))}%`}}/><span>{b.date}</span></div>)}</div>
+    :<p className={s.note}>Recorded on {bars[0].date}. A second sweep adds a bar here, and the card then shows the value move from scan to scan.</p>}
    <details className={s.helper}><summary>View saved amounts</summary>{bars.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details>
   </section>}
   {sweep&&<Link href={sweep.runId?`/sweep?run=${encodeURIComponent(sweep.runId)}`:'/documents'} className={s.v3Last} data-photo={sweep.photo?'1':undefined} style={sweep.photo?{backgroundImage:`url(${sweep.photo})`}:undefined}>

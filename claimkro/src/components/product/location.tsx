@@ -23,6 +23,9 @@ const ist=(iso:string|null)=>iso?new Intl.DateTimeFormat('en-IN',{timeZone:'Asia
  */
 export function EnrolLocation({initial}:{initial:ShopLocationStatus}){
  const [status,setStatus]=useState(initial);
+ // The tally arrives only with the GET answer, so a body without it keeps the
+ // last one instead of leaving the field undefined.
+ const frames=status.frames??{total:0,measured:0,inside:0};
  const [address,setAddress]=useState(initial.declaredAddress??'');
  const [busy,setBusy]=useState(false);
  const [placed,setPlaced]=useState<{label:string|null;accuracyM:number|null}|null>(null);
@@ -40,14 +43,16 @@ export function EnrolLocation({initial}:{initial:ShopLocationStatus}){
      clearFix();
      const fix=await currentFix();
      const data=await send({address,fix});
-     setStatus(data);
+     // A POST answers with the shop row and not with the frame tally, so the
+     // tally this page already holds is kept rather than replaced with nothing.
+     setStatus((prev)=>({...prev,...data,frames:(data as Partial<ShopLocationStatus>).frames??prev.frames}));
      if(data.placed)setPlaced({label:data.label??null,accuracyM:data.accuracyM??null});
      else setNote(data.reason==='coarse'?`The phone placed us within ${data.accuracyM??0} m, which is too coarse to check. Step outside or by a window and try again.`:'Location off. Your claim pack will say the sweep location was not checked.');
    }catch(e){setError(e instanceof Error?e.message:'The location could not be saved.');}finally{setBusy(false);}
  }
  async function confirm(){
    if(busy)return;setBusy(true);setError('');
-   try{const data=await send({confirm:true});setStatus(data);setPlaced(null);setNote('Confirmed at the shop.');}
+   try{const data=await send({confirm:true});setStatus((prev)=>({...prev,...data,frames:(data as Partial<ShopLocationStatus>).frames??prev.frames}));setPlaced(null);setNote('Confirmed at the shop.');}
    catch(e){setError(e instanceof Error?e.message:'The confirmation could not be saved.');}finally{setBusy(false);}
  }
  async function remove(){
@@ -81,8 +86,8 @@ export function EnrolLocation({initial}:{initial:ShopLocationStatus}){
      <div className={s.row}><span>How</span><b>{methodWords(status.verificationMethod)}</b></div>
      <div className={s.row}><span>Radius checked</span><b>{status.radiusM} m</b></div>
      {status.addressLabel&&<div className={s.row}><span>Address on record</span><b style={{textAlign:'right'}}>{status.addressLabel}<small style={{display:'block',opacity:.7}}>{attribution(status.labelSource)}</small></b></div>}
-     {status.frames.total
-     ?<div className={s.row}><span>Frames measured</span><b>{status.frames.measured} of {status.frames.total}{status.frames.total?` · ${status.frames.inside} inside`:''}</b></div>
+     {frames.total
+     ?<div className={s.row}><span>Frames measured</span><b>{frames.measured} of {frames.total}{frames.total?` · ${frames.inside} inside`:''}</b></div>
      :<div className={s.row}><span>Frames</span><b>No frames recorded</b></div>}
    </div>}
    {!status.enrolled&&<p className={s.note}><Info size={14} aria-hidden="true"/> No shop point yet. Sweeps are still recorded; their location row reads not measured.</p>}
