@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { SweepRecorder } from '@/lib/voice/recorder';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, FolderClosed, LoaderCircle, MapPin, Play, Plus, ShieldCheck, Trash2, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, ClipboardList, FileImage, Film, FlaskConical, LoaderCircle, MapPin, Play, Plus, ShieldCheck, Trash2, Volume2 } from 'lucide-react';
 import { loadFrame, sha256OfFrame, type LocalFrame } from '@/lib/product/browser-frame';
 import { currentFix } from '@/lib/product/geofix';
 import { rupees } from '@/lib/money';
@@ -293,17 +293,18 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
   {label:'Fingerprint',done:Boolean(run?.frames.length)&&run!.frames.every(f=>Boolean(f.sha256)),detail:'Taken on the phone from the photo sent, and checked again by the server'},
   {label:'Supplier cost',done:pricedLines>0,detail:allLines.length?`${pricedLines} of ${allLines.length} lines have a matched supplier cost`:'Lines are priced only from a matched supplier cost'},
  ];
- const step=finished?3:(pending||run?.frames.some(f=>f.status==='reading'||f.lines.length>0))?2:1;
+ // Uploading a frame is still step 1: counting `pending` here flipped the phone to step 2
+ // while the frame list (and its progress note) sat hidden on step 1.
+ const step=finished?3:run?.frames.some(f=>f.status==='reading'||f.lines.length>0)?2:1;
  useEffect(()=>{setView(step as 1|2|3);},[step]);
  return <div className={`${s.shell} ${s.workspace}`}><WorkspaceHeader active="/sweep"/>
  <main className={`${s.content} ${s.v3SweepMain}`} data-view={view}>
  <div className={s.v3Utop}>
   {view>1?<button type="button" className={s.v3Circle} onClick={()=>setView(v=>Math.max(1,v-1) as 1|2|3)} aria-label="Back to the previous step"><ArrowLeft size={20}/></button>:<Link href="/app" className={s.v3Circle} aria-label="Back to Home"><ArrowLeft size={20}/></Link>}
   <div className={s.v3UtopTitle}><p className={s.eyebrow}>{shopName}{sample?' · Sample workspace':''}</p><h1 className={s.hero}>Shelf sweep</h1></div>
-  <Link href="/documents" className={s.v3Circle} aria-label="Saved sweeps and claim files"><FolderClosed size={19}/></Link>
  </div>
  <p className={s.lead}>Add a frame for each distinct shelf. We’ll read the photos and price only the stock with a matched supplier cost.</p>
- <ol className={s.v3Steps} aria-label="Sweep steps">{['Add photos','Reading','Save record'].map((label,i)=><li key={label} aria-current={step===i+1?'step':undefined} data-done={step>i+1?'1':undefined} data-view={view===i+1?'1':undefined}><button type="button" disabled={i+1>step} onClick={()=>setView((i+1) as 1|2|3)}><i>{i+1}</i>{label}</button></li>)}</ol>
+ <ol className={s.v3Steps} aria-label="Sweep steps">{['Add photos','Reading','Save record'].map((label,i)=><li key={label} aria-current={step===i+1?'step':undefined} data-done={step>i+1?'1':undefined} data-view={view===i+1?'1':undefined}><button type="button" disabled={i+1>step} onClick={()=>setView((i+1) as 1|2|3)}><i>{i+1}</i><span>{label}</span></button></li>)}</ol>
  <div className={s.sweepGrid}><div className={s.sweepCards}><section className={`${s.card} ${s.v3Pane}`} data-pane="1" aria-labelledby="frame-title"><h2 id="frame-title">{finished?'Saved frames':'Add frames'}</h2>
  {!finished&&<><p className={s.note} data-location="pill" role="status">{(()=>{
    const last=run?.frames.at(-1)?.location;
@@ -331,7 +332,7 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  {/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo.src} alt=""/>{photo.name}</button>)}</div></>}
  {referencePhotos.length>0&&!finished&&!(run?.frames.length)&&<div className={s.sectionActions}><button type="button" className={s.outline} disabled={busy||loading} onClick={()=>void add(referencePhotos.map(photo=>({name:photo.name,url:photo.src,source:'sample'})))}><FileImage size={17}/> Load all five reference photos</button></div>}
  <div className={s.frames}>{run?.frames.map(f=><article className={s.frame} key={f.id}><div className={s.frameMeta}>{/* eslint-disable-next-line @next/next/no-img-element */}{f.imageUrl?<img src={f.imageUrl} alt={f.name}/>:<span className={s.frameLoading} role="status" aria-label="Loading the frame"/>}<div><b>{f.name}</b><small>{frameLabel[f.source]} · {f.status==='done'?'Read':f.status==='reading'?'Reading':f.status==='failed'?'Needs retry':'Ready to read'}</small></div></div>{!finished&&<div className={s.actions}>{(f.status==='failed'||(f.status==='reading'&&!f.retryAfter))&&f.attempts<3&&<button className={s.outline} disabled={busy} onClick={()=>void act(()=>process(run.id,f.id))}>Retry</button>}{f.status!=='reading'&&<button title="Remove frame" aria-label={`Remove ${f.name}`} className={s.outline} disabled={busy} onClick={()=>void action({action:'remove',frameId:f.id})}><Trash2 size={16}/></button>}</div>}</article>)}{run&&!finished&&run.frames.length<5&&<label className={s.v3AddTile}><Plus size={20}/><span>Add frame</span><input type="file" multiple accept="image/*" aria-label="Add more photos" disabled={busy||loading} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label>}</div>
- {pendingFrames.length>0&&<button className={s.primary} style={{marginTop:12}} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length===1?'photo':'photos'}</button>}
+ {pendingFrames.length>0&&<button className={`${s.primary} ${s.v3InlineRead}`} style={{marginTop:12}} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length===1?'photo':'photos'}</button>}
  {loading&&<p role="status" className={s.note}>Loading your saved sweep…</p>}{pending&&<p role="status" className={s.note}><span className={s.spinner} aria-hidden="true"/>{pending}… {waited>2?`${waited}s`:null}</p>}{error&&<p role="alert" className={s.notice} style={{marginTop:10}}>{error}</p>}
  </section>
  {run&&run.frames.length>0&&<section className={`${s.card} ${s.v3Read} ${s.v3Pane}`} data-pane="2 3" aria-labelledby="v3-read-title">
@@ -353,11 +354,11 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  {focus&&<>{/* eslint-disable-next-line @next/next/no-img-element */}<img alt={`Frame: ${focus.name}`} className={s.activeFrame} src={focus.imageUrl}/><p className={s.note}>{focus.name} · {frameLabel[focus.source]}</p></>}
  <TraceTimeline events={events} frames={(run?.frames??[]).map(f=>({id:f.id,name:f.name}))} sweepId={run?.id??''} emptyAction={<p className={s.note}>The trace starts when your first frame is added. Completed steps appear as the server records them.</p>}/>
  </section></div>
- <div className={s.v3Dock}>{finished?<Link href="/app" className={s.primary}>Open dashboard <ArrowRight size={16}/></Link>
+ {view===step&&(finished||pendingFrames.length>0||canSave||reading||pending||shownQuestions)?<div className={s.v3Dock}>{finished?<Link href="/app" className={s.primary}>Open dashboard <ArrowRight size={16}/></Link>
   :pendingFrames.length>0?<button className={s.primary} disabled={busy} onClick={()=>void act(async()=>{for(const f of pendingFrames)await process(run!.id,f.id);})}><Play size={16}/> Read {pendingFrames.length} {pendingFrames.length===1?'photo':'photos'}</button>
   :canSave?<button className={s.primary} disabled={busy} onClick={()=>void action({action:'save'})}>Save stock register <ArrowRight size={16}/></button>
   :reading||pending?<button className={s.primary} disabled><span className={s.spinner} aria-hidden="true"/>{pending||'Reading'}…</button>
   :shownQuestions?<a href="#v3-answers" className={s.primary}>Answer {shownQuestions} {shownQuestions===1?'line':'lines'} <ArrowRight size={16}/></a>
-  :<button className={s.primary} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={openCamera}>Take photo</button>}</div>
+  :null}</div>:null}
  </main></div>;
 }

@@ -1171,9 +1171,9 @@ a.gFig:hover,.gFig:hover{transform:translateY(-3px);box-shadow:var(--v3-shadow)}
 /* scan: the next step, pinned above the tab bar on a phone */
 .v3Dock{display:none}
 @media(max-width:760px){
- .v3Dock{display:block;position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:39}
- .v3Dock>*{width:100%;min-height:54px}
- .workspace:has(.v3Dock){padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+ .v3Dock{display:block;position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:39;margin-top:16px}
+ .v3Dock>*{width:100%;min-height:54px;box-shadow:0 14px 28px -14px rgba(16,9,4,.55)}
+ .v3InlineRead{display:none!important}
  .frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .v3AddTile{min-height:120px}
 }
@@ -1236,3 +1236,19 @@ a.gFig:hover,.gFig:hover{transform:translateY(-3px);box-shadow:var(--v3-shadow)}
 @media(max-width:1100px){.shell .v3First{grid-column:1/-1}}
 @media(max-width:760px){.shell .v3First{grid-column:auto;grid-template-columns:minmax(0,1fr);gap:14px;padding:18px;border-radius:24px}.v3FirstFrame{min-height:140px}.v3FirstGo{position:static;justify-self:start}.v3First .v3FirstText{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){.v3FirstFrame em{animation:none}}
+
+/* ---- v3 phone fixes (20 Dec): nothing overflows, nothing hides under the tab bar ---- */
+.v3Hero .homeTitle em{white-space:nowrap}
+.v3Hero .homeSub{margin-top:10px}
+@media(max-width:760px){
+ .workspace{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+ .v3Hero .homeTitle{font-size:clamp(24px,7.4vw,29px);line-height:1.22}
+ .v3Steps{max-width:none}
+ .v3Steps li{flex:0 0 auto;min-width:0}
+ .v3Steps li[aria-current=step]{flex:1 1 auto}
+ .v3Steps li button{padding:0 9px;gap:7px}
+ .v3Steps li:not([aria-current=step]) button span{display:none}
+ .v3Steps li[aria-current=step] button span{overflow:hidden;text-overflow:ellipsis}
+ .v3Utop{gap:12px}
+ .v3UtopTitle .eyebrow{font-size:12.5px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+}
