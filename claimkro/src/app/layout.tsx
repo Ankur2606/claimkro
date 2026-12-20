@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'ClaimKro' },
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/icons/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icons/favicon-16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/icons/favicon-32.png?v=3', sizes: '32x32', type: 'image/png' },
+      { url: '/icons/favicon-16.png?v=3', sizes: '16x16', type: 'image/png' },
     ],
-    apple: [{ url: '/icons/apple-touch-icon-180.png', sizes: '180x180' }],
+    apple: [{ url: '/icons/apple-touch-icon-180.png?v=3', sizes: '180x180' }],
   },
 };
 

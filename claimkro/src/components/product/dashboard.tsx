@@ -10,6 +10,7 @@ import s from './product.module.css';
 export type StockItem={id:string;code:string;name:string;pack:string;colour:string;qty:number;pricedQty:number;value:number;unitCost:number;held:boolean};
 export type DashboardProps={
  shopName:string;
+ avatar?:string|null;
  items:StockItem[];
  sweep:{id:string;runId:string|null;reference:boolean;date:string;at?:string;register:number;photos:number;lines:number;cover:number|null;photo?:string|null}|null;
  claim:{id:string;amount:number;ceiling:number|null;state:string;outcome?:string|null;paid?:number|null}|null;
@@ -35,7 +36,7 @@ const tileInk=(colour:string)=>{
  return luminance>.45?'#141821':'#fff';
 };
 
-export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}:DashboardProps){
+export function ProductDashboard({shopName,avatar,items,sweep,claim,policy,trend,money}:DashboardProps){
  // Two filters over the same list: the search box in the greeting and the pill row
  // under the tabs. Both are real, and both narrow the stock list.
  const [query,setQuery]=useState('');
@@ -89,7 +90,7 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  ];
  const searchBox=(where:string)=><div className={s.v3SearchWrap} data-where={where}><form role="search" className={s.v3Search} onSubmit={e=>{e.preventDefault();document.getElementById('stock')?.scrollIntoView({behavior:'smooth',block:'start'});}}><Search size={18}/><input type="search" placeholder="Search a product in your stock" aria-label="Search a product in your stock" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button type="button" className={s.v3SearchClear} onClick={()=>setQuery('')} aria-label="Clear the search"><X size={16}/></button>}</form></div>;
  return <>
- <div className={s.v3Top}>{searchBox('top')}<Link href="/profile" className={s.v3Avatar} aria-label="Your account">{shopName.trim().slice(0,1).toUpperCase()||'S'}</Link></div>
+ <div className={s.v3Top}>{searchBox('top')}<Link href="/profile" className={s.v3Avatar} aria-label="Your account">{avatar?<img src={avatar} alt=""/>:shopName.trim().slice(0,1).toUpperCase()||'S'}</Link></div>
  <div className={s.v3Lead}>
   <section className={s.v3Hero}>
    <div className={s.v3HeroTop}><p className={s.v3Hello}>Namaste, {shopName}</p><Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={20}/>{claim&&claim.state!=='sealed'?<i aria-hidden="true"/>:null}</Link></div>
