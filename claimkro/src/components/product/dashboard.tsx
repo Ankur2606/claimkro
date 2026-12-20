@@ -136,6 +136,11 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
     :<p className={s.note}>Recorded on {bars[0].date}. A second sweep adds a bar here, and the card then shows the value move from scan to scan.</p>}
    <details className={s.helper}><summary>View saved amounts</summary>{bars.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details>
   </section>}
+  {!sweep&&<Link href="/sweep?fresh=1" className={s.v3First}>
+   <span className={s.v3FirstFrame} aria-hidden="true"><i/><i/><i/><i/><em/></span>
+   <span className={s.v3FirstText}><small>Step 1 of the claim file</small><b>Scan your first shelf</b><span>Up to five photos. ClaimKro reads every pack and prices it at what you paid your supplier, so the register is ready before anything goes wrong.</span></span>
+   <span className={s.v3FirstGo}><Camera size={18}/> Scan shelf</span>
+  </Link>}
   {sweep&&<Link href={sweep.runId?`/sweep?run=${encodeURIComponent(sweep.runId)}`:'/documents'} className={s.v3Last} data-photo={sweep.photo?'1':undefined} style={sweep.photo?{backgroundImage:`url(${sweep.photo})`}:undefined}>
    <span className={s.v3LastTag}>Last scan · {sweep.date}</span>
    <span className={s.v3LastText}><b>Shelf sweep · {sweep.photos} {sweep.photos===1?'photo':'photos'}</b><small>{sweep.lines} lines read · {items.filter(needsReview).length} products to review</small></span>
