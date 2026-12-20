@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { readPhoto } from '@/lib/harness/read-photo';
 import { priceLines } from '@/lib/harness/register';
+import { inventoryCosts } from '@/lib/inventory/pricing';
 import { rankGroups, warmSemantic } from '@/lib/harness/semantic';
 import { scanText } from '@/lib/harness/guardrail';
 import { valueRegister } from '@/lib/harness/valuation';
@@ -184,7 +185,12 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
    stage='Read purchase costs';
    await event(db,id,stage,'active',sample?'Reading this workspace’s sample payments.':'Looking up recent supplier payments for this shop.',frameId);
    const costs=await purchaseCosts(db,shop.id,frame.sweep.createdAt);
-   await event(db,id,stage,'done',`${costs.size} products have a cost on file in the 90 days before the sweep.`,frameId);
+   // A shop that has uploaded its price list but filed no supplier payment still
+   // knows what it paid. Those costs fill the gaps, so a claim can be priced from
+   // the stock the owner actually keeps instead of asking about every line.
+   const fromCatalogue=await inventoryCosts(db,shop.id,matches.map(l=>l.skuCode??''));
+   for(const [code,hit] of fromCatalogue) if(!costs.has(code)) costs.set(code,hit.unitCost);
+   await event(db,id,stage,'done',`${costs.size} products have a cost on file in the 90 days before the sweep${fromCatalogue.size?`, ${fromCatalogue.size} of them from the shop's own catalogue`:''}.`,frameId);
    stage='Apply stock rules';
    await event(db,id,stage,'active','Keeping only matched costs and checking which lines need confirmation.',frameId);
    const lines:ProductLine[]=matches.map(l=>{
