@@ -2,14 +2,14 @@
 import { Mark } from '@/components/mark';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Camera, ClipboardList, FolderClosed, House, UserRound, Wallet } from 'lucide-react';
+import { ArrowRight, Boxes, Camera, ClipboardList, FolderClosed, House, UserRound, Wallet } from 'lucide-react';
 import s from './product.module.css';
 
 // Five places. On a wide screen they stand in the green sidebar; on a phone they
 // are the floating tab bar at the bottom. The last, Account, holds the sign in
 // address, the install row and sign out. Documents sits with them on the
 // sidebar and as an icon in the phone's top bar.
-const NAV=[{href:'/app',label:'Home',Icon:House},{href:'/sweep',label:'Scan',Icon:Camera},{href:'/claims',label:'Claims',Icon:ClipboardList},{href:'/transactions',label:'Money',Icon:Wallet},{href:'/profile',label:'Account',Icon:UserRound}];
+const NAV=[{href:'/app',label:'Home',Icon:House},{href:'/sweep',label:'Scan',Icon:Camera},{href:'/inventory',label:'Stock',Icon:Boxes},{href:'/claims',label:'Claims',Icon:ClipboardList},{href:'/transactions',label:'Money',Icon:Wallet},{href:'/profile',label:'Account',Icon:UserRound}];
 // The account screens (profile, policy, policies) pass /start as their place.
 const current=(href:string,active:string)=>href===active||(href==='/profile'&&(active==='/start'||active==='/profile'));
 export function WorkspaceNav({active}:{active:string}){

@@ -21,8 +21,10 @@ const COUNTS: Record<string, number> = {
   aath: 8, eight: 8, nau: 9, nine: 9, das: 10, ten: 10, bees: 20, twenty: 20,
 };
 
-const IN_WORDS = /\b(kharida|kharide|kharid|kharidaa|aaya|aaye|aayaa|received|bought|buy|purchase|purchased|mila|mile|in|stock in|add|added|nikala nahi)\b/;
-const OUT_WORDS = /\b(becha|bech|beche|bechaa|sold|sell|sale|nikla|nikle|gaya|gaye|gaye|out|stock out|remove|removed|issued|diya)\b/;
+// Stems, not spellings. A transliterated take writes the same word three ways
+// (kharida, khareeda, kharid), so the stem decides and the ending is ignored.
+const IN_WORDS = /\b(kharid\w*|khareed\w*|aaya|aaye|aayaa|mila|mile|received|bought|buy|purchase\w*|stock in|add\w*|in)\b/;
+const OUT_WORDS = /\b(bech\w*|bik\w*|sold|sell|sale|nikal\w*|nikla|nikle|gaya|gaye|diya|issued|stock out|remove\w*|out)\b/;
 
 function readQty(text: string): number | null {
   const digits = text.match(/\d{1,5}/);
