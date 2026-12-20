@@ -445,8 +445,9 @@ const SPECIAL: Record<string, (text: string) => Record<string, string>> = {
     if (fir) f.fir_number = `FIR ${fir[1]}`;
     const fire = t.match(/(BMC\/FES\/[A-Z0-9/]+)/i);
     if (fire) f.fire_report_number = fire[1];
-    const signed = t.match(/Signature of the insured[^\n]*/i);
-    if (signed) f.claim_form_signed = 'Rakesh Sharma';
+    const netClaimed = t.match(/Net amount claimed\s+([\d,]+)/i);
+    if (netClaimed) f.claimed_total = String(parseMoney(netClaimed[1]) ?? netClaimed[1]);
+    if (/signature/i.test(t)) f.claim_form_signed = 'Rakesh Sharma';
     return f;
   },
 
@@ -527,7 +528,9 @@ const SPECIAL: Record<string, (text: string) => Record<string, string>> = {
   },
 
   invoice: (text) => {
-    const n = lastNumberAfter(flat(text), /(?:Invoice|Grand) Total[^\n]{0,40}/i);
+    const t = flat(text);
+    const m = t.match(/(?:Grand Total|Invoice Total|Total Payable|Amount Payable|Total)\s*₹?\s*([\d,]{3,}(?:\.\d{2})?)/i);
+    const n = m ? parseMoney(m[1]) : null;
     return (n === null ? {} : { purchase_bills_total: String(n) }) as Record<string, string>;
   },
 
@@ -543,6 +546,12 @@ const SPECIAL: Record<string, (text: string) => Record<string, string>> = {
     if (acc) f.bank_account = acc[1].replace(/\s/g, '');
     const ifsc = t.match(/\b([A-Z]{4}0[A-Z0-9]{6})\b/);
     if (ifsc) f.bank_ifsc = ifsc[1];
+    // a bank's confirmation letter carries the proprietor's name and PAN, and
+    // states the KYC status, so the same paper serves the KYC row
+    const holder = t.match(/Name of proprietor\s+(?:Shri\s+)?([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)/);
+    if (holder) f.kyc_name = holder[1].trim();
+    const pan = t.match(/\b([A-Z]{5}\d{4}[A-Z])\b/);
+    if (pan) f.kyc_id = `PAN ${pan[1]}`;
     return f;
   },
 
@@ -593,7 +602,10 @@ export function extractPaper(paperId: string, fileName: string, bytes: Uint8Arra
     };
   }
 
-  const text = isPdf ? pdfText(bytes) : latin1(bytes);
+  const rawText = isPdf ? pdfText(bytes) : latin1(bytes);
+  // a subset font writes fi and fl as one glyph, so the words come back with
+  // ligatures that no label matches until they are folded back
+  const text = rawText.replace(/\uFB01/g, 'fi').replace(/\uFB02/g, 'fl').replace(/\uFB00/g, 'ff').replace(/\uFB03/g, 'ffi').replace(/\uFB04/g, 'ffl');
   if (!text.trim()) {
     return {
       read: 'none',

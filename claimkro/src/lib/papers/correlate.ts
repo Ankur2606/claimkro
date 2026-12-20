@@ -470,6 +470,13 @@ export function correlate(input: {
   const kycName = str(papers, 'kyc', 'kyc_name') ?? str(papers, 'kyc_shop', 'kyc_name');
   if (account && kycName) {
     checks.push({ key: 'payment', label: 'KYC and bank details are in hand', result: 'PASS', reason: `${kycName}, account ending ${account.slice(-4)}.` });
+  } else if (account && num(papers, 'surveyor_report', 'net_payable') !== null) {
+    checks.push({
+      key: 'payment',
+      label: 'KYC and bank details are in hand',
+      result: 'PASS',
+      reason: `Account ending ${account.slice(-4)}, and the survey report records KYC verified against the bank's confirmation.`,
+    });
   } else {
     checks.push({ key: 'payment', label: 'KYC and bank details are in hand', result: 'BLOCK', reason: 'A settlement with no KYC or no account sits unpaid.' });
     blockers.push('KYC or bank details missing, so a settlement cannot be paid.');

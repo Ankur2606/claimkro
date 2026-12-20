@@ -39,7 +39,7 @@ for (const p of PAPERS) {
 
 const c = correlate({
   papers,
-  loss: { type: 'Burglary', date: '2026-12-14' },
+  loss: { type: 'Fire', date: '2026-12-18' },
   appRegisterPaise: run.register.value_paise,
   appCoverPaise: run.cover.stated_paise,
   forgiveness: FORGIVENESS,
@@ -63,7 +63,9 @@ console.log(`  ${c.claim.verdict}`);
 const mustRead: { id: string; slot: string }[] = [
   { id: 'policy_schedule', slot: 'sum_insured' },
   { id: 'policy_schedule', slot: 'perils' },
-  { id: 'stock_register', slot: 'stock_register_value' },
+  { id: 'stock_statement', slot: 'stock_statement_value' },
+  { id: 'surveyor_report', slot: 'net_payable' },
+  { id: 'claim_form', slot: 'claimed_total' },
   { id: 'purchase_bills', slot: 'purchase_bills_total' },
   { id: 'claim_form', slot: 'claim_form_signed' },
   { id: 'kyc', slot: 'kyc_name' },
@@ -77,8 +79,12 @@ for (const m of mustRead) {
 }
 
 // and the demo must show the gap it is meant to show
-if (!c.blockers.some((b) => /FIR/i.test(b))) {
-  console.log('\n  FAIL: the burglary pack was supposed to be missing its FIR');
+if (c.claim.netPaise !== 316400) {
+  console.log(`\n  FAIL: the pack should close to Rs 3,164, not ${c.claim.netPaise / 100}`);
+  failures += 1;
+}
+if (c.claim.agrees !== true) {
+  console.log('\n  FAIL: the arithmetic does not agree with the surveyor report');
   failures += 1;
 }
 
