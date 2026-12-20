@@ -24,6 +24,57 @@ async function toDataUrl(buffer: ArrayBuffer, type: string): Promise<string> {
   });
 }
 
+/**
+ * A phone camera writes a JPEG several megabytes big, and a body that size never
+ * reaches this route: the host refuses anything over six megabytes with an empty
+ * 413, which the browser then reports as a JSON parse error. So the frame is
+ * drawn down to at most 900 pixels on its long side and re-encoded as the PNG the
+ * route expects, on the phone, before it leaves. The digest is taken from those
+ * bytes, which are the bytes the server receives and hashes again.
+ */
+const MAX_SIDE = 900;
+
+async function prepare(buffer: ArrayBuffer, type: string): Promise<{ image: string; sha256: string }> {
+  const url = URL.createObjectURL(new Blob([buffer], { type: type || 'image/jpeg' }));
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('The photo could not be read. Try another one.'));
+      el.src = url;
+    });
+    const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('The photo could not be prepared. Try another one.');
+    ctx.drawImage(img, 0, 0, w, h);
+    const png = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The photo could not be prepared. Try another one.'))), 'image/png');
+    });
+    const bytes = await png.arrayBuffer();
+    return { image: await toDataUrl(bytes, 'image/png'), sha256: await digest(bytes) };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** A body that is empty or not JSON is a failure with a sentence, never a raw parse error. */
+async function readBody(res: Response): Promise<{ verifiedAt?: string; hash?: string; error?: string; message?: string }> {
+  const text = await res.text();
+  if (!text) {
+    return { error: res.status === 413 ? 'That photo is too large to send. Take it again.' : 'The check did not answer. Try again.' };
+  }
+  try {
+    return JSON.parse(text) as { verifiedAt?: string; hash?: string; error?: string; message?: string };
+  } catch {
+    return { error: 'The check did not answer. Try again.' };
+  }
+}
+
 export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }: { sample: boolean; storedHash?: string | null; onDone: () => void; onStatus?: (status: 'idle' | 'checking' | 'verified' | 'failed') => void; onVerified?: (at: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
   const [shot, setShot] = useState<{ image: string; sha256: string } | null>(null);
@@ -33,8 +84,12 @@ export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }:
 
   async function take(file: Blob) {
     setError('');
-    const buffer = await file.arrayBuffer();
-    setShot({ image: await toDataUrl(buffer, file.type || 'image/jpeg'), sha256: await digest(buffer) });
+    try {
+      const buffer = await file.arrayBuffer();
+      setShot(await prepare(buffer, file.type || 'image/jpeg'));
+    } catch (e) {
+      setError((e as Error).message);
+    }
   }
 
   async function useSample() {
@@ -57,8 +112,8 @@ export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }:
     onStatus?.('checking');
     try {
       const res = await fetch('/api/account/selfie', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(shot) });
-      const body = (await res.json()) as { verifiedAt?: string; hash?: string; message?: string };
-      if (!res.ok || !body.verifiedAt) throw new Error(body.message || 'The photo could not be checked.');
+      const body = await readBody(res);
+      if (!res.ok || !body.verifiedAt) throw new Error(body.error || body.message || 'The photo could not be checked.');
       setVerified({ at: body.verifiedAt, hash: body.hash || shot.sha256 });
       onStatus?.('verified');
       onVerified?.(body.verifiedAt);
