@@ -1,20 +1,9 @@
 'use client';
 import Link from 'next/link';
-import { ArrowRight, Bell, Camera, ClipboardList, FolderClosed, ShieldCheck, TriangleAlert, Wallet } from 'lucide-react';
+import { ArrowRight, Bell, Camera, Check, ClipboardList, Clock, FolderClosed, Search, ShieldCheck, TriangleAlert, Wallet, X } from 'lucide-react';
 import { useState } from 'react';
 import { RowSparkline, StatusBadge } from './row-signals';
-import dynamic from 'next/dynamic';
 
-/**
- * The chart is the heaviest thing on this screen and it sits inside a tab most
- * visitors never open, so it is fetched when the tab renders rather than with the
- * first bundle. The placeholder holds the chart's exact height so the card does
- * not resize when it arrives.
- */
-const StockTrend = dynamic(() => import('./charts').then((m) => m.StockTrend), {
-  ssr: false,
-  loading: () => <div style={{ height: 240 }} aria-hidden="true" />,
-});
 import { rupees } from '@/lib/money';
 import s from './product.module.css';
 
@@ -22,7 +11,7 @@ export type StockItem={id:string;code:string;name:string;pack:string;colour:stri
 export type DashboardProps={
  shopName:string;
  items:StockItem[];
- sweep:{id:string;runId:string|null;reference:boolean;date:string;at?:string;register:number;photos:number;lines:number;cover:number|null}|null;
+ sweep:{id:string;runId:string|null;reference:boolean;date:string;at?:string;register:number;photos:number;lines:number;cover:number|null;photo?:string|null}|null;
  claim:{id:string;amount:number;ceiling:number|null;state:string;outcome?:string|null;paid?:number|null}|null;
  policy:{insurer:string;number:string;cover:number;end:string}|null;
  trend:{date:string;register:number;cover:number|null}[];
@@ -86,12 +75,30 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
  const staleDays=capturedAt?Math.floor((Date.now()-Date.parse(capturedAt))/86400000):null;
  const stale=staleDays!==null&&staleDays>30?staleDays:null;
  const abovePct=ratio===null?null:Math.round((100-ratio)*10)/10;
+ // The chart card: the last seven saved registers, the newest bar in ink.
+ const bars=trend.slice(-7);
+ const barMax=Math.max(1,...bars.map(b=>b.register));
+ // The checklist says only what this workspace knows; the surveyor's steps are
+ // the insurer's timeline and stay open here.
+ const checks=[
+  {label:'Stock register saved',done:Boolean(sweep),detail:sweep?`${rupees(sweep.register)} at supplier cost · ${sweep.date}`:'Scan your shelves first'},
+  {label:'Cover on file',done:coverage!==null,detail:coverage!==null?`${rupees(coverage)} sum insured`:'Add your policy schedule'},
+  {label:'Claim file prepared',done:Boolean(claim),detail:claim?`${rupees(claim.amount)} estimated`:'Photos of the loss and the register'},
+  {label:'Claim file sealed',done:claim?.state==='sealed',detail:claim?.state==='sealed'?'Locked with its fingerprint':'Seal it before you send it'},
+  {label:'Surveyor and insurer',done:false,detail:'Survey report in 15 days, decision 7 days after it'},
+ ];
+ const searchBox=(where:string)=><div className={s.v3SearchWrap} data-where={where}><form role="search" className={s.v3Search} onSubmit={e=>{e.preventDefault();document.getElementById('stock')?.scrollIntoView({behavior:'smooth',block:'start'});}}><Search size={18}/><input type="search" placeholder="Search a product in your stock" aria-label="Search a product in your stock" value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button type="button" className={s.v3SearchClear} onClick={()=>setQuery('')} aria-label="Clear the search"><X size={16}/></button>}</form></div>;
  return <>
- <div className={s.dHead}>
-  <div><p className={s.shopChip}>{shopName}</p><h1 className={s.homeTitle}>Your stock &amp; cover</h1><p className={s.homeSub}>{sweep?`Last recorded ${sweep.date} · ${sweep.photos} shelf ${sweep.photos===1?'photo':'photos'}`:'Nothing recorded yet'}</p></div>
-  <Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={20}/>{claim&&claim.state!=='sealed'?<i aria-hidden="true"/>:null}</Link>
- </div>
- <div className={s.dHero}>
+ <div className={s.v3Top}>{searchBox('top')}<Link href="/profile" className={s.v3Avatar} aria-label="Your account">{shopName.trim().slice(0,1).toUpperCase()||'S'}</Link></div>
+ <div className={s.v3Lead}>
+  <section className={s.v3Hero}>
+   <div className={s.v3HeroTop}><p className={s.v3Hello}>Namaste, {shopName}</p><Link href="/claims" className={s.bell} aria-label="Claims needing attention"><Bell size={20}/>{claim&&claim.state!=='sealed'?<i aria-hidden="true"/>:null}</Link></div>
+   <h1 className={s.homeTitle}>{coveredPct!==null?<>Your stock is <em>{coveredPct}% covered</em></>:<>Your stock &amp; cover</>}</h1>
+   <p className={s.homeSub}>{sweep?`Last recorded ${sweep.date} · ${sweep.photos} shelf ${sweep.photos===1?'photo':'photos'}`:'Nothing recorded yet'}</p>
+   {claim&&!(claim.outcome==='paid'||claim.outcome==='part')
+    ?<Link href="/claims" className={s.v3Pill}><span className={s.v3PillN}>1</span><span>{claim.state==='sealed'?'Claim file sealed':claim.state==='needs_review'?'Claim needs your review':'Claim in progress'} · {rupees(claim.amount)}</span><ArrowRight size={17}/></Link>
+    :<Link href="/walkthrough" className={s.v3Pill}><span className={s.v3PillN}>7</span><span>Shelf to claim in 7 steps</span><ArrowRight size={17}/></Link>}
+  </section>
   <section className={s.heroCard}>
    <p className={s.heroLabel}>Stock purchase value</p>
    <div className={s.heroFigRow}><p className={s.heroValue}>{sweep?rupees(sweep.register):'No stock recorded'}</p>{sweep&&<span className={s.heroChip}>Saved register</span>}</div>
@@ -104,16 +111,42 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
    </>:<div className={s.partial}><b>No insurance cover on file</b><p>Add your policy and this card will show how much of the stock value it covers.</p><Link href="/policy" className={s.outline}>Add the policy</Link></div>}
    <div className={s.heroActions}><Link href="/sweep?fresh=1" className={s.scanBtn}><Camera size={19}/> Scan shelf</Link>{!!items.length&&<a href="#stock" className={s.heroGhost}>View register</a>}</div>
   </section>
-  {ratio!==null&&<div className={s.sumStack}>
+  </div>
+ {searchBox('below')}
+ {ratio!==null&&<div className={s.sumStack}>
    <Link href="/policies" className={s.sumCard}><span className={s.sumIcon}><ShieldCheck size={22}/></span><span><small>Insurance cover</small><b>{rupees(coverage!)}</b><span className={s.sumMeta}>{policy?`${policy.insurer} · to ${policy.end}`:"Cover on this record"}</span></span></Link>
    <div className={s.sumCard} data-tone="above"><span className={s.sumIcon}><TriangleAlert size={22}/></span><span><small>Value above cover</small><b>{rupees(gap!)}</b><span className={s.sumMeta}>Carried by the shop, not the policy</span></span></div>
+  <Link href="/transactions" className={s.sumCard} data-tone="money"><span className={s.sumIcon}><Wallet size={22}/></span><span><small>Paid to suppliers</small><b>{rupees(money.paid)}</b><span className={s.sumMeta}>{money.payments} payment entries on file</span></span></Link>
   </div>}
- </div>
  {stale!==null&&<p className={s.stale}><b>This record is {stale} days old.</b> Scan again before you rely on it or file a claim.</p>}
  <div className={s.quickRow}>
+  <Link href="/sweep?fresh=1" className={s.quick} data-tone="hot"><span className={s.quickIcon}><Camera size={20}/></span><span><b>Scan shelf</b><small>Add photos</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
   <Link href="/documents" className={s.quick}><span className={s.quickIcon}><FolderClosed size={20}/></span><span><b>Saved records</b><small>{sweep?'1 record':'None yet'}</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
   <Link href="/claims" className={s.quick}><span className={s.quickIcon}><ClipboardList size={20}/></span><span><b>New claim</b><small>Prepare file</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
   <Link href="/transactions" className={s.quick}><span className={s.quickIcon}><Wallet size={20}/></span><span><b>Payments</b><small>{money.payments} entries</small></span><ArrowRight size={18} className={s.quickGo}/></Link>
+ </div>
+ <div className={s.v3Row}>
+  {bars.length>0&&<section className={`${s.card} ${s.v3Chart}`} aria-labelledby="v3-chart-title">
+   <div className={s.v3ChartHead}><div><small id="v3-chart-title">Stock value by scan</small><b>{rupees(bars[bars.length-1].register)}</b></div><span className={s.v3Seg}>{bars.length===1?'One scan on record':`Last ${bars.length} scans`}</span></div>
+   {/* One saved register is a figure, not a chart: a single bar says nothing
+       about a trend and reads as a broken axis. The bars start at the second
+       scan, where there is a movement to show. */}
+   {bars.length>1
+    ?<div className={s.v3Bars} role="img" aria-label={bars.map(b=>`${b.date}: ${rupees(b.register)}`).join(', ')}>{bars.map((b,i)=><div key={i} data-on={i===bars.length-1?'1':undefined}><b style={{height:`${Math.max(8,Math.round(b.register*100/barMax))}%`}}/><span>{b.date}</span></div>)}</div>
+    :<p className={s.note}>Recorded on {bars[0].date}. A second sweep adds a bar here, and the card then shows the value move from scan to scan.</p>}
+   <details className={s.helper}><summary>View saved amounts</summary>{bars.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details>
+  </section>}
+  {sweep&&<Link href={sweep.runId?`/sweep?run=${encodeURIComponent(sweep.runId)}`:'/documents'} className={s.v3Last} data-photo={sweep.photo?'1':undefined} style={sweep.photo?{backgroundImage:`url(${sweep.photo})`}:undefined}>
+   <span className={s.v3LastTag}>Last scan · {sweep.date}</span>
+   <span className={s.v3LastText}><b>Shelf sweep · {sweep.photos} {sweep.photos===1?'photo':'photos'}</b><small>{sweep.lines} lines read · {items.filter(needsReview).length} products to review</small></span>
+   <span className={s.v3LastGo} aria-hidden="true"><ArrowRight size={18}/></span>
+  </Link>}
+  <section className={`${s.card} ${s.v3Check}`}>
+   <h2>{claim?'Your claim file':'Ready for a claim'}</h2>
+   <p className={s.note}>{claim?`${claim.state==='sealed'?'Sealed':claim.state==='needs_review'?'Needs your review':'Draft'} · ${rupees(claim.amount)}`:'What a surveyor will ask for, and where you stand.'}</p>
+   <ul>{checks.map(c=><li key={c.label} data-done={c.done?'1':undefined}><span aria-hidden="true">{c.done?<Check size={13}/>:<Clock size={13}/>}</span><div><b>{c.label}</b><small>{c.detail}</small></div></li>)}</ul>
+   <Link href={claim?'/claims':'/claims?new=1'} className={s.outline}>{claim?'Open claim file':'Prepare a claim file'} <ArrowRight size={16}/></Link>
+  </section>
  </div>
  <div className={s.dGrid}>
  <section className={`${s.card} ${s.stockCard}`} id="stock">
@@ -138,6 +171,5 @@ export function ProductDashboard({shopName,items,sweep,claim,policy,trend,money}
    <div className={s.moneyMini}><div><small>Paid to suppliers</small><b>{rupees(money.paid)}</b></div><div><small>Paytm settlements</small><b>{rupees(money.in)}</b></div></div>
  </section>
  </div>
- {trend.length>1&&<section className={s.card} style={{marginTop:16}}><h2>Register over time</h2><StockTrend rows={trend}/><details className={s.helper}><summary>View saved amounts</summary>{trend.map((row,i)=><div className={s.row} key={i}><span>{row.date}</span><b>{rupees(row.register)}</b></div>)}</details></section>}
 </>;
 }
