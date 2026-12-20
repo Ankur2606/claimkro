@@ -33,6 +33,7 @@ async function toDataUrl(buffer: ArrayBuffer, type: string): Promise<string> {
  * bytes, which are the bytes the server receives and hashes again.
  */
 const MAX_SIDE = 900;
+const MAX_PNG_BYTES = 1_020_000;
 
 async function prepare(buffer: ArrayBuffer, type: string): Promise<{ image: string; sha256: string }> {
   const url = URL.createObjectURL(new Blob([buffer], { type: type || 'image/jpeg' }));
@@ -43,18 +44,28 @@ async function prepare(buffer: ArrayBuffer, type: string): Promise<{ image: stri
       el.onerror = () => reject(new Error('The photo could not be read. Try another one.'));
       el.src = url;
     });
-    const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
-    const w = Math.max(1, Math.round(img.naturalWidth * scale));
-    const h = Math.max(1, Math.round(img.naturalHeight * scale));
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('The photo could not be prepared. Try another one.');
-    ctx.drawImage(img, 0, 0, w, h);
-    const png = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The photo could not be prepared. Try another one.'))), 'image/png');
-    });
+    // A PNG of a photograph can pass 1.1 MB even at 900 pixels, which the route
+    // refuses, so the frame is drawn down again until it fits the budget.
+    let side = Math.min(MAX_SIDE, Math.max(img.naturalWidth, img.naturalHeight));
+    let png: Blob | null = null;
+    for (let pass = 0; pass < 7; pass += 1) {
+      const scale = side / Math.max(img.naturalWidth, img.naturalHeight);
+      const w = Math.max(32, Math.round(img.naturalWidth * scale));
+      const h = Math.max(32, Math.round(img.naturalHeight * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('The photo could not be prepared. Try another one.');
+      ctx.drawImage(img, 0, 0, w, h);
+      png = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The photo could not be prepared. Try another one.'))), 'image/png');
+      });
+      if (png.size <= MAX_PNG_BYTES) break;
+      side = Math.round(side * 0.75);
+    }
+    if (!png) throw new Error('The photo could not be prepared. Try another one.');
+    if (png.size > MAX_PNG_BYTES) throw new Error('That photo is too big to check. Take it again, a little further from the phone.');
     const bytes = await png.arrayBuffer();
     return { image: await toDataUrl(bytes, 'image/png'), sha256: await digest(bytes) };
   } finally {
