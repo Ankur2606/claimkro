@@ -1,0 +1,5 @@
+SHOP LOCATION
+Shop address: Shop No 4, New Market, Bhopal 462003
+Coordinates: 23.2335, 77.4010
+Geofence radius: 60 metres
+Set on: 2026-11-02
