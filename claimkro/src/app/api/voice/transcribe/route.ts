@@ -33,11 +33,21 @@ export async function POST(request: Request) {
   if (bytes.byteLength < 512 || bytes.byteLength > 8 * 1024 * 1024) {
     return NextResponse.json({ error: 'that clip is not a usable size' }, { status: 400 });
   }
+  // Sarvam rejects a keyterm list that repeats a term, and the register repeats
+  // product names across lines, so the list is made unique here as well as on
+  // the phone. Case is ignored because the API compares the strings.
+  const seenKeyterms = new Set<string>();
   const keyterms = String(form?.get('keyterms') ?? '')
     .split(',')
-    .map((k) => k.trim())
-    .filter(Boolean)
-    .slice(0, 40);
+    .map((k) => k.replace(/\s+/g, ' ').trim())
+    .filter((k) => {
+      if (!k) return false;
+      const key = k.toLowerCase();
+      if (seenKeyterms.has(key)) return false;
+      seenKeyterms.add(key);
+      return true;
+    })
+    .slice(0, 50);
 
   const out = await router().transcribe(new Blob([bytes], { type: (file as Blob).type || 'audio/webm' }), {
     keyterms,

@@ -81,6 +81,8 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
  const [sku,setSku]=useState(line.options.length===1?line.options[0].code:'');
  const [qty,setQty]=useState(String(line.qty));
  const [listening,setListening]=useState(false),[clipBusy,setClipBusy]=useState(false),[heard,setHeard]=useState(''),[voiceNote,setVoiceNote]=useState('');
+ const [clipUrl,setClipUrl]=useState<string|null>(null);
+ useEffect(()=>()=>{ if(clipUrl) URL.revokeObjectURL(clipUrl); },[clipUrl]);
  const rec=useRef<SweepRecorder|null>(null);
  useEffect(()=>()=>{ rec.current?.stop(); rec.current=null; },[]);
  // The screen stays English; the voice speaks the question in Hinglish, because a
@@ -99,21 +101,48 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
   }
  };
  const say=(which:'product'|'packs')=>speak(which==='product'?'ये कौनसा प्रोडक्ट है?':'कितने पैक हैं?', which==='product'?'Yeh kaunsa product hai?':'Kitne pack hain?');
+ // The register repeats a product across lines, so the same name arrives more
+ // than once. Sarvam refuses a keyterm list with duplicates outright, so the
+ // list is made unique before it leaves the phone.
+ const uniqueKeyterms=(names:string[])=>{
+  const seen=new Set<string>(); const out:string[]=[];
+  for(const raw of names){
+   const name=raw.replace(/\s+/g,' ').trim();
+   const key=name.toLowerCase();
+   if(!name||seen.has(key)) continue;
+   seen.add(key); out.push(name);
+   if(out.length>=50) break;
+  }
+  return out;
+ };
  const submitClip=async(clip:Blob)=>{
   setClipBusy(true); setVoiceNote('');
   try{
    const wav=await toWav(clip);
-   const form=new FormData(); form.append('audio',wav,'clip.wav'); form.append('keyterms',[...line.options.map(o=>o.name),line.name].join(','));
+   // The clip is kept in the browser, so playing it back is instant and costs
+   // nothing: no second recording, no second call to the provider.
+   if(clipUrl) URL.revokeObjectURL(clipUrl);
+   setClipUrl(URL.createObjectURL(wav));
+   const form=new FormData(); form.append('audio',wav,'clip.wav'); form.append('keyterms',uniqueKeyterms([...line.options.map(o=>o.name),line.name]).join(','));
    const res=await fetch('/api/voice/transcribe',{method:'POST',body:form});
    const data=await res.json().catch(()=>null) as {text?:string;provider?:string;error?:string;configured?:boolean}|null;
    const text=(data?.text??'').trim();
-   if(!res.ok||!text){ setHeard(''); setVoiceNote(data?.configured===false?'Voice is not configured on this deployment, so nothing was read.':`No transcript came back (${data?.error??res.status}). Type the answer instead.`); return; }
+   if(!res.ok||!text){
+    // The provider's own words are for the log, never for the shopkeeper.
+    if(data?.error) console.warn('voice transcribe failed', data.error);
+    setHeard('');
+    setVoiceNote(data?.configured===false?'Voice is not set up on this account. Type the answer instead.':'It did not catch that. Try again, or type the answer.');
+    return;
+   }
    setHeard(text);
    const read=readAnswer(text,line.options);
    if(read.qty!==null) setQty(String(read.qty));
    if(read.code) setSku(read.code);
    setVoiceNote('Filled from what you said. Check it, then Confirm.');
-  }catch(err){ setVoiceNote(`Could not send the clip (${(err as Error).message}).`); }
+  }catch(err){
+   console.warn('voice clip failed', err);
+   setVoiceNote('That recording did not go through. Try again, or type the answer.');
+  }
   finally{ setClipBusy(false); }
  };
  // The sample shop listens for real now, with the same recorder and the same
@@ -140,14 +169,16 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
    await r.start(); rec.current=r; setListening(true);
   }catch(err){
    if(sample){ canned(); return; }
-   setVoiceNote(`The microphone could not be opened (${(err as Error).message}).`);
+   console.warn('microphone unavailable', err);
+   setVoiceNote('The microphone did not open. Allow it for this site, or type the answer.');
   }
  };
  return <div className={s.question}><h3>{line.name}</h3><p className={s.note}>{line.reason}</p>
   <div className={s.voiceRow}>
    <button type="button" className={s.outline} onClick={()=>void toggleMic()} disabled={clipBusy||busy}>{listening?'Listening… tap to stop':'Speak the answer'}</button>
    {clipBusy&&<small className={s.note}>Reading your answer…</small>}
-   {heard&&<small className={s.note}>You said: “{heard}” <button type="button" className={s.speakBtn} onClick={()=>void speak(heard,heard)} aria-label="Hear what was read back">Hear it</button></small>}
+   {heard&&<small className={s.note}>You said: “{heard}”</small>}
+   {clipUrl&&<small className={s.note}><button type="button" className={s.outline} onClick={()=>{ const a=new Audio(clipUrl); void a.play().catch(()=>{}); }}>Play what you said</button> this is the recording just taken, not a new listen.</small>}
    {voiceNote&&<small className={s.note}>{voiceNote}</small>}
   </div>
   <form className={s.form} onSubmit={e=>{e.preventDefault();answer(frame,line.id,{skuCode:sku,qty:Number(qty)});}}>
