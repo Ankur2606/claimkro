@@ -291,3 +291,6 @@ body[data-claimkro-product]{background:var(--g-paper);color:var(--g-ink)}
   --text:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Plus Jakarta Sans",ui-monospace,monospace;
 }
+/* v3 for a projector (20 Dec): secondary text one step darker, so grey on the
+   light ground still reads when the screen is washed out. */
+:root,:root[data-theme="light"]{--g-mute:#4F4944;--g-ink2:#211B17}
