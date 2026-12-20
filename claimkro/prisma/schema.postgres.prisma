@@ -75,6 +75,79 @@ model Merchant {
   claims   Claim[]
   productSweeps ProductSweep[]
   productClaims ProductClaim[]
+  stockItems   StockItem[]
+  movements    StockMovement[]
+  shopPayments ShopPayment[]
+  sourceDocs   SourceDoc[]
+}
+
+/// What the shop actually holds, and what it paid. The catalogue upload sets
+/// this, the voice movements change it, and a claim reads it instead of guessing.
+model StockItem {
+  id         String @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  name       String
+  unit       String @default("pack")
+  qty        Int    @default(0)
+  unitCost   Int    @default(0)
+  unitPrice  Int?
+  updatedAt  DateTime @updatedAt
+  createdAt  DateTime @default(now())
+  movements  StockMovement[]
+  @@unique([merchantId, name])
+  @@index([merchantId])
+}
+
+/// One line of stock moving, in or out, with the words and the clip that
+/// produced it. The clip is kept so the shopkeeper can hear it back later.
+model StockMovement {
+  id         String @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  itemId     String
+  item       StockItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  direction  String
+  qty        Int
+  source     String @default("voice")
+  transcript String?
+  clip       String?
+  clipSha256 String?
+  saidAt     DateTime @default(now())
+  note       String?
+  payment    ShopPayment?
+  @@index([merchantId, saidAt])
+}
+
+/// Money that came in, tied to the movement it pays for when we know it.
+model ShopPayment {
+  id         String @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  amount     Int
+  receivedAt DateTime @default(now())
+  method     String?
+  ref        String?
+  payer      String?
+  movementId String? @unique
+  movement   StockMovement? @relation(fields: [movementId], references: [id], onDelete: SetNull)
+  @@index([merchantId, receivedAt])
+}
+
+/// A file the owner brought: their catalogue, or a Khatabook export. Kept as a
+/// source document so the picture can always be traced back to what it came from.
+model SourceDoc {
+  id         String @id @default(cuid())
+  merchantId String
+  merchant   Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  kind       String
+  filename   String
+  mime       String
+  bytes      Int
+  rows       Int      @default(0)
+  summary    Json?
+  uploadedAt DateTime @default(now())
+  @@index([merchantId, uploadedAt])
 }
 
 model Policy {
