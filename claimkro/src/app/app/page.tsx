@@ -39,6 +39,9 @@ export default async function Dashboard(){
    // error on the first screen the app shows.
    const money=await loadMoneyTrail(access,12).catch(async()=>{await new Promise(r=>setTimeout(r,400));return loadMoneyTrail(access,12);});
    const last=rows[0];
+   // Only whether a photo exists and its fingerprint: the image itself is served by /api/account/photo.
+   const face=await db.merchant.findFirst({where:{id:shop.id,selfieImage:{not:null}},select:{selfieHash:true}});
+   const avatar=face?`/api/account/photo?v=${(face.selfieHash??'1').slice(0,12)}`:null;
    const saved=last?await db.productSweep.findUnique({where:{scanId:last.id},select:{id:true,status:true,frames:{select:{id:true},orderBy:{createdAt:'asc'},take:1}}}):null;
    // The stock list under the tabs: what the last sweep counted, with the packet's
    // own colour from the catalogue so the row has a thumbnail that is not a photo.
@@ -63,7 +66,7 @@ export default async function Dashboard(){
    const trend=points.map((point,index)=>({date:labels[index],register:point.register,cover:point.cover}));
    const cumulative=(kind:'out'|'in')=>{let subtotal=0;return [...money.rows].reverse().filter(r=>r.kind===kind).map(r=>(subtotal+=kind==='out'?-r.amount:r.amount));};
    return <WorkspaceShell bare active="/app" title={shop.name} label={sample?'Sample workspace':'Shop dashboard'} detail={sample?'Sample supplier and settlement records. Your sweeps and claim files here are private tests.':shop.city}>
-    <ProductDashboard shopName={shop.name} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state,outcome:claim.outcome,paid:claim.outcomePaise}:null} money={{paid:money.paid,in:money.in,payments:money.paymentCount,settlements:money.settlementCount,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
+    <ProductDashboard shopName={shop.name} avatar={avatar} items={items} sweep={sweep} trend={trend} policy={policy?{insurer:policy.insurer,number:policy.policyNo,cover:policy.sumInsured,end:dateLong(policy.endsOn)}:null} claim={claim?{id:claim.id,amount:claim.estimatePaise,ceiling:claim.coverCeiling,state:claim.state,outcome:claim.outcome,paid:claim.outcomePaise}:null} money={{paid:money.paid,in:money.in,payments:money.paymentCount,settlements:money.settlementCount,paidHistory:cumulative('out'),settledHistory:cumulative('in')}}/>
    </WorkspaceShell>;
  }catch(error){if(error instanceof ProductError){if(error.status===401)redirect('/signin');if(error.status===409)redirect('/start/merchant');}throw error;}
 }
