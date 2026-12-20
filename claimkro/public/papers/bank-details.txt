@@ -1,6 +1,0 @@
-BANK DETAILS, SETTLEMENT ACCOUNT
-Name: Ramesh Sharma
-Bank: State Bank of India, New Market branch, Bhopal
-Account number: 50100234567891
-IFSC: HDFC0001234
-Account type: current

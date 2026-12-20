@@ -120,7 +120,7 @@ export const PAPERS: Paper[] = [
     need: 'at_loss',
     gives: 'The date the insurer was told, and their reference',
     blocks: 'A late intimation is grounds to delay or reduce the claim.',
-    slots: ['intimation_date', 'intimation_ref'],
+    slots: ['intimation_date', 'intimation_ref', 'loss_date'],
     sample: 'claim-intimation.txt',
   },
   {
@@ -131,7 +131,7 @@ export const PAPERS: Paper[] = [
     need: 'at_loss',
     gives: 'The signed claim the insurer processes',
     blocks: 'No signed form, no claim number, nothing moves.',
-    slots: ['claim_form_signed'],
+    slots: ['claim_form_signed', 'claim_no', 'loss_date', 'stock_claimed', 'fixtures_claimed', 'salvage'],
     sample: 'claim-form.txt',
   },
   {
@@ -208,7 +208,16 @@ export const PAPERS: Paper[] = [
     need: 'at_loss',
     gives: 'The assessed loss the insurer pays against',
     blocks: 'It is the insurer’s step, so it is waited for, not supplied.',
-    slots: ['surveyor_name', 'surveyor_assessed'],
+    slots: [
+      'surveyor_name',
+      'stock_at_risk',
+      'net_stock_loss',
+      'average_reduction',
+      'stock_payable',
+      'fixtures_admitted',
+      'deductible_amount',
+      'net_payable',
+    ],
     sample: null,
   },
   {
@@ -404,6 +413,18 @@ export const SLOT_LABEL: Record<string, string> = {
   shop_address: 'Shop address',
   gstin: 'GSTIN',
   voice_movements: 'Voice movements',
+  claim_no: 'Claim number',
+  loss_date: 'Date of loss',
+  stock_claimed: 'Stock claimed',
+  fixtures_claimed: 'Fixtures claimed',
+  salvage: 'Less salvage',
+  stock_at_risk: 'Stock at risk',
+  net_stock_loss: 'Net stock loss',
+  average_reduction: 'Average clause cut',
+  stock_payable: 'Stock loss payable',
+  fixtures_admitted: 'Fixtures admitted',
+  deductible_amount: 'Deductible',
+  net_payable: 'Net payable',
   cash_bills_total: 'Cash bills',
   udhaar_total: 'Udhaar',
 };
@@ -419,6 +440,16 @@ export const MONEY_SLOTS = new Set([
   'surveyor_assessed',
   'cash_bills_total',
   'udhaar_total',
+  'stock_claimed',
+  'fixtures_claimed',
+  'salvage',
+  'stock_at_risk',
+  'net_stock_loss',
+  'average_reduction',
+  'stock_payable',
+  'fixtures_admitted',
+  'deductible_amount',
+  'net_payable',
 ]);
 
 /** Slots that hold a date. */
@@ -430,4 +461,5 @@ export const DATE_SLOTS = new Set([
   'stock_register_date',
   'stock_statement_date',
   'paytm_consent_at',
+  'loss_date',
 ]);

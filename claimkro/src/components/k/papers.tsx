@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { rupees } from '@/lib/money';
 import { correlate, dayLabel, type Loss, type LossType, type PapersState } from '@/lib/papers/correlate';
 import { SETS } from '@/lib/papers/spec';
+import { SAMPLE_LOSS } from '@/lib/papers/sample';
 
 type Props = {
   initial: PapersState;
@@ -15,8 +16,8 @@ type Props = {
   loadedAt: string;
 };
 
-const LOSSES: LossType[] = ['Burglary', 'Fire', 'Flood'];
-const LOSS_DATE = '2026-12-14';
+const LOSSES: LossType[] = ['Fire', 'Flood', 'Burglary'];
+const LOSS_DATE = SAMPLE_LOSS.date;
 
 const CHIP: Record<string, string> = {
   present: 'In hand',
@@ -34,7 +35,7 @@ const READ_LABEL: Record<string, string> = {
 
 export function PapersBoard({ initial, registerPaise, coverPaise, forgiveness, shop }: Props) {
   const [papers, setPapers] = useState<PapersState>(initial);
-  const [loss, setLoss] = useState<Loss>({ type: 'Burglary', date: LOSS_DATE });
+  const [loss, setLoss] = useState<Loss>({ type: SAMPLE_LOSS.type, date: LOSS_DATE });
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -108,25 +109,34 @@ export function PapersBoard({ initial, registerPaise, coverPaise, forgiveness, s
 
         <ul className="pp-lines">
           <li>
-            <span>Loss at the register</span>
+            <span>Claimed, stock and fixtures less salvage</span>
             <b>{rupees(c.claim.claimedPaise)}</b>
           </li>
           <li>
-            <span>Average clause, cover at {(c.claim.ratio * 100).toFixed(2)} percent</span>
+            <span>Stock at risk {(c.claim.ratio * 100).toFixed(2)} percent covered</span>
+            <b>{rupees(c.claim.atRiskPaise)}</b>
+          </li>
+          <li>
+            <span>Average clause on the stock loss</span>
             <b className="gap">− {rupees(c.claim.averageDeductionPaise)}</b>
           </li>
           <li>
-            <span>Deductible the shop pays</span>
+            <span>Fixtures, outside the clause</span>
+            <b>+ {rupees(c.claim.fixturesPaise)}</b>
+          </li>
+          <li>
+            <span>Policy deductible</span>
             <b className="gap">− {rupees(c.claim.deductiblePaise)}</b>
           </li>
           <li>
-            <span>The insurer pays</span>
+            <span>{c.claim.fromSurveyor ? 'Payable, as the surveyor recommends' : 'Payable'}</span>
             <b>{rupees(c.claim.netPaise)}</b>
           </li>
         </ul>
         <p className="pp-fine">
-          The clause and the deductible are the policy&rsquo;s arithmetic, worked on the register the papers state, not on a
-          figure of ours. <Link href="/demo/clause">How the average clause works</Link>
+          Every figure is read out of the pack: the claim form states what was claimed, the stock statement states the stock at
+          risk, the schedule states the cover and the deductible, and the surveyor&rsquo;s report states the clause working this
+          screen has to agree with. <Link href="/demo/clause">How the average clause works</Link>
         </p>
       </section>
 

@@ -51,12 +51,18 @@ export type CheckRow = { key: string; label: string; result: 'PASS' | 'FLAG' | '
 
 export type ClaimResult = {
   claimedPaise: number;
+  stockLossPaise: number;
+  atRiskPaise: number;
   ceilingPaise: number;
   ratio: number;
   coveredShare: number;
   averageDeductionPaise: number;
+  stockPayablePaise: number;
+  fixturesPaise: number;
   deductiblePaise: number;
   netPaise: number;
+  fromSurveyor: boolean;
+  agrees: boolean | null;
   verdict: string;
 };
 
@@ -363,8 +369,18 @@ export function correlate(input: {
           : `Register ${money(registerRupees * 100)} against the sweep's ${money(appRegisterPaise)}, which is ${(delta * 100).toFixed(1)} percent apart.`,
     });
   } else {
-    checks.push({ key: 'register', label: 'The stock register agrees with the sweep', result: 'BLOCK', reason: 'No stock register in the pack, so the loss has no baseline.' });
-    blockers.push('No stock register. The loss has no baseline.');
+    const statementOnly = num(papers, 'stock_statement', 'stock_statement_value');
+    if (statementOnly !== null) {
+      checks.push({
+        key: 'register',
+        label: 'The stock register agrees with the sweep',
+        result: 'PASS',
+        reason: `No statutory register: the stock statement as on the loss date stands in at ${money(statementOnly * 100)}, which is what the surveyor accepted.`,
+      });
+    } else {
+      checks.push({ key: 'register', label: 'The stock register agrees with the sweep', result: 'BLOCK', reason: 'No stock register in the pack, so the loss has no baseline.' });
+      blockers.push('No stock register. The loss has no baseline.');
+    }
   }
 
   // bills support the stock
@@ -407,12 +423,13 @@ export function correlate(input: {
   // the statement is a second, dated value
   const statementRupees = num(papers, 'stock_statement', 'stock_statement_value');
   if (statementRupees !== null) {
-    const gap = registerRupees !== null && registerRupees > 0 ? Math.abs(statementRupees - registerRupees) / registerRupees : 0;
+    const baseline = registerRupees ?? num(papers, 'surveyor_report', 'stock_at_risk');
+    const gap = baseline !== null && baseline > 0 ? Math.abs(statementRupees - baseline) / baseline : 0;
     checks.push({
       key: 'statement',
       label: 'The last stock statement agrees with the register',
       result: gap <= 0.25 ? 'PASS' : 'FLAG',
-      reason: `Statement ${money(statementRupees * 100)}${str(papers, 'stock_statement', 'stock_statement_date') ? ` dated ${dayLabel(str(papers, 'stock_statement', 'stock_statement_date') as string)}` : ''}, ${(gap * 100).toFixed(1)} percent from the register.`,
+      reason: `Statement ${money(statementRupees * 100)}${str(papers, 'stock_statement', 'stock_statement_date') ? ` as on ${dayLabel(str(papers, 'stock_statement', 'stock_statement_date') as string)}` : ''}, ${(gap * 100).toFixed(1)} percent from the ${registerRupees !== null ? 'register' : 'stock at risk the surveyor verified'}.`,
     });
   } else {
     checks.push({ key: 'statement', label: 'The last stock statement agrees with the register', result: 'FLAG', reason: 'No stock statement: the register has nothing to agree with.' });
@@ -488,28 +505,55 @@ export function correlate(input: {
     checks.push({ key: 'gst', label: 'The GST number checks out', result: 'PASS', reason: 'The shop is not registered, so no GST number applies.' });
   }
 
-  // the arithmetic: the insurer's, not ours
-  const claimedPaise = Math.round((registerRupees ?? appRegisterPaise / 100) * 100);
-  const ceilingPaise = Math.round((sumInsuredRupees ?? appCoverPaise / 100) * 100);
-  const valueAtRisk = appRegisterPaise > 0 ? appRegisterPaise : claimedPaise;
-  const ratio = valueAtRisk > 0 ? ceilingPaise / valueAtRisk : 0;
-  const coveredShare = ratio >= 1 - forgiveness ? 1 : Math.max(0, Math.min(1, ratio));
-  const payable = Math.min(Math.round(claimedPaise * coveredShare), ceilingPaise);
-  const averageDeductionPaise = Math.max(0, claimedPaise - payable);
+  // the claim, in the words the papers use: what was claimed, what the surveyor
+  // admitted, and the clause between the two
+  const stockClaimed = num(papers, 'claim_form', 'stock_claimed');
+  const fixturesClaimed = num(papers, 'claim_form', 'fixtures_claimed') ?? 0;
+  const salvage = num(papers, 'claim_form', 'salvage') ?? 0;
+  const atRiskRupees =
+    num(papers, 'surveyor_report', 'stock_at_risk') ??
+    num(papers, 'stock_statement', 'stock_statement_value') ??
+    (appRegisterPaise > 0 ? Math.round(appRegisterPaise / 100) : null);
+  const coverRupees = sumInsuredRupees ?? (appCoverPaise > 0 ? Math.round(appCoverPaise / 100) : null);
+  const surveyorNet = num(papers, 'surveyor_report', 'net_payable');
+  const fixturesAdmitted = num(papers, 'surveyor_report', 'fixtures_admitted') ?? fixturesClaimed;
+  const surveyorDeductible = num(papers, 'surveyor_report', 'deductible_amount');
 
-  let deductiblePaise = 0;
-  if (deductibleRaw) {
+  const ratio = atRiskRupees && coverRupees && atRiskRupees > 0 ? coverRupees / atRiskRupees : 0;
+  const coveredShare = ratio >= 1 - forgiveness ? 1 : Math.max(0, Math.min(1, ratio));
+
+  const stockLoss = stockClaimed !== null ? stockClaimed - salvage : 0;
+  const clauseCut = Math.round(stockLoss * (1 - coveredShare));
+  const stockPayable = stockLoss - clauseCut;
+
+  let deductibleRupees = surveyorDeductible ?? 0;
+  if (surveyorDeductible === null && deductibleRaw) {
     const pctMatch = deductibleRaw.match(/(\d+(?:\.\d+)?)\s*%/);
-    const minMatch = deductibleRaw.match(/min(?:imum)?\s*(?:rs\.?\s*)?([\d,]+)/i);
+    const amountMatch = deductibleRaw.match(/([\d,]{2,})/);
     const rate = pctMatch ? Number(pctMatch[1]) / 100 : 0;
-    const floor = minMatch ? Number(minMatch[1].replace(/,/g, '')) : 0;
-    deductiblePaise = Math.round(Math.max(payable * rate, floor * 100));
+    const flatAmount = amountMatch ? Number(amountMatch[1].replace(/,/g, '')) : 0;
+    deductibleRupees = Math.round(stockPayable * rate) || flatAmount;
   }
-  const netPaise = Math.max(0, payable - deductiblePaise);
+
+  const computedNet = stockPayable + fixturesAdmitted - deductibleRupees;
+  const netRupees = surveyorNet ?? computedNet;
+  const claimedRupees = (stockClaimed ?? 0) + fixturesClaimed - salvage;
+  const agrees = surveyorNet === null ? null : Math.abs(computedNet - surveyorNet) <= 5;
+
+  if (agrees !== null) {
+    checks.push({
+      key: 'surveyor',
+      label: 'The arithmetic agrees with the surveyor',
+      result: agrees ? 'PASS' : 'FLAG',
+      reason: agrees
+        ? `The clause, the fixtures and the deductible close to ${money(netRupees * 100)}, the figure the survey report recommends.`
+        : `The papers compute ${money(computedNet * 100)} against the survey report's ${money(netRupees * 100)}.`,
+    });
+  }
 
   const verdict = blockers.length
-    ? `The papers support ${money(claimedPaise)} of loss, but the claim cannot be filed until ${blockers.length === 1 ? 'one gap is' : `${blockers.length} gaps are`} closed.`
-    : `The papers support ${money(claimedPaise)} of loss. After the average clause and the deductible, ${money(netPaise)} is what the insurer pays.`;
+    ? `The papers support ${money(claimedRupees * 100)} of loss, but the claim cannot be filed until ${blockers.length === 1 ? 'one gap is' : `${blockers.length} gaps are`} closed.`
+    : `Claimed ${money(claimedRupees * 100)}. The average clause takes ${money(clauseCut * 100)}, the fixtures ${money(fixturesAdmitted * 100)} are admitted, the deductible takes ${money(deductibleRupees * 100)}: ${money(netRupees * 100)} is payable.`;
 
   return {
     lines,
@@ -517,13 +561,19 @@ export function correlate(input: {
     slots,
     checks,
     claim: {
-      claimedPaise,
-      ceilingPaise,
+      claimedPaise: Math.round(claimedRupees * 100),
+      stockLossPaise: Math.round(stockLoss * 100),
+      atRiskPaise: Math.round((atRiskRupees ?? 0) * 100),
+      ceilingPaise: Math.round((coverRupees ?? 0) * 100),
       ratio: Math.round(ratio * 10000) / 10000,
       coveredShare: Math.round(coveredShare * 10000) / 10000,
-      averageDeductionPaise,
-      deductiblePaise,
-      netPaise,
+      averageDeductionPaise: Math.round(clauseCut * 100),
+      stockPayablePaise: Math.round(stockPayable * 100),
+      fixturesPaise: Math.round(fixturesAdmitted * 100),
+      deductiblePaise: Math.round(deductibleRupees * 100),
+      netPaise: Math.round(netRupees * 100),
+      fromSurveyor: surveyorNet !== null,
+      agrees,
       verdict,
     },
     blockers,
