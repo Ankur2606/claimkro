@@ -1,10 +1,12 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Mic, Play, Square, Wallet } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, FileUp, Mic, Play, Square, Sparkles } from 'lucide-react';
 import { SweepRecorder } from '@/lib/voice/recorder';
 import type { InventorySnapshot } from '@/lib/inventory/data';
-import s from './inventory.module.css';
+import p from './product.module.css';
+import t from './inventory.module.css';
 
 const rupees = (paise: number) => `₹ ${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
@@ -53,46 +55,32 @@ type VoiceResult = {
 
 export function InventoryClient({ initial }: { initial: InventorySnapshot }) {
   const router = useRouter();
-  const [catalogueBusy, setCatalogueBusy] = useState(false);
-  const [catalogueNote, setCatalogueNote] = useState('');
-  const [khatabookNote, setKhatabookNote] = useState('');
-  const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<Record<string, string>>({});
+  const [listening, setListening] = useState(false);
   const [voice, setVoice] = useState<VoiceResult | null>(null);
-  const [voiceNote, setVoiceNote] = useState('');
   const [clipUrl, setClipUrl] = useState<string | null>(null);
   const [pick, setPick] = useState({ itemId: '', qty: '1', direction: 'in' as 'in' | 'out' });
-  const [pay, setPay] = useState({ amount: '', payer: '', method: 'UPI', ref: '', movementId: '' });
-  const [payNote, setPayNote] = useState('');
+  const [pay, setPay] = useState({ amount: '', payer: '', movementId: '' });
   const rec = useRef<SweepRecorder | null>(null);
   useEffect(() => () => { rec.current?.cancel(); rec.current = null; }, []);
   useEffect(() => () => { if (clipUrl) URL.revokeObjectURL(clipUrl); }, [clipUrl]);
+  const say = (key: string, value: string) => setNote((n) => ({ ...n, [key]: value }));
 
-  async function uploadCatalogue(file: File) {
-    setCatalogueBusy(true); setCatalogueNote('');
+  async function post(url: string, body: BodyInit, type: string, key: string, ok: (b: any) => string, headers: Record<string, string> = {}) {
+    setBusy(true); say(key, '');
     try {
-      const res = await fetch('/api/inventory/catalogue', { method: 'POST', headers: { 'content-type': 'text/csv', 'x-filename': file.name }, body: file });
-      const body = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(body?.error ?? 'The file could not be read.');
-      setCatalogueNote(`${body.rows} products read. ${body.created} added, ${body.updated} updated${body.skipped ? `, ${body.skipped} lines skipped` : ''}.`);
+      const res = await fetch(url, { method: 'POST', headers: { 'content-type': type, ...headers }, body });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.error ?? 'That did not go through.');
+      say(key, ok(data));
       router.refresh();
-    } catch (e) { setCatalogueNote(e instanceof Error ? e.message : 'The file could not be read.'); }
-    finally { setCatalogueBusy(false); }
-  }
-
-  async function uploadKhatabook(file: File) {
-    setKhatabookNote('Reading the ledger…');
-    try {
-      const res = await fetch('/api/inventory/khatabook', { method: 'POST', headers: { 'content-type': 'text/csv', 'x-filename': file.name }, body: file });
-      const body = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(body?.error ?? 'The ledger could not be read.');
-      setKhatabookNote(`${body.rows} entries from ${body.parties} parties, ${rupees(body.total)} on credit.`);
-      router.refresh();
-    } catch (e) { setKhatabookNote(e instanceof Error ? e.message : 'The ledger could not be read.'); }
+    } catch (e) { say(key, e instanceof Error ? e.message : 'That did not go through.'); }
+    finally { setBusy(false); }
   }
 
   async function sendClip(clip: Blob) {
-    setBusy(true); setVoiceNote('');
+    setBusy(true); say('voice', '');
     try {
       const wav = await toWav(clip);
       if (clipUrl) URL.revokeObjectURL(clipUrl);
@@ -103,162 +91,155 @@ export function InventoryClient({ initial }: { initial: InventorySnapshot }) {
       const body = (await res.json().catch(() => null)) as VoiceResult | null;
       if (!res.ok || !body) throw new Error('The clip did not go through.');
       setVoice(body);
-      if (body.error) { setVoiceNote('It did not catch that. Try again, or pick the product below.'); return; }
-      if (body.wrote) { setVoiceNote('Written against your stock.'); router.refresh(); return; }
-      setVoiceNote(body.reason === 'no_product' ? 'I heard you but no product matched. Pick the product below.' : body.reason === 'no_qty' ? 'I heard you but not how many. Type the number below.' : 'I heard you but not whether it came in or went out. Pick below.');
-      setPick((p) => ({ ...p, qty: String(body.intent?.qty ?? 1), direction: body.intent?.direction ?? 'in', itemId: body.intent?.itemId ?? body.intent?.candidates[0]?.id ?? '' }));
-    } catch (e) {
-      setVoiceNote(e instanceof Error ? e.message : 'The clip did not go through.');
-    } finally { setBusy(false); }
+      if (body.error) { say('voice', 'It did not catch that. Try again, or pick the product below.'); return; }
+      if (body.wrote) { say('voice', 'Written against your stock.'); router.refresh(); return; }
+      say('voice', body.reason === 'no_product' ? 'I heard you but no product matched. Pick the product below.' : body.reason === 'no_qty' ? 'I heard you but not how many. Type the number below.' : 'I heard you but not whether it came in or went out. Pick below.');
+      setPick((v) => ({ ...v, qty: String(body.intent?.qty ?? 1), direction: body.intent?.direction ?? 'in', itemId: body.intent?.itemId ?? body.intent?.candidates[0]?.id ?? '' }));
+    } catch (e) { say('voice', e instanceof Error ? e.message : 'The clip did not go through.'); }
+    finally { setBusy(false); }
   }
 
   function toggleMic() {
     if (listening) { rec.current?.stop(); rec.current = null; setListening(false); return; }
-    setVoiceNote(''); setVoice(null);
+    say('voice', ''); setVoice(null);
     const r = new SweepRecorder({ onClip: (clip) => { void sendClip(clip); } });
-    r.start().then(() => { rec.current = r; setListening(true); }).catch(() => setVoiceNote('The microphone did not open. Allow it for this site.'));
+    r.start().then(() => { rec.current = r; setListening(true); }).catch(() => say('voice', 'The microphone did not open. Allow it for this site.'));
   }
 
   async function confirmMovement() {
     if (!voice) return;
     setBusy(true);
     try {
-      const res = await fetch('/api/inventory/movement', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ itemId: pick.itemId, qty: Number(pick.qty), direction: pick.direction, transcript: voice.transcript, clip: voice.clip ?? null }),
-      });
+      const res = await fetch('/api/inventory/movement', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ itemId: pick.itemId, qty: Number(pick.qty), direction: pick.direction, transcript: voice.transcript, clip: voice.clip ?? null }) });
       const body = await res.json().catch(() => null);
       if (!res.ok) throw new Error(body?.error ?? 'That movement was not written.');
-      setVoiceNote('Written against your stock.'); setVoice(null); router.refresh();
-    } catch (e) { setVoiceNote(e instanceof Error ? e.message : 'That movement was not written.'); }
+      say('voice', 'Written against your stock.'); setVoice(null); router.refresh();
+    } catch (e) { say('voice', e instanceof Error ? e.message : 'That movement was not written.'); }
     finally { setBusy(false); }
   }
 
-  async function sendPayment(e: React.FormEvent) {
-    e.preventDefault();
-    setPayNote('');
-    try {
-      const res = await fetch('/api/inventory/payment', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ amount: Number(pay.amount), payer: pay.payer, method: pay.method, ref: pay.ref, movementId: pay.movementId || undefined }),
-      });
-      const body = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(body?.error ?? 'The payment was not saved.');
-      setPayNote(body.movementId ? 'Saved, and tied to the movement.' : 'Saved.');
-      setPay({ amount: '', payer: '', method: 'UPI', ref: '', movementId: '' });
-      router.refresh();
-    } catch (err) { setPayNote(err instanceof Error ? err.message : 'The payment was not saved.'); }
-  }
-
   const { items, movements, payments, docs, totals } = initial;
+  const isSample = docs.some((d) => d.filename.startsWith('sample')) || movements.some((m) => m.transcript?.startsWith('sample:'));
+  const openMovements = movements.slice(0, 10);
 
-  return <div className={s.page}>
-    <div className={s.card}>
-      <div className={s.cardHead}><h2 className={s.cardTitle}>What you hold</h2><span className={s.pill}>{totals.items} products</span></div>
-      <div className={s.totals}>
-        <div className={s.total}><b>{totals.packs}</b><span>packs on hand</span></div>
-        <div className={s.total}><b>{rupees(totals.stockValue)}</b><span>stock at cost</span></div>
-        <div className={s.total}><b>{rupees(items.reduce((n, i) => n + i.qty * (i.unitPrice ?? i.unitCost), 0))}</b><span>at selling price</span></div>
+  return <div className={t.page}>
+    <div className={p.card}>
+      <div className={p.cardHead}><h2 className={t.cardTitle}>For a demo</h2><span className={t.pill}>sample data</span></div>
+      <p className={p.note}>One press fills the page with a sample catalogue, four movements and a payment already tied to one of them. Everything it writes is labelled sample.</p>
+      <div className={t.actions}>
+        <button type="button" className={p.primary} disabled={busy} onClick={() => void post('/api/inventory/sample', '{}', 'application/json', 'sample', (b) => `${b.items} sample products, ${b.movements} movements and ${b.payment} payment loaded.`)}>
+          <Sparkles size={16} /> Load sample data
+        </button>
+        {note.sample && <span className={p.note}>{note.sample}</span>}
       </div>
-      <div className={s.form}>
-        <label className={s.field}>Catalogue file, with product, quantity and cost
-          <input type="file" accept=".csv,text/csv,text/plain" disabled={catalogueBusy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadCatalogue(f); e.target.value = ''; }} />
+      {isSample && <p className={p.note}>This shop holds sample data. Clear it by uploading your own catalogue.</p>}
+    </div>
+
+    <div className={p.card}>
+      <div className={p.cardHead}><h2 className={t.cardTitle}>1 · Bring your catalogue</h2><span className={t.pill}>{totals.items} products</span></div>
+      <p className={p.note}>One row per product: its name, how many packs you hold, and what you paid for a pack.</p>
+      <div className={p.form}>
+        <label className={p.askField ?? ''}>Catalogue file
+          <input type="file" accept=".csv,text/csv,text/plain" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void post('/api/inventory/catalogue', f, 'text/csv', 'cat', (b) => `${b.rows} products read. ${b.created} added, ${b.updated} updated.`, { 'x-filename': f.name }); e.target.value = ''; }} />
         </label>
-        {catalogueNote && <p className={s.note} role="status">{catalogueNote}</p>}
+        {note.cat && <p className={p.note} role="status">{note.cat}</p>}
       </div>
     </div>
 
-    <div className={s.card}>
-      <div className={s.cardHead}><h2 className={s.cardTitle}>Say what came in or went out</h2><span className={s.pill}>voice</span></div>
-      <p className={s.note}>For example: bought two packs of masoor dal. Or: sold one pack of toor dal. It records while you speak and only sends when you tap stop.</p>
-      <div className={s.voice}>
-        <div className={s.voiceRow}>
-          <button type="button" className={listening ? s.primary : s.outline} onClick={toggleMic} disabled={busy}>
-            {listening ? <><Square size={16} /> Stop</> : <><Mic size={16} /> Speak the movement</>}
-          </button>
-          {busy && <span className={s.note}>Reading it…</span>}
-          {clipUrl && <button type="button" className={s.outline} onClick={() => { const a = new Audio(clipUrl); void a.play().catch(() => {}); }}><Play size={15} /> Play what you said</button>}
-        </div>
-        {voice?.transcript && <p className={s.said}>You said: “{voice.transcript}”</p>}
-        {voice?.wrote && voice.item && <p className={s.moved}>Wrote <b>{voice.movement?.direction === 'in' ? 'in' : 'out'} {voice.movement?.qty}</b> against <b>{voice.item.name}</b>. Now {voice.item.qtyAfter} packs.</p>}
-        {voice && !voice.wrote && voice.transcript && <div className={s.form}>
-          <label className={s.field}>Product
-            <select value={pick.itemId} onChange={(e) => setPick({ ...pick, itemId: e.target.value })}>
-              <option value="">Choose a product</option>
-              {items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
-            </select>
-          </label>
-          <label className={s.field}>How many packs
-            <input type="number" min={1} value={pick.qty} onChange={(e) => setPick({ ...pick, qty: e.target.value })} />
-          </label>
-          <label className={s.field}>Came in or went out
-            <select value={pick.direction} onChange={(e) => setPick({ ...pick, direction: e.target.value as 'in' | 'out' })}>
-              <option value="in">Came in</option>
-              <option value="out">Went out</option>
-            </select>
-          </label>
-          <div className={s.actions}><button type="button" className={s.primary} disabled={busy || !pick.itemId} onClick={() => void confirmMovement()}>Write this movement</button></div>
-        </div>}
-        {voiceNote && <p className={s.note} role="status">{voiceNote}</p>}
+    <div className={p.card}>
+      <div className={p.cardHead}><h2 className={t.cardTitle}>2 · Your register</h2><span className={t.pill}>{totals.items}</span></div>
+      <div className={t.totals}>
+        <div className={t.total}><b>{totals.packs}</b><span>packs on hand</span></div>
+        <div className={t.total}><b>{rupees(totals.stockValue)}</b><span>stock at cost</span></div>
+        <div className={t.total}><b>{rupees(items.reduce((n, i) => n + i.qty * (i.unitPrice ?? i.unitCost), 0))}</b><span>at selling price</span></div>
       </div>
+      {items.length ? <table className={t.table}>
+        <thead><tr><th>Product</th><th className={t.num}>Packs</th><th className={t.num}>Cost</th><th className={t.num}>Value</th></tr></thead>
+        <tbody>{items.slice(0, 40).map((i) => <tr key={i.id}><td>{i.name}</td><td className={t.num}>{i.qty}</td><td className={t.num}>{rupees(i.unitCost)}</td><td className={t.num}>{rupees(i.value)}</td></tr>)}</tbody>
+      </table> : <p className={p.note}>No stock yet. Bring your price list, or press Load sample data.</p>}
     </div>
 
-    <div className={s.grid}>
-      <div className={s.card}>
-        <div className={s.cardHead}><h2 className={s.cardTitle}>Your stock</h2><span className={s.pill}>{totals.items}</span></div>
-        {items.length ? <table className={s.table}>
-          <thead><tr><th>Product</th><th className={s.num}>Packs</th><th className={s.num}>Cost</th><th className={s.num}>Value</th></tr></thead>
-          <tbody>{items.slice(0, 60).map((i) => <tr key={i.id}><td>{i.name}</td><td className={s.num}>{i.qty}</td><td className={s.num}>{rupees(i.unitCost)}</td><td className={s.num}>{rupees(i.value)}</td></tr>)}</tbody>
-        </table> : <p className={s.note}>No stock yet. Bring your price list above and every product, quantity and cost lands here.</p>}
+    <div className={p.card}>
+      <div className={p.cardHead}><h2 className={t.cardTitle}>Keep it current by speaking</h2><span className={t.pill}>voice</span></div>
+      <p className={p.note}>Bought two packs of masoor dal. Sold one pack of toor dal. It records while you speak and only sends when you tap stop.</p>
+      <div className={t.actions}>
+        <button type="button" className={listening ? p.primary : p.outline} onClick={toggleMic} disabled={busy}>
+          {listening ? <><Square size={16} /> Stop</> : <><Mic size={16} /> Speak the movement</>}
+        </button>
+        {clipUrl && <button type="button" className={p.outline} onClick={() => { const a = new Audio(clipUrl); void a.play().catch(() => {}); }}><Play size={15} /> Play what you said</button>}
       </div>
-
-      <div className={s.card}>
-        <div className={s.cardHead}><h2 className={s.cardTitle}>What moved</h2><span className={s.pill}>{movements.length}</span></div>
-        {movements.length ? <div className={s.list}>{movements.slice(0, 12).map((m) => <div key={m.id} className={s.row}>
-          <span className={s.rowName}>{m.itemName}</span>
-          <span className={s.pill + ' ' + (m.direction === 'in' ? s.pillIn : s.pillOut)}>{m.direction === 'in' ? 'in' : 'out'} {m.qty}</span>
-          <span className={s.rowMeta}>{m.hasClip ? 'clip kept' : ''}{m.payment ? ' · paid' : ''}</span>
-        </div>)}</div> : <p className={s.note}>Nothing has moved yet.</p>}
-      </div>
-    </div>
-
-    <div className={s.card}>
-      <div className={s.cardHead}><h2 className={s.cardTitle}>Money that came in</h2><Wallet size={16} /></div>
-      <form className={s.form} onSubmit={(e) => void sendPayment(e)}>
-        <label className={s.field}>Amount in rupees
-          <input inputMode="decimal" required value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} placeholder="1200" />
-        </label>
-        <label className={s.field}>From
-          <input value={pay.payer} onChange={(e) => setPay({ ...pay, payer: e.target.value })} placeholder="Customer or shop name" />
-        </label>
-        <label className={s.field}>Tie it to a movement
-          <select value={pay.movementId} onChange={(e) => setPay({ ...pay, movementId: e.target.value })}>
-            <option value="">The latest movement without a payment</option>
-            {movements.slice(0, 10).map((m) => <option key={m.id} value={m.id}>{m.itemName}, {m.direction} {m.qty}</option>)}
+      {voice?.transcript && <p className={p.note}>You said: “{voice.transcript}”</p>}
+      {voice?.wrote && voice.item && <p className={p.note}><b>Wrote {voice.movement?.direction} {voice.movement?.qty}</b> against {voice.item.name}. Now {voice.item.qtyAfter} packs.</p>}
+      {voice && !voice.wrote && voice.transcript && <div className={p.form}>
+        <label className={p.askField ?? ''}>Product
+          <select value={pick.itemId} onChange={(e) => setPick({ ...pick, itemId: e.target.value })}>
+            <option value="">Choose a product</option>
+            {items.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
           </select>
         </label>
-        <div className={s.actions}><button className={s.primary} disabled={!pay.amount}>Save the payment</button></div>
-        {payNote && <p className={s.note} role="status">{payNote}</p>}
-      </form>
-      {payments.length ? <div className={s.list}>{payments.slice(0, 8).map((p) => <div key={p.id} className={s.row}>
-        <span className={s.rowName}>{rupees(p.amount)}{p.payer ? ` from ${p.payer}` : ''}</span>
-        <span className={s.rowMeta}>{p.movement ? `tied to ${p.movement.itemName} ${p.movement.direction} ${p.movement.qty}` : 'not tied'}</span>
+        <label className={p.askField ?? ''}>How many packs
+          <input type="number" min={1} value={pick.qty} onChange={(e) => setPick({ ...pick, qty: e.target.value })} />
+        </label>
+        <label className={p.askField ?? ''}>Came in or went out
+          <select value={pick.direction} onChange={(e) => setPick({ ...pick, direction: e.target.value as 'in' | 'out' })}>
+            <option value="in">Came in</option>
+            <option value="out">Went out</option>
+          </select>
+        </label>
+        <div className={t.actions}><button type="button" className={p.primary} disabled={busy || !pick.itemId} onClick={() => void confirmMovement()}>Write this movement</button></div>
+      </div>}
+      {note.voice && <p className={p.note} role="status">{note.voice}</p>}
+      {movements.length ? <div className={t.list}>{movements.slice(0, 6).map((m) => <div key={m.id} className={t.row}>
+        <span className={t.rowName}>{m.itemName}</span>
+        <span className={t.pill + ' ' + (m.direction === 'in' ? t.pillIn : t.pillOut)}>{m.direction} {m.qty}</span>
+        <span className={t.rowMeta}>{m.payment ? 'paid' : m.hasClip ? 'clip kept' : ''}</span>
       </div>)}</div> : null}
     </div>
 
-    <div className={s.card}>
-      <div className={s.cardHead}><h2 className={s.cardTitle}>Your Khatabook</h2><span className={s.pill}>ledger</span></div>
-      <p className={s.note}>Upload the udhaar export from Khatabook. It is kept as a source document, so credit sales are part of the picture and not invisible.</p>
-      <div className={s.form}>
-        <label className={s.field}>Khatabook export
-          <input type="file" accept=".csv,text/csv,text/plain" onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadKhatabook(f); e.target.value = ''; }} />
+    <div className={p.card}>
+      <div className={p.cardHead}><h2 className={t.cardTitle}>3 · Payments</h2><span className={t.pill}>{payments.length}</span></div>
+      <p className={p.note}>Import the payments file, or add one. Each payment is tied to the movement it pays for, so the trail reads catalogue, movement, payment, stock.</p>
+      <div className={p.form}>
+        <label className={p.askField ?? ''}>Payments file, with party, amount and product
+          <input type="file" accept=".csv,text/csv,text/plain" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void post('/api/inventory/payments', f, 'text/csv', 'pay', (b) => `${b.saved} payments saved, ${b.tied} tied to a movement.`, { 'x-filename': f.name }); e.target.value = ''; }} />
         </label>
-        {khatabookNote && <p className={s.note} role="status">{khatabookNote}</p>}
+        <label className={p.askField ?? ''}>Amount in rupees
+          <input inputMode="decimal" value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} placeholder="1200" />
+        </label>
+        <label className={p.askField ?? ''}>From
+          <input value={pay.payer} onChange={(e) => setPay({ ...pay, payer: e.target.value })} placeholder="Customer or shop name" />
+        </label>
+        <label className={p.askField ?? ''}>Tie it to a movement
+          <select value={pay.movementId} onChange={(e) => setPay({ ...pay, movementId: e.target.value })}>
+            <option value="">The latest movement without a payment</option>
+            {openMovements.map((m) => <option key={m.id} value={m.id}>{m.itemName}, {m.direction} {m.qty}</option>)}
+          </select>
+        </label>
+        <div className={t.actions}><button type="button" className={p.primary} disabled={busy || !pay.amount} onClick={() => void post('/api/inventory/payment', JSON.stringify({ amount: Number(pay.amount), payer: pay.payer, movementId: pay.movementId || undefined }), 'application/json', 'pay', (b) => b.movementId ? 'Saved, and tied to the movement.' : 'Saved.')}>Save the payment</button></div>
+        {note.pay && <p className={p.note} role="status">{note.pay}</p>}
       </div>
-      {docs.length ? <div className={s.list}>{docs.slice(0, 6).map((d) => <div key={d.id} className={s.row}>
-        <span className={s.rowName}>{d.filename}</span>
-        <span className={s.rowMeta}>{d.kind} · {d.rows} rows</span>
+      {payments.length ? <div className={t.list}>{payments.slice(0, 8).map((x) => <div key={x.id} className={t.row}>
+        <span className={t.rowName}>{rupees(x.amount)}{x.payer ? ` from ${x.payer}` : ''}</span>
+        <span className={t.rowMeta}>{x.movement ? `tied to ${x.movement.itemName} ${x.movement.direction} ${x.movement.qty}` : 'not tied'}</span>
       </div>)}</div> : null}
+    </div>
+
+    <div className={p.card}>
+      <div className={p.cardHead}><h2 className={t.cardTitle}>4 · The claim</h2><span className={t.pill}>priced from this stock</span></div>
+      <p className={p.note}>A shelf photo is read, and each line is priced at the cost in this register, so the cover on the claim is the cover on this stock.</p>
+      <div className={t.actions}><Link href="/claims" className={p.primary}>Open the claim <ArrowRight size={16} /></Link></div>
+    </div>
+
+    <div className={p.card}>
+      <div className={p.cardHead}><h2 className={t.cardTitle}>Your Khatabook</h2><span className={t.pill}>ledger</span></div>
+      <p className={p.note}>Upload the udhaar export from Khatabook. It is kept as a source document, so credit sales are part of the picture.</p>
+      <div className={p.form}>
+        <label className={p.askField ?? ''}>Khatabook export
+          <input type="file" accept=".csv,text/csv,text/plain" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void post('/api/inventory/khatabook', f, 'text/csv', 'kb', (b) => `${b.rows} entries from ${b.parties} parties, ${rupees(b.total)} on credit.`, { 'x-filename': f.name }); e.target.value = ''; }} />
+        </label>
+        {note.kb && <p className={p.note} role="status">{note.kb}</p>}
+      </div>
+      {docs.length ? <div className={t.list}>{docs.slice(0, 5).map((d) => <div key={d.id} className={t.row}><span className={t.rowName}>{d.filename}</span><span className={t.rowMeta}>{d.kind} · {d.rows} rows</span></div>)}</div> : null}
     </div>
   </div>;
 }
