@@ -1252,3 +1252,9 @@ a.gFig:hover,.gFig:hover{transform:translateY(-3px);box-shadow:var(--v3-shadow)}
  .v3Utop{gap:12px}
  .v3UtopTitle .eyebrow{font-size:12.5px;line-height:1.3;margin:0;overflow-wrap:anywhere}
 }
+
+/* live camera inside the scan frame (laptops) */
+.v3Finder .v3Live{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;background:#1A130E}
+.v3Stamps .v3CamClose{margin-left:auto;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--g-ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.v3CamClose:focus-visible{outline:3px solid var(--g-tom);outline-offset:2px}
+.v3Shoot[data-live] i::after{background:#fff;box-shadow:0 0 0 6px var(--g-tom)}

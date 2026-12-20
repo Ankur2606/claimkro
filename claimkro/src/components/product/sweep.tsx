@@ -177,6 +177,11 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  const abort=useRef(false),locked=useRef(false),reduce=useReducedMotion();
  const cameraRef=useRef<HTMLInputElement>(null);
  const [cameraNote,setCameraNote]=useState('');
+ // A laptop browser ignores `capture` on a file input and opens the file picker,
+ // so on a device with a fine pointer the camera runs live inside the frame instead.
+ const videoRef=useRef<HTMLVideoElement>(null);
+ const [stream,setStream]=useState<MediaStream|null>(null);
+ const [camStarting,setCamStarting]=useState(false);
  const [waited,setWaited]=useState(0);
  // Which step the phone shows, one at a time like a booking flow. It follows the
  // sweep forward on its own; the step bar and the back arrow move it by hand.
@@ -196,7 +201,38 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
   * the button always does something. If nothing comes back in a few seconds the
   * line under it says so in words rather than leaving a button that looks dead.
   */
+ const stopLive=()=>{setStream(cur=>{cur?.getTracks().forEach(t=>t.stop());return null;});};
+ useEffect(()=>()=>{stream?.getTracks().forEach(t=>t.stop());},[stream]);
+ useEffect(()=>{const v=videoRef.current;if(v&&stream){v.srcObject=stream;void v.play().catch(()=>{});}},[stream]);
+ const startLive=async()=>{
+   if(!navigator.mediaDevices?.getUserMedia){setCameraNote('This browser cannot open the camera on this page. Use Upload to add a photo.');return;}
+   setCamStarting(true);setCameraNote('Allow the camera when the browser asks.');
+   try{
+     const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+     setStream(media);setCameraNote('');
+   }catch(e){
+     const name=e instanceof DOMException?e.name:'';
+     setCameraNote(name==='NotAllowedError'||name==='SecurityError'?'The camera is blocked for this site. Allow it from the camera icon in the address bar and press Take photo again, or use Upload.'
+       :name==='NotFoundError'||name==='OverconstrainedError'?'No camera was found on this device. Use Upload to add a photo.'
+       :name==='NotReadableError'||name==='AbortError'?'Another app is using the camera. Close it and press Take photo again, or use Upload.'
+       :'The camera could not start. Press Take photo again, or use Upload.');
+   }finally{setCamStarting(false);}
+ };
+ const snap=()=>{
+   const v=videoRef.current;if(!v||!v.videoWidth){setCameraNote('The camera is still starting. Try again in a moment.');return;}
+   const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+   c.getContext('2d')?.drawImage(v,0,0,c.width,c.height);
+   c.toBlob(blob=>{
+     if(!blob){setCameraNote('That photo did not save. Try again.');return;}
+     const count=(run?.frames.length??0)+1;
+     if(count>=5)stopLive();
+     void add([{url:URL.createObjectURL(blob),source:'camera',name:`Shelf ${count}`}]);
+   },'image/jpeg',0.92);
+ };
+ const fine=()=>typeof window!=='undefined'&&window.matchMedia('(pointer: fine)').matches;
  const openCamera=()=>{
+   if(stream){snap();return;}
+   if(fine()){void startLive();return;}
    setCameraNote('Opening the camera…');
    window.setTimeout(()=>setCameraNote(note=>note==='Opening the camera…'?'Nothing came back from the camera. Allow the camera for this site, or use Upload photos.':note),8000);
    cameraRef.current?.click();
@@ -318,14 +354,15 @@ export function ProductSweep({sample,resumeId,shopName,referencePhotos}:{sample:
  })()}</p><div className={s.v3Finder} data-state={pending||run?.frames.some(f=>f.status==='reading')?'reading':'idle'}>
   {/* eslint-disable-next-line @next/next/no-img-element */}
   {focus?.imageUrl?<img src={focus.imageUrl} alt={`Last frame: ${focus.name}`}/>:null}
-  <div className={s.v3Stamps}><span data-tone="live"><i/>{run?.frames.length?`${run.frames.length} of 5 frames`:'Ready for frame 1'}</span>{run?.shop.enrolled?<span><MapPin size={14}/> Shop point on</span>:null}</div>
+  {stream?<video ref={videoRef} className={s.v3Live} autoPlay playsInline muted aria-label="Live camera view"/>:null}
+  <div className={s.v3Stamps}><span data-tone="live"><i/>{run?.frames.length?`${run.frames.length} of 5 frames`:'Ready for frame 1'}</span>{run?.shop.enrolled?<span><MapPin size={14}/> Shop point on</span>:null}{stream?<button type="button" className={s.v3CamClose} onClick={stopLive}>Close camera</button>:null}</div>
   <div className={s.v3Corners} aria-hidden="true"><i/><i/><i/><i/></div>
   <div className={s.v3Scan} aria-hidden="true"/>
-  <p className={s.v3Hint}>{focus?`${focus.name} · ${frameLabel[focus.source]}`:'Fit one full shelf inside the corners'}</p>
+  <p className={s.v3Hint}>{stream?'Fit one full shelf inside the corners, then press the orange button':focus?`${focus.name} · ${frameLabel[focus.source]}`:'Fit one full shelf inside the corners'}</p>
  </div>
  <div className={s.v3Capture}>
   <label className={s.v3Side}><FileImage size={20}/><span>Upload</span><input type="file" multiple accept="image/*" aria-label="Upload photos" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'upload');e.target.value='';}}/></label>
-  <button type="button" className={s.v3Shoot} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={openCamera} aria-label="Take a photo with the camera"><i/><span>Take photo</span></button>
+  <button type="button" className={s.v3Shoot} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={openCamera} aria-label={stream?'Capture this shelf':'Take a photo with the camera'} data-live={stream?'1':undefined}><i/><span>{stream?'Capture':camStarting?'Starting…':'Take photo'}</span></button>
   <label className={s.v3Side}><Film size={20}/><span>Video still</span><input type="file" accept="video/*" aria-label="Upload a short clip" disabled={busy||loading||(run?.frames.length??0)>=5} onChange={e=>{pick(e.target.files,'video');e.target.value='';}}/></label>
  </div><input ref={cameraRef} type="file" accept="image/*" capture="environment" className={s.hiddenInput} aria-label="Take a photo" onChange={e=>{setCameraNote('');pick(e.target.files,'camera');e.target.value='';}}/>{cameraNote&&<p className={s.note} role="status">{cameraNote}</p>}<p className={s.note}>Up to 5 frames that do not overlap. A clip contributes one still and is not a video authenticity check.</p></>}
  {sample&&!finished&&<><p className={s.note}><FlaskConical size={14} aria-hidden="true"/> Sample photos run through the same reader. Use non-sensitive photos when testing.</p><div className={s.samples}>{samplePhotos.map(photo=><button className={s.outline} key={photo.src} disabled={busy||loading||(run?.frames.length??0)>=5} onClick={()=>void add([{url:photo.src,name:photo.name,source:'sample'}],true)}>
