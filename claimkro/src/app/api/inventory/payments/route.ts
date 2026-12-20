@@ -26,21 +26,33 @@ export async function POST(request: Request) {
 
     let saved = 0;
     let tied = 0;
+    const untied: string[] = [];
     for (const line of table.slice(1)) {
       const amount = Math.round(Number((line[iAmount] ?? '').replace(/[^0-9.]/g, '')) * 100);
       if (!Number.isFinite(amount) || amount <= 0) continue;
       const itemName = iItem >= 0 ? (line[iItem] ?? '').trim() : '';
+      // The tie is the product this row names, and nothing else. Money coming in
+      // against a product is a purchase, so it belongs to that product's latest
+      // stock in that has no payment yet. It is never put against a stock out,
+      // which would book a purchase against a sale, and it never falls through
+      // to another product's movement just because this one is already paid.
       let movementId: string | null = null;
-      if (itemName) {
-        const item = await db.stockItem.findFirst({ where: { merchantId: shop.id, name: { contains: itemName, mode: 'insensitive' } }, select: { id: true } });
-        if (item) {
-          const open = await db.stockMovement.findFirst({ where: { merchantId: shop.id, itemId: item.id, payment: { is: null } }, orderBy: { saidAt: 'desc' }, select: { id: true } });
-          movementId = open?.id ?? null;
+      let why = '';
+      if (!itemName) why = 'the row names no product';
+      else {
+        const norm = (text: string) => text.toLowerCase().replace(/^sample\s*[·.]?\s*/i, '').trim();
+        const wanted = norm(itemName);
+        const items = await db.stockItem.findMany({ where: { merchantId: shop.id }, select: { id: true, name: true } });
+        const target = items.find((i) => norm(i.name) === wanted) ?? items.find((i) => norm(i.name).includes(wanted) || wanted.includes(norm(i.name)));
+        if (!target) why = `no product called ${itemName} on this shop`;
+        else {
+          const open = await db.stockMovement.findFirst({ where: { merchantId: shop.id, itemId: target.id, direction: 'in', payment: { is: null } }, orderBy: { saidAt: 'desc' }, select: { id: true } });
+          if (open) movementId = open.id;
+          else {
+            const paid = await db.stockMovement.findFirst({ where: { merchantId: shop.id, itemId: target.id, direction: 'in' }, orderBy: { saidAt: 'desc' }, select: { id: true, payment: { select: { id: true } } } });
+            why = paid?.payment ? `the ${target.name} movement already has a payment` : `no stock in of ${target.name} to tie to`;
+          }
         }
-      }
-      if (!movementId) {
-        const open = await db.stockMovement.findFirst({ where: { merchantId: shop.id, payment: { is: null } }, orderBy: { saidAt: 'desc' }, select: { id: true } });
-        movementId = open?.id ?? null;
       }
       await db.shopPayment.create({
         data: {
@@ -54,9 +66,10 @@ export async function POST(request: Request) {
       });
       saved += 1;
       if (movementId) tied += 1;
+      else untied.push(why || 'no movement to tie to');
     }
     if (!saved) throw new ProductError('No payment rows had an amount in them.', 400);
-    return json({ saved, tied }, 201);
+    return json({ saved, tied, untied: untied.length, why: untied }, 201);
   } catch (e) {
     return productError(e);
   }

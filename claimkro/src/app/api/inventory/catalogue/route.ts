@@ -18,16 +18,26 @@ export async function POST(request: Request) {
     const parsed = parseCatalogue(text);
     if (!parsed.rows.length) throw new ProductError('No rows with a product name were found in that file.', 400);
 
+    // A product already on the shelf is the same product when the owner uploads
+    // their own file, even if the line was put there by the sample load and still
+    // carries its Sample prefix. Matching ignoring that prefix updates the line
+    // and renames it, instead of leaving two rows for one product.
+    const norm = (text: string) => text.toLowerCase().replace(/^sample\s*[·.]?\s*/i, '').trim();
+    const existingItems = await db.stockItem.findMany({ where: { merchantId: shop.id }, select: { id: true, name: true } });
     let created = 0;
     let updated = 0;
     for (const row of parsed.rows) {
-      const existing = await db.stockItem.findUnique({ where: { merchantId_name: { merchantId: shop.id, name: row.name } }, select: { id: true } });
-      await db.stockItem.upsert({
-        where: { merchantId_name: { merchantId: shop.id, name: row.name } },
-        create: { merchantId: shop.id, name: row.name, qty: row.qty, unitCost: row.unitCost, unitPrice: row.unitPrice },
-        update: { qty: row.qty, unitCost: row.unitCost, unitPrice: row.unitPrice ?? undefined },
-      });
-      if (existing) updated += 1; else created += 1;
+      const wanted = norm(row.name);
+      const existing = existingItems.find((i) => norm(i.name) === wanted) ?? existingItems.find((i) => norm(i.name).includes(wanted) || wanted.includes(norm(i.name)));
+      if (existing) {
+        await db.stockItem.update({ where: { id: existing.id }, data: { name: row.name, qty: row.qty, unitCost: row.unitCost, unitPrice: row.unitPrice ?? undefined } });
+        existing.name = row.name;
+        updated += 1;
+      } else {
+        const made = await db.stockItem.create({ data: { merchantId: shop.id, name: row.name, qty: row.qty, unitCost: row.unitCost, unitPrice: row.unitPrice }, select: { id: true, name: true } });
+        existingItems.push(made);
+        created += 1;
+      }
     }
     const doc = await db.sourceDoc.create({
       data: {

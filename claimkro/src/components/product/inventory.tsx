@@ -119,7 +119,11 @@ export function InventoryClient({ initial }: { initial: InventorySnapshot }) {
   }
 
   const { items, movements, payments, docs, totals } = initial;
-  const isSample = docs.some((d) => d.filename.startsWith('sample')) || movements.some((m) => m.transcript?.startsWith('sample:'));
+  // The shop stops being a sample shop the moment its owner brings their own
+  // catalogue: the banner is about where the register came from, not about a
+  // prefix left on an old line.
+  const hasOwnCatalogue = docs.some((d) => d.kind === 'catalogue' && !/^sample/i.test(d.filename));
+  const isSample = !hasOwnCatalogue && (movements.some((m) => m.transcript?.startsWith('sample:')) || items.some((i) => /^sample\s*[·.]/i.test(i.name)));
   const openMovements = movements.slice(0, 10);
 
   return <div className={t.page}>
@@ -132,7 +136,7 @@ export function InventoryClient({ initial }: { initial: InventorySnapshot }) {
         </button>
         {note.sample && <span className={p.note}>{note.sample}</span>}
       </div>
-      {isSample && <p className={p.note}>This shop holds sample data. Clear it by uploading your own catalogue.</p>}
+      {isSample && <p className={p.note}>This shop holds sample data. Upload your own catalogue and these lines become yours.</p>}
     </div>
 
     <div className={p.card}>
@@ -201,7 +205,7 @@ export function InventoryClient({ initial }: { initial: InventorySnapshot }) {
       <p className={p.note}>Import the payments file, or add one. Each payment is tied to the movement it pays for, so the trail reads catalogue, movement, payment, stock.</p>
       <div className={p.form}>
         <label className={p.askField ?? ''}>Payments file, with party, amount and product
-          <input type="file" accept=".csv,text/csv,text/plain" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void post('/api/inventory/payments', f, 'text/csv', 'pay', (b) => `${b.saved} payments saved, ${b.tied} tied to a movement.`, { 'x-filename': f.name }); e.target.value = ''; }} />
+          <input type="file" accept=".csv,text/csv,text/plain" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; if (f) void post('/api/inventory/payments', f, 'text/csv', 'pay', (b) => `${b.saved} payments saved, ${b.tied} tied to a movement${b.untied ? `, ${b.untied} left untied: ${(b.why ?? []).join('; ')}` : ''}.`, { 'x-filename': f.name }); e.target.value = ''; }} />
         </label>
         <label className={p.askField ?? ''}>Amount in rupees
           <input inputMode="decimal" value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} placeholder="1200" />
