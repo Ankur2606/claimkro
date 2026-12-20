@@ -35,7 +35,7 @@ async function toDataUrl(buffer: ArrayBuffer, type: string): Promise<string> {
 const MAX_SIDE = 900;
 const MAX_PNG_BYTES = 1_020_000;
 
-async function prepare(buffer: ArrayBuffer, type: string): Promise<{ image: string; sha256: string }> {
+async function prepare(buffer: ArrayBuffer, type: string): Promise<{ image: string; sha256: string; photo: string }> {
   const url = URL.createObjectURL(new Blob([buffer], { type: type || 'image/jpeg' }));
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -67,7 +67,20 @@ async function prepare(buffer: ArrayBuffer, type: string): Promise<{ image: stri
     if (!png) throw new Error('The photo could not be prepared. Try another one.');
     if (png.size > MAX_PNG_BYTES) throw new Error('That photo is too big to check. Take it again, a little further from the phone.');
     const bytes = await png.arrayBuffer();
-    return { image: await toDataUrl(bytes, 'image/png'), sha256: await digest(bytes) };
+    // A second, small copy for the account to show back: the check travels as a
+    // PNG, but the record keeps a JPEG a few tens of kilobytes big.
+    const thumb = await new Promise<Blob | null>((resolve) => {
+      const c2 = document.createElement('canvas');
+      const s2 = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight));
+      c2.width = Math.max(1, Math.round(img.naturalWidth * s2));
+      c2.height = Math.max(1, Math.round(img.naturalHeight * s2));
+      const x2 = c2.getContext('2d');
+      if (!x2) return resolve(null);
+      x2.drawImage(img, 0, 0, c2.width, c2.height);
+      c2.toBlob((b) => resolve(b), 'image/jpeg', 0.82);
+    });
+    const photo = thumb && thumb.size <= 400_000 ? await toDataUrl(await thumb.arrayBuffer(), 'image/jpeg') : '';
+    return { image: await toDataUrl(bytes, 'image/png'), sha256: await digest(bytes), photo };
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -88,10 +101,10 @@ async function readBody(res: Response): Promise<{ verifiedAt?: string; hash?: st
 
 export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }: { sample: boolean; storedHash?: string | null; onDone: () => void; onStatus?: (status: 'idle' | 'checking' | 'verified' | 'failed') => void; onVerified?: (at: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
-  const [shot, setShot] = useState<{ image: string; sha256: string } | null>(null);
+  const [shot, setShot] = useState<{ image: string; sha256: string; photo: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [verified, setVerified] = useState<{ at: string; hash: string } | null>(null);
+  const [verified, setVerified] = useState<{ at: string; hash: string; photo: string } | null>(null);
 
   async function take(file: Blob) {
     setError('');
@@ -125,7 +138,7 @@ export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }:
       const res = await fetch('/api/account/selfie', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(shot) });
       const body = await readBody(res);
       if (!res.ok || !body.verifiedAt) throw new Error(body.error || body.message || 'The photo could not be checked.');
-      setVerified({ at: body.verifiedAt, hash: body.hash || shot.sha256 });
+      setVerified({ at: body.verifiedAt, hash: body.hash || shot.sha256, photo: (body as { photo?: string }).photo || shot.photo });
       onStatus?.('verified');
       onVerified?.(body.verifiedAt);
     } catch (e) {
@@ -139,7 +152,7 @@ export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }:
   if (verified) {
     const short = `${verified.hash.slice(0, 12)}…${verified.hash.slice(-8)}`;
     return <div className={s.verifiedPanel}>
-      <span className={s.verifiedMark}><ShieldCheck size={20} /></span>
+      {verified.photo ? <img className={s.identityPhotoLg} src={verified.photo} alt="The photo your identity check passed on" /> : <span className={s.verifiedMark}><ShieldCheck size={20} /></span>}
       <div><b>Identity verified</b><p>Recorded on this account on {new Date(verified.at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}. It stays on your shop record and is not shared with a claim.</p>
         <p className={s.hashLine}>Fingerprint <code>{short}</code></p>
         <details className={s.hashMore}><summary>Full fingerprint</summary><code>{verified.hash}</code></details>
@@ -169,7 +182,7 @@ export function SelfieStep({ sample, storedHash, onDone, onStatus, onVerified }:
  * the step during setup has to have a way back into it; without this the only
  * door is the one they already walked past.
  */
-export function IdentityRow({ verifiedAt, hash, sample }: { verifiedAt: string | null; hash: string | null; sample: boolean }) {
+export function IdentityRow({ verifiedAt, hash, photo, sample }: { verifiedAt: string | null; hash: string | null; photo?: string | null; sample: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<'idle' | 'checking' | 'verified' | 'failed'>('idle');
@@ -181,9 +194,13 @@ export function IdentityRow({ verifiedAt, hash, sample }: { verifiedAt: string |
   const label = when ? `Verified on ${when}` : status === 'checking' ? 'Checking this photo…' : 'Not verified yet';
   return <div className={s.identityBlock}>
     <div className={s.row} style={{ borderBottom: 0 }}>
-      <span>Identity</span>
+      <span className={s.identityLine}>{photo ? <img className={s.identityPhoto} src={photo} alt="The photo your identity check passed on" /> : null}<span>Identity</span></span>
       {when ? <b>{label}</b> : open ? <b>{label}</b> : <button type="button" className={s.identityCta} onClick={() => setOpen(true)}>Not checked · Take the selfie</button>}
     </div>
+    {/* Verified with no photo on file is a state a merchant can be in, because the
+        check ran before the photo was kept. The row offers to add one rather than
+        leaving a verified account with nothing to look at. */}
+    {when && !photo && !open && <p className={s.note} style={{ margin: '4px 0 10px' }}>The check passed, but the photo itself was not kept. <button type="button" className={s.identityCta} onClick={() => setOpen(true)}>Add the photo</button></p>}
     {open && <SelfieStep
       sample={sample}
       storedHash={hash}

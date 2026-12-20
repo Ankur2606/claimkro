@@ -64,6 +64,9 @@ model Merchant {
   // it passed on. Null means not checked yet, which is not the same as failed.
   selfieVerifiedAt DateTime?
   selfieHash       String?
+  // The photo the check passed on, kept small enough to render: a data URL of a
+  // few tens of kilobytes. The hash above is the proof; this is what the owner sees.
+  selfieImage      String?
 
   policies Policy[]
   scans    Scan[]
