@@ -1,6 +1,6 @@
 import { Mark } from '@/components/mark';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SampleShopDoor } from '@/components/product/sample-door';
 import s from '@/components/product/product.module.css';
 export const metadata={title:'Gallery · ClaimKro'};
@@ -28,6 +28,9 @@ const TESTS=[
 export default function Gallery(){
  return <div className={s.shell}><header className={s.header}><Link href="/" className={s.brand}><Mark size={26}/>ClaimKro</Link><span className={s.headLinks}><Link href="/walkthrough">Walkthrough</Link><Link href="/signin" className={s.outline}>Sign in <ArrowRight size={16}/></Link></span></header>
  <main className={s.content} style={{marginTop:36}}>
+  {/* The gallery is a side room, so it carries its own way back to the front
+      door at the top of the page and not only in the brand mark. */}
+  <div style={{marginBottom:22}}><Link href="/" className={s.outline}><ArrowLeft size={16}/> Back to the front page</Link></div>
   <p className={s.eyebrow}>Gallery</p><h1 className={s.hero} style={{fontSize:'clamp(36px,5vw,64px)',maxWidth:'none'}}>Inside ClaimKro.</h1>
   <p className={s.lead}>The shop, the photos the reader is tested on, the app as it looks today, and how the pieces fit together.</p>
 
