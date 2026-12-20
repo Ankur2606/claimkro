@@ -8,7 +8,7 @@ sheet into the evidence pack a surveyor reads.
 
 Built for the Paytm Build for India challenge by Team Leviathan.
 
-Live: claimkro.netlify.app
+Live: [claimkro.netlify.app](https://claimkro.netlify.app/)
 
 ## The product, screen by screen
 
