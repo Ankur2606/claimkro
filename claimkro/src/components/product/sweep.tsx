@@ -84,7 +84,7 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
  const [clipUrl,setClipUrl]=useState<string|null>(null);
  useEffect(()=>()=>{ if(clipUrl) URL.revokeObjectURL(clipUrl); },[clipUrl]);
  const rec=useRef<SweepRecorder|null>(null);
- useEffect(()=>()=>{ rec.current?.stop(); rec.current=null; },[]);
+ useEffect(()=>()=>{ rec.current?.cancel(); rec.current=null; },[]);
  // The screen stays English; the voice speaks the question in Hinglish, because a
  // shopkeeper who reads Hindi should not have to read an English label to answer.
  const speak=async(text:string,fallback:string)=>{
