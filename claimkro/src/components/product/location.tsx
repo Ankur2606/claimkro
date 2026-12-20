@@ -79,7 +79,7 @@ export function EnrolLocation({initial}:{initial:ShopLocationStatus}){
    {placed&&<div className={s.notice} role="status" style={{marginTop:12}}><p style={{margin:0}}><MapPin size={16} aria-hidden="true"/> Placed at {placed.label??'the coordinates below'}{placed.accuracyM!==null?` plus or minus ${placed.accuracyM} m`:''}. Is this your shop?</p><div className={s.sectionActions} style={{marginTop:10}}><button type="button" className={s.primary} disabled={busy} onClick={()=>void confirm()}>Yes, this is my shop</button><button type="button" className={s.outline} disabled={busy} onClick={()=>{setPlaced(null);setNote('Not saved as confirmed. Step outside or by a window and take the location again.');}}>Not quite</button></div></div>}
    {note&&<p className={s.note} role="status">{note}</p>}
    {error&&<p className={s.notice} role="alert">{error}</p>}
-   {status.enrolled&&<div className={s.table} style={{marginTop:14}}>
+   {status.enrolled&&<div className={`${s.table} ${s.tableSplit}`} style={{marginTop:14}}>
      <div className={s.row}><span>Coordinates</span><b>{point(status.enrolledLat,status.enrolledLon)}</b></div>
      <div className={s.row}><span>Accuracy</span><b>{status.enrolledAccuracyM===null?'Not recorded':`plus or minus ${status.enrolledAccuracyM} m`}</b></div>
      <div className={s.row}><span>Recorded</span><b>{ist(status.enrolledAt)}</b></div>
