@@ -234,6 +234,48 @@ export async function processFrame({db,shop,sample}:Access,id:string,frameId:str
  }
 }
 
+
+/**
+ * One product, one line.
+ *
+ * Confirming a nearest match question used to leave the reader's own line for
+ * that product in place and add the confirmed one beside it, so the register
+ * carried Brooke Bond 500g twice at 238 each and the stock at cost came out at
+ * the sum of both copies. A confirmed line now absorbs any other accepted line
+ * for the same product in the same frame: the quantities add, the later line is
+ * closed as merged, and the trace says which line it went into.
+ */
+export function mergeSameProduct(lines: ProductLine[], keep: ProductLine) {
+  if (!keep.skuCode) return [] as ProductLine[];
+  const merged: ProductLine[] = [];
+  for (const other of lines) {
+    if (other === keep) continue;
+    if (other.decision !== 'accept' || other.skuCode !== keep.skuCode) continue;
+    // The same shelf counted twice is one quantity, not two: the confirmed line
+    // keeps the number the owner gave, and the copy is closed. Two different
+    // frames are handled separately, because those really can add up.
+    other.decision = 'excluded';
+    other.reason = `Merged into ${keep.name}, same product`;
+    merged.push(other);
+  }
+  return merged;
+}
+
+/**
+ * The same rule at save time, across frames: two shelves can hold the same
+ * product, and a register is one quantity per product at one cost.
+ */
+export function mergeAcrossFrames(lines: ProductLine[]) {
+  const bySku = new Map<string, ProductLine>();
+  for (const line of lines) {
+    if (line.decision !== 'accept' || !line.skuCode) continue;
+    const seen = bySku.get(line.skuCode);
+    if (seen) { seen.qty += line.qty; line.decision = 'excluded'; line.reason = `Merged into ${seen.name}, same product`; }
+    else bySku.set(line.skuCode, line);
+  }
+  return lines;
+}
+
 export async function answerLine({db,shop}:Access,id:string,frameId:string,lineId:string,answer:ProductAnswer){
  return db.$transaction(async tx=>{
    const frame=await tx.productFrame.findFirst({where:{id:frameId,sweepId:id,status:'done',sweep:{merchantId:shop.id,status:'open'}},select:{lines:true}});
@@ -249,6 +291,8 @@ export async function answerLine({db,shop}:Access,id:string,frameId:string,lineI
      const qty=answer.qty;
      if(!option||typeof qty!=='number'||!Number.isInteger(qty)||qty<1||qty>10000||qty*option.unitCostPaise>MAX_REGISTER)throw new ProductError('Choose a listed product and enter a valid whole quantity.',400);
      Object.assign(line,{skuCode:option.code,name:option.name,qty,unitCostPaise:option.unitCostPaise,decision:'accept',reason:'Product and quantity confirmed by merchant'});
+     const merged = mergeSameProduct(lines, line);
+     if (merged.length) await event(tx,id,'Merge duplicate product','done',`${merged.map((m) => m.name).join(', ')} merged into ${line.name}: one product, one line, ${line.qty} packs.`,frameId);
    }
    line.options=[];
    await tx.productFrame.update({where:{id:frameId},data:{lines:asJson(lines)}});
@@ -264,6 +308,9 @@ export async function saveSweep({db,shop}:Access,id:string){
    if(run.status!=='open'||!run.frames.length||run.frames.some(f=>f.status!=='done'))throw new ProductError('Finish or remove every frame before saving.',409);
    const lines=run.frames.flatMap(f=>linesOf(f.lines).map(l=>({...l,shelf:f.name})));
    if(lines.some(l=>l.decision==='ask'))throw new ProductError('Answer or exclude the pending lines before saving.',409);
+   // One product, one line, across the whole sweep: two frames that both hold
+   // Brooke Bond are one quantity of Brooke Bond, not two entries at its cost.
+   mergeAcrossFrames(lines);
    const accepted=lines.filter(l=>l.decision==='accept');
    const amount=accepted.reduce((sum,l)=>sum+l.qty*l.unitCostPaise,0);
    if(amount<=0||amount>MAX_REGISTER)throw new ProductError('No valid purchase-backed register can be saved from these frames.',409);

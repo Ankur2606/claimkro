@@ -9,7 +9,9 @@
 .note{margin:6px 0 0;font-size:13px;line-height:19px;color:var(--ink-2)}
 .totals{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
 .total{display:flex;flex-direction:column;gap:2px}
-.total b{font-family:var(--figure,var(--mono));font-size:20px;letter-spacing:-.02em}
+/* The register figures are the app's own face, like every other number on the
+   stock page. The display serif was the only place this page left the system. */
+.total b{font-family:var(--text),system-ui,sans-serif;font-style:normal;font-weight:650;font-size:20px;letter-spacing:-.02em}
 .total span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-label)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .row:last-child{border-bottom:0}
