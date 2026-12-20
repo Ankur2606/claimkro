@@ -1,7 +1,7 @@
 /**
  * Speech provider interface.
  *
- * Sarvam is the primary path: speech to text in translit mode, flash TTS. A
+ * Sarvam is the primary path: Saaras v4 speech to text in translit mode, Bulbul TTS. A
  * second provider sits behind the same interface, because one vendor down must
  * not take the voice product with it. Nothing here fabricates a transcript: a
  * failed call returns empty text with the reason and the caller decides.
@@ -31,10 +31,12 @@ export class SarvamProvider implements SpeechProvider {
     if (!this.apiKey) return { text: '', provider: this.name, error: 'no_api_key' };
     const form = new FormData();
     form.append('file', audio, 'clip.webm');
-    form.append('model', 'saaras:v3');
+    form.append('model', 'saaras:v4');
     form.append('mode', 'translit');
     form.append('language_code', opts?.language ?? 'hi-IN');
-    if (opts?.keyterms?.length) form.append('prompt', opts.keyterms.slice(0, 40).join(', '));
+    // keyterms is a JSON array on one form field, and it only biases saaras:v4. The
+    // shop's own product names go in it so "masoor dal" is not heard as "maser dal".
+    if (opts?.keyterms?.length) form.append('keyterms', JSON.stringify(opts.keyterms.slice(0, 50)));
     try {
       const res = await fetch('https://api.sarvam.ai/speech-to-text', {
         method: 'POST',
@@ -60,7 +62,7 @@ export class SarvamProvider implements SpeechProvider {
       const res = await fetch('https://api.sarvam.ai/text-to-speech', {
         method: 'POST',
         headers: { 'api-subscription-key': this.apiKey, 'content-type': 'application/json' },
-        body: JSON.stringify({ inputs: [text], target_language_code: language, speaker: 'priya', model: 'bulbul:v3' }),
+        body: JSON.stringify({ text, language_code: language, speaker: 'priya', model: 'bulbul:v3', output_audio_codec: 'wav', speech_sample_rate: 22050 }),
       });
       if (!res.ok) {
         const body = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 160);

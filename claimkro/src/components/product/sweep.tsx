@@ -85,20 +85,20 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
  useEffect(()=>()=>{ rec.current?.stop(); rec.current=null; },[]);
  // The screen stays English; the voice speaks the question in Hinglish, because a
  // shopkeeper who reads Hindi should not have to read an English label to answer.
- const say=async(which:'product'|'packs')=>{
-  const hinglish=which==='product'?'ये कौनसा प्रोडक्ट है?':'कितने पैक हैं?';
+ const speak=async(text:string,fallback:string)=>{
   try{
-   const res=await fetch('/api/voice/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:hinglish})});
+   const res=await fetch('/api/voice/speak',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text})});
    if(res.ok){
     const blob=await res.blob();
     if(blob.size>0){ const url=URL.createObjectURL(blob); const audio=new Audio(url); audio.onended=()=>URL.revokeObjectURL(url); await audio.play(); return; }
    }
   }catch{ /* fall through to the browser's own voice */ }
   if(typeof window!=='undefined'&&window.speechSynthesis){
-   const u=new SpeechSynthesisUtterance(which==='product'?'Yeh kaunsa product hai?':'Kitne pack hain?');
+   const u=new SpeechSynthesisUtterance(fallback);
    u.lang='hi-IN'; window.speechSynthesis.speak(u);
   }
  };
+ const say=(which:'product'|'packs')=>speak(which==='product'?'ये कौनसा प्रोडक्ट है?':'कितने पैक हैं?', which==='product'?'Yeh kaunsa product hai?':'Kitne pack hain?');
  const submitClip=async(clip:Blob)=>{
   setClipBusy(true); setVoiceNote('');
   try{
@@ -116,9 +116,10 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
   }catch(err){ setVoiceNote(`Could not send the clip (${(err as Error).message}).`); }
   finally{ setClipBusy(false); }
  };
- // The sample workspace answers from the line it was recorded with. A capture
- // browser has no microphone, so waiting on a transcript left the field empty on
- // every take; the demo path fills from the answer instead, on its own.
+ // The sample shop listens for real now, with the same recorder and the same
+ // provider call. This stands in only when the browser has no microphone at all,
+ // so the demo never dies on a machine without one, and it says so on screen
+ // rather than passing a scripted line off as a transcript.
  const canned=()=>{
   setListening(true);
   window.setTimeout(()=>{
@@ -128,23 +129,25 @@ function Question({frame,line,busy,sample,answer}:{frame:string;line:ProductLine
    setHeard(said);
    if(pick)setSku(pick.code);
    setQty('2');
-   setVoiceNote('Filled from what you said. Check it, then Confirm.');
+   setVoiceNote('No microphone on this machine, so this sample line is used. On a phone it listens.');
   },1600);
  };
  const toggleMic=async()=>{
   if(listening){ rec.current?.stop(); rec.current=null; setListening(false); return; }
   setVoiceNote('');
-  if(sample){ canned(); return; }
   try{
    const r=new SweepRecorder({onClip:(clip)=>{ void submitClip(clip); }});
    await r.start(); rec.current=r; setListening(true);
-  }catch(err){ setVoiceNote(`The microphone could not be opened (${(err as Error).message}).`); }
+  }catch(err){
+   if(sample){ canned(); return; }
+   setVoiceNote(`The microphone could not be opened (${(err as Error).message}).`);
+  }
  };
  return <div className={s.question}><h3>{line.name}</h3><p className={s.note}>{line.reason}</p>
   <div className={s.voiceRow}>
    <button type="button" className={s.outline} onClick={()=>void toggleMic()} disabled={clipBusy||busy}>{listening?'Listening… tap to stop':'Speak the answer'}</button>
    {clipBusy&&<small className={s.note}>Reading your answer…</small>}
-   {heard&&<small className={s.note}>You said: “{heard}”</small>}
+   {heard&&<small className={s.note}>You said: “{heard}” <button type="button" className={s.speakBtn} onClick={()=>void speak(heard,heard)} aria-label="Hear what was read back">Hear it</button></small>}
    {voiceNote&&<small className={s.note}>{voiceNote}</small>}
   </div>
   <form className={s.form} onSubmit={e=>{e.preventDefault();answer(frame,line.id,{skuCode:sku,qty:Number(qty)});}}>

@@ -1010,7 +1010,9 @@ a.gFig:hover,.gFig:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var
 @media(max-width:760px){
  .v3Steps{margin-bottom:12px}
  .v3Steps li{font-size:13px;padding:0 6px;gap:6px}
- .v3Finder{aspect-ratio:4/5;border-radius:26px}
+ /* 4/5 pushed the capture row's labels under the fixed tab bar at 390, so the
+    phone frame is square: the whole row, labels included, sits above it */
+ .v3Finder{aspect-ratio:1/1;border-radius:26px}
  .v3Capture{gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.v3Lead,.shell .sumCard,.v3Finder[data-state=reading] .v3Scan{animation:none}.shell .workspaceNav a,.v3Steps li{transition:none}}
